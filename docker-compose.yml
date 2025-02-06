@@ -1,22 +1,29 @@
 services:
   web:
-    build: app/frontend
+    build: ./app/frontend
     ports:
       - "3000:3000"
     env_file:
-      - app/frontend/.env
+      - ./app/frontend/.env
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
     depends_on:
-      - db
       - backend
+    command: npm run dev
 
   backend:
-    build: app/backend
+    build: ./app/backend
     ports:
       - "5000:5000"
     env_file:
-      - app/backend/.env
+      - ./app/backend/.env
+    volumes:
+      - ./app/backend:/app
+      - /app/node_modules
     depends_on:
       - db
+    command: npm run dev
 
   db:
     image: mysql:8.0
@@ -24,7 +31,7 @@ services:
     ports:
       - "3307:3306"
     env_file:
-      - app/backend/.env
+      - ./app/backend/.env
     volumes:
       - db_data:/var/lib/mysql
 

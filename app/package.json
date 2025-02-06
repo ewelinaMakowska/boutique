@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "backend",
-    "frontend"
+    "../backend",
+    "../frontend"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\""
-  },
-  "devDependencies": {
-    "concurrently": "^8.2.0"
+    "dev": "cd .. && docker compose up --build",
+    "down": "cd .. && docker compose down",
+    "logs": "cd .. && docker compose logs -f",
+    "restart": "cd .. && docker compose restart",
+    "backend": "cd .. && docker compose exec backend sh",
+    "frontend": "cd .. && docker compose exec web sh"
   }
 }
