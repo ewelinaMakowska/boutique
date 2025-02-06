@@ -1,20 +1,20 @@
 services:
   web:
-    build: ./frontend
+    build: app/frontend
     ports:
       - "3000:3000"
     env_file:
-      - frontend/.env
+      - app/frontend/.env
     depends_on:
       - db
       - backend
 
   backend:
-    build: ./backend
+    build: app/backend
     ports:
       - "5000:5000"
     env_file:
-      - backend/.env
+      - app/backend/.env
     depends_on:
       - db
 
@@ -24,7 +24,7 @@ services:
     ports:
       - "3307:3306"
     env_file:
-      - backend/.env
+      - app/backend/.env
     volumes:
       - db_data:/var/lib/mysql
 
