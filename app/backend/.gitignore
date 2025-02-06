@@ -1,0 +1,15 @@
+# Ignorowanie node_modules
+node_modules/
+
+# Pliki konfiguracyjne zawierające hasła
+.env
+
+# Pliki logów
+logs/
+*.log
+npm-debug.log*
+
+# Pliki tymczasowe
+.DS_Store
+.idea/
+.vscode/
