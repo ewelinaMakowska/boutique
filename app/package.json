@@ -17,6 +17,8 @@
     "bq:build": "cd .. && docker compose up --build",
     "bq:down": "cd .. && docker compose down",
     "bq:logs": "cd .. && docker compose logs -f",
-    "bq:restart": "cd .. && docker compose restart"
+    "bq:restart": "cd .. && docker compose restart",
+    "bq:prod": "cd .. && docker-compose -f docker-compose.prod.yml up --build -d",
+    "bq:test": "cd .. && docker-compose -f docker-compose.test.yml up --build"
   }
 }

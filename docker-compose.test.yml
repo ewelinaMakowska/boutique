@@ -1,0 +1,37 @@
+services:
+  web:
+    build: ./app/frontend
+    ports:
+      - "3001:3000"
+    env_file:
+      - ./app/frontend/.env.test
+    volumes:
+      - ./app/frontend:/app
+    depends_on:
+      - backend
+    command: npm run test
+
+  backend:
+    build: ./app/backend
+    ports:
+      - "5001:5001"
+    env_file:
+      - ./app/backend/.env.test
+    volumes:
+      - ./app/backend:/app
+    depends_on:
+      - db
+    command: npm run test
+
+  db:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "3308:3306"
+    env_file:
+      - ./app/backend/.env.test
+    volumes:
+      - db_test:/var/lib/mysql
+
+volumes:
+  db_test:

@@ -1,0 +1,30 @@
+services:
+  web:
+    build: ./app/frontend
+    ports:
+      - "80:3000"
+    env_file:
+      - ./app/frontend/.env.production
+    depends_on:
+      - backend
+    command: npm run start
+
+  backend:
+    build: ./app/backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./app/backend/.env.production
+    depends_on:
+      - db
+    command: npm run start
+
+  db:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "3306:3306"
+    env_file:
+      - ./app/backend/.env.production
+    volumes:
+    - db_data:/var/lib/mysql
