@@ -12,6 +12,11 @@
     "logs": "cd .. && docker compose logs -f",
     "restart": "cd .. && docker compose restart",
     "backend": "cd .. && docker compose exec backend sh",
-    "frontend": "cd .. && docker compose exec web sh"
+    "frontend": "cd .. && docker compose exec web sh",
+    "bq:up": "cd .. && docker compose up",
+    "bq:build": "cd .. && docker compose up --build",
+    "bq:down": "cd .. && docker compose down",
+    "bq:logs": "cd .. && docker compose logs -f",
+    "bq:restart": "cd .. && docker compose restart"
   }
 }
