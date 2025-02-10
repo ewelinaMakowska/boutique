@@ -1,7 +1,7 @@
 const { DataTypes } = require('sequelize')
 const sequelize = require('../config/database')
 
-const Product = sequelize.define('Product', {
+const Product = sequelize.define('product', {
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
@@ -32,11 +32,11 @@ const Product = sequelize.define('Product', {
     type: DataTypes.STRING,
     allowNull: true
   },
-  created_at: {
+  createdAt: {
     type: DataTypes.STRING,
     allowNull: true
   },
-  updated_at: {
+  updatedAt: {
     type: DataTypes.STRING,
     allowNull: true
   },
