@@ -1,8 +1,7 @@
 const express = require('express')
 const cors = require('cors')
 const sequelize = require('./config/database')
-const Product = require('./models/Product')
-//const SomethingRoutes = require('./routes/something')
+const productRoutes = require('./routes/productRoutes')
 
 const app = express()
 app.use(cors())
@@ -12,6 +11,6 @@ sequelize.sync({ alter: true })
   .then(() => console.log("✅ Tabela `products` gotowa!"))
   .catch(err => console.error("❌ Błąd synchronizacji:", err))
 
-//app.use('/api/something', SomethingRoutes)
+app.use('/api/products', productRoutes)
 
 app.listen(5000, () => console.log('Backend działa na http://localhost:5000'))
