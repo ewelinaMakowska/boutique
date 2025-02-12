@@ -1,10 +1,13 @@
 const Home = () => {
   return (
     <div>
-      homepage:
-      sekcja nowości
-      sekcja sukienki
-      sekcja opinie
+      <header>Header</header>
+      <div>
+        homepage:
+        sekcja nowości
+        sekcja sukienki
+        sekcja opinie
+      </div>    
     </div>
   )
 }
