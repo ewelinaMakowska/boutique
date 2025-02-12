@@ -33,3 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   )
 }
+
+/* 
+potrzebne informacje o:
+- czy użytkownik jest zalogowany i jakie ma uprawnienia
+- czy w koszyku są produkty i ile
+*/
