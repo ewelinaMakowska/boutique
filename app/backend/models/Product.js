@@ -3,9 +3,9 @@ const sequelize = require('../config/database')
 
 const Product = sequelize.define('product', {
   id: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.UUID,
+    defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
-    autoIncrement: true,
     allowNull: false
   },
   name: {
@@ -13,7 +13,7 @@ const Product = sequelize.define('product', {
     allowNull: false
   },
   price: {
-    type: DataTypes.FLOAT,
+    type: DataTypes.DECIMAL(10,2),
     allowNull: false
   },
   image: {
@@ -21,25 +21,35 @@ const Product = sequelize.define('product', {
     allowNull: true
   },
   description: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     allowNull: true
   },
-  category: {
-    type: DataTypes.STRING,
-    allowNull: false
-  }, 
+  category_id: {
+    type: DataTypes.UUID,
+    allowNull: false,
+    references: {
+      model: 'categories',
+      key: 'id'
+    },
+    onDelete: 'SET NULL',
+    onUpdate: 'CASCADE'
+  },
   color: {
     type: DataTypes.STRING,
     allowNull: true
   },
-  createdAt: {
+  stock: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0
+  },
+  length: {
     type: DataTypes.STRING,
     allowNull: true
-  },
-  updatedAt: {
-    type: DataTypes.STRING,
-    allowNull: true
-  },
+  }
+}, {
+  timestamps: true,
+  tableName: 'products'
 })
 
 module.exports = Product
