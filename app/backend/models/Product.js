@@ -24,7 +24,7 @@ const Product = sequelize.define('product', {
     type: DataTypes.TEXT,
     allowNull: true
   },
-  category_id: {
+  categoryId: {
     type: DataTypes.UUID,
     allowNull: false,
     references: {
@@ -49,14 +49,17 @@ const Product = sequelize.define('product', {
   },
   createdAt: {
     type: DataTypes.DATE,
-    allowNull: true
+    allowNull: false,
+    defaultValue: sequelize.literal('CURRENT_TIMESTAMP')
   },
   updatedAt: {
     type: DataTypes.DATE,
-    allowNull: true
+    allowNull: false,
+    defaultValue: sequelize.literal('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
   }
 }, {
   timestamps: true,
+  underscored: true,
   tableName: 'products'
 })
 

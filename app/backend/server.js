@@ -8,9 +8,11 @@ app.use(cors())
 app.use(express.json())
 
 sequelize.sync({ alter: true })
-  .then(() => console.log("✅ Tabela `products` gotowa!"))
+  .then(() => console.log("✅ Synchronizacja wykonana!"))
   .catch(err => console.error("❌ Błąd synchronizacji:", err))
 
 app.use('/api/products', productRoutes)
+app.use('/api/products/:id', productRoutes)
+
 
 app.listen(5000, () => console.log('Backend działa na http://localhost:5000'))

@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation"
-import { useEffect, useState } from "react"
+import ProductClient from "../../components/ProductClient"
+
+interface PageProps {
+  params: Promise<{ id: string }>
+}
 
 interface Product {
   id: string
@@ -9,22 +13,28 @@ interface Product {
   price: number
 }
 
-interface Availability {
-  inStock: boolean
-  quantity: number
+const getProduct = async (id: number): Promise<Product | null> => {
+  try {
+    console.log('GETProduct SERVER COMPONENT FN', process.env.NEXT_PUBLIC_API_URL)
+    const API_URL = process.env.NEXT_PUBLIC_API_URL
+    const res = await fetch(`${API_URL}/api/products/${id}`) // ✅ Traﬁ do hosta API
+
+ /*    const res = await fetch(`http://localhost:5000/api/products/${id}`, {
+      next: { revalidate: 86400 },
+    }) */
+
+    if (!res.ok) return null
+    return res.json()
+  } catch (error) {
+    console.error("Błąd pobierania produktu:", error)
+    return null
+  }
 }
 
-const getProduct = async (id: string): Promise<Product | null> => {
-  const res = await fetch(`https://api.example.com/products/${id}`, {
-    next: { revalidate: 86400 }, // Odświeżanie raz dziennie (24h)
-  })
-
-  if (!res.ok) return null
-  return res.json()
-}
-
-const ProductPage = async ({ params }: { params: { id: string } }) => {
-  const product = await getProduct(params.id)
+const ProductPage = async ({ params }: PageProps) => {
+  const resolvedParams = await params
+  console.log('resolvedParams', resolvedParams)
+  const product = await getProduct(resolvedParams.id)
 
   if (!product) {
     return notFound()

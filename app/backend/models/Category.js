@@ -13,7 +13,7 @@ const Category = sequelize.define('category', {
     allowNull: false,
     unique: true
   },
-  parent_id: {
+  parentId: {
     type: DataTypes.UUID,
     allowNull: true,
     references: {
@@ -25,6 +25,7 @@ const Category = sequelize.define('category', {
   }
 }, {
   timestamps: true,
+  underscored: true,
   tableName: 'categories'
 })
 
