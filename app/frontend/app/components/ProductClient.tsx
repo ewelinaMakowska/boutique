@@ -11,12 +11,8 @@ interface Product {
   material: string
 }
 
-interface Stock {
-  stock: number
-}
-
 const ProductClient = ({ product }: { product: Product }) => {
-  const [stock, setStock] = useState<Stock | null>(null)
+  const [stock, setStock] = useState<number | null>(null)
 
   useEffect(() => {
     const fetchStock = async () => {
@@ -47,7 +43,7 @@ const ProductClient = ({ product }: { product: Product }) => {
       <p>Cena: {product.price} zł</p>
 
       <h3>Dostępność:</h3>
-      {stock?.stock}
+      {stock}
     </div>
   )
 }

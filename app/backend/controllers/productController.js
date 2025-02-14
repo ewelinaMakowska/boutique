@@ -24,10 +24,10 @@ exports.getProduct = async (req, res) => {
 exports.getProductStock = async (req, res) => {
   console.log('get product stock action')
   try {
-    const stock = await Product.findByPk(req.params.id, {
+    const data = await Product.findByPk(req.params.id, {
       attributes: ['stock'],
     });
-    res.json(stock)
+    res.json(data.stock)
   } catch (error) {
     console.error("❌ Błąd pobierania stanu produktu:", error)
     res.status(500).json({ message: "Błąd serwera", error })
