@@ -17,7 +17,9 @@ interface Product {
 const getProduct = async (id: string): Promise<Product | null> => {
   try {
     console.log('server component: get product', process.env.NEXT_PUBLIC_API_URL)
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}/pattern`, { 
+    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}/pattern`
+    console.log('url', url)
+    const res = await fetch(url, { 
     //next: { revalidate: 86400 }
     cache: 'no-store',
   })
