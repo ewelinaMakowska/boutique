@@ -11,26 +11,31 @@ interface Product {
   material: string
 }
 
-interface Availability {
-  inStock: boolean
-  quantity: number
+interface Stock {
+  stock: number
 }
 
 const ProductClient = ({ product }: { product: Product }) => {
-  const [availability, setAvailability] = useState<Availability | null>(null)
+  const [stock, setStock] = useState<Stock | null>(null)
 
   useEffect(() => {
-    const fetchAvailability = async () => {
-      const res = await fetch(`/api/availability/${product.id}`, {
+    const fetchStock = async () => {
+      console.log('fetch stock')
+    /*   const res = await fetch(`/api/stock/${product.id}`, {
         cache: "no-store",
-      })
+      }) */
 
-      if (res.ok) {
-        setAvailability(await res.json())
-      }
+        try {
+          const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/${product.id}/stock`)  
+          if (res.ok) {
+            setStock(await res.json())
+          }  
+        } catch (error) {
+          console.log('Błąd pobierania stanu produktu (client component)', error)
+        } 
     }
 
-    fetchAvailability()
+    fetchStock()
   }, [product.id])
 
   return (
@@ -42,15 +47,7 @@ const ProductClient = ({ product }: { product: Product }) => {
       <p>Cena: {product.price} zł</p>
 
       <h3>Dostępność:</h3>
-      {availability ? (
-        availability.inStock ? (
-          <p>✅ Na stanie ({availability.quantity} szt.)</p>
-        ) : (
-          <p>❌ Brak na stanie</p>
-        )
-      ) : (
-        <p>Ładowanie dostępności...</p>
-      )}
+      {stock?.stock}
     </div>
   )
 }

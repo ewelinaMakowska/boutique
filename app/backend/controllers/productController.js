@@ -12,13 +12,24 @@ exports.getAllProducts = async (req, res) => {
 }
 
 exports.getProduct = async (req, res) => {
-  console.log('PRODUCT CONTROLLER')
   try {
     const product = await Product.findByPk(req.params.id)
-    console.log('req.params.id', req.params.id)
     res.json(product)
   } catch (error) {
     console.error("❌ Błąd pobierania produktu:", error)
+    res.status(500).json({ message: "Błąd serwera", error })
+  }
+}
+
+exports.getProductStock = async (req, res) => {
+  console.log('get product stock action')
+  try {
+    const stock = await Product.findByPk(req.params.id, {
+      attributes: ['stock'],
+    });
+    res.json(stock)
+  } catch (error) {
+    console.error("❌ Błąd pobierania stanu produktu:", error)
     res.status(500).json({ message: "Błąd serwera", error })
   }
 }
