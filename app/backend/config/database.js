@@ -9,7 +9,24 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     dialect: 'mysql',
-    logging: false, // Wyłącza logi SQL (opcjonalnie)
+    logging: true,
+    pool: {
+      max: 10,
+      min: 0,
+      acquire: 60000,
+      idle: 10000,
+    },
+    retry: {
+      max: 5,
+      match: [
+        /ECONNREFUSED/,
+        /ETIMEDOUT/,
+        /EHOSTUNREACH/,
+        /EPIPE/,
+        /SequelizeConnectionError/,
+        /SequelizeConnectionRefusedError/,
+      ],
+    },
   }
 )
 
