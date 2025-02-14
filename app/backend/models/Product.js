@@ -47,6 +47,10 @@ const Product = sequelize.define('product', {
     type: DataTypes.STRING,
     allowNull: true
   },
+  material: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
   createdAt: {
     type: DataTypes.DATE,
     allowNull: false,

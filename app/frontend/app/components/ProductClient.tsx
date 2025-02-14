@@ -7,7 +7,8 @@ interface Product {
   name: string
   description: string
   image: string
-  price: number
+  price: number,
+  material: string
 }
 
 interface Availability {
@@ -36,6 +37,7 @@ const ProductClient = ({ product }: { product: Product }) => {
     <div>
       <h1>{product.name}</h1>
       <img src={product.image} alt={product.name} width="300" />
+      <p>Materiał: {product.material}</p>
       <p>{product.description}</p>
       <p>Cena: {product.price} zł</p>
 
