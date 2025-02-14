@@ -20,7 +20,7 @@ const ProductClient = ({ id }: ProductClientProps) => {
       setStockLoadingError(null)
 
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/${id}/stock`)  
+       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/${id}/stock`)  
         if (res.ok) {
           setStock(await res.json())
         }  

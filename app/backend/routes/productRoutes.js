@@ -1,11 +1,17 @@
 const express = require('express')
-const { getAllProducts, getProduct, getProductStock } = require('../controllers/productController')
+const { 
+  getAllProductsPatterns, 
+  getProductPattern, 
+  getProductStock, 
+  getProductsByPattern 
+} = require('../controllers/productController')
 
 const router = express.Router()
 
-router.get('/', getAllProducts)
-router.get('/:id', getProduct)
+router.get('/', getAllProductsPatterns)
+router.get('/:id', getProductsByPattern)
 router.get('/:id/stock', getProductStock)
+router.get('/:id/pattern', getProductPattern)
 
 
 module.exports = router

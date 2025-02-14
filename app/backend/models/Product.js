@@ -8,31 +8,13 @@ const Product = sequelize.define('product', {
     primaryKey: true,
     allowNull: false
   },
-  name: {
-    type: DataTypes.STRING,
-    allowNull: false
-  },
-  price: {
-    type: DataTypes.DECIMAL(10,2),
-    allowNull: false
+  product_pattern_id: {
+    type: DataTypes.INTEGER,
+    allowNull: true
   },
   image: {
     type: DataTypes.STRING,
     allowNull: true
-  },
-  description: {
-    type: DataTypes.TEXT,
-    allowNull: true
-  },
-  categoryId: {
-    type: DataTypes.UUID,
-    allowNull: false,
-    references: {
-      model: 'categories',
-      key: 'id'
-    },
-    onDelete: 'SET NULL',
-    onUpdate: 'CASCADE'
   },
   color: {
     type: DataTypes.STRING,
@@ -43,13 +25,9 @@ const Product = sequelize.define('product', {
     allowNull: false,
     defaultValue: 0
   },
-  length: {
+  size: {
     type: DataTypes.STRING,
-    allowNull: true
-  },
-  material: {
-    type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
   },
   createdAt: {
     type: DataTypes.DATE,

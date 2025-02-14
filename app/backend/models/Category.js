@@ -3,8 +3,8 @@ const sequelize = require('../config/database')
 
 const Category = sequelize.define('category', {
   id: {
-    type: DataTypes.UUID,
-    defaultValue: DataTypes.UUIDV4,
+    type: DataTypes.INTEGER, //todo: powinno być type: DataTypes.UUID, ale trzeba uzgodnić w bazie
+    //defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
     allowNull: false
   },
