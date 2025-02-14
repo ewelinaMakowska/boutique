@@ -10,15 +10,14 @@ interface Product {
   name: string
   description: string
   image: string
-  price: number
+  price: number,
+  material: string
 }
 
 const getProduct = async (id: string): Promise<Product | null> => {
   try {
     console.log('server component: get product', process.env.NEXT_PUBLIC_API_URL)
-   //const res = await api.get(`/api/products/${id}`)
-
-   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}`, { 
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}`, { 
     //next: { revalidate: 86400 }
     cache: 'no-store',
   })
@@ -38,7 +37,17 @@ const ProductPage = async ({ params }: PageProps) => {
     return notFound()
   }
 
-  return <ProductClient product={product} />
+  return (
+    <div>
+      <h1>{product.name}</h1>
+      <img src={product.image} alt={product.name} width="300" />
+      <p>Materiał: {product.material}</p>
+      <p>{product.description}</p>
+      <p>Cena: {product.price} zł</p>
+
+      <ProductClient id={product.id} />
+    </div>
+  )
 }
 
 export default ProductPage
