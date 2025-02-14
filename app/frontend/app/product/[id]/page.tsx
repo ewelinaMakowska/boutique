@@ -11,7 +11,10 @@ interface Product {
   description: string
   image: string
   price: number,
-  material: string
+  material: string,
+  sizes: string,
+  default_size: string,
+  default_color: string
 }
 
 const getProduct = async (id: string): Promise<Product | null> => {
@@ -46,6 +49,8 @@ const ProductPage = async ({ params }: PageProps) => {
       <p>Materiał: {product.material}</p>
       <p>{product.description}</p>
       <p>Cena: {product.price} zł</p>
+      <p>Rozmiar: {product.price} zł</p>
+      <p>Kolor: {product.price} zł</p>
 
       <ProductClient id={product.id} />
     </div>

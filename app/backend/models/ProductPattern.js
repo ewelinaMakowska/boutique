@@ -50,6 +50,14 @@ const ProductPattern = sequelize.define('productPattern', {
     type: DataTypes.STRING,
     allowNull: true
   },
+  default_size: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  default_color: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
   createdAt: {
     type: DataTypes.DATE,
     allowNull: false,
