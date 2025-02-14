@@ -25,7 +25,7 @@ const ProductPattern = sequelize.define('productPattern', {
     allowNull: true
   },
   categoryId: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.UUID,
     allowNull: true,
     references: {
       model: 'categories',
@@ -33,10 +33,6 @@ const ProductPattern = sequelize.define('productPattern', {
     },
     onDelete: 'SET NULL',
     onUpdate: 'CASCADE'
-  },
-  color: {
-    type: DataTypes.STRING,
-    allowNull: true
   },
   length: {
     type: DataTypes.STRING,

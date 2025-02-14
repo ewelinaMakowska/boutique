@@ -3,8 +3,8 @@ const sequelize = require('../config/database')
 
 const Category = sequelize.define('category', {
   id: {
-    type: DataTypes.INTEGER, //todo: powinno być type: DataTypes.UUID, ale trzeba uzgodnić w bazie
-    //defaultValue: DataTypes.UUIDV4,
+    type: DataTypes.UUID,
+    defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
     allowNull: false
   },
@@ -24,12 +24,9 @@ const Category = sequelize.define('category', {
     onUpdate: 'CASCADE'
   }
 }, {
-  timestamps: true,
   underscored: true,
-  tableName: 'categories'
+  tableName: 'categories',
+  timestamps: false
 })
-
-Category.hasMany(Category, { foreignKey: 'parent_id', as: 'subcategories' })
-Category.belongsTo(Category, { foreignKey: 'parent_id', as: 'parentCategory' })
 
 module.exports = Category
