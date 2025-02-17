@@ -38,6 +38,7 @@ const getProductPatternInfo = async (id: string): Promise<Product | null> => {
 const ProductPage = async ({ params }: PageProps) => {
   const resolvedParams = await params
   const product = await getProductPatternInfo(resolvedParams.id)
+
   if (!product) {
     return notFound()
   }
@@ -51,7 +52,12 @@ const ProductPage = async ({ params }: PageProps) => {
       <p>Cena: {product.price} zł</p>
       <br/>
 
-      <ProductClient id={product.id} />
+      <ProductClient 
+        id={product.id} 
+        sizes={product.sizes}
+        default_size={product.default_size}
+        default_color={product.default_color}
+      />
     </div>
   )
 }

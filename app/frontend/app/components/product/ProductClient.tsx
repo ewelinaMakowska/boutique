@@ -6,10 +6,13 @@ import { ToggleButton } from "@mui/material"
 import { ToggleButtonGroup } from "@mui/material"
 
 interface ProductClientProps {
-  id: string
+  id: string,
+  sizes: string,
+  default_size: string,
+  default_color: string
 }
 
-const ProductClient = ({ id }: ProductClientProps) => {
+const ProductClient = ({ id, sizes, default_size, default_color }: ProductClientProps) => {
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
@@ -48,6 +51,7 @@ const ProductClient = ({ id }: ProductClientProps) => {
   return (
     <div>
        <p>Wybierz rozmiar:</p><br/>
+       Domyślny: {default_size}<br/>
 
       <ToggleButtonGroup
         value={size}
@@ -65,7 +69,7 @@ const ProductClient = ({ id }: ProductClientProps) => {
           L
         </ToggleButton>
       </ToggleButtonGroup>
-      
+
       <p>Wybierz kolor: kolor </p>
 
       <ProductStock 
