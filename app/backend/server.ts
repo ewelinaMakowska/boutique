@@ -9,7 +9,7 @@ app.use(express.json())
 
 sequelize.sync({ alter: true })
   .then(() => console.log("✅ Synchronizacja wykonana!"))
-  .catch(err => console.error("❌ Błąd synchronizacji:", err))
+  .catch((err: Error) => console.error("❌ Błąd synchronizacji:", err))
 
 app.use('/api/products', productRoutes)
 app.use('/api/products/:id', productRoutes)

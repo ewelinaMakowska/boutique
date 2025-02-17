@@ -67,6 +67,11 @@ const ProductPattern = sequelize.define('productPattern', {
     type: DataTypes.DATE,
     allowNull: false,
     defaultValue: sequelize.literal('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
+  },
+  emptyStocks: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    defaultValue: '[]'
   }
 }, {
   timestamps: true,
