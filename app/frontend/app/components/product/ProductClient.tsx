@@ -50,24 +50,24 @@ const ProductClient = ({ id, sizes, default_size, default_color }: ProductClient
 
   return (
     <div>
-       <p>Wybierz rozmiar:</p><br/>
-       Domyślny: {default_size}<br/>
-
+       <p>Wybierz rozmiar:</p>
       <ToggleButtonGroup
         value={size}
         exclusive
         onChange={handleSizeChoice}
         aria-label="text alignment"
       >
-        <ToggleButton value="s" aria-label="s">
-          S
-        </ToggleButton>
-        <ToggleButton value="m" aria-label="m">
-          M
-        </ToggleButton>
-        <ToggleButton value="l" aria-label="l">
-          L
-        </ToggleButton>
+          {
+            JSON.parse(sizes).map(sizeOpt => (
+              <ToggleButton 
+                key={sizeOpt}
+                value={sizeOpt} 
+                aria-label={sizeOpt}
+              >
+                {sizeOpt.toUpperCase()}
+            </ToggleButton>
+            ))
+          }
       </ToggleButtonGroup>
 
       <p>Wybierz kolor: kolor </p>
