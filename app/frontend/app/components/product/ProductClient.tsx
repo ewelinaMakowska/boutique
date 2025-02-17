@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import ProductStock from "./ProductStock"
 
 interface ProductClientProps {
   id: string
@@ -36,20 +37,10 @@ const ProductClient = ({ id }: ProductClientProps) => {
 
   return (
     <div>
-      <h3>Dostępność:</h3>
-      {isStockLoading ? (
-        <p className="text-gray-500">Ładowanie stanu produktu...</p>
-      ) : stockLoadingError ? (
-        <p className="text-gray-500">
-          Nie udało się sprawdzić dostępności produktu. Spróbuj odświeżyć stronę.
-        </p>
-      ) : stock > 0 ? (
-        <p className="text-green-500">Dostępność: {stock} szt.</p>
-      ) : stock === 0 ? (
-        <p className="text-gray-500">Produkt niedostępny</p>
-      ) : (
-        <p className="text-gray-500">Brak danych o dostępności.</p>
-      )}
+      <ProductStock 
+        stock={stock}
+        isStockLoading={isStockLoading}
+        stockLoadingError={stockLoadingError} />
     </div>
   )
 }

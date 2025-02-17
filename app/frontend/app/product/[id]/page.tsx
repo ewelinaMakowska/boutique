@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import ProductClient from "../../components/ProductClient"
+import ProductClient from "../../components/product/ProductClient"
 
 interface PageProps {
   params: Promise<{ id: string }>
