@@ -1,6 +1,6 @@
 "use client"
 
-interface ProductStockProps {
+type ProductStockProps = {
   stock: number,
   isStockLoading: boolean,
   stockLoadingError: string
