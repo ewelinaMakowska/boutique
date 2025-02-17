@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react"
 import ProductStock from "./ProductStock"
+import { ToggleButton } from "@mui/material"
+import { ToggleButtonGroup } from "@mui/material"
 
 interface ProductClientProps {
   id: string
@@ -11,7 +13,15 @@ const ProductClient = ({ id }: ProductClientProps) => {
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
+  const [size, setSize] = useState<string | null>(null)
 
+  const handleSizeChoice = (event: object) => {
+    console.log('handle size choice')
+    console.log('type of event', typeof event)
+    const selectedSize = event.target.value
+    setSize(selectedSize)
+    console.log(`Wybrano rozmiar: ${selectedSize}`)
+  }
 
   useEffect(() => {
     const fetchStock = async () => {
@@ -37,6 +47,27 @@ const ProductClient = ({ id }: ProductClientProps) => {
 
   return (
     <div>
+       <p>Wybierz rozmiar:</p><br/>
+
+      <ToggleButtonGroup
+        value={size}
+        exclusive
+        onChange={handleSizeChoice}
+        aria-label="text alignment"
+      >
+        <ToggleButton value="s" aria-label="s">
+          S
+        </ToggleButton>
+        <ToggleButton value="m" aria-label="m">
+          M
+        </ToggleButton>
+        <ToggleButton value="l" aria-label="l">
+          L
+        </ToggleButton>
+      </ToggleButtonGroup>
+      
+      <p>Wybierz kolor: kolor </p>
+
       <ProductStock 
         stock={stock}
         isStockLoading={isStockLoading}

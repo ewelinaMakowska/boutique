@@ -49,8 +49,7 @@ const ProductPage = async ({ params }: PageProps) => {
       <p>Materiał: {product.material}</p>
       <p>{product.description}</p>
       <p>Cena: {product.price} zł</p>
-      <p>Rozmiar: {product.price} zł</p>
-      <p>Kolor: {product.price} zł</p>
+      <br/>
 
       <ProductClient id={product.id} />
     </div>
