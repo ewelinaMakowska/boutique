@@ -17,7 +17,7 @@ interface Product {
   default_color: string
 }
 
-const getProduct = async (id: string): Promise<Product | null> => {
+const getProductPatternInfo = async (id: string): Promise<Product | null> => {
   try {
     console.log('server component: get product', process.env.NEXT_PUBLIC_API_URL)
     const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}/pattern`
@@ -37,7 +37,7 @@ const getProduct = async (id: string): Promise<Product | null> => {
 
 const ProductPage = async ({ params }: PageProps) => {
   const resolvedParams = await params
-  const product = await getProduct(resolvedParams.id)
+  const product = await getProductPatternInfo(resolvedParams.id)
   if (!product) {
     return notFound()
   }
