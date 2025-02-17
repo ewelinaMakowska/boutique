@@ -16,7 +16,7 @@ const ProductClient = ({ id, sizes, default_size, default_color }: ProductClient
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
-  const [size, setSize] = useState<string | null>(null)
+  const [size, setSize] = useState<string | null>(default_size || "M")
 
   const handleSizeChoice = (event: object) => {
     console.log('handle size choice')
