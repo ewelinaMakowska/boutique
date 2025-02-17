@@ -18,10 +18,10 @@ const ProductClient = ({ id, sizes, default_size, default_color }: ProductClient
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
   const [size, setSize] = useState<string | null>(default_size || "M")
 
-  const handleSizeChoice = (event: object) => {
+  const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     console.log('handle size choice')
     console.log('type of event', typeof event)
-    const selectedSize = event.target.value
+    const selectedSize = event.currentTarget.value
     setSize(selectedSize)
     console.log(`Wybrano rozmiar: ${selectedSize}`)
   }
@@ -54,7 +54,7 @@ const ProductClient = ({ id, sizes, default_size, default_color }: ProductClient
       <ToggleButtonGroup
         value={size}
         exclusive
-        onChange={handleSizeChoice}
+        onClick={handleSizeChoice}
         aria-label="text alignment"
       >
           {
@@ -70,12 +70,13 @@ const ProductClient = ({ id, sizes, default_size, default_color }: ProductClient
           }
       </ToggleButtonGroup>
 
-      <p>Wybierz kolor: kolor </p>
+      <p>Wybierz kolor: {default_color} </p>
 
       <ProductStock 
         stock={stock}
         isStockLoading={isStockLoading}
-        stockLoadingError={stockLoadingError} />
+        stockLoadingError={stockLoadingError} 
+      />
     </div>
   )
 }

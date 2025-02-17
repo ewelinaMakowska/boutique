@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize')
 const sequelize = require('../config/database')
+const { updateEmptyStocks } = require('../triggers.ts')
 
 const Product = sequelize.define('product', {
   id: {
@@ -46,3 +47,7 @@ const Product = sequelize.define('product', {
 })
 
 module.exports = Product
+
+Product.afterUpdate(async (product) => {
+    await updateEmptyStocks(product.id)
+})
