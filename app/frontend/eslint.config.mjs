@@ -9,7 +9,7 @@ export default [
   {files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"]},
   {settings: {
     react: {
-      version: "10.8.3"
+      version: "19.0.0"
     }
   }},
   {languageOptions: { globals: globals.browser }},
