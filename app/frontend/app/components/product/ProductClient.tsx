@@ -8,15 +8,14 @@ import { ToggleButtonGroup } from "@mui/material"
 interface ProductClientProps {
   id: string,
   sizes: string,
-  default_size: string,
   default_color: string
 }
 
-const ProductClient = ({ id, sizes, default_size, default_color }: ProductClientProps) => {
+const ProductClient = ({ id, sizes, default_color }: ProductClientProps) => {
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
-  const [size, setSize] = useState<string | null>(default_size || "M")
+  const [size, setSize] = useState<string | null>(null)
 
   const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     console.log('handle size choice')

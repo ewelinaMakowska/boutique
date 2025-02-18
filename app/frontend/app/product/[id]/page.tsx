@@ -13,7 +13,6 @@ interface Product {
   price: number,
   material: string,
   sizes: string,
-  default_size: string,
   default_color: string
 }
 
@@ -55,7 +54,6 @@ const ProductPage = async ({ params }: PageProps) => {
       <ProductClient 
         id={product.id} 
         sizes={product.sizes}
-        default_size={product.default_size}
         default_color={product.default_color}
       />
     </div>
