@@ -58,13 +58,16 @@ exports.getProductPattern = async (req, res) => {
     res.status(500).json({ message: "Błąd serwera", error })
   }
 } */
-
 exports.getProductStock = async (req, res) => {
   console.log('get product stock action')
   try {
-    const data = await Product.findByPk(req.params.id, {
+    const data = await Product.findOne({
+      where: {
+        product_pattern_id: req.params.product_pattern_id,
+        size: req.params.size,
+      },
       attributes: ['stock'],
-    });
+    })
     res.json(data.stock)
   } catch (error) {
     console.error("❌ Błąd pobierania stanu produktu:", error)

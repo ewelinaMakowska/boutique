@@ -6,12 +6,12 @@ import { ToggleButton } from "@mui/material"
 import { ToggleButtonGroup } from "@mui/material"
 
 interface ProductClientProps {
-  id: string,
+  product_pattern_id: string,
   sizes: string,
   default_color: string
 }
 
-const ProductClient = ({ id, sizes, default_color }: ProductClientProps) => {
+const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClientProps) => {
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
@@ -19,13 +19,13 @@ const ProductClient = ({ id, sizes, default_color }: ProductClientProps) => {
 
   const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     console.log('handle size choice')
-    console.log('type of event', typeof event)
-    const selectedSize = event.currentTarget.value
+    const selectedSize = event.target.value
     setSize(selectedSize)
-    console.log(`Wybrano rozmiar: ${selectedSize}`)
   }
 
   useEffect(() => {
+    if (!size) return
+
     const fetchStock = async () => {
       console.log('fetch stock')
 
@@ -33,7 +33,7 @@ const ProductClient = ({ id, sizes, default_color }: ProductClientProps) => {
       setStockLoadingError(null)
 
       try {
-       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/${id}/stock`)  
+       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${product_pattern_id}/${size}`)  
         if (res.ok) {
           setStock(await res.json())
         }  
@@ -45,7 +45,7 @@ const ProductClient = ({ id, sizes, default_color }: ProductClientProps) => {
     }
 
     fetchStock()
-  }, [id])
+  }, [size])
 
   return (
     <div>

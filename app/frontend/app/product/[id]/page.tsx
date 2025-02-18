@@ -36,25 +36,25 @@ const getProductPatternInfo = async (id: string): Promise<Product | null> => {
 
 const ProductPage = async ({ params }: PageProps) => {
   const resolvedParams = await params
-  const product = await getProductPatternInfo(resolvedParams.id)
+  const productPattern = await getProductPatternInfo(resolvedParams.id)
 
-  if (!product) {
+  if (!productPattern) {
     return notFound()
   }
 
   return (
     <div>
-      <h1>{product.name}</h1>
-      <img src={product.image} alt={product.name} width="300" />
-      <p>Materiał: {product.material}</p>
-      <p>{product.description}</p>
-      <p>Cena: {product.price} zł</p>
+      <h1>{productPattern.name}</h1>
+      <img src={productPattern.image} alt={productPattern.name} width="300" />
+      <p>Materiał: {productPattern.material}</p>
+      <p>{productPattern.description}</p>
+      <p>Cena: {productPattern.price} zł</p>
       <br/>
 
       <ProductClient 
-        id={product.id} 
-        sizes={product.sizes}
-        default_color={product.default_color}
+        product_pattern_id={productPattern.id} 
+        sizes={productPattern.sizes}
+        default_color={productPattern.default_color}
       />
     </div>
   )

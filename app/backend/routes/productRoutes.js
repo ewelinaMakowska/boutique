@@ -8,7 +8,7 @@ const {
 const router = express.Router()
 
 router.get('/', getAllProductsPatterns)
-router.get('/:id/stock', getProductStock)
+router.get('/stock/:product_pattern_id/:size', getProductStock)
 router.get('/:id/pattern', getProductPattern)
 
 module.exports = router
