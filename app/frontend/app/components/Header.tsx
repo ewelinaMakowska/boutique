@@ -1,0 +1,60 @@
+"use client"
+
+import { Box, Container, Typography, Button } from "@mui/material"
+
+export default function Header() {
+  return (
+    <Box
+      sx={{
+        position: "relative",
+        height: "80vh",
+        backgroundImage: "url('https://i.imgur.com/aYKZyZ1.jpeg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        color: "#fff",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          zIndex: 1,
+        }
+      }}
+    >
+      <Container 
+        sx={{ position: "relative", zIndex: 2 }}
+      >
+        <Typography 
+          variant="h2" 
+          component="h1" 
+          sx={{ fontWeight: "bold", mb: 2 }}
+        >
+          Belle & Co - nowości
+        </Typography>
+
+        <Typography 
+          variant="h5" 
+          sx={{ mb: 4 }}
+        >
+          Nam condimentum accumsan gravida
+        </Typography>
+
+        <Button 
+          variant="contained" 
+          color="primary" 
+          size="large"
+        >
+          Zobacz
+        </Button>
+      </Container>
+    </Box>
+  )
+}

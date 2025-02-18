@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "../globals.css"
 import Navbar from "./components/Navbar"
 import ClientProviders from "./components/ClientProviders"
+import Header from "./components/Header"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ClientProviders>
           <Navbar />
+          <Header />
           <main>{children}</main>
           <footer>Footer</footer>
         </ClientProviders>
@@ -32,9 +34,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   )
 }
-
-/* 
-potrzebne informacje o:
-- czy użytkownik jest zalogowany i jakie ma uprawnienia
-- czy w koszyku są produkty i ile
-*/

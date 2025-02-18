@@ -1,7 +1,6 @@
 const Home = () => {
   return (
     <div>
-      <header>Header</header>
       <div>
         homepage:
         sekcja nowości
@@ -11,5 +10,11 @@ const Home = () => {
     </div>
   )
 }
+
+/* 
+potrzebne informacje o:
+- czy użytkownik jest zalogowany i jakie ma uprawnienia
+- czy w koszyku są produkty i ile
+*/
 
 export default Home
