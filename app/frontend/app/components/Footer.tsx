@@ -40,7 +40,14 @@ const Footer = () => {
                   key={index} 
                   href={`/${text.toLowerCase()}`} 
                   color="inherit" 
-                  sx={{ opacity: 0.8, "&:hover": { opacity: 1, textDecoration: "underline" } }}
+                  sx={{ 
+                    opacity: 0.8, 
+                    textDecoration: 'none',
+                    "&:hover": { 
+                      opacity: 1, 
+                      textDecoration: "none" 
+                    } 
+                  }}
                 >
                   {text}
                 </Link>
