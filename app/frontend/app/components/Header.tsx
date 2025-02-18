@@ -6,8 +6,9 @@ export default function Header() {
   return (
     <Box
       sx={{
+        marginTop: "-65px",
         position: "relative",
-        height: "80vh",
+        height: "90vh",
         backgroundImage: "url('https://i.imgur.com/aYKZyZ1.jpeg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
@@ -17,6 +18,7 @@ export default function Header() {
         justifyContent: "center",
         textAlign: "center",
         color: "#fff",
+        zIndex: -1,
         "&::before": {
           content: '""',
           position: "absolute",
@@ -30,19 +32,30 @@ export default function Header() {
       }}
     >
       <Container 
-        sx={{ position: "relative", zIndex: 2 }}
+        sx={{ 
+          position: "relative", 
+          zIndex: 2 
+        }}
       >
         <Typography 
           variant="h2" 
           component="h1" 
-          sx={{ fontWeight: "bold", mb: 2 }}
+          sx={{ 
+            fontWeight: "bold", 
+            mb: 2,
+            textAlign: 'left',
+            marginTop: '100px'
+          }}
         >
           Belle & Co - nowości
         </Typography>
 
         <Typography 
           variant="h5" 
-          sx={{ mb: 4 }}
+          sx={{ 
+            mb: 4,
+            textAlign: 'left'
+          }}
         >
           Nam condimentum accumsan gravida
         </Typography>
@@ -51,6 +64,11 @@ export default function Header() {
           variant="contained" 
           color="primary" 
           size="large"
+          sx={{
+            display: 'block',
+            boxShadow: 'none',
+            backgroundColor: '#190034'
+          }}
         >
           Zobacz
         </Button>
