@@ -6,7 +6,7 @@ import { useState, useEffect } from "react"
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    const handleScroll = (): void => window.scrollY > 50 ? setScrolled(true) : setScrolled(false)
+    const handleScroll = (): void => setScrolled(window.scrollY > 50)
 
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
