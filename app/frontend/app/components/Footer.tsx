@@ -5,7 +5,16 @@ import { Facebook, Twitter, Instagram } from "@mui/icons-material"
 
 const Footer = () => {
   return (
-    <Box component="footer" sx={{ backgroundColor: "#2a2e38", color: "#fff", py: 4, mt: 4 }}>
+    <Box 
+      component="footer" 
+      sx={{ 
+        backgroundColor: "#2a2e38", 
+        color: "#fff", 
+        py: 4, 
+        mt: 4,
+        px: '24px'
+      }}
+    >
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           <Grid item xs={12} md={4}>
