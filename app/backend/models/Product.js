@@ -47,7 +47,3 @@ const Product = sequelize.define('product', {
 })
 
 module.exports = Product
-
-Product.afterUpdate(async (product) => {
-    await updateEmptyStocks(product.id)
-})
