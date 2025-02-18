@@ -4,6 +4,7 @@ import "../globals.css"
 import Navbar from "./components/Navbar"
 import ClientProviders from "./components/ClientProviders"
 import Header from "./components/Header"
+import Footer from "./components/Footer"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <Header />
           <main>{children}</main>
-          <footer>Footer</footer>
+          <Footer />
         </ClientProviders>
       </body>
     </html>
