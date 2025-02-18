@@ -73,7 +73,7 @@ const Footer = () => {
 
       <Divider sx={{ backgroundColor: "rgba(255,255,255,0.2)", my: 3 }} />
 
-      <Box textAlign="center">
+      <Box textAlign="right">
         <Typography variant="body2" sx={{ opacity: 0.6 }}>
           © {new Date().getFullYear()} Belle & Co. Wszelkie prawa zastrzeżone.
         </Typography>
