@@ -1,6 +1,9 @@
+import Header from "./components/Header"
+
 const Home = () => {
   return (
     <div>
+      <Header />
       <div>
         homepage:
         sekcja nowości

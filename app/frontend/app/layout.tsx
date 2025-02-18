@@ -27,7 +27,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ClientProviders>
           <Navbar />
-          <Header />
           <main>{children}</main>
           <Footer />
         </ClientProviders>
