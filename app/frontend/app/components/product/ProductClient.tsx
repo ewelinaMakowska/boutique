@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 import ProductStock from "./ProductStock"
 import { ToggleButton } from "@mui/material"
 import { ToggleButtonGroup } from "@mui/material"
+import { useRouter, useSearchParams } from "next/navigation"
+
 
 interface ProductClientProps {
   product_pattern_id: string,
@@ -15,16 +17,19 @@ const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClie
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
-  const [size, setSize] = useState<string | null>(null)
+
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const selectedSizeFromURL = searchParams.get("size")
 
   const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     console.log('handle size choice')
     const selectedSize = event.target.value
-    setSize(selectedSize)
+    router.push(`?size=${selectedSize}`, { scroll: false })
   }
 
   useEffect(() => {
-    if (!size) return
+    if (!selectedSizeFromURL) return
 
     const fetchStock = async () => {
       console.log('fetch stock')
@@ -33,7 +38,7 @@ const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClie
       setStockLoadingError(null)
 
       try {
-       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${product_pattern_id}/${size}`)  
+       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${product_pattern_id}/${selectedSizeFromURL}`)  
         if (res.ok) {
           setStock(await res.json())
         }  
@@ -45,13 +50,13 @@ const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClie
     }
 
     fetchStock()
-  }, [size])
+  }, [selectedSizeFromURL])
 
   return (
     <div>
        <p>Wybierz rozmiar:</p>
       <ToggleButtonGroup
-        value={size}
+        value={selectedSizeFromURL}
         exclusive
         onClick={handleSizeChoice}
         aria-label="text alignment"
