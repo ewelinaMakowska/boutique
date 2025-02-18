@@ -40,7 +40,7 @@ export default function Navbar() {
         </Typography>
 
         <Button color="inherit">Nowości</Button>
-        <Button color="inherit">Ubrania</Button>
+        <Button color="inherit">Sukienki</Button>
         <Button color="inherit">Więcej</Button>
       </Toolbar>
     </AppBar>
