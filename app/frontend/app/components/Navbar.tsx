@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation"
 
 export default function Navbar() {
   const pathname = usePathname()
-  const isHomePage = pathname === "/"
-
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const handleScroll = (): void => setScrolled(window.scrollY > 50)
@@ -15,6 +13,8 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   })
+
+  const isHomePageAndTop = pathname === "/" && !scrolled
 
   return (
     <AppBar 
@@ -26,12 +26,12 @@ export default function Navbar() {
         paddingTop: '7px',
         paddingBottom: '7px',
         transition: "all 0.3s ease-in-out",
-        color: scrolled || !isHomePage ? '#333333' : 'ffffff',
-        backgroundColor: scrolled || !isHomePage ? '#ffffff' : 'transparent',
-        boxShadow: scrolled ? '0px 6px 19px -11px rgba(66, 68, 90, 1)!important' : 'none',
-        borderBottomColor: scrolled || !isHomePage ? 'none' : '#888888',
-        borderBottomStyle: scrolled || !isHomePage ? 'none' : 'solid',
-        borderBottomWidth: scrolled || !isHomePage ? '0' : '1px',
+        color: isHomePageAndTop ? 'ffffff' : '#333333', 
+        backgroundColor: isHomePageAndTop ? 'transparent' : '#ffffff',
+        boxShadow: isHomePageAndTop ? 'none' : '0px 6px 19px -11px rgba(66, 68, 90, 1)!important',
+        borderBottomColor: isHomePageAndTop ? '#888888' : 'none',
+        borderBottomStyle: isHomePageAndTop ? 'solid' : 'none',
+        borderBottomWidth: isHomePageAndTop ? '1px' : '0'
 
       }}>
       <Toolbar>
