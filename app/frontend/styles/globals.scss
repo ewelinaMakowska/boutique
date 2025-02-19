@@ -21,6 +21,15 @@ button {
   padding-top: 80px;
 }
 
+.nav-link {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  text-decoration: none;
+  padding: 7px 10px;
+  color: inherit !important;
+
+}
+
 .header__large-text {
   font-family: var(--font-croissant-one), serif;
 }

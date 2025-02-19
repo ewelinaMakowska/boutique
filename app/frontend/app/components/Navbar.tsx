@@ -4,6 +4,7 @@ import { AppBar, Toolbar, Box, Button } from "@mui/material"
 import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
 import Logo from "../../assets/logo.svg"
+import Link from "next/link"
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -43,31 +44,33 @@ export default function Navbar() {
             width: '100%'
           }}
         >
-          <Logo 
-            fill={isHomePageAndTop ? "#ffffff" : "#333333"}
-            style={{
-              marginTop: '62px',
-              transform: 'scale(0.7)',
-              marginLeft: '-47px'
-            }}
-          />
+          <Link href="/">
+            <Logo 
+              fill={isHomePageAndTop ? "#ffffff" : "#333333"}
+              style={{
+                marginTop: '62px',
+                transform: 'scale(0.7)',
+                marginLeft: '-47px'
+              }}
+            />
+          </Link>
         
           <Box
-              sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center'
-            }}
-          >
-            <Box>
-              <Button color="inherit">Nowości</Button>
-              <Button color="inherit">Sukienki</Button>
-              <Button color="inherit">Więcej</Button>
-            </Box>
+            sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center'
+          }}
+        >
+          <Box>
+            <Link href="" className="nav-link" color="inherit">Nowości</Link>
+            <Link href="" className="nav-link" color="inherit">Sukienki</Link>
+            <Link href="" className="nav-link" color="inherit">Więcej</Link>
+          </Box>
 
-            <Box>
-              C, L
-            </Box>
+          <Box>
+            C, L
+          </Box>
           </Box>
         </Box>
       </Toolbar>
