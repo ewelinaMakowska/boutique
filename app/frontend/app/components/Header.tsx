@@ -6,9 +6,9 @@ export default function Header() {
   return (
     <Box
       sx={{
-        marginTop: "-65px",
+        marginTop: "-90px",
         position: "relative",
-        height: "90vh",
+        height: "92vh",
         backgroundImage: "url('https://i.imgur.com/aYKZyZ1.jpeg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
@@ -18,7 +18,7 @@ export default function Header() {
         justifyContent: "center",
         textAlign: "center",
         color: "#fff",
-        zIndex: -1,
+        zIndex: 1,
         "&::before": {
           content: '""',
           position: "absolute",

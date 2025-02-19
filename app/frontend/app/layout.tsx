@@ -32,11 +32,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <ClientProviders>
           <Navbar />
-            <main>
-              <div className="main-wrapper">
+            <div className="main-wrapper">
+              <main>
                 {children}
-              </div>
-            </main>
+              </main>
+            </div>
           <Footer />
         </ClientProviders>
       </body>
