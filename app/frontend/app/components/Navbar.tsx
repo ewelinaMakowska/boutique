@@ -1,8 +1,9 @@
 "use client"
 
-import { AppBar, Toolbar, Typography, Button } from "@mui/material"
+import { AppBar, Toolbar, Box, Button } from "@mui/material"
 import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
+import Logo from "../../assets/logo.svg"
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -32,22 +33,43 @@ export default function Navbar() {
         borderBottomColor: isHomePageAndTop ? '#888888' : 'none',
         borderBottomStyle: isHomePageAndTop ? 'solid' : 'none',
         borderBottomWidth: isHomePageAndTop ? '1px' : '0'
-
       }}>
       <Toolbar>
-        {/* Logo */}
-        <Typography 
-          variant="h6" 
-          sx={{ 
-            flexGrow: 1 
+        <Box 
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            width: '100%'
           }}
         >
-          Belle & Co
-        </Typography>
+          <Logo 
+            fill={isHomePageAndTop ? "#ffffff" : "#333333"}
+            style={{
+              marginTop: '62px',
+              transform: 'scale(0.7)',
+              marginLeft: '-47px'
+            }}
+          />
+        
+          <Box
+              sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center'
+            }}
+          >
+            <Box>
+              <Button color="inherit">Nowości</Button>
+              <Button color="inherit">Sukienki</Button>
+              <Button color="inherit">Więcej</Button>
+            </Box>
 
-        <Button color="inherit">Nowości</Button>
-        <Button color="inherit">Sukienki</Button>
-        <Button color="inherit">Więcej</Button>
+            <Box>
+              C, L
+            </Box>
+          </Box>
+        </Box>
       </Toolbar>
     </AppBar>
   )
