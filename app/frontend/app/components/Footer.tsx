@@ -22,20 +22,35 @@ const Footer = () => {
         >
           <Grid size={{ xs: 12, md: 4 }}>
             <Typography variant="h6" fontWeight="bold">
-              O nas
+              Sklep
             </Typography>
-            <Typography variant="body2" sx={{ mt: 1, opacity: 0.8 }}>
-              Jesteśmy nowoczesnym sklepem oferującym produkty najwyższej jakości. 
-              Dołącz do nas i odkryj nową jakość zakupów.
-            </Typography>
+            <Box sx={{ display: "flex", flexDirection: "column", mt: 1 }}>
+              {["Regulamin", "FAQ"].map((text, index) => (
+                <Link 
+                  key={index} 
+                  href={`/${text.toLowerCase()}`} 
+                  color="inherit" 
+                  sx={{ 
+                    opacity: 0.8, 
+                    textDecoration: 'none',
+                    "&:hover": { 
+                      opacity: 1, 
+                      textDecoration: "none" 
+                    } 
+                  }}
+                >
+                  {text}
+                </Link>
+              ))}
+            </Box>
           </Grid>
 
           <Grid size={{ xs: 12, md: 4 }}>
             <Typography variant="h6" fontWeight="bold">
-              Szybkie linki
+              Więcej
             </Typography>
             <Box sx={{ display: "flex", flexDirection: "column", mt: 1 }}>
-              {["O nas", "Sklep", "Kontakt"].map((text, index) => (
+              {["Kontakt", "Praca"].map((text, index) => (
                 <Link 
                   key={index} 
                   href={`/${text.toLowerCase()}`} 
@@ -59,7 +74,13 @@ const Footer = () => {
             <Typography variant="h6" fontWeight="bold">
               Znajdź nas
             </Typography>
-            <Box sx={{ mt: 1, display: "flex", gap: 1 }}>
+            <Box sx={{ 
+              mt: 1, 
+              display: "flex", 
+              gap: 1 ,
+              maxWidth: '100px',
+              justifyContent: 'space-between'
+            }}>
               {[
                 { icon: <Facebook />, link: "https://facebook.com" },
                 { icon: <Twitter />, link: "https://twitter.com" },
@@ -69,7 +90,12 @@ const Footer = () => {
                   key={index} 
                   href={link} 
                   target="_blank" 
-                  sx={{ color: "white", opacity: 0.8, "&:hover": { opacity: 1 } }}
+                  sx={{ 
+                    color: "white", 
+                    opacity: 0.8, 
+                    padding: 0,
+                    "&:hover": { opacity: 1 } 
+                  }}
                 >
                   {icon}
                 </IconButton>
