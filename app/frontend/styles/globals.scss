@@ -3,8 +3,18 @@
   --foreground: #171717;
 }
 
+$violet: #2a2e38;
+
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: $violet;
+  font-family: var(--font-lato), Helvetica, sans-serif;
+}
+
+.header__large-text {
+  font-family: var(--font-croissant-one), serif;
+}
+
+.text-transofrm-none {
+  text-transform: none;
 }

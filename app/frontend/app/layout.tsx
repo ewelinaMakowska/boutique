@@ -1,18 +1,22 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import "../styles/globals.scss"
 import Navbar from "./components/Navbar"
 import ClientProviders from "./components/ClientProviders"
 import Footer from "./components/Footer"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+import "../styles/globals.scss"
+import { Croissant_One, Lato } from "next/font/google"
+
+
+const croissantOne = Croissant_One({
+  variable: "--font-croissant-one",
+  subsets: ["latin-ext"],
+  weight: '400'
 })
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const lato = Lato({
+  variable: "--font-lato",
+  subsets: ["latin-ext"],
+  weight: ['400', '700']
 })
 
 export const metadata: Metadata = {
@@ -24,8 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pl">
       <body 
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        style={{backgroundColor: "#2a2e38"}}
+        className={`${croissantOne.variable} ${lato.variable} antialiased`}
       >
         <ClientProviders>
           <Navbar />

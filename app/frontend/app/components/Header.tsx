@@ -40,6 +40,7 @@ export default function Header() {
         <Typography 
           variant="h2" 
           component="h1" 
+          className="header__large-text"
           sx={{ 
             fontWeight: "bold", 
             mb: 2,
