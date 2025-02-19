@@ -14,9 +14,14 @@ body {
 button {
   text-transform: none !important;
   letter-spacing: normal !important;
+}
 
+.main-wrapper {
+  background-color: var(--background);
+  padding-top: 70px;
 }
 
 .header__large-text {
   font-family: var(--font-croissant-one), serif;
 }
+
