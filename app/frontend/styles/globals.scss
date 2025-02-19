@@ -11,10 +11,12 @@ body {
   font-family: var(--font-lato), Helvetica, sans-serif;
 }
 
-.header__large-text {
-  font-family: var(--font-croissant-one), serif;
+button {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+
 }
 
-.text-transofrm-none {
-  text-transform: none;
+.header__large-text {
+  font-family: var(--font-croissant-one), serif;
 }

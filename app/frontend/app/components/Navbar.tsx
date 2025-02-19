@@ -39,9 +39,9 @@ export default function Navbar() {
           Belle & Co
         </Typography>
 
-        <Button className="text-transofrm-none" color="inherit">Nowości</Button>
-        <Button className="text-transofrm-none" color="inherit">Sukienki</Button>
-        <Button className="text-transofrm-none" color="inherit">Więcej</Button>
+        <Button color="inherit">Nowości</Button>
+        <Button color="inherit">Sukienki</Button>
+        <Button color="inherit">Więcej</Button>
       </Toolbar>
     </AppBar>
   )
