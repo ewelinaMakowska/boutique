@@ -24,7 +24,7 @@ const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClie
 
   const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     console.log('handle size choice')
-    const selectedSize = event.target.value
+    const selectedSize = (event.target as HTMLInputElement).value
     router.push(`?size=${selectedSize}`, { scroll: false })
   }
 
