@@ -14,5 +14,6 @@ sequelize.sync({ alter: true })
 app.use('/api/products', productRoutes)
 app.use('/api/products/:id', productRoutes)
 app.use('/api/products/stock/:product_pattern_id/:size', productRoutes)
+app.use('/api/products/dresses', productRoutes)
 
 app.listen(5000, () => console.log('Backend działa na http://localhost:5000'))

@@ -11,6 +11,21 @@ exports.getAllProductsPatterns = async (req, res) => {
   }
 }
 
+exports.getDresses = async (req, res) => {
+  console.log('dresses index route')
+  try {
+    const products = await ProductPattern.findAll({
+      where: {
+        categoryId: 1,
+      },
+    })
+    res.json(products)
+  } catch (error) {
+    console.error("❌ Błąd pobierania sukienek:", error)
+    res.status(500).json({ message: "Błąd serwera", error })
+  }
+}
+
 exports.getProductPattern = async (req, res) => {
   try {
     const product = await ProductPattern.findByPk(req.params.id)
