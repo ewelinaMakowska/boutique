@@ -64,7 +64,7 @@ export default function Navbar() {
         >
           <Box>
             <Link href="" className="nav-link" color="inherit">Nowości</Link>
-            <Link href="" className="nav-link" color="inherit">Sukienki</Link>
+            <Link href="/product/dresses" className="nav-link" color="inherit">Sukienki</Link>
             <Link href="" className="nav-link" color="inherit">Więcej</Link>
           </Box>
 
