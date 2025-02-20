@@ -19,10 +19,10 @@ exports.getDresses = async (req, res) => {
         categoryId: 1,
       },
     })
-    res.json(products)
+    return res.status(200).json(products)
   } catch (error) {
     console.error("❌ Błąd pobierania sukienek:", error)
-    res.status(500).json({ message: "Błąd serwera", error })
+    return res.status(500).json(error)
   }
 }
 

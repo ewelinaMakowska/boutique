@@ -6,26 +6,26 @@ interface Product {
   price: number
 }
 
-const getProducts = async (): Promise<Product[] | null> => {
+const getDresses = async (): Promise<any | null> => {
   try {
-    const res = await fetch("http://localhost:5000/api/products/dresses", {
+    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses`
+
+    const res = await fetch(url, {
       //next: { revalidate: 86400 },
-      cache: "no-store",
-
+      cache: 'no-store',
     })
-    console.log("Response status:", res.status)
-    console.log("Response JSON:", await res.json())
-
     if (!res.ok) return null
-    return res.json()
+    const dresses = await res.json()
+    console.log('DRESSES', dresses)
+    return dresses
   } catch (error) {
-    console.error("Błąd pobierania produktów:", error)
+    console.error("Błąd pobierania sukienek:", error)
     return null
   }
 }
 
 const DressesIndex = async () => {
-  const products = await getProducts()
+  const products = await getDresses()
   console.log("Products:", products)
 
   if (!products || products.length === 0) {
@@ -34,14 +34,14 @@ const DressesIndex = async () => {
 
   return (
     <div>
-      <h1>Index produktów</h1>
-      <ul>
+      <h1>Index sukienek</h1>
+     {/*  <ul>
         {products.map((product) => (
           <li key={product.id}>
             <strong>{product.name}</strong> - {product.price} zł
           </li>
         ))}
-      </ul>
+      </ul> */}
     </div>
   )
 }
