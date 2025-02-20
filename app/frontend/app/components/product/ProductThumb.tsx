@@ -10,8 +10,12 @@ type ProductThumbProps = {
 const ProductThumb = ({name, description, image, price, id}: ProductThumbProps) => {
   return (
     <div>
-      <img src={image} />
-      thumb
+      <img 
+        style={{
+          width: '200px'
+        }}
+        src={image} 
+      />
     </div>
   )
 }
