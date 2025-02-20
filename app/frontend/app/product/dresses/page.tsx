@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import Grid from "@mui/material/Grid2"
 
 interface Product {
   id: string
@@ -33,16 +34,20 @@ const DressesIndex = async () => {
   }
 
   return (
-    <div>
-      <h1>Index sukienek</h1>
-     {/*  <ul>
-        {products.map((product) => (
-          <li key={product.id}>
-            <strong>{product.name}</strong> - {product.price} zł
-          </li>
-        ))}
-      </ul> */}
-    </div>
+    <Grid 
+      container 
+      spacing={2}
+      sx={{
+        padding: '24px'
+      }}
+    >
+      <Grid size={12}>
+        <h1>Sukienki</h1>
+      </Grid>
+      <Grid size={12}>
+        sukienki
+      </Grid>
+    </Grid>
   )
 }
 
