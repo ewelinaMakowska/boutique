@@ -66,12 +66,15 @@ const DressesClientIndex = ({
         </div>
       </Grid>
 
-      <Grid size={12}>
+      <Grid 
+        size={12} 
+      >
         <Pagination
           count={Number(total_pages)}
           page={page}
           shape="rounded"
           onChange={handleChange}
+          className="pagination"
         />
       </Grid>
     </Grid>

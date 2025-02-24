@@ -15,7 +15,7 @@ exports.getDresses = async (req, res) => {
   console.log('dresses index route')
 
   const page = parseInt(req.query.page)
-  const limit = parseInt(req.query.limit) || 3
+  const limit = parseInt(req.query.limit) || 10
 
   const offset = (page - 1) * limit
 

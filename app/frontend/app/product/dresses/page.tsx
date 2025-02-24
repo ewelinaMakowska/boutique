@@ -2,7 +2,7 @@ import DressesClientIndex from '../../components/product/DressesClientIndex'
 
 const getDresses = async (page: number | string = 1) => {
   try {
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses?page=${page}`
+    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses?page=${page}&limit=12`
     const res = await fetch(url, {
       next: { revalidate: 60 },
     })
