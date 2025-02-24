@@ -9,7 +9,7 @@ type ProductThumbProps = {
 }
 
 const ProductThumb = ({name, image, price, id}: ProductThumbProps) => {
-  let src = image ? image : 'https://i.imgur.com/hnXBfau.png'  
+  let src = image ? image : 'https://i.imgur.com/eXhgvfT.png'  
   return (
     <Link 
       href={`${id}`} 
