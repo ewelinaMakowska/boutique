@@ -12,6 +12,7 @@ const ProductThumb = ({name, image, price, id}: ProductThumbProps) => {
   return (
     <Link 
       href={`${id}`} 
+      className="thumb"
     >
       <div>
         <img 
@@ -20,8 +21,8 @@ const ProductThumb = ({name, image, price, id}: ProductThumbProps) => {
           }}
           src={src} 
         />
-        <p>{name}</p>
-        <p>{price}</p>
+        <p className="thumb__name">{name}</p>
+        <p className="thumb__price">{price} <span>zł</span></p>
       </div>
     </Link>
   )
