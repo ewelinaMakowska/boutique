@@ -23,7 +23,7 @@ type Response = {
 
 const getDresses = async () => {
   try {
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses`
+    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses?page=1`
 
     const res = await fetch(url, {
       //cache: 'no-store',
