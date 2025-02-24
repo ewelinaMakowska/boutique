@@ -47,11 +47,11 @@ const DressesClientIndex = ({
 
   return (
     <Grid container spacing={2} sx={{ padding: "24px" }}>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <h1>Sukienki</h1>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={12}>
         <div
           style={{
             display: "flex",
@@ -66,7 +66,7 @@ const DressesClientIndex = ({
         </div>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Pagination
           count={Number(total_pages)}
           page={page}
