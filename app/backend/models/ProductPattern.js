@@ -72,6 +72,11 @@ const ProductPattern = sequelize.define('productPattern', {
     type: DataTypes.STRING,
     allowNull: true,
     defaultValue: '[]'
+  },
+  novelty: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false,
+    allowNull: false
   }
 }, {
   timestamps: true,

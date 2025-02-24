@@ -47,7 +47,13 @@ const DressesIndex = async () => {
         <h1>Sukienki</h1>
       </Grid>
       <Grid size={12}>
-        <div style={{ display: 'flex' }}>
+        <div style={{ 
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '2rem',
+            justifyContent: 'space-evenly'
+          }}
+        >
           {products.map(p => (
             <ProductThumb 
               key={p.id}
