@@ -13,13 +13,34 @@ exports.getAllProductsPatterns = async (req, res) => {
 
 exports.getDresses = async (req, res) => {
   console.log('dresses index route')
+
+  const page = parseInt(req.query.page)
+  const limit = parseInt(req.query.limit) || 3
+
+  const offset = (page - 1) * limit
+
   try {
-    const products = await ProductPattern.findAll({
+    const response = await ProductPattern.findAndCountAll({
       where: {
         categoryId: 1,
       },
+      limit,
+      offset,
     })
-    return res.status(200).json(products)
+
+    console.log('RESPONSE', response)
+
+    const totalPages = Math.ceil(response.count / limit)
+
+    return res.status(200).json({
+      data: response.rows,
+      pagination: {
+        totalItems: response.count,
+        totalPages,
+        currentPage: page,
+        pageSize: limit,
+      },
+    })
   } catch (error) {
     console.error("❌ Błąd pobierania sukienek:", error)
     return res.status(500).json(error)
