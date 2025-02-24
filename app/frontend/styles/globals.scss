@@ -29,6 +29,10 @@ button {
   padding: 7px 10px;
   color: inherit !important;
 
+  &__icon {
+    font-size: 1.25rem;
+    margin-top: 7px;
+  }
 }
 
 .header__large-text {

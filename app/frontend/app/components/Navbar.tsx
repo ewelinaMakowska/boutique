@@ -1,6 +1,7 @@
 "use client"
 
 import { AppBar, Toolbar, Box, Button } from "@mui/material"
+import { AccountCircle, ShoppingCart } from "@mui/icons-material"
 import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
 import Logo from "../../assets/logo.svg"
@@ -55,12 +56,13 @@ export default function Navbar() {
             />
           </Link>
         
-          <Box
-            sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}
+        <Box
+          sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '1rem'
+        }}
         >
           <Box>
             <Link href="" className="nav-link" color="inherit">Nowości</Link>
@@ -69,12 +71,17 @@ export default function Navbar() {
           </Box>
 
           <Box>
-            C, L
-          </Box>
+            <Link href="/profile" className="nav-link" color="inherit">
+              <AccountCircle className="nav-link__icon" />
+            </Link>
+            <Link href="/cart" className="nav-link" color="inherit">
+              <ShoppingCart className="nav-link__icon" />
+            </Link>
           </Box>
         </Box>
-      </Toolbar>
-    </AppBar>
-  )
+      </Box>
+    </Toolbar>
+  </AppBar>
+)
 }
 
