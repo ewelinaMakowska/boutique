@@ -9,7 +9,19 @@ interface Product {
   image: string
 }
 
-const getDresses = async (): Promise<Product[] | null> => {
+type Pagination = {
+  totalItems: number | string;
+  totalPages: number | string;
+  currentPage: number | string;
+  pageSize: number | string;
+}
+
+type Response = {
+  data: Array<Product>;
+  pagination: Pagination;
+}
+
+const getDresses = async () => {
   try {
     const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses`
 
@@ -17,8 +29,8 @@ const getDresses = async (): Promise<Product[] | null> => {
       cache: 'no-store',
     })
     if (!res.ok) return null
-    const dresses: Product[] = await res.json()
-    return dresses
+    const response: Response = await res.json()
+    return response
   } catch (error) {
     console.error("Błąd pobierania sukienek:", error)
     return null
@@ -26,9 +38,9 @@ const getDresses = async (): Promise<Product[] | null> => {
 }
 
 const DressesIndex = async () => {
-  const products = await getDresses()
+  const response= await getDresses()
   
-  if (!products) {
+  if (!response.data) {
     return (
       <Grid container spacing={2} sx={{ padding: '24px' }}>
         <Grid size={12}>
@@ -59,7 +71,6 @@ const DressesIndex = async () => {
               key={p.id}
               id={p.id}
               name={p.name}
-              description={p.description}
               image={p.image}
               price={p.price}
             />
