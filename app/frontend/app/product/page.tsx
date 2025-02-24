@@ -9,8 +9,8 @@ interface Product {
 const getProducts = async (): Promise<Product[] | null> => {
   try {
     const res = await fetch("http://localhost:5000/api/products", {
-      //next: { revalidate: 86400 },
-      cache: "no-store",
+      next: { revalidate: 60 },
+      //cache: "no-store",
 
     })
     console.log("Response status:", res.status)

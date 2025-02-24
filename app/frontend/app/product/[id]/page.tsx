@@ -22,8 +22,8 @@ const getProductPatternInfo = async (id: string): Promise<Product | null> => {
     const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}/pattern`
     console.log('url', url)
     const res = await fetch(url, { 
-    //next: { revalidate: 86400 }
-    cache: 'no-store',
+    next: { revalidate: 60 }
+    //cache: 'no-store',
   })
 
     if (!res.ok) return null

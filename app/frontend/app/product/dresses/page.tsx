@@ -26,7 +26,8 @@ const getDresses = async () => {
     const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses`
 
     const res = await fetch(url, {
-      cache: 'no-store',
+      //cache: 'no-store',
+      next: { revalidate: 60 }
     })
     if (!res.ok) return null
     const response: Response = await res.json()
@@ -38,9 +39,9 @@ const getDresses = async () => {
 }
 
 const DressesIndex = async () => {
-  const response= await getDresses()
+  const response = await getDresses()
   
-  if (!response.data) {
+  if (!response || !response.data) {
     return (
       <Grid container spacing={2} sx={{ padding: '24px' }}>
         <Grid size={12}>
@@ -66,7 +67,7 @@ const DressesIndex = async () => {
             justifyContent: 'space-evenly'
           }}
         >
-          {products.map(p => (
+          {response?.data.map(p => (
             <ProductThumb 
               key={p.id}
               id={p.id}
