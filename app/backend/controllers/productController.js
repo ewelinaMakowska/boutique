@@ -26,6 +26,7 @@ exports.getDresses = async (req, res) => {
       },
       limit,
       offset,
+      order: [['createdAt', 'ASC']]
     })
 
     console.log('RESPONSE', response)
