@@ -1,4 +1,5 @@
 import Link from "next/link"
+import MoneyDisplay from "../MoneyDisplay"
 
 type ProductThumbProps = {
   id: string,
@@ -22,7 +23,11 @@ const ProductThumb = ({name, image, price, id}: ProductThumbProps) => {
           src={src} 
         />
         <p className="thumb__name">{name}</p>
-        <p className="thumb__price">{price} <span>zł</span></p>
+        <p className="thumb__price">
+          <MoneyDisplay 
+            amount={price}
+          />
+        </p>
       </div>
     </Link>
   )
