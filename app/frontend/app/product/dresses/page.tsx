@@ -1,5 +1,5 @@
 import Grid from "@mui/material/Grid2"
-import ProductThumb from "../../components/product/ProductThumb"
+import DressesClientIndex from "../../components/product/DressesClientIndex"
 
 interface Product {
   id: string
@@ -55,30 +55,13 @@ const DressesIndex = async () => {
   }
 
   return (
-    <Grid container spacing={2} sx={{ padding: '24px' }}>
-      <Grid size={12}>
-        <h1>Sukienki</h1>
-      </Grid>
-      <Grid size={12}>
-        <div style={{ 
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '2rem',
-            justifyContent: 'space-evenly'
-          }}
-        >
-          {response?.data.map(p => (
-            <ProductThumb 
-              key={p.id}
-              id={p.id}
-              name={p.name}
-              image={p.image}
-              price={p.price}
-            />
-          ))}
-        </div>
-      </Grid>
-    </Grid>
+    <DressesClientIndex 
+      dresses={response.data}
+      total_items={response.pagination.totalItems}
+      total_pages={response.pagination.totalPages}
+      current_page={response.pagination.currentPage}
+      page_size={response.pagination.pageSize}
+    />
   )
 }
 
