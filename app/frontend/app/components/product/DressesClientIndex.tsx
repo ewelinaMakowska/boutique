@@ -29,6 +29,9 @@ const DressesClientIndex = ({
     const loader = useRef(null)
     const [loading, setLoading] = useState(false)
 
+    const intTotalPages = total_pages
+    const intCurrentPage = current_page
+
     useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
         console.log('entries', entries)
@@ -76,8 +79,8 @@ const DressesClientIndex = ({
         size={12} 
       >
         <CustomPagination 
-         total_pages={Number(total_pages)}
-         current_page={current_page}
+         total_pages={Number(intTotalPages)}
+         current_page={intCurrentPage}
         />
       </Grid>
 
