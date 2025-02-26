@@ -1,4 +1,5 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
+import { Dresses } from '../../models/Dresses'
 
 const getDresses = async (page: number | string = 1) => {
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
@@ -28,7 +29,10 @@ const getDresses = async (page: number | string = 1) => {
 export default async function DressesPage({ searchParams }) {
   const { page } = await searchParams
   const currentPage = page ? parseInt(page) : 1
+
   const response = await getDresses(currentPage)
+  const dresses : Dresses = response.data
+
 
   if (!response || !response.data) {
     return <div>Brak danych o sukienkach.</div>
@@ -36,7 +40,7 @@ export default async function DressesPage({ searchParams }) {
 
   return (
     <DressesClientIndex
-      dresses={response.data}
+      dresses={dresses}
       total_items={response.pagination.totalItems}
       total_pages={response.pagination.totalPages}
       current_page={currentPage}

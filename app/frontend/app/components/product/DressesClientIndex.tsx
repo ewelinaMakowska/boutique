@@ -5,17 +5,10 @@ import Pagination from "@mui/material/Pagination"
 import ProductThumb from "./ProductThumb"
 import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-
-interface Product {
-  id: string
-  name: string
-  price: number
-  description: string
-  image: string
-}
+import { Dresses } from "../../models/Dresses"
 
 type DressesClientIndexProps = {
-  dresses: Array<Product>
+  dresses: Dresses,
   total_items: number | string
   total_pages: number | string
   current_page: number | string
@@ -61,7 +54,13 @@ const DressesClientIndex = ({
           }}
         >
           {dresses.map((p) => (
-            <ProductThumb key={p.id} id={p.id} name={p.name} image={p.image} price={p.price} />
+            <ProductThumb 
+              key={p.id} 
+              id={p.id} 
+              name={p.name} 
+              image={p.image} 
+              price={p.price} 
+            />
           ))}
         </div>
       </Grid>
