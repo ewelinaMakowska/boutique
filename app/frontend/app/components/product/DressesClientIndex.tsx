@@ -24,11 +24,11 @@ const DressesClientIndex = ({
 }: DressesClientIndexProps) => {
     const loader = useRef(null)
     const [loading, setLoading] = useState(false)
+    const [intDresses, setIntDresses] = useState(dresses)
 
     let intTotalPages = total_pages
     let intCurrentPage = current_page
     let intTotalItems = total_items
-    let intDresses = dresses
 
     useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
@@ -67,7 +67,7 @@ const DressesClientIndex = ({
           intTotalPages = resJson.pagination.totalPages
           intTotalItems = resJson.pagination.totalItems
           const _dresses = resJson.data
-          intDresses = [...intDresses, ..._dresses]
+          setIntDresses([...intDresses, ..._dresses])
 
           return resJson
         } catch (error) {
