@@ -6,6 +6,8 @@ import ProductThumb from "./ProductThumb"
 import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Dresses } from "../../models/Dresses"
+import { useMediaQuery } from "@mui/material"
+import { useTheme } from "@mui/material/styles"
 
 type DressesClientIndexProps = {
   dresses: Dresses,
@@ -25,6 +27,8 @@ const DressesClientIndex = ({
   const [page, setPage] = useState(Number(current_page))
   const router = useRouter()
   const searchParams = useSearchParams()
+  const theme = useTheme()
+  const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
 
   useEffect(() => {
     setPage(Number(current_page))
