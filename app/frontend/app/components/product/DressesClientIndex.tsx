@@ -1,13 +1,11 @@
-"use client";
+"use client"
 
 import Grid from "@mui/material/Grid2"
-import Pagination from "@mui/material/Pagination"
 import ProductThumb from "./ProductThumb"
 import { useState, useEffect } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
 import { Dresses } from "../../models/Dresses"
-import { useMediaQuery } from "@mui/material"
-import { useTheme } from "@mui/material/styles"
+
+import CustomPagination from "../CustomPagination"
 
 type DressesClientIndexProps = {
   dresses: Dresses,
@@ -24,23 +22,6 @@ const DressesClientIndex = ({
   current_page,
   page_size,
 }: DressesClientIndexProps) => {
-  const [page, setPage] = useState(Number(current_page))
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const theme = useTheme()
-  const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
-
-  useEffect(() => {
-    setPage(Number(current_page))
-  }, [current_page])
-
-  const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
-    setPage(value)
-
-    const params = new URLSearchParams(searchParams.toString())
-    params.set("page", value.toString())
-    router.push(`?${params.toString()}`, { scroll: false })
-  }
 
   return (
     <Grid container spacing={2} sx={{ padding: "24px" }}>
@@ -72,12 +53,9 @@ const DressesClientIndex = ({
       <Grid 
         size={12} 
       >
-        <Pagination
-          count={Number(total_pages)}
-          page={page}
-          shape="rounded"
-          onChange={handleChange}
-          className="pagination"
+        <CustomPagination 
+         total_pages={Number(total_pages)}
+         current_page={current_page}
         />
       </Grid>
     </Grid>
