@@ -15,10 +15,6 @@ type DressesClientIndexProps = {
   page_size: number | string
 }
 
-const fetchMoreDresses = () => {
-  console.log('fetch more dresses...')
-}
-
 const DressesClientIndex = ({
   dresses,
   total_items,
@@ -29,9 +25,10 @@ const DressesClientIndex = ({
     const loader = useRef(null)
     const [loading, setLoading] = useState(false)
 
-    const intTotalPages = total_pages
-    const intCurrentPage = current_page
-    const intDresses = dresses
+    let intTotalPages = total_pages
+    let intCurrentPage = current_page
+    let intTotalItems = total_items
+    let intDresses = dresses
 
     useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
@@ -46,7 +43,39 @@ const DressesClientIndex = ({
 
     useEffect(() => {
       if (!loading) return
-      fetchMoreDresses()
+
+      const fetchMoreDresses = async (page) => {
+        console.log('fetch more dresses...')
+        const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
+        const queryParams = new URLSearchParams({
+          page: String(page),
+          category_id: "1",
+          limit: "12",
+        })
+        const nextFetchOptions = {
+          next: { revalidate: 60 },
+        }
+      
+        apiUrl.search = queryParams.toString()
+      
+        try {
+          const res = await fetch(apiUrl.toString(), nextFetchOptions)
+          if (!res.ok) return null
+      
+          const resJson = await res.json()
+
+          intTotalPages = resJson.pagination.totalPages
+          intTotalItems = resJson.pagination.totalItems
+          const _dresses = resJson.data
+          intDresses = [...intDresses, ..._dresses]
+
+          return resJson
+        } catch (error) {
+          console.error("Błąd pobierania sukienek:", error)
+          return null
+        }
+      }
+      fetchMoreDresses(current_page)
     }, [loading])
   
   return (
@@ -64,7 +93,7 @@ const DressesClientIndex = ({
             justifyContent: "space-evenly",
           }}
         >
-          {dresses.map((p) => (
+          {intDresses.map((p) => (
             <ProductThumb 
               key={p.id} 
               id={p.id} 
