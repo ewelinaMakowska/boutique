@@ -19,7 +19,7 @@ const getDresses = async (page: number | string = 1) => {
 
 export default async function DressesPage({ searchParams }) {
   const { page } = await searchParams
-  const currentPage = searchParams.page
+  const currentPage = page ? parseInt(page) : 1
   const response = await getDresses(currentPage)
 
   if (!response || !response.data) {
