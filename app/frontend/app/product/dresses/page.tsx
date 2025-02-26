@@ -1,16 +1,24 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
 
 const getDresses = async (page: number | string = 1) => {
-  try {
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products?page=${page}&category_id=1&limit=12`
-    const res = await fetch(url, {
-      next: { revalidate: 60 },
-    })
+  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
+  const queryParams = new URLSearchParams({
+    page: String(page),
+    category_id: "1",
+    limit: "12",
+  })
+  const nextFetchOptions = {
+    next: { revalidate: 60 },
+  }
 
+  apiUrl.search = queryParams.toString()
+
+  try {
+    const res = await fetch(apiUrl.toString(), nextFetchOptions)
     if (!res.ok) return null
 
-    const response = await res.json()
-    return response
+    const resJson = await res.json()
+    return resJson
   } catch (error) {
     console.error("Błąd pobierania sukienek:", error)
     return null
