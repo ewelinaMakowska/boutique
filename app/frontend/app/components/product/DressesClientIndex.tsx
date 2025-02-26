@@ -31,6 +31,7 @@ const DressesClientIndex = ({
 
     const intTotalPages = total_pages
     const intCurrentPage = current_page
+    const intDresses = dresses
 
     useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
