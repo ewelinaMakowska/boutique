@@ -2,7 +2,7 @@ import DressesClientIndex from '../../components/product/DressesClientIndex'
 
 const getDresses = async (page: number | string = 1) => {
   try {
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/dresses?page=${page}&limit=12`
+    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products?page=${page}&category_id=1&limit=12`
     const res = await fetch(url, {
       next: { revalidate: 60 },
     })
@@ -17,8 +17,9 @@ const getDresses = async (page: number | string = 1) => {
   }
 }
 
-export default async function DressesPage({ searchParams }: { searchParams: { page?: string } }) {
-  const currentPage = searchParams.page ? parseInt(searchParams.page, 10) : 1
+export default async function DressesPage({ searchParams }) {
+  const { page } = await searchParams
+  const currentPage = searchParams.page
   const response = await getDresses(currentPage)
 
   if (!response || !response.data) {

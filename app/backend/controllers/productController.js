@@ -11,18 +11,19 @@ exports.getAllProductsPatterns = async (req, res) => {
   }
 }
 
-exports.getDresses = async (req, res) => {
-  console.log('dresses index route')
+exports.getProductPatterns = async (req, res) => {
+  console.log('product index route')
 
   const page = parseInt(req.query.page)
   const limit = parseInt(req.query.limit) || 10
+  const categoryId = parseInt(req.query.category_id) || 1
 
   const offset = (page - 1) * limit
 
   try {
     const response = await ProductPattern.findAndCountAll({
       where: {
-        categoryId: 1,
+        categoryId,
       },
       limit,
       offset,
@@ -43,7 +44,7 @@ exports.getDresses = async (req, res) => {
       },
     })
   } catch (error) {
-    console.error("❌ Błąd pobierania sukienek:", error)
+    console.error("❌ Błąd pobierania produktów:", error)
     return res.status(500).json(error)
   }
 }
