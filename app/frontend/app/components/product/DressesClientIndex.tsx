@@ -2,7 +2,7 @@
 
 import Grid from "@mui/material/Grid2"
 import ProductThumb from "./ProductThumb"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Dresses } from "../../models/Dresses"
 
 import CustomPagination from "../CustomPagination"
@@ -15,6 +15,10 @@ type DressesClientIndexProps = {
   page_size: number | string
 }
 
+const fetchMoreDresses = () => {
+  console.log('fetch more dresses...')
+}
+
 const DressesClientIndex = ({
   dresses,
   total_items,
@@ -22,7 +26,25 @@ const DressesClientIndex = ({
   current_page,
   page_size,
 }: DressesClientIndexProps) => {
+    const loader = useRef(null)
+    const [loading, setLoading] = useState(false)
 
+    useEffect(() => {
+      const observer = new IntersectionObserver((entries) => {
+        console.log('entries', entries)
+        if (entries[0].isIntersecting && !loading) {
+          setLoading(true)
+        }
+      })
+      if (loader.current) observer.observe(loader.current)
+      return () => observer.disconnect()
+    }, [loading])
+
+    useEffect(() => {
+      if (!loading) return
+      fetchMoreDresses()
+    }, [loading])
+  
   return (
     <Grid container spacing={2} sx={{ padding: "24px" }}>
       <Grid size={12}>
@@ -57,6 +79,13 @@ const DressesClientIndex = ({
          total_pages={Number(total_pages)}
          current_page={current_page}
         />
+      </Grid>
+
+      <Grid 
+        size={12} 
+        ref={loader}
+      >
+        loader
       </Grid>
     </Grid>
   )
