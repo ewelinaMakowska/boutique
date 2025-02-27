@@ -25,10 +25,9 @@ const DressesClientIndex = ({
     const loader = useRef(null)
     const [loading, setLoading] = useState(false)
     const [intDresses, setIntDresses] = useState(dresses)
-
-    let intTotalPages = total_pages
-    let intCurrentPage = current_page
-    let intTotalItems = total_items
+    const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
+    const [intTotalItems, setIntTotalItems] = useState(Number(total_items))
+    const [intCurrentPage, setIntCurrentPage] = useState(Number(current_page))
 
     useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
@@ -46,9 +45,16 @@ const DressesClientIndex = ({
 
       const fetchMoreDresses = async (page) => {
         console.log('fetch more dresses...')
+
+        const nextPage = intCurrentPage + 1
+        if (nextPage > intTotalPages) {
+          setLoading(false)
+          return
+        }
+
         const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
         const queryParams = new URLSearchParams({
-          page: String(page),
+          page: String(nextPage),
           category_id: "1",
           limit: "12",
         })
@@ -64,15 +70,17 @@ const DressesClientIndex = ({
       
           const resJson = await res.json()
 
-          intTotalPages = resJson.pagination.totalPages
-          intTotalItems = resJson.pagination.totalItems
-          const _dresses = resJson.data
-          setIntDresses([...intDresses, ..._dresses])
+          setIntTotalPages(resJson.pagination.totalPages)
+          setIntTotalItems(resJson.pagination.totalItems)
+          setIntCurrentPage(nextPage)
+          setIntDresses((prevDresses) => [...prevDresses, ...resJson.data])
 
           return resJson
         } catch (error) {
           console.error("Błąd pobierania sukienek:", error)
           return null
+        } finally {
+          setLoading(false)
         }
       }
       fetchMoreDresses(current_page)
