@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from "react"
 import { Dresses } from "../../models/Dresses"
 
 import CustomPagination from "../CustomPagination"
+import InfiniteScroll from "../InfiniteScroll"
 
 type DressesClientIndexProps = {
   dresses: Dresses,
@@ -23,69 +24,39 @@ const DressesClientIndex = ({
   page_size,
 }: DressesClientIndexProps) => {
     const loader = useRef(null)
-    const [loading, setLoading] = useState(false)
     const [intDresses, setIntDresses] = useState(dresses)
-    const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
-    const [intTotalItems, setIntTotalItems] = useState(Number(total_items))
-    const [intCurrentPage, setIntCurrentPage] = useState(Number(current_page))
 
-    useEffect(() => {
-      const observer = new IntersectionObserver((entries) => {
-        console.log('entries', entries)
-        if (entries[0].isIntersecting && !loading) {
-          setLoading(true)
-        }
+    const fetchMoreDresses = async (page) => {
+      console.log('fetch more dresses...')
+
+      const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
+      const queryParams = new URLSearchParams({
+        page: String(page),
+        category_id: "1",
+        limit: "12",
       })
-      if (loader.current) observer.observe(loader.current)
-      return () => observer.disconnect()
-    }, [loading])
-
-    useEffect(() => {
-      if (!loading) return
-
-      const fetchMoreDresses = async (page) => {
-        console.log('fetch more dresses...')
-
-        const nextPage = intCurrentPage + 1
-        if (nextPage > intTotalPages) {
-          setLoading(false)
-          return
-        }
-
-        const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
-        const queryParams = new URLSearchParams({
-          page: String(nextPage),
-          category_id: "1",
-          limit: "12",
-        })
-        const nextFetchOptions = {
-          next: { revalidate: 60 },
-        }
-      
-        apiUrl.search = queryParams.toString()
-      
-        try {
-          const res = await fetch(apiUrl.toString(), nextFetchOptions)
-          if (!res.ok) return null
-      
-          const resJson = await res.json()
-
-          setIntTotalPages(resJson.pagination.totalPages)
-          setIntTotalItems(resJson.pagination.totalItems)
-          setIntCurrentPage(nextPage)
-          setIntDresses((prevDresses) => [...prevDresses, ...resJson.data])
-
-          return resJson
-        } catch (error) {
-          console.error("Błąd pobierania sukienek:", error)
-          return null
-        } finally {
-          setLoading(false)
-        }
+      const nextFetchOptions = {
+        next: { revalidate: 60 },
       }
-      fetchMoreDresses(current_page)
-    }, [loading])
-  
+    
+      apiUrl.search = queryParams.toString()
+    
+      try {
+        const res = await fetch(apiUrl.toString(), nextFetchOptions)
+        if (!res.ok) return null
+    
+        const resJson = await res.json()
+        return resJson
+      } catch (error) {
+        console.error("Błąd pobierania sukienek:", error)
+        return null
+      } 
+    }
+
+    const handleDressesUpdate = newDresses => {
+      setIntDresses(newDresses)
+    }
+
   return (
     <Grid container spacing={2} sx={{ padding: "24px" }}>
       <Grid size={12}>
@@ -117,8 +88,8 @@ const DressesClientIndex = ({
         size={12} 
       >
         <CustomPagination 
-         total_pages={Number(intTotalPages)}
-         current_page={intCurrentPage}
+         total_pages={Number(total_pages)} //total_pages={Number(intTotalPages)}?
+         current_page={current_page} //current_page={intCurrentPage}
         />
       </Grid>
 
@@ -126,7 +97,15 @@ const DressesClientIndex = ({
         size={12} 
         ref={loader}
       >
-        loader
+        <InfiniteScroll 
+          items={dresses}
+          loader_ref={loader}
+          fetch_fn={fetchMoreDresses}
+          current_page={current_page}
+          total_items={total_items}
+          total_pages={total_pages}
+          on_items_update={handleDressesUpdate}
+        />
       </Grid>
     </Grid>
   )
