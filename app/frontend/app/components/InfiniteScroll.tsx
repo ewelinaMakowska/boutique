@@ -55,10 +55,8 @@ const InfiniteScroll = ({
           setIntTotalPages(res.pagination.totalPages)
           setIntCurrentPage(nextPage)
 
-          const updatedItems = [...intItems, ...res.data]
-          setIntItems(updatedItems)
-
-          on_items_update(updatedItems)
+          setIntItems((prevItems) => [...prevItems, ...res.data])
+          on_items_update(intItems)
 
         } catch (error) {
           console.error("Błąd pobierania danych:", error)
