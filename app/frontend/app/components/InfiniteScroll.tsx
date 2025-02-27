@@ -1,18 +1,15 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
-import { useMediaQuery } from "@mui/material"
-import { useTheme } from "@mui/material/styles"
+import { useState, useEffect } from "react"
 
 type InfiniteScrollProps = {
   items: Array<any>
-  loader_ref: any,
-  fetch_fn: any,
+  loader_ref: React.RefObject<HTMLDivElement>
+  fetch_fn: (page: number) => Promise<any>
   current_page: number | string
   total_items: number | string
   total_pages: number | string
-  on_items_update: any
+  on_items_update: (items: Array<any>) => void
 }
 
 const InfiniteScroll = ({
@@ -27,51 +24,53 @@ const InfiniteScroll = ({
     const [loading, setLoading] = useState(false)
     const [intItems, setIntItems] = useState(items)
     const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
-    const [intTotalItems, setIntTotalItems] = useState(Number(total_items))
     const [intCurrentPage, setIntCurrentPage] = useState(Number(current_page))
 
     useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
-        console.log('entries', entries)
         if (entries[0].isIntersecting && !loading) {
           setLoading(true)
         }
       })
+
       if (loader_ref.current) observer.observe(loader_ref.current)
+
       return () => observer.disconnect()
-    }, [loading])
+    }, [loading, loader_ref])
 
     useEffect(() => {
       if (!loading) return
 
-      const nextPage = intCurrentPage + 1
-      if (nextPage > intTotalPages) {
-        setLoading(false)
-        return
+      const fetchData = async () => {
+        try {
+          const nextPage = intCurrentPage + 1
+          if (nextPage > intTotalPages) {
+            setLoading(false)
+            return
+          }
+
+          const res = await fetch_fn(nextPage)
+          if (!res) return
+
+          setIntTotalPages(res.pagination.totalPages)
+          setIntCurrentPage(nextPage)
+
+          const updatedItems = [...intItems, ...res.data]
+          setIntItems(updatedItems)
+
+          on_items_update(updatedItems)
+
+        } catch (error) {
+          console.error("Błąd pobierania danych:", error)
+        } finally {
+          setLoading(false)
+        }
       }
 
-      const intFetchFn = async (param) => {
-        const res = await fetch_fn(param)  
-        setLoading(false)
-
-        setIntTotalPages(res.pagination.totalPages)
-        setIntTotalItems(res.pagination.totalItems)
-        setIntCurrentPage(nextPage)
-
-        //const updatedItems = [...intItems, ...res.data]
-        setIntItems((prevItems) => [...prevItems, ...res.data])
-       // setIntItems(updatedItems)
-        on_items_update(intItems)
-      }
-
-      intFetchFn(intCurrentPage)
+      fetchData()
     }, [loading])
-  
-  return ( 
-    <div>
-      loader
-    </div>
-  )
+
+    return <div ref={loader_ref}>Loader...</div>
 }
 
 export default InfiniteScroll
