@@ -6,7 +6,6 @@ import { useTheme } from "@mui/material/styles"
 
 type InfiniteScrollProps = {
   ref: React.RefObject<HTMLDivElement>
-  items: Array<any>
   fetch_fn: (page: number) => Promise<any>
   current_page: number | string
   total_items: number | string
@@ -16,7 +15,6 @@ type InfiniteScrollProps = {
 
 const InfiniteScroll = ({
   ref,
-  items,
   fetch_fn,
   current_page,
   total_items,
@@ -24,7 +22,6 @@ const InfiniteScroll = ({
   on_items_update
 }: InfiniteScrollProps) => {
     const [loading, setLoading] = useState(false)
-    const [intItems, setIntItems] = useState(items)
     const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
     const [intCurrentPage, setIntCurrentPage] = useState(Number(current_page))
 
@@ -61,10 +58,8 @@ const InfiniteScroll = ({
 
           setIntTotalPages(res.pagination.totalPages)
           setIntCurrentPage(nextPage)
-
-          setIntItems((prevItems) => [...prevItems, ...res.data])
-          on_items_update(intItems)
-
+          console.log('infinite scroll, res.data', res.data)
+          on_items_update(res.data)
         } catch (error) {
           console.error("Błąd pobierania danych:", error)
         } finally {

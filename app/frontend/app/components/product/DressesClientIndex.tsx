@@ -52,7 +52,21 @@ const DressesClientIndex = ({
     }
 
     const handleDressesUpdate = (newDresses) => {
-      setIntDresses(newDresses)
+      console.log('handle dresses update', newDresses)
+      //setIntDresses(newDresses)
+      //setIntDresses((newDresses) => [...newDresses])
+     /*  setIntDresses((prevDresses) => {
+        console.log('prevDresses', prevDresses)
+        console.log('newDresses', newDresses)
+        return [...prevDresses, ...newDresses]}
+      ) */
+      setIntDresses(prevDresses => {
+        console.log('prevDresses', prevDresses)
+        console.log('newDresses', newDresses)
+        const updatedDresses = [...prevDresses, ...newDresses]
+        console.log('updatedDresses', updatedDresses)
+        return updatedDresses
+      })
     }
 
     return (
@@ -92,7 +106,6 @@ const DressesClientIndex = ({
         <Grid size={12}>
           <InfiniteScroll 
             ref={infiniteScrollRef}
-            items={intDresses}
             fetch_fn={fetchMoreDresses}
             current_page={current_page}
             total_items={total_items}
