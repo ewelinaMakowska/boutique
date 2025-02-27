@@ -51,22 +51,8 @@ const DressesClientIndex = ({
       }
     }
 
-    const handleDressesUpdate = (newDresses) => {
-      console.log('handle dresses update', newDresses)
-      //setIntDresses(newDresses)
-      //setIntDresses((newDresses) => [...newDresses])
-     /*  setIntDresses((prevDresses) => {
-        console.log('prevDresses', prevDresses)
-        console.log('newDresses', newDresses)
-        return [...prevDresses, ...newDresses]}
-      ) */
-      setIntDresses(prevDresses => {
-        console.log('prevDresses', prevDresses)
-        console.log('newDresses', newDresses)
-        const updatedDresses = [...prevDresses, ...newDresses]
-        console.log('updatedDresses', updatedDresses)
-        return updatedDresses
-      })
+    const handleDressesUpdate = newDresses => {
+      setIntDresses(prevDresses =>  [...prevDresses, ...newDresses])
     }
 
     return (

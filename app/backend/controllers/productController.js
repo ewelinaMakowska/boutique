@@ -27,7 +27,7 @@ exports.getProductPatterns = async (req, res) => {
       },
       limit,
       offset,
-      order: [['createdAt', 'ASC']]
+      order: [['createdAt', 'ASC'],['id', 'ASC']]
     })
 
     console.log('RESPONSE', response)

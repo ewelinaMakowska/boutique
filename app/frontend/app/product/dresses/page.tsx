@@ -31,12 +31,12 @@ export default async function DressesPage({ searchParams }) {
   const currentPage = page ? parseInt(page) : 1
 
   const response = await getDresses(currentPage)
-  const dresses : Dresses = response.data
-
 
   if (!response || !response.data) {
     return <div>Brak danych o sukienkach.</div>
   }
+
+  const dresses : Dresses = response.data
 
   return (
     <DressesClientIndex
