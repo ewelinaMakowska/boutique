@@ -23,7 +23,7 @@ const DressesClientIndex = ({
   current_page,
   page_size,
 }: DressesClientIndexProps) => {
-    const loader = useRef(null)
+    const infiniteScrollRef = useRef<HTMLDivElement | null>(null)
     const [intDresses, setIntDresses] = useState(dresses)
 
     const fetchMoreDresses = async (page: number) => {
@@ -88,10 +88,10 @@ const DressesClientIndex = ({
           />
         </Grid>
 
-        <Grid size={12} ref={loader}>
+        <Grid size={12}>
           <InfiniteScroll 
+            ref={infiniteScrollRef}
             items={intDresses}
-            loader_ref={loader}
             fetch_fn={fetchMoreDresses}
             current_page={current_page}
             total_items={total_items}
