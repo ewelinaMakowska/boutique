@@ -24,6 +24,7 @@ const DressesClientIndex = ({
   page_size,
 }: DressesClientIndexProps) => {
     const infiniteScrollRef = useRef<HTMLDivElement | null>(null)
+
     const [intDresses, setIntDresses] = useState(dresses)
 
     const fetchMoreDresses = async (page: number) => {

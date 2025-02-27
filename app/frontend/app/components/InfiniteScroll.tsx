@@ -1,8 +1,9 @@
 "use client"
 
-import { useState, useEffect, forwardRef } from "react"
+import { useState, useEffect } from "react"
 
 type InfiniteScrollProps = {
+  ref: React.RefObject<HTMLDivElement>
   items: Array<any>
   fetch_fn: (page: number) => Promise<any>
   current_page: number | string
@@ -11,8 +12,15 @@ type InfiniteScrollProps = {
   on_items_update: (items: Array<any>) => void
 }
 
-const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
-  ({ items, fetch_fn, current_page, total_items, total_pages, on_items_update }, ref) => {
+const InfiniteScroll = ({
+  ref,
+  items,
+  fetch_fn,
+  current_page,
+  total_items,
+  total_pages,
+  on_items_update
+}: InfiniteScrollProps) => {
     const [loading, setLoading] = useState(false)
     const [intItems, setIntItems] = useState(items)
     const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
@@ -25,9 +33,7 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
         }
       })
 
-      if (ref && typeof ref !== "function" && ref.current) {
-        observer.observe(ref.current)
-      }
+      if (ref?.current) observer.observe(ref.current)
 
       return () => observer.disconnect()
     }, [loading, ref])
@@ -65,12 +71,10 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
     }, [loading])
 
     return (
-    <div 
-      ref={ref}
-    >
-      Loader...</div>
+      <div ref={ref}>
+        Loader...
+      </div>
     )
-  }
-)
+}
 
 export default InfiniteScroll
