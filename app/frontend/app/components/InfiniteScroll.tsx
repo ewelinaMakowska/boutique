@@ -1,6 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useMediaQuery } from "@mui/material"
+import { useTheme } from "@mui/material/styles"
 
 type InfiniteScrollProps = {
   ref: React.RefObject<HTMLDivElement>
@@ -26,7 +28,12 @@ const InfiniteScroll = ({
     const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
     const [intCurrentPage, setIntCurrentPage] = useState(Number(current_page))
 
+    const theme = useTheme()
+    const isXsScreen = useMediaQuery(theme.breakpoints.only("xs"))
+
     useEffect(() => {
+      if (!isXsScreen) return
+
       const observer = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting && !loading) {
           setLoading(true)
@@ -36,10 +43,10 @@ const InfiniteScroll = ({
       if (ref?.current) observer.observe(ref.current)
 
       return () => observer.disconnect()
-    }, [loading, ref])
+    }, [loading, ref, isXsScreen])
 
     useEffect(() => {
-      if (!loading) return
+      if (!loading || !isXsScreen) return
 
       const fetchData = async () => {
         try {
@@ -66,13 +73,13 @@ const InfiniteScroll = ({
       }
 
       fetchData()
-    }, [loading])
+    }, [loading, isXsScreen])
 
-    return (
+    return isXsScreen ? (
       <div ref={ref}>
         Loader...
       </div>
-    )
+    ) : null
 }
 
 export default InfiniteScroll
