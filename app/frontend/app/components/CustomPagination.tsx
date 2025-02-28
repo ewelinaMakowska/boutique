@@ -11,8 +11,8 @@ type CustomPaginationProps = {
   total_pages: number | string
   current_page: number | string
   page_size: number | string
-  fetch_fn: any,
-  on_items_update: any
+  fetch_fn: (page: number) => Promise<any>
+  on_items_update: (items: Array<any>) => void
 }
 
 const CustomPagination = ({
@@ -42,7 +42,7 @@ const CustomPagination = ({
 
     const params = new URLSearchParams(searchParams.toString())
     params.set("page", value.toString())
-    router.push(`?${params.toString()}`, { scroll: false })
+    await router.push(`?${params.toString()}`, { scroll: false })
 
     const res = await fetch_fn(value)
     if (!res) return
