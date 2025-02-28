@@ -32,7 +32,7 @@ const DressesClientIndex = ({
 
     const fetchMoreDresses = async (page: number) => {
       console.log("Fetching more dresses...", page)
-
+      setLoaded(false)
       setLoading(true)
       const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
       const queryParams = new URLSearchParams({
@@ -73,51 +73,57 @@ const DressesClientIndex = ({
           <h1>Sukienki</h1>
         </Grid>
 
-        <Grid size={12}>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "2rem",
-              justifyContent: "space-evenly",
-            }}
-          >
-            {intDresses.map((p) => (
-              <ProductThumb 
-                key={p.id} 
-                id={p.id} 
-                name={p.name} 
-                image={p.image} 
-                price={p.price} 
+        { 
+          loaded ? (
+          <div>
+            <Grid size={12}>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "2rem",
+                  justifyContent: "space-evenly",
+                }}
+              >
+                {intDresses.map((p) => (
+                  <ProductThumb 
+                    key={p.id} 
+                    id={p.id} 
+                    name={p.name} 
+                    image={p.image} 
+                    price={p.price} 
+                  />
+                ))}
+              </div>
+            </Grid>
+
+            <Grid size={12}>
+              <InfiniteScroll 
+                ref={infiniteScrollRef}
+                fetchFn={fetchMoreDresses}
+                currentPage={currentPage}
+                totalItems={totalItems}
+                totalPages={totalPages}
+                onItemsUpdate={handleDressesScrollUpdate}
               />
-            ))}
+            </Grid>
           </div>
-        </Grid>
-
-        <Grid size={12}>
-          <InfiniteScroll 
-            ref={infiniteScrollRef}
-            fetchFn={fetchMoreDresses}
-            currentPage={currentPage}
-            totalItems={totalItems}
-            totalPages={totalPages}
-            onItemsUpdate={handleDressesScrollUpdate}
-          />
-        </Grid>
-
-        <Grid size={12}>
-          <CircularLoader />
-        </Grid>
-
-        <Grid size={12}>
-          <p
-           style={{
-            textAlign: 'center'
-          }}
-          >
-            Nie udało się pobrać produktów. Spróbuj odświeżyć stronę.
-          </p>
-        </Grid>
+          ) : loading ? (
+          <Grid size={12}>
+            <CircularLoader />
+          </Grid>
+          ) : (
+          <Grid size={12}>
+            <p
+            style={{
+              textAlign: 'center'
+            }}
+            >
+              Nie udało się pobrać produktów. Spróbuj odświeżyć stronę.
+            </p>
+          </Grid>
+          )
+        }
 
         <Grid size={12}>
           <CustomPagination 
