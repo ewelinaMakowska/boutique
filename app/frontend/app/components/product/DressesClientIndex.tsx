@@ -1,12 +1,13 @@
 "use client"
 
 import Grid from "@mui/material/Grid2"
-import ProductThumb from "./ProductThumb"
 import { useState, useRef } from "react"
 import { Dresses } from "../../models/Dresses"
 
+import ProductThumb from "./ProductThumb"
 import CustomPagination from "../CustomPagination"
 import InfiniteScroll from "../InfiniteScroll"
+import CircularLoader from "../CircularLoader"
 
 type DressesClientIndexProps = {
   dresses: Dresses
@@ -26,10 +27,13 @@ const DressesClientIndex = ({
     const infiniteScrollRef = useRef<HTMLDivElement | null>(null)
 
     const [intDresses, setIntDresses] = useState(dresses)
+    const [loading, setLoading] = useState(false)
+    const [loaded, setLoaded] = useState(false)
 
     const fetchMoreDresses = async (page: number) => {
       console.log("Fetching more dresses...", page)
 
+      setLoading(true)
       const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
       const queryParams = new URLSearchParams({
         page: String(page),
@@ -44,10 +48,14 @@ const DressesClientIndex = ({
         if (!res.ok) return null
 
         const resJson = await res.json()
+        setLoaded(true)
         return resJson
       } catch (error) {
         console.error("Błąd pobierania sukienek:", error)
+        setLoaded(false)
         return null
+      } finally {
+        setLoading(false)
       }
     }
 
@@ -87,17 +95,6 @@ const DressesClientIndex = ({
         </Grid>
 
         <Grid size={12}>
-          <CustomPagination 
-            currentPage={currentPage}
-            fetchFn={fetchMoreDresses}
-            onItemsUpdate={handleDressesPaginationUpdate}
-            totalPages={Number(totalPages)}
-            totalItems={Number(totalItems)}
-            pageSize={Number(pageSize)}
-          />
-        </Grid>
-
-        <Grid size={12}>
           <InfiniteScroll 
             ref={infiniteScrollRef}
             fetchFn={fetchMoreDresses}
@@ -105,6 +102,31 @@ const DressesClientIndex = ({
             totalItems={totalItems}
             totalPages={totalPages}
             onItemsUpdate={handleDressesScrollUpdate}
+          />
+        </Grid>
+
+        <Grid size={12}>
+          <CircularLoader />
+        </Grid>
+
+        <Grid size={12}>
+          <p
+           style={{
+            textAlign: 'center'
+          }}
+          >
+            Nie udało się pobrać produktów. Spróbuj odświeżyć stronę.
+          </p>
+        </Grid>
+
+        <Grid size={12}>
+          <CustomPagination 
+            currentPage={currentPage}
+            fetchFn={fetchMoreDresses}
+            onItemsUpdate={handleDressesPaginationUpdate}
+            totalPages={Number(totalPages)}
+            totalItems={Number(totalItems)}
+            pageSize={Number(pageSize)}
           />
         </Grid>
       </Grid>
