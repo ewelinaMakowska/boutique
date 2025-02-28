@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { useMediaQuery } from "@mui/material"
 import { useTheme } from "@mui/material/styles"
+import { useRouter, useSearchParams } from "next/navigation"
 
 type InfiniteScrollProps = {
   ref: React.RefObject<HTMLDivElement>
@@ -28,6 +29,9 @@ const InfiniteScroll = ({
     const theme = useTheme()
     const isXsScreen = useMediaQuery(theme.breakpoints.only("xs"))
 
+    const router = useRouter()
+    const searchParams = useSearchParams()
+
     useEffect(() => {
       if (!isXsScreen) return
 
@@ -52,6 +56,10 @@ const InfiniteScroll = ({
             setLoading(false)
             return
           }
+
+          const params = new URLSearchParams(searchParams.toString())
+          params.set("page", nextPage.toString())
+          await router.push(`?${params.toString()}`, { scroll: false })
 
           const res = await fetchFn(nextPage)
           if (!res) return
