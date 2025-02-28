@@ -75,6 +75,23 @@ const DressesClientIndex = ({
         <h1>Sukienki</h1>
       </Grid>
 
+      <Grid size={12}>
+        <div 
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between'
+          }}
+        >
+          <div>
+            filtry
+          </div>
+
+          <div>
+            sortowanie
+          </div>
+        </div>
+      </Grid>
+
       {loaded ? (
         <Grid size={12}>
           <div
