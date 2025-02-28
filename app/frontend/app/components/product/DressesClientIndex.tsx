@@ -8,6 +8,7 @@ import ProductThumb from "./ProductThumb"
 import CustomPagination from "../CustomPagination"
 import InfiniteScroll from "../InfiniteScroll"
 import CircularLoader from "../CircularLoader"
+import NoProducts from "./NoProducts"
 
 type DressesClientIndexProps = {
   dresses: Dresses
@@ -114,13 +115,7 @@ const DressesClientIndex = ({
           <CircularLoader />
         </Grid>
       ) : (
-        <Grid 
-          size={12} 
-          sx={{ textAlign: "center", 
-          marginTop: "20px", 
-        }}>
-          <p>Nie udało się pobrać produktów. Spróbuj odświeżyć stronę.</p>
-        </Grid>
+       <NoProducts />
       )}
 
       <Grid size={12}>

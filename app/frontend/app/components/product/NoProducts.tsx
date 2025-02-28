@@ -1,0 +1,13 @@
+import Grid from "@mui/material/Grid2"
+
+const NoProducts = () => {
+  return (     
+    <Grid 
+      size={12} 
+      sx={{ textAlign: "center", }}>
+      <p>Nie udało się pobrać produktów. Spróbuj odświeżyć stronę.</p>
+    </Grid>
+  )
+}  
+
+export default NoProducts
