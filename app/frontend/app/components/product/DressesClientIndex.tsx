@@ -33,6 +33,7 @@ const DressesClientIndex = ({
   const fetchMoreDresses = async (page: number) => {
     console.log("Fetching more dresses...", page)
     setLoading(true)
+    setLoaded(false)
 
     const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
     const queryParams = new URLSearchParams({
