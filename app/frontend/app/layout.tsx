@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
+import dynamic from "next/dynamic"
 import Navbar from "./components/Navbar"
 import ClientProviders from "./components/ClientProviders"
+import CustomBreadcrumbs from "./components/CustomBreadcrumbs"
 import Footer from "./components/Footer"
-
 import "../styles/globals.scss"
 import { Croissant_One, Lato } from "next/font/google"
-
 
 const croissantOne = Croissant_One({
   variable: "--font-croissant-one",
@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
             <div className="main-wrapper">
               <main>
+                <CustomBreadcrumbs />
                 {children}
               </main>
             </div>
