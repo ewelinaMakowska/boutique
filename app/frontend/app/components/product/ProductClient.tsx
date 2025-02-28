@@ -8,12 +8,12 @@ import { useRouter, useSearchParams } from "next/navigation"
 
 
 interface ProductClientProps {
-  product_pattern_id: string,
+  productPatternId: string,
   sizes: string,
-  default_color: string
+  defaultColor: string
 }
 
-const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClientProps) => {
+const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientProps) => {
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
@@ -38,7 +38,7 @@ const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClie
       setStockLoadingError(null)
 
       try {
-       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${product_pattern_id}/${selectedSizeFromURL}`)  
+       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${productPatternId}/${selectedSizeFromURL}`)  
         if (res.ok) {
           setStock(await res.json())
         }  
@@ -74,7 +74,7 @@ const ProductClient = ({ product_pattern_id, sizes, default_color }: ProductClie
           }
       </ToggleButtonGroup>
 
-      <p>Wybierz kolor: {default_color} </p>
+      <p>Wybierz kolor: {defaultColor} </p>
 
       <ProductStock 
         stock={stock}
