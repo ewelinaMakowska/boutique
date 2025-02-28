@@ -78,7 +78,7 @@ const InfiniteScroll = ({
       fetchData()
     }, [loading, isXsScreen])
 
-    return isXsScreen ? (
+    return isXsScreen && (intCurrentPage < intTotalPages) ? (
       <div 
         ref={ref}
       >
