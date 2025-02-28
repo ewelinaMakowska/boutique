@@ -12,9 +12,6 @@ const CustomBreadcrumbs = () => {
   if (!pathname) return null
 
   const routeInfo = routesMap[pathname]
-  const pathSegments = pathname.split("/").filter(Boolean)
-
-  console.log('path segments', pathSegments)
 
   if (routeInfo?.showBreadcrumbs) {
     return (
@@ -32,7 +29,7 @@ const CustomBreadcrumbs = () => {
             Strona główna
           </Link>
 
-          {pathSegments.map((segment, i) => {
+          {routeInfo.urlArray.map((segment, i) => {
             return (
               <Link
                 underline="hover"
@@ -40,7 +37,7 @@ const CustomBreadcrumbs = () => {
                 href="/material-ui/getting-started/installation/"
                 key={i}
               >
-                {segment}
+                {routesMap[segment].title}
               </Link>
             )
           })
