@@ -3,6 +3,7 @@
 import { routesMap } from "../config/routes"
 import { usePathname } from "next/navigation"
 import { Breadcrumbs, Link } from "@mui/material"
+import Grid from "@mui/material/Grid2"
 
 console.log(routesMap)
 const CustomBreadcrumbs = () => {
@@ -17,22 +18,35 @@ const CustomBreadcrumbs = () => {
 
   if (routeInfo?.showBreadcrumbs) {
     return (
-      <Breadcrumbs
-        aria-label="breadcrumb"
+      <Grid
+        size={12}
       >
-        {pathSegments.map((segment, i) => {
-          return (
-            <Link
-              underline="hover"
-              color="inherit"
-              href="/material-ui/getting-started/installation/"
-              key={i}
-            >
-              {segment}
-            </Link>
-          )
-        })}
-      </Breadcrumbs>
+        <Breadcrumbs
+          aria-label="breadcrumb"
+        >
+          <Link
+            underline="hover"
+            color="inherit"
+            href="/material-ui/getting-started/installation/"
+          >
+            Strona główna
+          </Link>
+
+          {pathSegments.map((segment, i) => {
+            return (
+              <Link
+                underline="hover"
+                color="inherit"
+                href="/material-ui/getting-started/installation/"
+                key={i}
+              >
+                {segment}
+              </Link>
+            )
+          })
+          }
+        </Breadcrumbs>
+      </Grid>
     )
   } else {
     return null
