@@ -6,6 +6,7 @@
 $violet: #2a2e38;
 $dark: #333333;
 $dark-violet: #190034;
+$padding-side: 24px;
 
 body {
   color: var(--foreground);
@@ -92,4 +93,16 @@ h1 {
     &:hover {
       transform: translate(0, -10px);
     }
+}
+
+.breadcrumbs {
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 0;
+  padding-right: $padding-side;
+  padding-left: $padding-side;
+
+  &__link {
+    font-size: 1.1rem;
+  }
 }

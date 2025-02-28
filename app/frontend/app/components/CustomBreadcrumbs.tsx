@@ -5,10 +5,8 @@ import { usePathname } from "next/navigation"
 import { Breadcrumbs, Link } from "@mui/material"
 import Grid from "@mui/material/Grid2"
 
-console.log(routesMap)
 const CustomBreadcrumbs = () => {
   const pathname = usePathname()
-  console.log('pathname', pathname)
   if (!pathname) return null
 
   const routeInfo = routesMap[pathname]
@@ -20,11 +18,14 @@ const CustomBreadcrumbs = () => {
       >
         <Breadcrumbs
           aria-label="breadcrumb"
+          className="breadcrumbs"
+          separator="›"
         >
           <Link
             underline="hover"
             color="inherit"
-            href="/material-ui/getting-started/installation/"
+            href="/"
+            className="breadcrumbs__link"
           >
             Strona główna
           </Link>
@@ -34,8 +35,9 @@ const CustomBreadcrumbs = () => {
               <Link
                 underline="hover"
                 color="inherit"
-                href="/material-ui/getting-started/installation/"
+                href={routeInfo.url}
                 key={i}
+                className="breadcrumbs__link"
               >
                 {routesMap[segment].title}
               </Link>

@@ -49,7 +49,8 @@ export default function Navbar() {
             <Logo 
               fill={isHomePageAndTop ? "#ffffff" : "#333333"}
               style={{
-                marginTop: '62px',
+                height: '66px',
+                marginTop: '9px',
                 transform: 'scale(0.7)',
                 marginLeft: '-47px'
               }}
