@@ -7,26 +7,26 @@ import { useMediaQuery } from "@mui/material"
 import { useTheme } from "@mui/material/styles"
 
 type CustomPaginationProps = {
-  total_items: number | string
-  total_pages: number | string
-  current_page: number | string
-  page_size: number | string
-  fetch_fn: (page: number) => Promise<any>
-  on_items_update: (items: Array<any>) => void
+  totalItems: number | string
+  totalPages: number | string
+  currentPage: number | string
+  pageSize: number | string
+  fetchFn: (page: number) => Promise<any>
+  onItemsUpdate: (items: Array<any>) => void
 }
 
 const CustomPagination = ({
-  total_items,
-  total_pages,
-  current_page,
-  page_size,
-  fetch_fn,
-  on_items_update
+  totalItems,
+  totalPages,
+  currentPage,
+  pageSize,
+  fetchFn,
+  onItemsUpdate
 }: CustomPaginationProps) => {
-  const [page, setPage] = useState(Number(current_page))
-  const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
-  const [intPageSize, setIntPageSize] = useState(Number(page_size))
-  const [intTotalItems, setIntTotalItems] = useState(Number(total_items))
+  const [page, setPage] = useState(Number(currentPage))
+  const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
+  const [intPageSize, setIntPageSize] = useState(Number(pageSize))
+  const [intTotalItems, setIntTotalItems] = useState(Number(totalItems))
 
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -34,8 +34,8 @@ const CustomPagination = ({
   const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
 
   useEffect(() => {
-    if (page !== Number(current_page)) setPage(Number(current_page))
-  }, [current_page])
+    if (page !== Number(currentPage)) setPage(Number(currentPage))
+  }, [currentPage])
 
   const handleChange = async (event: React.ChangeEvent<unknown>, value: number) => {
     setPage(value)
@@ -44,13 +44,13 @@ const CustomPagination = ({
     params.set("page", value.toString())
     await router.push(`?${params.toString()}`, { scroll: false })
 
-    const res = await fetch_fn(value)
+    const res = await fetchFn(value)
     if (!res) return
     console.log('res.data',res.data )
     setIntTotalPages(res.pagination.totalPages)
     setIntPageSize(res.pagination.pageSize)
     setIntTotalItems(res.pagination.totalItems)
-    on_items_update(res.data)
+    onItemsUpdate(res.data)
   }
 
   if (isLargerScreen) {

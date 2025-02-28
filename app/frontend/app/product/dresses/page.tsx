@@ -41,10 +41,10 @@ export default async function DressesPage({ searchParams }) {
   return (
     <DressesClientIndex
       dresses={dresses}
-      total_items={response.pagination.totalItems}
-      total_pages={response.pagination.totalPages}
-      current_page={currentPage}
-      page_size={response.pagination.pageSize}
+      totalItems={response.pagination.totalItems}
+      totalPages={response.pagination.totalPages}
+      currentPage={currentPage}
+      pageSize={response.pagination.pageSize}
     />
   )
 }

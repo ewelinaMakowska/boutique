@@ -10,18 +10,18 @@ import InfiniteScroll from "../InfiniteScroll"
 
 type DressesClientIndexProps = {
   dresses: Dresses
-  total_items: number | string
-  total_pages: number | string
-  current_page: number | string
-  page_size: number | string
+  totalItems: number | string
+  totalPages: number | string
+  currentPage: number | string
+  pageSize: number | string
 }
 
 const DressesClientIndex = ({
   dresses,
-  total_items,
-  total_pages,
-  current_page,
-  page_size,
+  totalItems,
+  totalPages,
+  currentPage,
+  pageSize,
 }: DressesClientIndexProps) => {
     const infiniteScrollRef = useRef<HTMLDivElement | null>(null)
 
@@ -88,23 +88,23 @@ const DressesClientIndex = ({
 
         <Grid size={12}>
           <CustomPagination 
-            current_page={current_page}
-            fetch_fn={fetchMoreDresses}
-            on_items_update={handleDressesPaginationUpdate}
-            total_pages={Number(total_pages)}
-            total_items={Number(total_items)}
-            page_size={Number(page_size)}
+            currentPage={currentPage}
+            fetchFn={fetchMoreDresses}
+            onItemsUpdate={handleDressesPaginationUpdate}
+            totalPages={Number(totalPages)}
+            totalItems={Number(totalItems)}
+            pageSize={Number(pageSize)}
           />
         </Grid>
 
         <Grid size={12}>
           <InfiniteScroll 
             ref={infiniteScrollRef}
-            fetch_fn={fetchMoreDresses}
-            current_page={current_page}
-            total_items={total_items}
-            total_pages={total_pages}
-            on_items_update={handleDressesScrollUpdate}
+            fetchFn={fetchMoreDresses}
+            currentPage={currentPage}
+            totalItems={totalItems}
+            totalPages={totalPages}
+            onItemsUpdate={handleDressesScrollUpdate}
           />
         </Grid>
       </Grid>
