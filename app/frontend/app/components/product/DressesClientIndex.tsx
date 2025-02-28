@@ -88,10 +88,12 @@ const DressesClientIndex = ({
 
         <Grid size={12}>
           <CustomPagination 
-            total_pages={Number(total_pages)}
             current_page={current_page}
             fetch_fn={fetchMoreDresses}
             on_items_update={handleDressesPaginationUpdate}
+            total_pages={Number(total_pages)}
+            total_items={Number(total_items)}
+            page_size={Number(page_size)}
           />
         </Grid>
 

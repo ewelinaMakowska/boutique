@@ -24,6 +24,10 @@ const CustomPagination = ({
   on_items_update
 }: CustomPaginationProps) => {
   const [page, setPage] = useState(Number(current_page))
+  const [intTotalPages, setIntTotalPages] = useState(Number(total_pages))
+  const [intPageSize, setIntPageSize] = useState(Number(page_size))
+  const [intTotalItems, setIntTotalItems] = useState(Number(total_items))
+
   const router = useRouter()
   const searchParams = useSearchParams()
   const theme = useTheme()
@@ -43,15 +47,16 @@ const CustomPagination = ({
     const res = await fetch_fn(value)
     if (!res) return
     console.log('res.data',res.data )
-    //setIntTotalPages(res.pagination.totalPages)
-    //setIntCurrentPage(nextPage)
+    setIntTotalPages(res.pagination.totalPages)
+    setIntPageSize(res.pagination.pageSize)
+    setIntTotalItems(res.pagination.totalItems)
     on_items_update(res.data)
   }
 
   if (isLargerScreen) {
     return (
       <Pagination
-        count={Number(total_pages)}
+        count={Number(intTotalPages)}
         page={page}
         shape="rounded"
         onChange={handleChange}
