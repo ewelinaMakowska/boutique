@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useMediaQuery } from "@mui/material"
+import { useMediaQuery, CircularProgress } from "@mui/material"
 import { useTheme } from "@mui/material/styles"
 import { useRouter, useSearchParams } from "next/navigation"
 
@@ -78,8 +78,31 @@ const InfiniteScroll = ({
     }, [loading, isXsScreen])
 
     return isXsScreen ? (
-      <div ref={ref}>
-        Loader...
+      <div>
+        <div 
+          ref={ref}
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            margin: '30px 0'
+          }}
+        >
+          <CircularProgress 
+            size="4rem"
+            color="#190034"
+          />
+        </div>
+
+        <div>
+          <p 
+            style={{
+              textAlign: 'center'
+            }}
+          >
+            Ładowanie produktów...
+          </p>
+        </div>
       </div>
     ) : null
 }
