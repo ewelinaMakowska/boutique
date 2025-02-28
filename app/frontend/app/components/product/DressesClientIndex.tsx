@@ -28,7 +28,7 @@ const DressesClientIndex = ({
     const [intDresses, setIntDresses] = useState(dresses)
 
     const fetchMoreDresses = async (page: number) => {
-      console.log("Fetching more dresses...")
+      console.log("Fetching more dresses...", page)
 
       const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
       const queryParams = new URLSearchParams({
@@ -51,8 +51,12 @@ const DressesClientIndex = ({
       }
     }
 
-    const handleDressesUpdate = newDresses => {
+    const handleDressesScrollUpdate = newDresses => {
       setIntDresses(prevDresses =>  [...prevDresses, ...newDresses])
+    }
+
+    const handleDressesPaginationUpdate = newDresses => {
+      setIntDresses(() => newDresses)
     }
 
     return (
@@ -86,6 +90,8 @@ const DressesClientIndex = ({
           <CustomPagination 
             total_pages={Number(total_pages)}
             current_page={current_page}
+            fetch_fn={fetchMoreDresses}
+            on_items_update={handleDressesPaginationUpdate}
           />
         </Grid>
 
@@ -96,7 +102,7 @@ const DressesClientIndex = ({
             current_page={current_page}
             total_items={total_items}
             total_pages={total_pages}
-            on_items_update={handleDressesUpdate}
+            on_items_update={handleDressesScrollUpdate}
           />
         </Grid>
       </Grid>

@@ -9,9 +9,10 @@ import { useTheme } from "@mui/material/styles"
 type CustomPaginationProps = {
   total_items: number | string
   total_pages: number | string
-  page: number | string,
   current_page: number | string
   page_size: number | string
+  fetch_fn: any,
+  on_items_update: any
 }
 
 const CustomPagination = ({
@@ -19,6 +20,8 @@ const CustomPagination = ({
   total_pages,
   current_page,
   page_size,
+  fetch_fn,
+  on_items_update
 }: CustomPaginationProps) => {
   const [page, setPage] = useState(Number(current_page))
   const router = useRouter()
@@ -30,12 +33,19 @@ const CustomPagination = ({
     if (page !== Number(current_page)) setPage(Number(current_page))
   }, [current_page])
 
-  const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
+  const handleChange = async (event: React.ChangeEvent<unknown>, value: number) => {
     setPage(value)
 
     const params = new URLSearchParams(searchParams.toString())
     params.set("page", value.toString())
     router.push(`?${params.toString()}`, { scroll: false })
+
+    const res = await fetch_fn(value)
+    if (!res) return
+    console.log('res.data',res.data )
+    //setIntTotalPages(res.pagination.totalPages)
+    //setIntCurrentPage(nextPage)
+    on_items_update(res.data)
   }
 
   if (isLargerScreen) {
