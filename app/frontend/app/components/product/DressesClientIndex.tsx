@@ -11,7 +11,7 @@ import CircularLoader from "../CircularLoader"
 import NoProducts from "./NoProducts"
 
 type DressesClientIndexProps = {
-  dresses: Dresses
+  dresses: Dresses | null
   totalItems: number | string
   totalPages: number | string
   currentPage: number | string
@@ -29,7 +29,7 @@ const DressesClientIndex = ({
 
   const [intDresses, setIntDresses] = useState(dresses)
   const [loading, setLoading] = useState(false)
-  const [loaded, setLoaded] = useState(dresses.length > 0)
+  const [loaded, setLoaded] = useState(Array.isArray(dresses))
 
   const fetchMoreDresses = async (page: number) => {
     console.log("Fetching more dresses...", page)

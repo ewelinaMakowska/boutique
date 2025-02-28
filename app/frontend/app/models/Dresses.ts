@@ -17,4 +17,6 @@ export type ProductPattern = {
   novelty: boolean
 }
 
-export type Dresses = Array<ProductPattern>
+type Dresses = Array<ProductPattern>
+
+export default Dresses
