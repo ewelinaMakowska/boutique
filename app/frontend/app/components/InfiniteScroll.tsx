@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useMediaQuery, CircularProgress } from "@mui/material"
-import { useTheme } from "@mui/material/styles"
+import { CircularProgress } from "@mui/material"
 import { useRouter, useSearchParams } from "next/navigation"
 import CircularLoader from "./CircularLoader"
 
@@ -30,9 +29,6 @@ const InfiniteScroll = ({
   const [intCurrentPage, setIntCurrentPage] = useState(Number(currentPage))
   const [lastFetchedPage, setLastFetchedPage] = useState(Number(currentPage))
 
-  const theme = useTheme()
-  const isXsScreen = useMediaQuery(theme.breakpoints.only("xs"))
-
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -43,7 +39,7 @@ const InfiniteScroll = ({
   }, [currentPage, totalPages])
 
   useEffect(() => {
-    if (!isXsScreen || loading) return
+    if (loading) return
 
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !loading) {
@@ -54,10 +50,10 @@ const InfiniteScroll = ({
     if (ref?.current) observer.observe(ref.current)
 
     return () => observer.disconnect()
-  }, [loading, ref, isXsScreen])
+  }, [loading, ref])
 
   useEffect(() => {
-    if (!loading || !isXsScreen) return
+    if (!loading ) return
 
     const fetchData = async () => {
       try {
@@ -86,9 +82,9 @@ const InfiniteScroll = ({
     }
 
     fetchData()
-  }, [loading, isXsScreen, intCurrentPage, lastFetchedPage])
+  }, [loading, intCurrentPage, lastFetchedPage])
 
-  return isXsScreen && (intCurrentPage < intTotalPages) ? (
+  return intCurrentPage < intTotalPages ? (
     <div ref={ref}>
       {loading && <CircularLoader />}
     </div>

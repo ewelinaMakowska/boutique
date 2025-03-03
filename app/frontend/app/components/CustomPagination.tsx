@@ -3,8 +3,6 @@
 import Pagination from "@mui/material/Pagination"
 import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useMediaQuery } from "@mui/material"
-import { useTheme } from "@mui/material/styles"
 
 type CustomPaginationProps = {
   totalItems: number | string
@@ -32,8 +30,6 @@ const CustomPagination = ({
 
   const router = useRouter()
   const searchParams = useSearchParams()
-  const theme = useTheme()
-  const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
 
   useEffect(() => {
     if (page !== Number(currentPage)) setPage(Number(currentPage))
@@ -55,17 +51,15 @@ const CustomPagination = ({
     onItemsUpdate(res.data)
   }
 
-  if (isLargerScreen) {
-    return (
-      <Pagination
-        count={Number(intTotalPages)}
-        page={page}
-        shape="rounded"
-        onChange={handleChange}
-        className="pagination"
-      />
-    )
-  }
+  return (
+    <Pagination
+      count={Number(intTotalPages)}
+      page={page}
+      shape="rounded"
+      onChange={handleChange}
+      className="pagination"
+    />
+  )
 }
 
 export default CustomPagination

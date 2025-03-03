@@ -164,19 +164,21 @@ const DressesClientIndex = ({
             ))}
           </div>
 
-          <Grid size={12}>
-            <InfiniteScroll
-              ref={infiniteScrollRef}
-              fetchFn={fetchMoreDresses}
-              additionalParams={additionalParams}
-              currentPage={currentPage}
-              totalItems={totalItems}
-              totalPages={totalPages}
-              onItemsUpdate={handleDressesScrollUpdate}
-            />
-          </Grid>
+          {!isLargerScreen ? 
+            <Grid size={12}>
+              <InfiniteScroll
+                ref={infiniteScrollRef}
+                fetchFn={fetchMoreDresses}
+                additionalParams={additionalParams}
+                currentPage={currentPage}
+                totalItems={totalItems}
+                totalPages={totalPages}
+                onItemsUpdate={handleDressesScrollUpdate}
+              />
+            </Grid> : null
+          }
         </Grid>
-      ) : loading ? (
+      ) : loading && !isLargerScreen ? (
         <Grid 
           size={12} 
           sx={{ textAlign: "center", marginTop: "20px" }}
@@ -187,17 +189,20 @@ const DressesClientIndex = ({
        <NoProducts />
       )}
 
-      <Grid size={12}>
-        <CustomPagination
-          currentPage={currentPage}
-          fetchFn={fetchMoreDresses}
-          additionalParams={additionalParams}
-          onItemsUpdate={handleDressesPaginationUpdate}
-          totalPages={Number(totalPages)}
-          totalItems={Number(totalItems)}
-          pageSize={Number(pageSize)}
-        />
-      </Grid>
+      {isLargerScreen ? 
+        <Grid size={12}>
+          <CustomPagination
+            currentPage={currentPage}
+            fetchFn={fetchMoreDresses}
+            additionalParams={additionalParams}
+            onItemsUpdate={handleDressesPaginationUpdate}
+            totalPages={Number(totalPages)}
+            totalItems={Number(totalItems)}
+            pageSize={Number(pageSize)}
+          />
+        </Grid> : 
+        null
+      }
     </Grid>
   )
 }
