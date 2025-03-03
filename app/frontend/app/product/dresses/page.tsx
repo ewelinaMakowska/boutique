@@ -1,10 +1,16 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
 import Dresses from "../../models/Dresses"
 
-const getDresses = async (page: number | string = 1) => {
+type QueryParams = {
+  page: string | number,
+  sort: string | null
+}
+
+const getDresses = async (params: QueryParams) => {
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
   const queryParams = new URLSearchParams({
-    page: String(page),
+    page: params.page,
+    sort: params.sort,
     category_id: "1",
     limit: "12",
   })
@@ -27,10 +33,16 @@ const getDresses = async (page: number | string = 1) => {
 }
 
 export default async function DressesPage({ searchParams }) {
-  const { page } = await searchParams
+  const { page, sort } = await searchParams
   const currentPage = page ? parseInt(page) : 1
+  const _sort = sort || null
 
-  const response = await getDresses(currentPage)
+  const queryParams = {
+    page: currentPage,
+    sort: _sort
+  }
+
+  const response = await getDresses(queryParams)
   const dresses : Dresses = response?.data || null
 
   return (

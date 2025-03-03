@@ -20,16 +20,18 @@ exports.getProductPatterns = async (req, res) => {
 
   const offset = (page - 1) * limit
 
+  console.log('req.query', req.query)
+
   let order
-  if (req.query.order === 'price_asc') {
+  if (req.query.sort === 'price_asc') {
     order = [['price', 'ASC'],['id', 'ASC']]
-  } else if (req.query.order === 'price_desc') {
+  } else if (req.query.sort === 'price_desc') {
     order = [['price', 'DESC'],['id', 'ASC']]
   } else {
     order = [['createdAt', 'ASC'],['id', 'ASC']]
   }
 
-  console.log('order', order)
+  console.log('order', order, req.query.sort)
 
   try {
     const response = await ProductPattern.findAndCountAll({

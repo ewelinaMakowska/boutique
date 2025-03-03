@@ -2,6 +2,7 @@
 
 import Grid from "@mui/material/Grid2"
 import { useState, useRef } from "react"
+import { useSearchParams } from 'next/navigation'
 import Dresses from "../../models/Dresses"
 
 import ProductThumb from "./ProductThumb"
@@ -31,6 +32,10 @@ const DressesClientIndex = ({
   const [loading, setLoading] = useState(false)
   const [loaded, setLoaded] = useState(Array.isArray(dresses))
 
+  const searchParams = useSearchParams()
+  const page = searchParams.get('page') || '1'
+  const sort = searchParams.get('sort') || null
+
   const fetchMoreDresses = async (page: number) => {
     console.log("Fetching more dresses...", page)
     setLoading(true)
@@ -38,9 +43,10 @@ const DressesClientIndex = ({
 
     const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
     const queryParams = new URLSearchParams({
-      page: String(page),
+      page,
       category_id: "1",
       limit: "12",
+      sort
     })
 
     apiUrl.search = queryParams.toString()
