@@ -28,12 +28,19 @@ const InfiniteScroll = ({
     const [loading, setLoading] = useState(false)
     const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
     const [intCurrentPage, setIntCurrentPage] = useState(Number(currentPage))
+    const [lastFetchedPage, setLastFetchedPage] = useState(Number(currentPage))
 
     const theme = useTheme()
     const isXsScreen = useMediaQuery(theme.breakpoints.only("xs"))
 
     const router = useRouter()
     const searchParams = useSearchParams()
+
+    useEffect(() => {
+      setIntTotalPages(Number(totalPages))
+      setIntCurrentPage(Number(currentPage))
+      setLastFetchedPage(Number(currentPage))
+    }, [currentPage, totalPages])
 
     useEffect(() => {
       if (!isXsScreen) return
@@ -55,7 +62,7 @@ const InfiniteScroll = ({
       const fetchData = async () => {
         try {
           const nextPage = intCurrentPage + 1
-          if (nextPage > intTotalPages) {
+          if (nextPage > intTotalPages || nextPage <= lastFetchedPage) {
             setLoading(false)
             return
           }
@@ -69,6 +76,7 @@ const InfiniteScroll = ({
 
           setIntTotalPages(res.pagination.totalPages)
           setIntCurrentPage(nextPage)
+          setLastFetchedPage(nextPage)
           onItemsUpdate(res.data)
         } catch (error) {
           console.error("Błąd pobierania danych:", error)
@@ -78,7 +86,7 @@ const InfiniteScroll = ({
       }
 
       fetchData()
-    }, [loading, isXsScreen])
+    }, [loading, isXsScreen, intCurrentPage, lastFetchedPage])
 
     return isXsScreen && (intCurrentPage < intTotalPages) ? (
       <div 
