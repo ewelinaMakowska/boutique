@@ -39,13 +39,13 @@ const DressesClientIndex = ({
 
   const searchParams = useSearchParams()
   const page = searchParams.get('page') || '1'
-  const [sort, setSort] = useState(searchParams.get('sort'))
+  const [sort, setSort] = useState(searchParams.get('sort') || '')
 
   const theme = useTheme()
   const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
 
   const additionalParams = {
-    sort
+    sort: sort || null
   }
 
   const handleSortChange = async (event: PointerEvent) => {
@@ -58,6 +58,8 @@ const DressesClientIndex = ({
     await router.push(`?${newParams.toString()}`, { scroll: false })
     additionalParams.sort = newSortValue
     const res = await fetchMoreDresses(page, additionalParams)
+    if (!res) return
+
     isLargerScreen ? handleDressesPaginationUpdate(res.data) : handleDressesScrollUpdate(res.data)
   }
 
@@ -71,7 +73,7 @@ const DressesClientIndex = ({
       page,
       category_id: "1",
       limit: "12",
-      sort: additionalParams.sort
+      ...(additionalParams.sort ? { sort: additionalParams.sort } : {})
     })
 
     apiUrl.search = queryParams.toString()
@@ -123,20 +125,18 @@ const DressesClientIndex = ({
 
           <div>
             <FormControl fullWidth>
-              <InputLabel 
-                id="sort-select-label"
-              >
-                Sortowanie
-              </InputLabel>
               <Select
-                labelId="sort-select-label"
                 id="sort-select"
-                value={sort}
-                label="Sortowanie"
+                value={sort || ''}
+                defaultValue=""
                 onChange={handleSortChange}
+                displayEmpty
               >
-                <MenuItem value={'price_asc'}>Cena - od najtańszych</MenuItem>
-                <MenuItem value={'price_desc'}>Cena - od najdroższych</MenuItem>
+                <MenuItem value="">Domyślne sortowanie</MenuItem>
+                <MenuItem value={'price_asc'}>Cena - od najniższej</MenuItem>
+                <MenuItem value={'price_desc'}>Cena - od najwyższej</MenuItem>
+                <MenuItem value={'new_first'}>Od najnowszych</MenuItem>
+                <MenuItem value={'old_first'}>Od najstarszych</MenuItem>
               </Select>
             </FormControl>
           </div>

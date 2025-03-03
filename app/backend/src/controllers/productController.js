@@ -27,8 +27,10 @@ exports.getProductPatterns = async (req, res) => {
     order = [['price', 'ASC'],['id', 'ASC']]
   } else if (req.query.sort === 'price_desc') {
     order = [['price', 'DESC'],['id', 'ASC']]
-  } else {
+  } else if (req.query.sort === 'old_first') {
     order = [['createdAt', 'ASC'],['id', 'ASC']]
+  } else {
+    order = [['createdAt', 'DESC'],['id', 'ASC']]
   }
 
   console.log('order', order, req.query.sort)
