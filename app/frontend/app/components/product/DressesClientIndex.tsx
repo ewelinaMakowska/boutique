@@ -45,7 +45,6 @@ const DressesClientIndex = ({
   const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
 
   const additionalParams = {
-    page,
     sort
   }
 
