@@ -1,11 +1,13 @@
 "use client"
 
 import Grid from "@mui/material/Grid2"
-import { FormControl, InputLabel, Select, MenuItem } from "@mui/material"
+import { FormControl, InputLabel, Select, MenuItem, useMediaQuery } from "@mui/material"
+import { useTheme } from "@mui/material/styles"
+
 import { useState, useRef } from "react"
 import { useRouter, useSearchParams } from 'next/navigation'
-import Dresses from "../../models/Dresses"
 
+import Dresses from "../../models/Dresses"
 import ProductThumb from "./ProductThumb"
 import CustomPagination from "../CustomPagination"
 import InfiniteScroll from "../InfiniteScroll"
@@ -39,15 +41,24 @@ const DressesClientIndex = ({
   const page = searchParams.get('page') || '1'
   const [sort, setSort] = useState(searchParams.get('sort'))
 
+  const theme = useTheme()
+  const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
+
   const additionalParams = {
     page,
     sort
   }
 
   const handleSortChange = async (event: PointerEvent) => {
+    const newSortValue = event.target.value as string
+
+    setSort(newSortValue) 
+
     const newParams = new URLSearchParams(searchParams.toString())
-    newParams.set('sort', event.target.value.toString())
+    newParams.set('sort', newSortValue)
     await router.push(`?${newParams.toString()}`, { scroll: false })
+    const res = await fetchMoreDresses(page, additionalParams)
+    isLargerScreen ? handleDressesPaginationUpdate(res.data) : handleDressesScrollUpdate(res.data)
   }
 
   const fetchMoreDresses = async (page: number, additionalParams: any) => {
