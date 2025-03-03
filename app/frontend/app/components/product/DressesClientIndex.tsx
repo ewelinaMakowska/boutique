@@ -56,6 +56,7 @@ const DressesClientIndex = ({
     const newParams = new URLSearchParams(searchParams.toString())
     newParams.set('sort', newSortValue)
     await router.push(`?${newParams.toString()}`, { scroll: false })
+    additionalParams.sort = newSortValue
     const res = await fetchMoreDresses(page, additionalParams)
     isLargerScreen ? handleDressesPaginationUpdate(res.data) : handleDressesScrollUpdate(res.data)
   }
