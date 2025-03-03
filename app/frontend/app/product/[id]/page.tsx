@@ -13,7 +13,7 @@ interface Product {
   price: number,
   material: string,
   sizes: string,
-  default_color: string
+  defaultColor: string
 }
 
 const getProductPatternInfo = async (id: string): Promise<Product | null> => {
@@ -52,9 +52,9 @@ const ProductPage = async ({ params }: PageProps) => {
       <br/>
 
       <ProductClient 
-        product_pattern_id={productPattern.id} 
+        productPatternId={productPattern.id} 
         sizes={productPattern.sizes}
-        default_color={productPattern.default_color}
+        defaultColor={productPattern.defaultColor}
       />
     </div>
   )

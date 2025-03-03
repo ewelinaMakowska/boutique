@@ -1,10 +1,12 @@
-import type { Metadata } from "next"
-
-type route = {
-  string: Metadata
+interface Route {
+  title: string
+  name: string
+  url: string
+  urlArray: string[]
+  showBreadcrumbs: boolean
 }
 
-export const routesMap: Record<route> = {
+export const routesMap: Record<string, Route> = {
   "/": { 
     title: "Strona główna", 
     name: 'home',

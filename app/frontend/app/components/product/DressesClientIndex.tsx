@@ -2,7 +2,7 @@
 
 import Grid from "@mui/material/Grid2"
 import { useState, useRef } from "react"
-import { Dresses } from "../../models/Dresses"
+import Dresses from "../../models/Dresses"
 
 import ProductThumb from "./ProductThumb"
 import CustomPagination from "../CustomPagination"
