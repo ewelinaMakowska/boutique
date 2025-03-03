@@ -3,7 +3,7 @@
 import Grid from "@mui/material/Grid2"
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material"
 import { useState, useRef } from "react"
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Dresses from "../../models/Dresses"
 
 import ProductThumb from "./ProductThumb"
@@ -33,6 +33,8 @@ const DressesClientIndex = ({
   const [loading, setLoading] = useState(false)
   const [loaded, setLoaded] = useState(Array.isArray(dresses))
 
+  const router = useRouter()
+
   const searchParams = useSearchParams()
   const page = searchParams.get('page') || '1'
   const [sort, setSort] = useState(searchParams.get('sort'))
@@ -42,8 +44,10 @@ const DressesClientIndex = ({
     sort
   }
 
-  const handleSortChange = event => {
-    console.log('handle sort change')
+  const handleSortChange = async (event: PointerEvent) => {
+    const newParams = new URLSearchParams(searchParams.toString())
+    newParams.set('sort', event.target.value.toString())
+    await router.push(`?${newParams.toString()}`, { scroll: false })
   }
 
   const fetchMoreDresses = async (page: number, additionalParams: any) => {
