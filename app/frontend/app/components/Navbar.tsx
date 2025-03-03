@@ -23,12 +23,6 @@ export default function Navbar() {
     <AppBar 
       position="fixed" 
       sx={{ 
-        top: 0,
-        zIndex: 9,
-        height: '80px',
-        paddingTop: '7px',
-        paddingBottom: '7px',
-        transition: "all 0.3s ease-in-out",
         color: isHomePageAndTop ? 'ffffff' : '#333333', 
         backgroundColor: isHomePageAndTop ? 'transparent' : '#ffffff',
         boxShadow: isHomePageAndTop ? 'none' : '0px 6px 19px -11px rgba(66, 68, 90, 1)!important',
@@ -36,13 +30,15 @@ export default function Navbar() {
         borderBottomStyle: isHomePageAndTop ? 'solid' : 'none',
         borderBottomWidth: isHomePageAndTop ? '1px' : '0'
       }}>
-      <Toolbar>
+      <Toolbar
+        className="no-side-padding"
+      >
         <Box 
           sx={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            width: '100%'
+            width: '100%',
           }}
         >
           <Link href="/">
@@ -81,7 +77,7 @@ export default function Navbar() {
           </Box>
         </Box>
       </Box>
-    </Toolbar>
+      </Toolbar>
   </AppBar>
 )
 }

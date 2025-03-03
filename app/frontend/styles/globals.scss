@@ -17,6 +17,18 @@ body {
   flex-direction: column;
 }
 
+//navbar
+header {
+  top: 0;
+  z-index: 9;
+  height: 80px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  padding-left: $padding-side;
+  padding-right: $padding-side;
+  transition: all 0.3s 'ease-in-out';
+}
+
 footer {
   margin-top: auto;
   width: 100vw;
@@ -124,4 +136,9 @@ h1 {
   &__link {
     font-size: 1.1rem;
   }
+}
+
+.no-side-padding {
+  padding-left: 0;
+  padding-right: 0;
 }
