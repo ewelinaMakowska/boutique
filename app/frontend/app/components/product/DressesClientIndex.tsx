@@ -36,7 +36,12 @@ const DressesClientIndex = ({
   const page = searchParams.get('page') || '1'
   const sort = searchParams.get('sort') || null
 
-  const fetchMoreDresses = async (page: number) => {
+  const additionalParams = {
+    page,
+    sort
+  }
+
+  const fetchMoreDresses = async (page: number, additionalParams: any) => {
     console.log("Fetching more dresses...", page)
     setLoading(true)
     setLoaded(false)
@@ -46,7 +51,7 @@ const DressesClientIndex = ({
       page,
       category_id: "1",
       limit: "12",
-      sort
+      sort: additionalParams.sort
     })
 
     apiUrl.search = queryParams.toString()
@@ -145,6 +150,7 @@ const DressesClientIndex = ({
         <CustomPagination
           currentPage={currentPage}
           fetchFn={fetchMoreDresses}
+          additionalParams={additionalParams}
           onItemsUpdate={handleDressesPaginationUpdate}
           totalPages={Number(totalPages)}
           totalItems={Number(totalItems)}

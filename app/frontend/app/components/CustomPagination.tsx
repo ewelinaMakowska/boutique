@@ -11,7 +11,8 @@ type CustomPaginationProps = {
   totalPages: number | string
   currentPage: number | string
   pageSize: number | string
-  fetchFn: (page: number) => Promise<any>
+  fetchFn: (page: number, additionalParams: any) => Promise<any>
+  additionalParams: any,
   onItemsUpdate: (items: Array<any>) => void
 }
 
@@ -21,6 +22,7 @@ const CustomPagination = ({
   currentPage,
   pageSize,
   fetchFn,
+  additionalParams,
   onItemsUpdate
 }: CustomPaginationProps) => {
   const [page, setPage] = useState(Number(currentPage))
@@ -44,7 +46,7 @@ const CustomPagination = ({
     params.set("page", value.toString())
     await router.push(`?${params.toString()}`, { scroll: false })
 
-    const res = await fetchFn(value)
+    const res = await fetchFn(value, additionalParams)
     if (!res) return
     console.log('res.data',res.data )
     setIntTotalPages(res.pagination.totalPages)
