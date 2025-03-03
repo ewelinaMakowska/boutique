@@ -11,8 +11,8 @@ type CustomPaginationProps = {
   totalPages: number | string
   currentPage: number | string
   pageSize: number | string
-  fetchFn: (page: number, additionalParams: any) => Promise<any>
-  additionalParams: any,
+  fetchFn: (page: number, additionalParams: Record<string, unknown>) => Promise<any>
+  additionalParams: Record<string, unknown>,
   onItemsUpdate: (items: Array<any>) => void
 }
 

@@ -128,6 +128,7 @@ const DressesClientIndex = ({
             <InfiniteScroll
               ref={infiniteScrollRef}
               fetchFn={fetchMoreDresses}
+              additionalParams={additionalParams}
               currentPage={currentPage}
               totalItems={totalItems}
               totalPages={totalPages}

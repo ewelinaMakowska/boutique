@@ -8,7 +8,8 @@ import CircularLoader from "./CircularLoader"
 
 type InfiniteScrollProps = {
   ref: React.RefObject<HTMLDivElement>
-  fetchFn: (page: number) => Promise<any>
+  fetchFn: (page: number, additionalParams: Record<string, unknown>) => Promise<any>
+  additionalParams: Record<string, unknown>,
   currentPage: number | string
   totalItems: number | string
   totalPages: number | string
@@ -18,6 +19,7 @@ type InfiniteScrollProps = {
 const InfiniteScroll = ({
   ref,
   fetchFn,
+  additionalParams,
   currentPage,
   totalItems,
   totalPages,
@@ -62,7 +64,7 @@ const InfiniteScroll = ({
           params.set("page", nextPage.toString())
           await router.push(`?${params.toString()}`, { scroll: false })
 
-          const res = await fetchFn(nextPage)
+          const res = await fetchFn(nextPage, additionalParams)
           if (!res) return
 
           setIntTotalPages(res.pagination.totalPages)
