@@ -6,7 +6,7 @@
 $violet: #2a2e38;
 $dark: #333333;
 $dark-violet: #190034;
-$padding-side: 24px;
+$padding-side: 35px;
 
 body {
   color: var(--foreground);
@@ -20,6 +20,16 @@ body {
 footer {
   margin-top: auto;
   width: 100vw;
+  background-color: $violet;
+  color: #ffffff;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  padding-left: $padding-side;
+  padding-right: $padding-side;
+
+  div, h6 {
+    color: inherit;
+  }
 }
 
 button {
@@ -70,6 +80,11 @@ h1 {
 
 .header__large-text {
   font-family: var(--font-croissant-one), serif;
+}
+
+.page-container {
+  padding-left: $padding-side;
+  padding-right: $padding-side;
 }
 
 .thumb {

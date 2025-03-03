@@ -8,13 +8,6 @@ const Footer = () => {
   return (
     <Box
       component="footer"
-      sx={{
-        backgroundColor: "#2a2e38",
-        color: "#fff",
-        py: 4,
-        mt: 4,
-        px: "24px",
-      }}
     >
       <Grid 
         container 

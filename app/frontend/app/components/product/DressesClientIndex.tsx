@@ -86,7 +86,11 @@ const DressesClientIndex = ({
   }
 
   return (
-    <Grid container spacing={2} sx={{ padding: "24px" }}>
+    <Grid 
+      container 
+      spacing={2} 
+      className="page-container"
+    >
       <Grid size={12}>
         <h1>Sukienki</h1>
       </Grid>
@@ -131,7 +135,7 @@ const DressesClientIndex = ({
               display: "flex",
               flexWrap: "wrap",
               gap: "2rem",
-              justifyContent: "space-evenly",
+              justifyContent: "space-between",
             }}
           >
             {intDresses.map((p) => (
