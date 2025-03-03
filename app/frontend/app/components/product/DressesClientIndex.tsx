@@ -1,6 +1,7 @@
 "use client"
 
 import Grid from "@mui/material/Grid2"
+import { FormControl, InputLabel, Select, MenuItem } from "@mui/material"
 import { useState, useRef } from "react"
 import { useSearchParams } from 'next/navigation'
 import Dresses from "../../models/Dresses"
@@ -34,11 +35,15 @@ const DressesClientIndex = ({
 
   const searchParams = useSearchParams()
   const page = searchParams.get('page') || '1'
-  const sort = searchParams.get('sort') || null
+  const [sort, setSort] = useState(searchParams.get('sort'))
 
   const additionalParams = {
     page,
     sort
+  }
+
+  const handleSortChange = event => {
+    console.log('handle sort change')
   }
 
   const fetchMoreDresses = async (page: number, additionalParams: any) => {
@@ -98,7 +103,23 @@ const DressesClientIndex = ({
           </div>
 
           <div>
-            sortowanie
+            <FormControl fullWidth>
+              <InputLabel 
+                id="sort-select-label"
+              >
+                Sortowanie
+              </InputLabel>
+              <Select
+                labelId="sort-select-label"
+                id="sort-select"
+                value={sort}
+                label="Sortowanie"
+                onChange={handleSortChange}
+              >
+                <MenuItem value={'price_asc'}>Cena - od najtańszych</MenuItem>
+                <MenuItem value={'price_desc'}>Cena - od najdroższych</MenuItem>
+              </Select>
+            </FormControl>
           </div>
         </div>
       </Grid>
