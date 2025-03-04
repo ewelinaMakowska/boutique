@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { CircularProgress } from "@mui/material"
 import { useRouter, useSearchParams } from "next/navigation"
 import CircularLoader from "./CircularLoader"
 

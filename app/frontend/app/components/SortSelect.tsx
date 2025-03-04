@@ -1,6 +1,6 @@
 'use-client'
 
-import { FormControl, InputLabel, Select, MenuItem, useMediaQuery } from "@mui/material"
+import { FormControl, Select, MenuItem } from "@mui/material"
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from "react"
 
@@ -33,7 +33,7 @@ const SortSelect = ({
     if (oldSortValue === newSortValue) return
 
     newParams.set('sort', newSortValue)
-    newParams.set('page', 1)
+    newParams.set('page', '1')
     await router.push(`?${newParams.toString()}`, { scroll: false })
     setIntValue(newSortValue)
     await onSortChange(newSortValue)
