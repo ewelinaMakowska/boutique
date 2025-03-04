@@ -1,7 +1,7 @@
 "use client"
 
 import Grid from "@mui/material/Grid2"
-import { FormControl, InputLabel, Select, MenuItem, useMediaQuery } from "@mui/material"
+import { useMediaQuery } from "@mui/material"
 import { useTheme } from "@mui/material/styles"
 
 import { useState, useRef } from "react"
@@ -14,6 +14,7 @@ import InfiniteScroll from "../InfiniteScroll"
 import CircularLoader from "../CircularLoader"
 import NoProducts from "./NoProducts"
 import SortSelect from "../SortSelect"
+import Filters from "../Filters"
 
 interface DressesClientIndexProps {
   dresses: Dresses | null
@@ -143,9 +144,7 @@ const DressesClientIndex = ({
             justifyContent: 'space-between'
           }}
         >
-          <div>
-            filtry
-          </div>
+          <Filters />
 
           <div>
             <SortSelect 
