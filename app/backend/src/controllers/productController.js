@@ -12,57 +12,61 @@ exports.getAllProductsPatterns = async (req, res) => {
 }
 
 exports.getProductPatterns = async (req, res) => {
-  console.log('product index route')
+  console.log('📍 Endpoint: /productPatterns')
 
-  const page = parseInt(req.query.page)
-  const limit = parseInt(req.query.limit) || 10
-  const categoryId = parseInt(req.query.category_id) || 1
+  const { page = 1, limit = 10, category_id = 1, sort } = req.query
 
-  const offset = (page - 1) * limit
+  const pageNumber = parseInt(page)
+  const pageSize = parseInt(limit)
+  const categoryId = parseInt(category_id)
 
-  console.log('req.query', req.query)
+  const offset = (pageNumber - 1) * pageSize
 
-  let order
-  if (req.query.sort === 'price_asc') {
-    order = [['price', 'ASC'],['id', 'ASC']]
-  } else if (req.query.sort === 'price_desc') {
-    order = [['price', 'DESC'],['id', 'ASC']]
-  } else if (req.query.sort === 'old_first') {
-    order = [['createdAt', 'ASC'],['id', 'ASC']]
-  } else {
-    order = [['createdAt', 'DESC'],['id', 'ASC']]
+  console.log('🛠️ Query params:', req.query)
+
+  const getOrder = () => {
+    switch (sort) {
+      case 'price_asc':
+        return [['price', 'ASC'], ['id', 'ASC']]
+      case 'price_desc':
+        return [['price', 'DESC'], ['id', 'ASC']]
+      case 'old_first':
+        return [['createdAt', 'ASC'], ['id', 'ASC']]
+      default:
+        return [['createdAt', 'DESC'], ['id', 'ASC']]
+    }
   }
 
-  console.log('order', order, req.query.sort)
+  const order = getOrder()
+  console.log('📋 Sortowanie:', order, `${sort}`)
 
   try {
-    const response = await ProductPattern.findAndCountAll({
-      where: {
-        categoryId,
-      },
-      limit,
+    const { count, rows } = await ProductPattern.findAndCountAll({
+      where: { categoryId },
+      limit: pageSize,
       offset,
-      order
+      order,
     })
 
-    console.log('RESPONSE', response)
+    const totalPages = Math.ceil(count / pageSize)
 
-    const totalPages = Math.ceil(response.count / limit)
+    console.log('✅ Pobrano produkty:', rows, rows.length)
 
     return res.status(200).json({
-      data: response.rows,
+      data: rows,
       pagination: {
-        totalItems: response.count,
+        totalItems: count,
         totalPages,
-        currentPage: page,
-        pageSize: limit,
+        currentPage: pageNumber,
+        pageSize,
       },
     })
   } catch (error) {
-    console.error("❌ Błąd pobierania produktów:", error)
-    return res.status(500).json(error)
+    console.error("❌ Błąd pobierania produktów:", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania produktów.' })
   }
 }
+
 
 exports.getProductPattern = async (req, res) => {
   try {
