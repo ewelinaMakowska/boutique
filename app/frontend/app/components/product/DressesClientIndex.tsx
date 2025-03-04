@@ -13,6 +13,7 @@ import CustomPagination from "../CustomPagination"
 import InfiniteScroll from "../InfiniteScroll"
 import CircularLoader from "../CircularLoader"
 import NoProducts from "./NoProducts"
+import SortSelect from "../SortSelect"
 
 interface DressesClientIndexProps {
   dresses: Dresses | null
@@ -39,6 +40,30 @@ const DressesClientIndex = ({
 
   const searchParams = useSearchParams()
   const page = searchParams.get('page') || '1'
+
+  const sortOptions = [
+    {
+      value: '',
+      text: 'Domyślne sortowanie'
+    },
+    {
+      value: "price_asc",
+      text: 'Cena - od najniższej'
+    },
+    {
+      value: 'price_desc',
+      text: 'Cena - od najwyższej'
+    },
+    {
+      value: 'new_first',
+      text: 'Od najnowszych'
+    },
+    {
+      value: 'old_first',
+      text: 'Od najstarszych'
+    }
+  ]
+
   const [sort, setSort] = useState(searchParams.get('sort') || '')
 
   const theme = useTheme()
@@ -124,7 +149,13 @@ const DressesClientIndex = ({
           </div>
 
           <div>
-            <FormControl fullWidth>
+            <SortSelect 
+              value={sort || ''}
+              defaultValue={""}
+              sortOptions={sortOptions}
+            />
+
+    {/*         <FormControl fullWidth>
               <Select
                 id="sort-select"
                 value={sort || ''}
@@ -138,7 +169,7 @@ const DressesClientIndex = ({
                 <MenuItem value={'new_first'}>Od najnowszych</MenuItem>
                 <MenuItem value={'old_first'}>Od najstarszych</MenuItem>
               </Select>
-            </FormControl>
+            </FormControl> */}
           </div>
         </div>
       </Grid>
