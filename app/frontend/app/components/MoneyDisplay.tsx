@@ -1,4 +1,4 @@
-type MoneyDisplayProps = {
+interface MoneyDisplayProps {
   amount: string | number,
   currency?: string,
 }
