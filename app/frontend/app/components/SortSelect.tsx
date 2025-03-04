@@ -1,4 +1,5 @@
 import { FormControl, InputLabel, Select, MenuItem, useMediaQuery } from "@mui/material"
+import { useRouter } from 'next/navigation'
 
 interface SortOption {
   value: string,
@@ -9,18 +10,23 @@ interface SortSelectProps {
   value: string,
   defaultValue: string,
   sortOptions : Array<SortOption>
-}
-
-const intHandleSortChange = () => {
-
+  searchParams: { [key: string]: string | undefined }
 }
 
 const SortSelect = ({
   value,
   defaultValue,
-  sortOptions
+  sortOptions,
+  searchParams
 }: SortSelectProps) => {
-  console.log('sortOptions', sortOptions)
+  const router = useRouter()
+
+  const intHandleSortChange = async event => {
+    const newSortValue = event.target.value as string
+    const newParams = new URLSearchParams(searchParams as { [key: string]: string | undefined })
+    newParams.set('sort', newSortValue)
+    await router.push(`?${newParams.toString()}`, { scroll: false })
+  }
  
   return (
     <FormControl 
