@@ -161,3 +161,22 @@ h1 {
     border-color: $dark;
   }
 }
+
+.filters-drawer {
+  div.MuiPaper-root.MuiPaper-elevation.MuiPaper-elevation16.MuiDrawer-paper.MuiDrawer-paperAnchorLeft.css-cyqh1t-MuiPaper-root-MuiDrawer-paper {
+    width: 400px;
+    position: relative;
+    padding: 0 20px;
+
+    .filters-drawer__close-btn {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: 0;
+    }
+
+    .filters-drawer__section {
+      padding-bottom: 20px;
+    }
+  }
+}
