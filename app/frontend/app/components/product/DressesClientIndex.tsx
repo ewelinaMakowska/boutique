@@ -85,7 +85,7 @@ const DressesClientIndex = ({
     const res = await fetchMoreDresses(page, additionalParams)
     if (!res) return
 
-    isLargerScreen ? handleDressesPaginationUpdate(res.data) : handleDressesScrollUpdate(res.data)
+    handleDressesUpdate(res.data)
   }
 
   const fetchMoreDresses = async (page: number, additionalParams: any) => {
@@ -125,6 +125,10 @@ const DressesClientIndex = ({
 
   const handleDressesPaginationUpdate = (newDresses: Dresses) => {
     setIntDresses(newDresses)
+  }
+
+  const handleDressesUpdate = (newDresses: Dresses) => {
+    isLargerScreen ? handleDressesPaginationUpdate(res.data) : handleDressesScrollUpdate(res.data)
   }
 
   return (
