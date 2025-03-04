@@ -14,7 +14,7 @@ import InfiniteScroll from "../InfiniteScroll"
 import CircularLoader from "../CircularLoader"
 import NoProducts from "./NoProducts"
 
-type DressesClientIndexProps = {
+interface DressesClientIndexProps {
   dresses: Dresses | null
   totalItems: number | string
   totalPages: number | string

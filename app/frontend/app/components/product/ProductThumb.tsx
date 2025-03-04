@@ -1,7 +1,7 @@
 import Link from "next/link"
 import MoneyDisplay from "../MoneyDisplay"
 
-type ProductThumbProps = {
+interface ProductThumbProps {
   id: string,
   name: string,
   image: string,

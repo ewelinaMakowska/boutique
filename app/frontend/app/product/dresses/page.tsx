@@ -1,7 +1,7 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
 import Dresses from "../../models/Dresses"
 
-type QueryParams = {
+interface QueryParams {
   page: string | number,
   sort: string | null
 }

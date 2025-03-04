@@ -4,13 +4,17 @@ import Pagination from "@mui/material/Pagination"
 import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 
-type CustomPaginationProps = {
+interface AdditionalParams {
+  [paramName: string]: any
+}
+
+interface CustomPaginationProps {
   totalItems: number | string
   totalPages: number | string
   currentPage: number | string
   pageSize: number | string
-  fetchFn: (page: number, additionalParams: Record<string, unknown>) => Promise<any>
-  additionalParams: Record<string, unknown>,
+  fetchFn: (page: number, additionalParams: AdditionalParams) => Promise<any>
+  additionalParams: AdditionalParams
   onItemsUpdate: (items: Array<any>) => void
 }
 

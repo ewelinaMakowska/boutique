@@ -5,10 +5,14 @@ import { CircularProgress } from "@mui/material"
 import { useRouter, useSearchParams } from "next/navigation"
 import CircularLoader from "./CircularLoader"
 
-type InfiniteScrollProps = {
+interface AdditionalParams {
+  [paramName: string]: any
+}
+
+interface InfiniteScrollProps {
   ref: React.RefObject<HTMLDivElement>
-  fetchFn: (page: number, additionalParams: Record<string, unknown>) => Promise<any>
-  additionalParams: Record<string, unknown>
+  fetchFn: (page: number, additionalParams: AdditionalParams) => Promise<any>
+  additionalParams: AdditionalParams
   currentPage: number | string
   totalItems: number | string
   totalPages: number | string

@@ -6,7 +6,11 @@ interface Route {
   showBreadcrumbs: boolean
 }
 
-export const routesMap: Record<string, Route> = {
+interface RoutesMap {
+  [routeName: string]: Route
+}
+
+export const routesMap: RoutesMap = {
   "/": { 
     title: "Strona główna", 
     name: 'home',
