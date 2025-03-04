@@ -1,5 +1,8 @@
+'use-client'
+
 import { FormControl, InputLabel, Select, MenuItem, useMediaQuery } from "@mui/material"
 import { useRouter } from 'next/navigation'
+import { useState } from "react"
 
 interface SortOption {
   value: string,
@@ -20,12 +23,14 @@ const SortSelect = ({
   searchParams
 }: SortSelectProps) => {
   const router = useRouter()
+  const [intValue, setIntValue] = useState(value)
 
   const intHandleSortChange = async event => {
     const newSortValue = event.target.value as string
     const newParams = new URLSearchParams(searchParams as { [key: string]: string | undefined })
     newParams.set('sort', newSortValue)
     await router.push(`?${newParams.toString()}`, { scroll: false })
+    setIntValue(newSortValue)
   }
  
   return (
@@ -33,7 +38,7 @@ const SortSelect = ({
       fullWidth
     >
         <Select
-          value={value}
+          value={intValue}
           defaultValue={defaultValue}
           onChange={intHandleSortChange}
           displayEmpty
@@ -46,7 +51,6 @@ const SortSelect = ({
               >
                 {opt.text}
               </MenuItem>)
-    
             )
           }
         </Select>
