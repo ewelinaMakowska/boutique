@@ -29,7 +29,11 @@ const SortSelect = ({
   const intHandleSortChange = async event => {
     const newSortValue = event.target.value as string
     const newParams = new URLSearchParams(searchParams)
+    const oldSortValue = searchParams.get('sort')
+    if (oldSortValue === newSortValue) return
+
     newParams.set('sort', newSortValue)
+    newParams.set('page', 1)
     await router.push(`?${newParams.toString()}`, { scroll: false })
     setIntValue(newSortValue)
     await onSortChange(newSortValue)
