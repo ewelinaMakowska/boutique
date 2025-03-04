@@ -50,7 +50,7 @@ exports.getProductPatterns = async (req, res) => {
 
     const totalPages = Math.ceil(count / pageSize)
 
-    console.log('✅ Pobrano produkty:', rows, rows.length)
+    console.log('✅ Pobrano produkty:', rows.length)
 
     return res.status(200).json({
       data: rows,

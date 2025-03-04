@@ -40,6 +40,7 @@ const DressesClientIndex = ({
 
   const searchParams = useSearchParams()
   const page = searchParams.get('page') || '1'
+  const sort = searchParams.get('sort') || ''
 
   const sortOptions = [
     {
@@ -63,8 +64,6 @@ const DressesClientIndex = ({
       text: 'Od najstarszych'
     }
   ]
-
-  const [sort, setSort] = useState(searchParams.get('sort') || '')
 
   const theme = useTheme()
   const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
