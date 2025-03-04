@@ -73,23 +73,16 @@ const DressesClientIndex = ({
     sort: sort || null
   }
 
-  const handleSortChange = async (event: PointerEvent) => {
-    const newSortValue = event.target.value as string
-
-    setSort(newSortValue) 
-
-    const newParams = new URLSearchParams(searchParams.toString())
-    newParams.set('sort', newSortValue)
-    await router.push(`?${newParams.toString()}`, { scroll: false })
-    additionalParams.sort = newSortValue
+  const handleSortChange = async sort => {
+    //funkcja korzysta z tego że jest zdefiniowana w kontekście w którym jest zdefiniowane i dostępne additionalParams i page
+    additionalParams.sort = sort
     const res = await fetchMoreDresses(page, additionalParams)
     if (!res) return
-
     handleDressesUpdate(res.data)
   }
 
   const fetchMoreDresses = async (page: number, additionalParams: any) => {
-    console.log("Fetching more dresses...", page)
+    console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
 
@@ -108,6 +101,7 @@ const DressesClientIndex = ({
       if (!res.ok) throw new Error("Błąd pobierania")
 
       const resJson = await res.json()
+      console.log('res', res)
       setLoaded(true)
       return resJson
     } catch (error) {
@@ -120,15 +114,17 @@ const DressesClientIndex = ({
   }
 
   const handleDressesScrollUpdate = (newDresses: Dresses) => {
+    console.log('dresses scroll update')
     setIntDresses((prevDresses) => [...prevDresses, ...newDresses])
   }
 
   const handleDressesPaginationUpdate = (newDresses: Dresses) => {
+    console.log('dresses pagination update')
     setIntDresses(newDresses)
   }
 
   const handleDressesUpdate = (newDresses: Dresses) => {
-    isLargerScreen ? handleDressesPaginationUpdate(res.data) : handleDressesScrollUpdate(res.data)
+    isLargerScreen ? handleDressesPaginationUpdate(newDresses) : handleDressesScrollUpdate(newDresses)
   }
 
   return (
@@ -157,23 +153,8 @@ const DressesClientIndex = ({
               value={sort || ''}
               defaultValue={""}
               sortOptions={sortOptions}
+              onSortChange={handleSortChange}
             />
-
-    {/*         <FormControl fullWidth>
-              <Select
-                id="sort-select"
-                value={sort || ''}
-                defaultValue=""
-                onChange={handleSortChange}
-                displayEmpty
-              >
-                <MenuItem value="">Domyślne sortowanie</MenuItem>
-                <MenuItem value={'price_asc'}>Cena - od najniższej</MenuItem>
-                <MenuItem value={'price_desc'}>Cena - od najwyższej</MenuItem>
-                <MenuItem value={'new_first'}>Od najnowszych</MenuItem>
-                <MenuItem value={'old_first'}>Od najstarszych</MenuItem>
-              </Select>
-            </FormControl> */}
           </div>
         </div>
       </Grid>
