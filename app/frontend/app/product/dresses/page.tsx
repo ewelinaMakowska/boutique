@@ -2,7 +2,7 @@ import DressesClientIndex from '../../components/product/DressesClientIndex'
 import Dresses from "../../models/Dresses"
 
 interface QueryParams {
-  page: string | number,
+  page: string,
   sort: string | null
 }
 
