@@ -25,12 +25,6 @@ const InfiniteScroll = ({
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    //jezeli zmienia się jakikolwiek query param to zmień page na 1
-    //chodzi o obsługę zmian wprowadzonych przez pasek url
-  
-  }, [searchParams])
-
-  useEffect(() => {
     if (loading || !on) return
 
     const observer = new IntersectionObserver((entries) => {
