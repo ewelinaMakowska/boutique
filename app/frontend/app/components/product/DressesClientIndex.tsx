@@ -72,7 +72,27 @@ const DressesClientIndex = ({
 
   const theme = useTheme()
   const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
+  const [infiniteScroll, setInfiniteScroll] = useState(null)
+  const [pendingDresses, setPendingDresses] = useState<Dresses | null>(null)
+
   console.log('isLargerScreen', isLargerScreen)
+
+  useEffect(() => {
+   if (isLargerScreen === null) {
+    setInfiniteScroll(null)
+
+   } else if (isLargerScreen === true) {
+    setInfiniteScroll(false)
+
+   } else if (isLargerScreen === false) {
+    setInfiniteScroll(true)
+   }
+  }, [isLargerScreen])
+
+  useEffect(() => {
+    if (!pendingDresses) return
+    handleDressesUpdate(pendingDresses)
+   }, [pendingDresses])
 
   useEffect(() => {
     const page = searchParams.get('page') || '1'
@@ -105,7 +125,7 @@ const DressesClientIndex = ({
       setIntPageSize(resJson.pagination.pageSize)
       setIntTotalItems(resJson.pagination.totalItems)
 
-      handleDressesUpdate(resJson.data)
+      setPendingDresses(resJson.data)
 
       console.log('res', res)
       setLoaded(true)
@@ -131,7 +151,11 @@ const DressesClientIndex = ({
 
   const handleDressesUpdate = (newDresses: Dresses) => {
     console.log('dresses update, isLargerScreen', isLargerScreen)
-    isLargerScreen ? handleDressesPaginationUpdate(newDresses) : handleDressesScrollUpdate(newDresses)
+    if (infiniteScroll === true) {
+      handleDressesScrollUpdate(newDresses)
+    } else if (infiniteScroll === false) {
+      handleDressesPaginationUpdate(newDresses)
+    }
   }
 
   return (
@@ -187,7 +211,7 @@ const DressesClientIndex = ({
           {!isLargerScreen ? 
             <Grid size={12}>
               <InfiniteScroll
-                on={!isLargerScreen}
+                on={infiniteScroll}
                 loading={loading}
                 ref={infiniteScrollRef}
                 currentPage={currentPage}
