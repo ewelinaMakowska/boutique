@@ -23,7 +23,7 @@ const Filters = ({
   const intHandleFiltersChange =  () => {
     //odczytać aktualne parametry
     //odczytać parametry z filtrów
-
+    //zmienić url
     const newParams = new URLSearchParams(searchParams)
     //const oldSortValue = searchParams.get('sort')
     //if (oldSortValue === newSortValue) return
