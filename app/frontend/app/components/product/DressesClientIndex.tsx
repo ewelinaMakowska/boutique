@@ -130,6 +130,7 @@ const DressesClientIndex = ({
   }
 
   const handleDressesUpdate = (newDresses: Dresses) => {
+    console.log('dresses update, isLargerScreen', isLargerScreen)
     isLargerScreen ? handleDressesPaginationUpdate(newDresses) : handleDressesScrollUpdate(newDresses)
   }
 
