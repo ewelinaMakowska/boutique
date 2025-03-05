@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import CircularLoader from "./CircularLoader"
 
 interface InfiniteScrollProps {
+  on: Boolean,
   ref: React.RefObject<HTMLDivElement>
   currentPage: number
   totalItems: number
@@ -13,6 +14,7 @@ interface InfiniteScrollProps {
 }
 
 const InfiniteScroll = ({
+  on,
   ref,
   currentPage,
   totalItems,
@@ -23,7 +25,13 @@ const InfiniteScroll = ({
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    if (loading) return
+    //jezeli zmienia się jakikolwiek query param to zmień page na 1
+    //chodzi o obsługę zmian wprowadzonych przez pasek url
+  
+  }, [searchParams])
+
+  useEffect(() => {
+    if (loading || !on) return
 
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !loading) {
@@ -37,10 +45,10 @@ const InfiniteScroll = ({
     if (ref?.current) observer.observe(ref.current)
 
     return () => observer.disconnect()
-  }, [loading, ref])
+  }, [loading, ref, on])
 
  
-  return currentPage < totalPages ? (
+  return on && (currentPage < totalPages) ? (
     <div ref={ref}>
       {loading && <CircularLoader />}
     </div>

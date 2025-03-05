@@ -186,6 +186,7 @@ const DressesClientIndex = ({
           {!isLargerScreen ? 
             <Grid size={12}>
               <InfiniteScroll
+                on={!isLargerScreen}
                 loading={loading}
                 ref={infiniteScrollRef}
                 currentPage={currentPage}
