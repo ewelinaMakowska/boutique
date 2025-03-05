@@ -13,14 +13,12 @@ interface SortSelectProps {
   value: string,
   defaultValue: string,
   sortOptions : Array<SortOption>
-  onSortChange: any,
 }
 
 const SortSelect = ({
   value,
   defaultValue,
   sortOptions,
-  onSortChange
 }: SortSelectProps) => {
   const router = useRouter()
   const [intValue, setIntValue] = useState(value)
@@ -36,7 +34,6 @@ const SortSelect = ({
     newParams.set('page', '1')
     await router.push(`?${newParams.toString()}`, { scroll: false })
     setIntValue(newSortValue)
-    await onSortChange(newSortValue)
   }
  
   return (

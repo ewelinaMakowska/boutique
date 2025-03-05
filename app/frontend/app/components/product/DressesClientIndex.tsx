@@ -84,14 +84,6 @@ const DressesClientIndex = ({
     fetchMoreDresses(page, remainingParams)
   }, [searchParams])
 
-  const handleSortChange = async sort => {
-    //funkcja korzysta z tego że jest zdefiniowana w kontekście w którym jest zdefiniowane i dostępne additionalParams i page
-    additionalParams.sort = sort
-    const res = await fetchMoreDresses(page, additionalParams)
-    if (!res) return
-    handleDressesUpdate(res.data)
-  }
-
   const fetchMoreDresses = async (page: string, additionalParams: any) => {
     console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
@@ -165,12 +157,11 @@ const DressesClientIndex = ({
           <Filters />
 
           <div>
-    {/*         <SortSelect 
+            <SortSelect 
               value={sort || ''}
               defaultValue={""}
               sortOptions={sortOptions}
-              onSortChange={handleSortChange}
-            /> */}
+            />
           </div>
         </div>
       </Grid>
