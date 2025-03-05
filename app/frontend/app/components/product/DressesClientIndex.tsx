@@ -46,6 +46,10 @@ const DressesClientIndex = ({
   const searchParams = useSearchParams()
   const page = searchParams.get('page') || '1'
   const sort = searchParams.get('sort') || ''
+  const [additionalParams, setAdditionalParams] = useState(Object.fromEntries(searchParams.entries().filter(([key]) => key !== 'page')))
+  const [prevAdditionalParams, setPrevAdditionalParams] = useState({})
+
+
 
   const sortOptions = [
     {
@@ -75,8 +79,6 @@ const DressesClientIndex = ({
   const [infiniteScroll, setInfiniteScroll] = useState(null)
   const [pendingDresses, setPendingDresses] = useState<Dresses | null>(null)
 
-  console.log('isLargerScreen', isLargerScreen)
-
   useEffect(() => {
    if (isLargerScreen === null) {
     setInfiniteScroll(null)
@@ -99,10 +101,20 @@ const DressesClientIndex = ({
     const page = searchParams.get('page') || '1'
     const remainingParams = Object.fromEntries(searchParams.entries().filter(([key]) => key !== 'page'))
     fetchMoreDresses(page, remainingParams)
+    setAdditionalParams(remainingParams)
   }, [searchParams])
 
+  useEffect(() => {
+    setPrevAdditionalParams(additionalParams)
+    if (JSON.stringify(prevAdditionalParams) === JSON.stringify(additionalParams)) return
+    const page = searchParams.get('page') || '1'
+    if (page === '1') return
+    const newParams = new URLSearchParams(searchParams)
+    newParams.set('page', '1')
+    router.push(`?${newParams.toString()}`, { scroll: false })
+  }, [additionalParams])
+
   const fetchMoreDresses = async (page: string, additionalParams: any) => {
-    console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
 
@@ -128,7 +140,6 @@ const DressesClientIndex = ({
 
       setPendingDresses(resJson.data)
 
-      console.log('res', res)
       setLoaded(true)
       return resJson
     } catch (error) {
@@ -141,17 +152,14 @@ const DressesClientIndex = ({
   }
 
   const handleDressesScrollUpdate = (newDresses: Dresses) => {
-    console.log('dresses scroll update')
     setIntDresses((prevDresses) => [...prevDresses, ...newDresses])
   }
 
   const handleDressesPaginationUpdate = (newDresses: Dresses) => {
-    console.log('dresses pagination update')
     setIntDresses(newDresses)
   }
 
   const handleDressesUpdate = (newDresses: Dresses) => {
-    console.log('dresses update, isLargerScreen', isLargerScreen)
     if (infiniteScroll === true) {
       handleDressesScrollUpdate(newDresses)
     } else if (infiniteScroll === false) {
