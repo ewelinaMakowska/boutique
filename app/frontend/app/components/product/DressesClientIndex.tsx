@@ -92,6 +92,7 @@ const DressesClientIndex = ({
   useEffect(() => {
     if (!pendingDresses) return
     handleDressesUpdate(pendingDresses)
+    setPendingDresses(null)
    }, [pendingDresses])
 
   useEffect(() => {
