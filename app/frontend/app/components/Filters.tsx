@@ -16,9 +16,14 @@ const Filters = ({
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
 
-  const [colors, setColors] = useState([])
+  const [filters, setFilters] = useState({
+    colors: [],
+  })
 
-  const intHandleFiltersChange = async event => {
+  const intHandleFiltersChange =  () => {
+    //odczytać aktualne parametry
+    //odczytać parametry z filtrów
+
     const newParams = new URLSearchParams(searchParams)
     //const oldSortValue = searchParams.get('sort')
     //if (oldSortValue === newSortValue) return
@@ -34,9 +39,15 @@ const Filters = ({
  
   const handleColorsChange = event => {
     const { value, checked } = event.target
-    checked 
-      ? setColors((prev) => [...prev, value]) 
-      : setColors((prev) => prev.filter(item => item !== value))
+     setFilters((prev) => {
+      return {
+        ...prev,
+        colors : checked 
+          ? [...prev.colors, value]
+          : prev.colors.filter(item => item !== value)
+      }
+     })
+     intHandleFiltersChange()
   }
 
   return (
