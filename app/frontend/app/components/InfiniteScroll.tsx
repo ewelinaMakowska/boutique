@@ -4,49 +4,33 @@ import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import CircularLoader from "./CircularLoader"
 
-interface AdditionalParams {
-  [paramName: string]: any
-}
-
 interface InfiniteScrollProps {
   ref: React.RefObject<HTMLDivElement>
-  fetchFn: (page: string, additionalParams: AdditionalParams) => Promise<any>
-  additionalParams: AdditionalParams
-  currentPage: number | string
-  totalItems: number | string
-  totalPages: number | string
-  onItemsUpdate: (items: Array<any>) => void
+  currentPage: number
+  totalItems: number
+  totalPages: number
+  loading: Boolean
 }
 
 const InfiniteScroll = ({
   ref,
-  fetchFn,
-  additionalParams,
   currentPage,
   totalItems,
   totalPages,
-  onItemsUpdate
+  loading
 }: InfiniteScrollProps) => {
-  const [loading, setLoading] = useState(false)
-  const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
-  const [intCurrentPage, setIntCurrentPage] = useState(Number(currentPage))
-  const [lastFetchedPage, setLastFetchedPage] = useState(Number(currentPage))
-
   const router = useRouter()
   const searchParams = useSearchParams()
-
-  useEffect(() => {
-    setIntTotalPages(Number(totalPages))
-    setIntCurrentPage(Number(currentPage))
-    setLastFetchedPage(Number(currentPage))
-  }, [currentPage, totalPages])
 
   useEffect(() => {
     if (loading) return
 
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !loading) {
-        setLoading(true)
+        const nextPage = currentPage + 1
+        const newParams = new URLSearchParams(searchParams)
+        newParams.set('page', nextPage.toString())
+        router.push(`?${newParams.toString()}`, { scroll: false })
       }
     })
 
@@ -55,39 +39,8 @@ const InfiniteScroll = ({
     return () => observer.disconnect()
   }, [loading, ref])
 
-  useEffect(() => {
-    if (!loading ) return
-
-    const fetchData = async () => {
-      try {
-        const nextPage = intCurrentPage + 1
-        if (nextPage > intTotalPages || nextPage <= lastFetchedPage) {
-          setLoading(false)
-          return
-        }
-
-        const params = new URLSearchParams(searchParams.toString())
-        params.set("page", nextPage.toString())
-        await router.push(`?${params.toString()}`, { scroll: false })
-
-        const res = await fetchFn(nextPage.toString(), additionalParams)
-        if (!res) return
-
-        setIntTotalPages(res.pagination.totalPages)
-        setIntCurrentPage(nextPage)
-        setLastFetchedPage(nextPage)
-        onItemsUpdate(res.data)
-      } catch (error) {
-        console.error("Błąd pobierania danych:", error)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchData()
-  }, [loading, intCurrentPage, lastFetchedPage])
-
-  return intCurrentPage < intTotalPages ? (
+ 
+  return currentPage < totalPages ? (
     <div ref={ref}>
       {loading && <CircularLoader />}
     </div>

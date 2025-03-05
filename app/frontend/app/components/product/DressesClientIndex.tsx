@@ -18,10 +18,10 @@ import Filters from "../Filters"
 
 interface DressesClientIndexProps {
   dresses: Dresses | null
-  totalItems: number | string
-  totalPages: number | string
-  currentPage: number | string
-  pageSize: number | string
+  totalItems: number
+  totalPages: number
+  currentPage: number
+  pageSize: number
 }
 
 const DressesClientIndex = ({
@@ -71,12 +71,8 @@ const DressesClientIndex = ({
   ]
 
   const theme = useTheme()
-  const isLargerScreen = useMediaQuery(theme.breakpoints.up("xs"))
+  const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
   console.log('isLargerScreen', isLargerScreen)
-
-  const additionalParams = {
-    sort: sort || null
-  }
 
   useEffect(() => {
     const page = searchParams.get('page') || '1'
@@ -189,15 +185,13 @@ const DressesClientIndex = ({
 
           {!isLargerScreen ? 
             <Grid size={12}>
-       {/*        <InfiniteScroll
+              <InfiniteScroll
+                loading={loading}
                 ref={infiniteScrollRef}
-                fetchFn={fetchMoreDresses}
-                additionalParams={additionalParams}
                 currentPage={currentPage}
                 totalItems={totalItems}
                 totalPages={totalPages}
-                onItemsUpdate={handleDressesScrollUpdate}
-              /> */}
+              />
             </Grid> : null
           }
         </Grid>
