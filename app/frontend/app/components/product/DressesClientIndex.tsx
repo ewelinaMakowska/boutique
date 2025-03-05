@@ -81,7 +81,7 @@ const DressesClientIndex = ({
     handleDressesUpdate(res.data)
   }
 
-  const fetchMoreDresses = async (page: number, additionalParams: any) => {
+  const fetchMoreDresses = async (page: number | string, additionalParams: any) => {
     console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
