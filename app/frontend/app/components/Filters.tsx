@@ -11,10 +11,12 @@ interface FiltersProps {
 
 const Filters = ({
 
-}: FilterProps) => {
+}: FiltersProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
+
+  const [colors, setColors] = useState([])
 
   const intHandleFiltersChange = async event => {
     const newParams = new URLSearchParams(searchParams)
@@ -30,6 +32,13 @@ const Filters = ({
     setOpen(!open)
   }
  
+  const handleColorsChange = event => {
+    const { value, checked } = event.target
+    checked 
+      ? setColors((prev) => [...prev, value]) 
+      : setColors((prev) => prev.filter(item => item !== value))
+  }
+
   return (
     <div>
       <Button 
@@ -61,14 +70,20 @@ const Filters = ({
         <h4>Kolor</h4>
         <div>
           <FormGroup>
-            <FormControlLabel control={<Checkbox defaultChecked />} label="Czarny" />
-            <FormControlLabel control={<Checkbox />} label="Czerwony" />
-            <FormControlLabel control={<Checkbox />} label="Zielony" />
+            <FormControlLabel 
+              control={<Checkbox value="black" onChange={handleColorsChange} />} label="Czarny" 
+            />
+            <FormControlLabel 
+              control={<Checkbox value="red" onChange={handleColorsChange} />} 
+              label="Czerwony" 
+            />
+            <FormControlLabel 
+              control={<Checkbox value="green" onChange={handleColorsChange} />} 
+              label="Zielony" 
+            />
           </FormGroup>
         </div>
       </div>
-      
-
       
       <Divider />
 
