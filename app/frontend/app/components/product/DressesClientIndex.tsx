@@ -93,7 +93,7 @@ const DressesClientIndex = ({
       if (!res.ok) throw new Error("Błąd pobierania")
 
       const resJson = await res.json()
-      mergeItems
+      mergeItems && (Number(queryParams.get('page')) > 1)
         ? handleDressesScrollUpdate(resJson.data)
         : handleDressesPaginationUpdate(resJson.data)
 
