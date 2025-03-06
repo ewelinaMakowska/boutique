@@ -14,13 +14,15 @@ interface SortSelectProps {
   defaultValue: string,
   sortOptions : Array<SortOption>
   onSortChange: any,
+  scrollMode: boolean
 }
 
 const SortSelect = ({
   value,
   defaultValue,
   sortOptions,
-  onSortChange
+  onSortChange,
+  scrollMode
 }: SortSelectProps) => {
   const router = useRouter()
   const [intValue, setIntValue] = useState(value)
@@ -43,7 +45,7 @@ const SortSelect = ({
     const additionalParams = Object.fromEntries(newParams.entries())
     console.log('additionalParams', additionalParams)
     delete additionalParams.page
-    await onSortChange(page, additionalParams, false)
+    await onSortChange(page, additionalParams, scrollMode)
   }
  
   return (

@@ -143,6 +143,7 @@ const DressesClientIndex = ({
               defaultValue={""}
               sortOptions={sortOptions}
               onSortChange={fetchMoreDresses}
+              scrollMode={!isLargerScreen}
             />
           </div>
         </div>
