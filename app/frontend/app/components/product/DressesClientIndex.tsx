@@ -73,15 +73,13 @@ const DressesClientIndex = ({
     sort: sort || null
   }
 
-  const handleSortChange = async sort => {
+  const handleSortChange = sort => {
     //funkcja korzysta z tego że jest zdefiniowana w kontekście w którym jest zdefiniowane i dostępne additionalParams i page
     additionalParams.sort = sort
-    const res = await fetchMoreDresses(page, additionalParams)
-    if (!res) return
-    handleDressesUpdate(res.data)
+    fetchMoreDresses(page, additionalParams)
   }
 
-  const fetchMoreDresses = async (page: string, additionalParams: any) => {
+  const fetchMoreDresses = async (page: string, additionalParams: any, scrollMode: boolean = false) => {
     console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
@@ -101,7 +99,9 @@ const DressesClientIndex = ({
       if (!res.ok) throw new Error("Błąd pobierania")
 
       const resJson = await res.json()
-      console.log('res', res)
+      isLargerScreen || scrollMode
+        ? handleDressesPaginationUpdate(resJson.data) 
+        : handleDressesScrollUpdate(resJson.data)
       setLoaded(true)
       return resJson
     } catch (error) {
@@ -121,10 +121,6 @@ const DressesClientIndex = ({
   const handleDressesPaginationUpdate = (newDresses: Dresses) => {
     console.log('dresses pagination update')
     setIntDresses(newDresses)
-  }
-
-  const handleDressesUpdate = (newDresses: Dresses) => {
-    isLargerScreen ? handleDressesPaginationUpdate(newDresses) : handleDressesScrollUpdate(newDresses)
   }
 
   return (

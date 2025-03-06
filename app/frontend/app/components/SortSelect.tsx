@@ -2,7 +2,7 @@
 
 import { FormControl, Select, MenuItem } from "@mui/material"
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 interface SortOption {
   value: string,
