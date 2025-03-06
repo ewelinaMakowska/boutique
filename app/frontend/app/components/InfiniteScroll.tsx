@@ -10,7 +10,7 @@ interface AdditionalParams {
 
 interface InfiniteScrollProps {
   ref: React.RefObject<HTMLDivElement>
-  fetchFn: (page: string, additionalParams: AdditionalParams) => Promise<any>
+  fetchFn: (page: string, additionalParams: AdditionalParams, mergeItems : boolean) => Promise<any>
   additionalParams: AdditionalParams
   currentPage: number | string
   totalItems: number | string
@@ -68,7 +68,10 @@ const InfiniteScroll = ({
         params.set("page", nextPage.toString())
         await router.push(`?${params.toString()}`, { scroll: false })
 
-        const res = await fetchFn(nextPage.toString(), additionalParams)
+        const res = 
+        nextPage === 1 
+          ? await fetchFn(nextPage.toString(), additionalParams, false)
+          : await fetchFn(nextPage.toString(), additionalParams, true)
         if (!res) return
 
         setIntTotalPages(res.pagination.totalPages)

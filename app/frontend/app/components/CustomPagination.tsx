@@ -40,6 +40,7 @@ const CustomPagination = ({
   }, [currentPage])
 
   const handleChange = async (event: React.ChangeEvent<unknown>, value: number) => {
+    console.log('handle pagination change')
     setPage(value)
 
     const params = new URLSearchParams(searchParams.toString())
