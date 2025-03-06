@@ -183,7 +183,6 @@ const DressesClientIndex = ({
                 currentPage={currentPage}
                 totalItems={totalItems}
                 totalPages={totalPages}
-                onItemsUpdate={handleDressesScrollUpdate}
               />
             </Grid> : null
           }

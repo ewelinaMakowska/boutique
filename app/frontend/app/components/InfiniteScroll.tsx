@@ -15,7 +15,6 @@ interface InfiniteScrollProps {
   currentPage: number | string
   totalItems: number | string
   totalPages: number | string
-  onItemsUpdate: (items: Array<any>) => void
 }
 
 const InfiniteScroll = ({
@@ -25,7 +24,6 @@ const InfiniteScroll = ({
   currentPage,
   totalItems,
   totalPages,
-  onItemsUpdate
 }: InfiniteScrollProps) => {
   const [loading, setLoading] = useState(false)
   const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
@@ -76,7 +74,6 @@ const InfiniteScroll = ({
         setIntTotalPages(res.pagination.totalPages)
         setIntCurrentPage(nextPage)
         setLastFetchedPage(nextPage)
-        onItemsUpdate(res.data)
       } catch (error) {
         console.error("Błąd pobierania danych:", error)
       } finally {
