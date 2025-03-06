@@ -28,6 +28,13 @@ const SortSelect = ({
   const [intValue, setIntValue] = useState(value)
   const searchParams = useSearchParams()
 
+  useEffect(() => {
+    const additionalParams = Object.fromEntries(searchParams.entries())
+    const page = searchParams.get('page') || 1
+    delete additionalParams.page
+    onSortChange(page, additionalParams, scrollMode)
+}, [searchParams.get('sort')])
+
   const intHandleSortChange = async event => {
     console.log('intHandleSortChange...')
 
@@ -39,13 +46,7 @@ const SortSelect = ({
     newParams.set('sort', newSortValue)
     newParams.set('page', '1')
     await router.push(`?${newParams.toString()}`, { scroll: false })
-    setIntValue(newSortValue)
-    
-    const page = newParams.get('page') || 1
-    const additionalParams = Object.fromEntries(newParams.entries())
-    console.log('additionalParams', additionalParams)
-    delete additionalParams.page
-    await onSortChange(page, additionalParams, scrollMode)
+    setIntValue(newSortValue)    
   }
  
   return (
