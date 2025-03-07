@@ -125,7 +125,7 @@ const DressesClientIndex = ({
               value={sort || ''}
               defaultValue={""}
               sortOptions={sortOptions}
-              onSortChange={fetchMoreDresses}
+              parentOnSortChange={fetchMoreDresses}
             />
           </div>
         </div>
