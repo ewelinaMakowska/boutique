@@ -9,6 +9,12 @@ interface FiltersProps {
 
 }
 
+type Entry = [string, string]
+interface urlFilterObj {
+  name: typeof availableFilters[number],
+  value: string
+}
+
 const Filters = ({
 
 }: FiltersProps) => {
@@ -31,7 +37,7 @@ const Filters = ({
     setOpen(!open)
   }
  
-  const handleColorsChange = event => {
+  const changeColorsInState = event => {
     const { value, checked } = event.target
      setFilters((prev) => {
       return {
@@ -41,10 +47,9 @@ const Filters = ({
           : prev.colors.filter(item => item !== value)
       }
      })
-     intHandleFiltersChange()
   }
 
-  const handleLengthChange = event => {
+  const changeLengthInState = event => {
     const { value, checked } = event.target
      setFilters((prev) => {
       return {
@@ -54,14 +59,23 @@ const Filters = ({
           : prev.colors.filter(item => item !== value)
       }
      })
-     intHandleFiltersChange()
   }
 
-  const getFiltersFromUrl = () => {
+  const getQueryParamsFromUrl : Array<Entry> = () => {
+    return Array.from(searchParams.entries())
+  }
+
+  const getNonFilterQueryParamsFromUrl : Array<Entry> = (queryParams: Array<Entry>) => {
+    return queryParams.map(qp => {
+      if (!availableFilters.includes(qp[0])) return qp
+    })
+  }
+
+  const getFiltersFromUrl = (queryParams: Array<Entry>) => {
     const currentFilters = []
 
-    Array.from(searchParams.entries()).map(entry => {
-      const urlFilter = {
+    queryParams.map(entry => {
+      const urlFilter: urlFilterObj = {
         name: entry[0],
         value: entry[1]
       }
@@ -72,16 +86,37 @@ const Filters = ({
     return currentFilters
   }
 
-  const createFilters =  () => {
-    //odczytać aktualne parametry
-    //odczytać filtry z parametrów
-    //zmienić url
-    const newParams = new URLSearchParams(searchParams)
+  const markFiltersFromUrlInUI = () => {
 
   }
 
-  //na początku odczytać filtry z parametrów
-  getFiltersFromUrl()
+  const createNewFiltersObj = () => {
+    /*
+      Filtry wybrane w UI: {
+        colors: ['black', 'red']
+        length: []
+      } 
+    */
+
+  }
+
+  const createParamsFromFiltersObj = () => {
+    /* 
+      1: {
+        colors: ['black', 'red']
+        length: []
+      }
+      2: color=red&color=black
+    */
+  }
+
+  const createNewQueryParams = () => {
+
+  }
+
+  const queryParams = getQueryParamsFromUrl()
+  getFiltersFromUrl(queryParams)
+  getNonFilterQueryParamsFromUrl(queryParams)
   
   return (
     <div>
@@ -115,14 +150,14 @@ const Filters = ({
         <div>
           <FormGroup>
             <FormControlLabel 
-              control={<Checkbox value="black" onChange={handleColorsChange} />} label="Czarny" 
+              control={<Checkbox value="black" onChange={changeColorsInState} />} label="Czarny" 
             />
             <FormControlLabel 
-              control={<Checkbox value="red" onChange={handleColorsChange} />} 
+              control={<Checkbox value="red" onChange={changeColorsInState} />} 
               label="Czerwony" 
             />
             <FormControlLabel 
-              control={<Checkbox value="green" onChange={handleColorsChange} />} 
+              control={<Checkbox value="green" onChange={changeColorsInState} />} 
               label="Zielony" 
             />
           </FormGroup>
@@ -134,14 +169,14 @@ const Filters = ({
         <div>
           <FormGroup>
             <FormControlLabel 
-              control={<Checkbox value="mini" onChange={handleColorsChange} />} label="Mini" 
+              control={<Checkbox value="mini" onChange={changeLengthInState} />} label="Mini" 
             />
             <FormControlLabel 
-              control={<Checkbox value="midi" onChange={handleColorsChange} />} 
+              control={<Checkbox value="midi" onChange={changeLengthInState} />} 
               label="Midi" 
             />
             <FormControlLabel 
-              control={<Checkbox value="maxi" onChange={handleColorsChange} />} 
+              control={<Checkbox value="maxi" onChange={changeLengthInState} />} 
               label="Maxi" 
             />
           </FormGroup>
