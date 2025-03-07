@@ -1,7 +1,6 @@
 "use client"
 
 import Grid from "@mui/material/Grid2"
-import { useTheme } from "@mui/material/styles"
 
 import { useState } from "react"
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -89,7 +88,7 @@ const DressesClientIndex = ({
       if (!res.ok) throw new Error("Błąd pobierania")
 
       const resJson = await res.json()
-      handleDressesPaginationUpdate(resJson.data)
+      setIntDresses(resJson.data)
       setLoaded(true)
       if (resJson.data.length === 0) setNoProducts(true)
       return resJson
@@ -100,11 +99,6 @@ const DressesClientIndex = ({
     } finally {
       setLoading(false)
     }
-  }
-
-  const handleDressesPaginationUpdate = (newDresses: Dresses) => {
-    console.log('dresses pagination update')
-    setIntDresses(newDresses)
   }
 
   return (
@@ -189,7 +183,6 @@ const DressesClientIndex = ({
           currentPage={currentPage}
           fetchFn={fetchMoreDresses}
           additionalParams={additionalParams}
-          onItemsUpdate={handleDressesPaginationUpdate}
           totalPages={Number(totalPages)}
           totalItems={Number(totalItems)}
           pageSize={Number(pageSize)}

@@ -15,7 +15,6 @@ interface CustomPaginationProps {
   pageSize: number | string
   fetchFn: (page: string, additionalParams: AdditionalParams) => Promise<any>
   additionalParams: AdditionalParams
-  onItemsUpdate: (items: Array<any>) => void
 }
 
 const CustomPagination = ({
@@ -25,7 +24,6 @@ const CustomPagination = ({
   pageSize,
   fetchFn,
   additionalParams,
-  onItemsUpdate
 }: CustomPaginationProps) => {
   const [page, setPage] = useState(Number(currentPage))
   const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
@@ -54,7 +52,6 @@ const CustomPagination = ({
     setIntTotalPages(res.pagination.totalPages)
     setIntPageSize(res.pagination.pageSize)
     setIntTotalItems(res.pagination.totalItems)
-    onItemsUpdate(res.data)
   }
 
   return (
