@@ -1,6 +1,6 @@
 'use-client'
 
-import { FormControl, Select, MenuItem } from "@mui/material"
+import { FormControl, Select, MenuItem, Snackbar } from "@mui/material"
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState, useRef } from "react"
 
@@ -26,21 +26,35 @@ const SortSelect = ({
 }: SortSelectProps) => {
   const router = useRouter()
   const [intValue, setIntValue] = useState(value)
+  const [snackbarOpen, setSnackbarOpen] = useState(false)
   const searchParams = useSearchParams()
   const prevSortRef = useRef<string | null>(null)
+
 
   useEffect(() => {
     console.log('SortSelect: 1st useEffect')
     console.log('prevSortRef.current', prevSortRef.current)
-    console.log('value', value)
-    if (prevSortRef.current === value) return
+    console.log('value - current sort', value)
+
     const params = new URLSearchParams(searchParams) 
     const page = params.get('page') || 1
 
-    if (Number(page) > 1) {
-      params.set('page', '1')
-      router.push(`?${params.toString()}`, { scroll: false })
+    const actualSortChange = prevSortRef.current !== null && (prevSortRef.current !== value)
+    const resetToFirstPage = (Number(page)) > 1 && actualSortChange
+
+    if (!actualSortChange) {
+      console.log('not actual sort change, returning')
     }
+
+    setSnackbarOpen(true)
+
+    if (!resetToFirstPage) {
+      console.log('not resetting page to 1')
+    } else {
+      params.set('page', '1')
+    }
+   
+    router.push(`?${params.toString()}`, { scroll: false })
 
     const additionalParams = Object.fromEntries(searchParams.entries())
     delete additionalParams.page
@@ -62,6 +76,13 @@ const SortSelect = ({
   }
  
   return (
+    <div>
+    <Snackbar
+      open={snackbarOpen}
+      autoHideDuration={2000}
+      message="Zmieniono sortowanie"
+      onClose={() => setSnackbarOpen(false)}
+    />
     <FormControl 
       fullWidth
     >
@@ -83,6 +104,7 @@ const SortSelect = ({
           }
         </Select>
       </FormControl>
+      </div>
   )
 }
 

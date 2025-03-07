@@ -36,7 +36,7 @@ const CustomPagination = ({
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    console.log('pagination use effect')
+    console.log('pagination use effect, currentPage', currentPage)
     if (page !== Number(currentPage)) setPage(Number(currentPage))
   }, [currentPage])
 
