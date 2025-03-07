@@ -49,6 +49,28 @@ const Filters = ({
      })
   }
 
+  const toggleColorInUrl = event => {
+    console.log('toggle color in url')
+    const { value, checked } = event.target
+
+    const newQueryParams = new URLSearchParams(searchParams)
+    console.log('newQueryParams', newQueryParams)
+    const currentColorParams = newQueryParams.getAll("color")
+
+    if (checked) {
+      newQueryParams.set('color', value)
+      const updatedColorParams = currentColorParams.filter(item => item === value)
+      //dołącz nowy kolor do updated a updated do new
+    } else {
+      //usuń param z wartością value
+      const updatedColorParams = currentColorParams.filter(item => item === value)
+      newQueryParams.delete('color')
+      //dołącz updatedColorParams do newQueryParams
+    }
+
+    //router.push(`?${newQueryParams.toString()}`, { scroll: false })
+  }
+
   const changeLengthInState = event => {
     const { value, checked } = event.target
      setFilters((prev) => {
@@ -159,7 +181,7 @@ const Filters = ({
               control={
                 <Checkbox 
                   value="black" 
-                  onChange={changeColorInState} 
+                  onChange={toggleColorInUrl} 
                   checked={false}
                   />} 
               label="Czarny" 
@@ -168,7 +190,7 @@ const Filters = ({
               control={
                 <Checkbox 
                   value="red" 
-                  onChange={changeColorInState} 
+                  onChange={toggleColorInUrl} 
                   checked={false}
                 />} 
               label="Czerwony" 
@@ -177,7 +199,7 @@ const Filters = ({
               control={
               <Checkbox 
                 value="green" 
-                onChange={changeColorInState} 
+                onChange={toggleColorInUrl} 
                 checked={false}
               />} 
               label="Zielony" 
