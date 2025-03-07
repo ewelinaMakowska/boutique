@@ -63,10 +63,6 @@ const DressesClientIndex = ({
     }
   ]
 
-  const additionalParams = {
-    sort: sort || null
-  }
-
   const fetchMoreDresses = async (page: string, additionalParams: any) => {
     console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
@@ -180,8 +176,8 @@ const DressesClientIndex = ({
 
       <Grid size={12}>
         <CustomPagination
-          currentPage={currentPage}
           parentFetchFn={fetchMoreDresses}
+          currentPage={currentPage}
           totalPages={Number(totalPages)}
           totalItems={Number(totalItems)}
           pageSize={Number(pageSize)}
