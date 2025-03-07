@@ -32,12 +32,13 @@ const CustomPagination = ({
   const searchParams = useSearchParams()
 
   const fetchAndGetPaginationInfo = async () => {
-    const params = new URLSearchParams(searchParams) 
-    const currentPage = params.get('page') || '1'
+    const newParams = window.location.search
+    const params = new URLSearchParams(newParams) 
+    const _currentPage = params.get('page') || '1'
     const additionalParams = Object.fromEntries(searchParams.entries())
     delete additionalParams.page
 
-    const res = await parentFetchFn(currentPage, additionalParams)
+    const res = await parentFetchFn(_currentPage, additionalParams)
     if (!res) return
     setIntTotalPages(res.pagination.totalPages)
     setIntPageSize(res.pagination.pageSize)
