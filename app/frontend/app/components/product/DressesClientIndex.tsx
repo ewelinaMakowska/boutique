@@ -181,8 +181,7 @@ const DressesClientIndex = ({
       <Grid size={12}>
         <CustomPagination
           currentPage={currentPage}
-          fetchFn={fetchMoreDresses}
-          additionalParams={additionalParams}
+          parentFetchFn={fetchMoreDresses}
           totalPages={Number(totalPages)}
           totalItems={Number(totalItems)}
           pageSize={Number(pageSize)}

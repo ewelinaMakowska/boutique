@@ -13,8 +13,7 @@ interface CustomPaginationProps {
   totalPages: number | string
   currentPage: number | string
   pageSize: number | string
-  fetchFn: (page: string, additionalParams: AdditionalParams) => Promise<any>
-  additionalParams: AdditionalParams
+  parentFetchFn: (page: string, additionalParams: AdditionalParams) => Promise<any>
 }
 
 const CustomPagination = ({
@@ -22,8 +21,7 @@ const CustomPagination = ({
   totalPages,
   currentPage,
   pageSize,
-  fetchFn,
-  additionalParams,
+  parentFetchFn,
 }: CustomPaginationProps) => {
   const [page, setPage] = useState(Number(currentPage))
   const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
@@ -32,6 +30,23 @@ const CustomPagination = ({
 
   const router = useRouter()
   const searchParams = useSearchParams()
+
+  const fetchAndGetPaginationInfo = async () => {
+    const params = new URLSearchParams(searchParams) 
+    const currentPage = params.get('page') || '1'
+    const additionalParams = Object.fromEntries(searchParams.entries())
+    delete additionalParams.page
+
+    const res = await parentFetchFn(currentPage, additionalParams)
+    if (!res) return
+    setIntTotalPages(res.pagination.totalPages)
+    setIntPageSize(res.pagination.pageSize)
+    setIntTotalItems(res.pagination.totalItems)
+  }
+
+  useEffect(() => {
+    fetchAndGetPaginationInfo()
+  }, [page])
 
   useEffect(() => {
     console.log('pagination use effect, currentPage', currentPage)
@@ -45,13 +60,6 @@ const CustomPagination = ({
     const params = new URLSearchParams(searchParams.toString())
     params.set("page", value.toString())
     await router.push(`?${params.toString()}`, { scroll: false })
-
-    const res = await fetchFn(value.toString(), additionalParams)
-    if (!res) return
-    console.log('res.data',res.data )
-    setIntTotalPages(res.pagination.totalPages)
-    setIntPageSize(res.pagination.pageSize)
-    setIntTotalItems(res.pagination.totalItems)
   }
 
   return (
