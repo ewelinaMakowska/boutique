@@ -87,7 +87,11 @@ const Filters = ({
   }
 
   const markFiltersFromUrlInUI = (filtersFromUrl: Array<urlFilterObj>) => {
+    filtersFromUrl.map(item => {
+      if (item.name === 'color') {
 
+      }
+    })
   }
 
   //może przy zmianie filtra w UI zmieniać url?
@@ -152,14 +156,30 @@ const Filters = ({
         <div>
           <FormGroup>
             <FormControlLabel 
-              control={<Checkbox value="black" onChange={changeColorInState} />} label="Czarny" 
+              control={
+                <Checkbox 
+                  value="black" 
+                  onChange={changeColorInState} 
+                  checked={false}
+                  />} 
+              label="Czarny" 
             />
             <FormControlLabel 
-              control={<Checkbox value="red" onChange={changeColorInState} />} 
+              control={
+                <Checkbox 
+                  value="red" 
+                  onChange={changeColorInState} 
+                  checked={false}
+                />} 
               label="Czerwony" 
             />
             <FormControlLabel 
-              control={<Checkbox value="green" onChange={changeColorInState} />} 
+              control={
+              <Checkbox 
+                value="green" 
+                onChange={changeColorInState} 
+                checked={false}
+              />} 
               label="Zielony" 
             />
           </FormGroup>
@@ -171,14 +191,28 @@ const Filters = ({
         <div>
           <FormGroup>
             <FormControlLabel 
-              control={<Checkbox value="mini" onChange={changeLengthInState} />} label="Mini" 
+              control={
+              <Checkbox 
+                value="mini" 
+                onChange={changeLengthInState} />} 
+                label="Mini" 
+                checked={false}
             />
             <FormControlLabel 
-              control={<Checkbox value="midi" onChange={changeLengthInState} />} 
-              label="Midi" 
-            />
+              control={
+              <Checkbox 
+                value="midi" 
+                onChange={changeLengthInState} />} 
+                label="Midi" 
+                checked={false}
+              />
             <FormControlLabel 
-              control={<Checkbox value="maxi" onChange={changeLengthInState} />} 
+              control={
+              <Checkbox 
+                value="maxi" 
+                onChange={changeLengthInState} 
+                checked={false}
+              />} 
               label="Maxi" 
             />
           </FormGroup>
