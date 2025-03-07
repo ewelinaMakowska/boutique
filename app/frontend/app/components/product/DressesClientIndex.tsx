@@ -11,6 +11,7 @@ import ProductThumb from "./ProductThumb"
 import CustomPagination from "../CustomPagination"
 import CircularLoader from "../CircularLoader"
 import FetchFailedErrorInfo from "./FetchFailedErrorInfo"
+import NoProducts from "./NoProducts"
 import SortSelect from "../SortSelect"
 import Filters from "../Filters"
 
@@ -32,6 +33,7 @@ const DressesClientIndex = ({
   const [intDresses, setIntDresses] = useState(dresses)
   const [loading, setLoading] = useState(false)
   const [loaded, setLoaded] = useState(Array.isArray(dresses))
+  const [noProducts, setNoProducts] = useState(false)
 
   const router = useRouter()
 
@@ -70,6 +72,7 @@ const DressesClientIndex = ({
     console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
+    setNoProducts(false)
 
     const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
     const queryParams = new URLSearchParams({
@@ -88,6 +91,7 @@ const DressesClientIndex = ({
       const resJson = await res.json()
       handleDressesPaginationUpdate(resJson.data)
       setLoaded(true)
+      if (resJson.data.length === 0) setNoProducts(true)
       return resJson
     } catch (error) {
       console.error("❌ Błąd pobierania sukienek:", error)
@@ -133,41 +137,52 @@ const DressesClientIndex = ({
         </div>
       </Grid>
 
-      {(loaded && !loading) ? (
-        <Grid size={12}>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "2rem",
-              justifyContent: "space-between",
-            }}
-          >
-            {intDresses.map((p) => (
-              <ProductThumb 
-                key={p.id} 
-                id={p.id} 
-                name={p.name} 
-                image={p.image} 
-                price={p.price} 
-              />
-            ))}
-          </div>
-
-        </Grid>
-        ) : null
+      {(loaded && !loading) 
+        ? (
+          <Grid size={12}>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "2rem",
+                justifyContent: "space-between",
+              }}
+            >
+              {intDresses.map((p) => (
+                <ProductThumb 
+                  key={p.id} 
+                  id={p.id} 
+                  name={p.name} 
+                  image={p.image} 
+                  price={p.price} 
+                />
+              ))}
+            </div>
+          </Grid>
+        ) 
+        : null
       }
       
-      {(loading && !loaded) ? (
+      {loading 
+        ? (
         <Grid 
           size={12} 
           sx={{ textAlign: "center", marginTop: "20px" }}
         >
           <CircularLoader />
-        </Grid>
-      ) : (
-       <FetchFailedErrorInfo />
-      )}
+        </Grid>) 
+        : null
+      }
+
+      { (!loading && !loaded) 
+        ? (<FetchFailedErrorInfo />)
+        : null
+      }
+      
+      { noProducts 
+        ? (<NoProducts />)
+        :null
+      }
 
       <Grid size={12}>
         <CustomPagination
