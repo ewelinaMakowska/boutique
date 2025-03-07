@@ -71,7 +71,7 @@ const Filters = ({
     })
   }
 
-  const getFiltersFromUrl = (queryParams: Array<Entry>) => {
+  const getFiltersFromUrl: Array<urlFilterObj> = (queryParams: Array<Entry>) => {
     const currentFilters = []
 
     queryParams.map(entry => {
@@ -89,6 +89,8 @@ const Filters = ({
   const markFiltersFromUrlInUI = () => {
 
   }
+
+  //może przy zmianie filtra w UI zmieniać url?
 
   const createNewFiltersObj = () => {
     /*
