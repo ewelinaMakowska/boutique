@@ -10,7 +10,7 @@ import Dresses from "../../models/Dresses"
 import ProductThumb from "./ProductThumb"
 import CustomPagination from "../CustomPagination"
 import CircularLoader from "../CircularLoader"
-import NoProducts from "./NoProducts"
+import FetchFailedErrorInfo from "./FetchFailedErrorInfo"
 import SortSelect from "../SortSelect"
 import Filters from "../Filters"
 
@@ -61,8 +61,6 @@ const DressesClientIndex = ({
       text: 'Od najstarszych'
     }
   ]
-
-  const theme = useTheme()
 
   const additionalParams = {
     sort: sort || null
@@ -168,20 +166,20 @@ const DressesClientIndex = ({
           <CircularLoader />
         </Grid>
       ) : (
-       <NoProducts />
+       <FetchFailedErrorInfo />
       )}
 
-        <Grid size={12}>
-          <CustomPagination
-            currentPage={currentPage}
-            fetchFn={fetchMoreDresses}
-            additionalParams={additionalParams}
-            onItemsUpdate={handleDressesPaginationUpdate}
-            totalPages={Number(totalPages)}
-            totalItems={Number(totalItems)}
-            pageSize={Number(pageSize)}
-          />
-        </Grid>
+      <Grid size={12}>
+        <CustomPagination
+          currentPage={currentPage}
+          fetchFn={fetchMoreDresses}
+          additionalParams={additionalParams}
+          onItemsUpdate={handleDressesPaginationUpdate}
+          totalPages={Number(totalPages)}
+          totalItems={Number(totalItems)}
+          pageSize={Number(pageSize)}
+        />
+      </Grid>
     </Grid>
   )
 }

@@ -1,6 +1,6 @@
 import Grid from "@mui/material/Grid2"
 
-const NoProducts = () => {
+const FetchFailedErrorInfo = () => {
   return (     
     <Grid 
       size={12} 
@@ -10,4 +10,4 @@ const NoProducts = () => {
   )
 }  
 
-export default NoProducts
+export default FetchFailedErrorInfo
