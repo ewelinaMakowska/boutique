@@ -52,23 +52,22 @@ const Filters = ({
   const toggleColorInUrl = event => {
     console.log('toggle color in url')
     const { value, checked } = event.target
+    console.log('checked', checked)
 
     const newQueryParams = new URLSearchParams(searchParams)
-    console.log('newQueryParams', newQueryParams)
     const currentColorParams = newQueryParams.getAll("color")
 
     if (checked) {
-      newQueryParams.set('color', value)
-      const updatedColorParams = currentColorParams.filter(item => item === value)
-      //dołącz nowy kolor do updated a updated do new
+      if (!currentColorParams.includes(value)) {
+        newQueryParams.append('color', value)
+      }
     } else {
-      //usuń param z wartością value
-      const updatedColorParams = currentColorParams.filter(item => item === value)
+      const updatedColorParams = currentColorParams.filter(item => item !== value)
       newQueryParams.delete('color')
-      //dołącz updatedColorParams do newQueryParams
+      updatedColorParams.forEach(color => newQueryParams.append('color', color))
     }
 
-    //router.push(`?${newQueryParams.toString()}`, { scroll: false })
+    router.push(`?${newQueryParams.toString()}`, { scroll: false })
   }
 
   const changeLengthInState = event => {
