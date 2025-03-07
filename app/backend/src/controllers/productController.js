@@ -12,7 +12,7 @@ exports.getAllProductsPatterns = async (req, res) => {
 }
 
 exports.getProductPatterns = async (req, res) => {
-  console.log('📍 Endpoint: /productPatterns')
+  console.log('📍 Endpoint: /productPatterns', req.query)
 
   const { page = 1, limit = 10, category_id = 1, sort } = req.query
 
@@ -25,6 +25,7 @@ exports.getProductPatterns = async (req, res) => {
   console.log('🛠️ Query params:', req.query)
 
   const getOrder = () => {
+    console.log('get order method sort:', sort)
     switch (sort) {
       case 'price_asc':
         return [['price', 'ASC'], ['id', 'ASC']]
@@ -38,7 +39,7 @@ exports.getProductPatterns = async (req, res) => {
   }
 
   const order = getOrder()
-  console.log('📋 Sortowanie:', order, `${sort}`)
+  console.log('📋 Sortowanie:', order)
 
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({

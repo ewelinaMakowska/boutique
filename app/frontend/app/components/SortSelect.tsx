@@ -40,10 +40,10 @@ const SortSelect = ({
     console.log('SortSelect: 1st useEffect')
     //const actualSortChange = prevSortRef.current !== null && (prevSortRef.current !== value)
 
-    setTimeout(() => getSearchParamsAndFetch())
+    getSearchParamsAndFetch()
 
     //prevSortRef.current = value
-  }, [value])
+  }, [searchParams.get('sort')])
 
   const intHandleSortChange = async event => {
     console.log('intHandleSortChange...')
