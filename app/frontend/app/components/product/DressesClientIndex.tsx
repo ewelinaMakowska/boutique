@@ -1,16 +1,14 @@
 "use client"
 
 import Grid from "@mui/material/Grid2"
-import { useMediaQuery } from "@mui/material"
 import { useTheme } from "@mui/material/styles"
 
-import { useState, useRef } from "react"
+import { useState } from "react"
 import { useRouter, useSearchParams } from 'next/navigation'
 
 import Dresses from "../../models/Dresses"
 import ProductThumb from "./ProductThumb"
 import CustomPagination from "../CustomPagination"
-import InfiniteScroll from "../InfiniteScroll"
 import CircularLoader from "../CircularLoader"
 import NoProducts from "./NoProducts"
 import SortSelect from "../SortSelect"
@@ -31,8 +29,6 @@ const DressesClientIndex = ({
   currentPage,
   pageSize,
 }: DressesClientIndexProps) => {
-  const infiniteScrollRef = useRef<HTMLDivElement | null>(null)
-
   const [intDresses, setIntDresses] = useState(dresses)
   const [loading, setLoading] = useState(false)
   const [loaded, setLoaded] = useState(Array.isArray(dresses))
@@ -67,13 +63,12 @@ const DressesClientIndex = ({
   ]
 
   const theme = useTheme()
-  const isLargerScreen = useMediaQuery(theme.breakpoints.up("sm"))
 
   const additionalParams = {
     sort: sort || null
   }
 
-  const fetchMoreDresses = async (page: string, additionalParams: any, mergeItems: boolean = false) => {
+  const fetchMoreDresses = async (page: string, additionalParams: any) => {
     console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
@@ -93,10 +88,7 @@ const DressesClientIndex = ({
       if (!res.ok) throw new Error("Błąd pobierania")
 
       const resJson = await res.json()
-      mergeItems && (Number(queryParams.get('page')) > 1)
-        ? handleDressesScrollUpdate(resJson.data)
-        : handleDressesPaginationUpdate(resJson.data)
-
+      handleDressesPaginationUpdate(resJson.data)
       setLoaded(true)
       return resJson
     } catch (error) {
@@ -106,11 +98,6 @@ const DressesClientIndex = ({
     } finally {
       setLoading(false)
     }
-  }
-
-  const handleDressesScrollUpdate = (newDresses: Dresses) => {
-    console.log('dresses scroll update')
-    setIntDresses((prevDresses) => [...prevDresses, ...newDresses])
   }
 
   const handleDressesPaginationUpdate = (newDresses: Dresses) => {
@@ -143,13 +130,12 @@ const DressesClientIndex = ({
               defaultValue={""}
               sortOptions={sortOptions}
               onSortChange={fetchMoreDresses}
-              scrollMode={!isLargerScreen}
             />
           </div>
         </div>
       </Grid>
 
-      {loaded ? (
+      {(loaded && !loading) ? (
         <Grid size={12}>
           <div
             style={{
@@ -170,20 +156,11 @@ const DressesClientIndex = ({
             ))}
           </div>
 
-          {!isLargerScreen ? 
-            <Grid size={12}>
-              <InfiniteScroll
-                ref={infiniteScrollRef}
-                fetchFn={fetchMoreDresses}
-                additionalParams={additionalParams}
-                currentPage={currentPage}
-                totalItems={totalItems}
-                totalPages={totalPages}
-              />
-            </Grid> : null
-          }
         </Grid>
-      ) : loading && !isLargerScreen ? (
+        ) : null
+      }
+      
+      {(loading && !loaded) ? (
         <Grid 
           size={12} 
           sx={{ textAlign: "center", marginTop: "20px" }}
@@ -194,7 +171,6 @@ const DressesClientIndex = ({
        <NoProducts />
       )}
 
-      {isLargerScreen ? 
         <Grid size={12}>
           <CustomPagination
             currentPage={currentPage}
@@ -205,9 +181,7 @@ const DressesClientIndex = ({
             totalItems={Number(totalItems)}
             pageSize={Number(pageSize)}
           />
-        </Grid> : 
-        null
-      }
+        </Grid>
     </Grid>
   )
 }
