@@ -46,7 +46,7 @@ const CustomPagination = ({
   }
 
   useEffect(() => {
-    fetchAndGetPaginationInfo()
+    setTimeout(() => fetchAndGetPaginationInfo())
   }, [page])
 
   useEffect(() => {
