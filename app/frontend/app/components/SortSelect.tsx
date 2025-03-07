@@ -27,17 +27,21 @@ const SortSelect = ({
   const searchParams = useSearchParams()
   //const prevSortRef = useRef<string | null>(null)
 
-  useEffect(() => {
-    console.log('SortSelect: 1st useEffect')
-
-    const params = new URLSearchParams(searchParams) 
+  const getSearchParamsAndFetch = () => {
+    const newSearchParams = window.location.search
+    const params = new URLSearchParams(newSearchParams) 
     const currentPage = params.get('page') || 1
-
-    //const actualSortChange = prevSortRef.current !== null && (prevSortRef.current !== value)
-
     const additionalParams = Object.fromEntries(searchParams.entries())
     delete additionalParams.page
     parentOnSortChange(currentPage, additionalParams)
+  }
+
+  useEffect(() => {
+    console.log('SortSelect: 1st useEffect')
+    //const actualSortChange = prevSortRef.current !== null && (prevSortRef.current !== value)
+
+    setTimeout(() => getSearchParamsAndFetch())
+
     //prevSortRef.current = value
   }, [value])
 
