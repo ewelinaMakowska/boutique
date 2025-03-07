@@ -9,7 +9,7 @@ interface QueryParams {
 const getDresses = async (params: QueryParams) => {
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
   const queryParams = new URLSearchParams({
-    page: params.page,
+    page: params.page.toString(),
     sort: params.sort,
     category_id: "1",
     limit: "12",
