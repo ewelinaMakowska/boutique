@@ -16,18 +16,12 @@ const Filters = ({
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
 
+  const availableFilters = ['color', 'length']
+
   const [filters, setFilters] = useState({
     colors: [],
+    length: []
   })
-
-  const intHandleFiltersChange =  () => {
-    //odczytać aktualne parametry
-    //odczytać parametry z filtrów
-    //zmienić url
-    const newParams = new URLSearchParams(searchParams)
-    //const oldSortValue = searchParams.get('sort')
-    //if (oldSortValue === newSortValue) return
-  }
 
   const toggleDrawer = value => {
     if (value) {
@@ -50,6 +44,45 @@ const Filters = ({
      intHandleFiltersChange()
   }
 
+  const handleLengthChange = event => {
+    const { value, checked } = event.target
+     setFilters((prev) => {
+      return {
+        ...prev,
+        length : checked 
+          ? [...prev.colors, value]
+          : prev.colors.filter(item => item !== value)
+      }
+     })
+     intHandleFiltersChange()
+  }
+
+  const getFiltersFromUrl = () => {
+    const currentFilters = []
+
+    Array.from(searchParams.entries()).map(entry => {
+      const urlFilter = {
+        name: entry[0],
+        value: entry[1]
+      }
+      if (urlFilter.value && availableFilters.includes(urlFilter.name)) currentFilters.push(urlFilter)
+    })
+
+    console.log('currentFilters', currentFilters)
+    return currentFilters
+  }
+
+  const createFilters =  () => {
+    //odczytać aktualne parametry
+    //odczytać filtry z parametrów
+    //zmienić url
+    const newParams = new URLSearchParams(searchParams)
+
+  }
+
+  //na początku odczytać filtry z parametrów
+  getFiltersFromUrl()
+  
   return (
     <div>
       <Button 
@@ -91,6 +124,25 @@ const Filters = ({
             <FormControlLabel 
               control={<Checkbox value="green" onChange={handleColorsChange} />} 
               label="Zielony" 
+            />
+          </FormGroup>
+        </div>
+      </div>
+
+      <div className="filters-drawer__section">
+        <h4>Długość</h4>
+        <div>
+          <FormGroup>
+            <FormControlLabel 
+              control={<Checkbox value="mini" onChange={handleColorsChange} />} label="Mini" 
+            />
+            <FormControlLabel 
+              control={<Checkbox value="midi" onChange={handleColorsChange} />} 
+              label="Midi" 
+            />
+            <FormControlLabel 
+              control={<Checkbox value="maxi" onChange={handleColorsChange} />} 
+              label="Maxi" 
             />
           </FormGroup>
         </div>
