@@ -25,7 +25,7 @@ const Filters = ({
   const availableFilters = ['color', 'length']
 
   const [filters, setFilters] = useState({
-    colors: [],
+    color: [],
     length: []
   })
 
@@ -37,14 +37,14 @@ const Filters = ({
     setOpen(!open)
   }
  
-  const changeColorsInState = event => {
+  const changeColorInState = event => {
     const { value, checked } = event.target
      setFilters((prev) => {
       return {
         ...prev,
-        colors : checked 
-          ? [...prev.colors, value]
-          : prev.colors.filter(item => item !== value)
+        color : checked 
+          ? [...prev.color, value]
+          : prev.color.filter(item => item !== value)
       }
      })
   }
@@ -55,8 +55,8 @@ const Filters = ({
       return {
         ...prev,
         length : checked 
-          ? [...prev.colors, value]
-          : prev.colors.filter(item => item !== value)
+          ? [...prev.color, value]
+          : prev.color.filter(item => item !== value)
       }
      })
   }
@@ -86,7 +86,7 @@ const Filters = ({
     return currentFilters
   }
 
-  const markFiltersFromUrlInUI = () => {
+  const markFiltersFromUrlInUI = (filtersFromUrl: Array<urlFilterObj>) => {
 
   }
 
@@ -95,7 +95,7 @@ const Filters = ({
   const createNewFiltersObj = () => {
     /*
       Filtry wybrane w UI: {
-        colors: ['black', 'red']
+        color: ['black', 'red']
         length: []
       } 
     */
@@ -105,7 +105,7 @@ const Filters = ({
   const createParamsFromFiltersObj = () => {
     /* 
       1: {
-        colors: ['black', 'red']
+        color: ['black', 'red']
         length: []
       }
       2: color=red&color=black
@@ -152,14 +152,14 @@ const Filters = ({
         <div>
           <FormGroup>
             <FormControlLabel 
-              control={<Checkbox value="black" onChange={changeColorsInState} />} label="Czarny" 
+              control={<Checkbox value="black" onChange={changeColorInState} />} label="Czarny" 
             />
             <FormControlLabel 
-              control={<Checkbox value="red" onChange={changeColorsInState} />} 
+              control={<Checkbox value="red" onChange={changeColorInState} />} 
               label="Czerwony" 
             />
             <FormControlLabel 
-              control={<Checkbox value="green" onChange={changeColorsInState} />} 
+              control={<Checkbox value="green" onChange={changeColorInState} />} 
               label="Zielony" 
             />
           </FormGroup>
