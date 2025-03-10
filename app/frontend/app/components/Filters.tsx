@@ -64,8 +64,11 @@ const Filters = ({
     newQueryParams.delete('color')
     newQueryParams.delete('length')
 
-    newFilters.color.forEach(color => newQueryParams.append('color', color))
-    newFilters.length.forEach(length => newQueryParams.append('length', length))
+    const validatedNewColorFilters = newFilters.color.filter(item => item === validateFilter(item, 'color'))
+    const validatedNewLengthFilters = newFilters.length.filter(item => item === validateFilter(item, 'length'))
+
+    validatedNewColorFilters.forEach(color => newQueryParams.append('color', color))
+    validatedNewLengthFilters.forEach(length => newQueryParams.append('length', length))
 
     router.push(`?${newQueryParams.toString()}`, { scroll: false })
   }
@@ -77,7 +80,9 @@ const Filters = ({
       ? [...prev.color, value]
       : prev.color.filter(color => color !== value)
 
-      const newFilters = { ...prev, color: newColors }
+      const validatedNewColors = newColors.filter(item => validateFilter(item, 'color') === item)
+
+      const newFilters = { ...prev, color: validatedNewColors }
       return newFilters
     })
   }
@@ -89,7 +94,9 @@ const Filters = ({
         ? [...prev.length, value]
         : prev.length.filter(length => length !== value)
 
-        const newFilters = { ...prev, length: newLengths}
+        const validatedNewLengths = newLengths.filter(item => validateFilter(item, 'length') === item)
+
+        const newFilters = { ...prev, length: validatedNewLengths}
         return newFilters
       })
   }
