@@ -1,9 +1,9 @@
 'use-client'
 
-import { Button, IconButton, Drawer, Toolbar, Divider, FormControlLabel, FormGroup, Checkbox } from "@mui/material"
+import { Button, IconButton, Drawer, Divider, FormControlLabel, FormGroup, Checkbox } from "@mui/material"
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from "react"
-import { FilterAlt, Close, Inbox, Mail } from '@mui/icons-material'
+import { FilterAlt, Close } from '@mui/icons-material'
 
 const availableFilters = ['color', 'length']
 
@@ -11,14 +11,7 @@ interface FiltersProps {
 
 }
 
-type Entry = [string, string]
-interface urlFilterObj {
-  name: typeof availableFilters[number],
-  value: string
-}
-
 const Filters = ({
-
 }: FiltersProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -184,7 +177,6 @@ const Filters = ({
       <Divider />
 
       </Drawer>
-      
     </div>
   )
 }
