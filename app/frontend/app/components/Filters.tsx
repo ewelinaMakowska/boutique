@@ -34,16 +34,21 @@ const Filters = ({
     setOpen(!open)
   }
 
-  const validateFilter = (value: any, filterKind: string): boolean => {
-    return filtersConfig[filterKind].includes(value)
+  const validateFilter = (value: any, filterKind: string) => {
+    return filtersConfig[filterKind].includes(value) ? value : null
   }
 
   //read filter values from url and apply to state
   useEffect(() => {
     const queryParams = new URLSearchParams(searchParams)
+    console.log(queryParams.getAll('color'))
+
+    const newColorFilters = queryParams.getAll('color').filter(item => item === validateFilter(item, 'color'))
+    const newLengthFilters = queryParams.getAll('length').filter(item => item === validateFilter(item, 'length'))
+
     const newFilters = { 
-      color: queryParams.getAll('color'), 
-      length: queryParams.getAll('length')
+      color: newColorFilters,
+      length: newLengthFilters
     }
     setFilters(newFilters)
   }, [searchParams])
