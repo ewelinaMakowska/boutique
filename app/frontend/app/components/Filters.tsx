@@ -6,6 +6,10 @@ import { useState, useEffect } from "react"
 import { FilterAlt, Close } from '@mui/icons-material'
 
 const availableFilters = ['color', 'length']
+const filtersConfig = {
+  color: ['green', 'red', 'black'],
+  length: ['mini', 'midi', 'maxi']
+}
 
 interface FiltersProps {
 
@@ -30,6 +34,11 @@ const Filters = ({
     setOpen(!open)
   }
 
+  const validateFilter = (value: any, filterKind: string): boolean => {
+    return filtersConfig[filterKind].includes(value)
+  }
+
+  //read filter values from url and apply to state
   useEffect(() => {
     const queryParams = new URLSearchParams(searchParams)
     const newFilters = { 
@@ -39,6 +48,7 @@ const Filters = ({
     setFilters(newFilters)
   }, [searchParams])
 
+  //read filters state and apply to url
   useEffect(() => {
     updateUrlWithFilters(filters)
   }, [filters])
