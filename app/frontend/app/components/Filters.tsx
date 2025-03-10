@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from "react"
 import { FilterAlt, Close, Inbox, Mail } from '@mui/icons-material'
 
+const availableFilters = ['color', 'length']
+
 interface FiltersProps {
 
 }
@@ -22,7 +24,13 @@ const Filters = ({
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
 
-  const availableFilters = ['color', 'length']
+
+  const [isRedColorChecked, setIsRedColorChecked] = useState(false)
+  const toggleRedColorCheckbox = event => {
+    const { value, checked } = event.target
+
+    setIsRedColorChecked(!checked)
+  }
 
   const [filters, setFilters] = useState({
     color: [],
@@ -60,8 +68,13 @@ const Filters = ({
     if (checked) {
       if (!currentColorParams.includes(value)) {
         newQueryParams.append('color', value)
+      } else {
+        return
       }
     } else {
+      if (!currentColorParams.includes(value)) {
+        return
+      } 
       const updatedColorParams = currentColorParams.filter(item => item !== value)
       newQueryParams.delete('color')
       updatedColorParams.forEach(color => newQueryParams.append('color', color))
@@ -82,17 +95,17 @@ const Filters = ({
      })
   }
 
-  const getQueryParamsFromUrl : Array<Entry> = () => {
+  const getQueryParamsFromUrl = () : Array<Entry> => {
     return Array.from(searchParams.entries())
   }
 
-  const getNonFilterQueryParamsFromUrl : Array<Entry> = (queryParams: Array<Entry>) => {
+  const getNonFilterQueryParamsFromUrl = (queryParams: Array<Entry>) : Array<Entry> => {
     return queryParams.map(qp => {
       if (!availableFilters.includes(qp[0])) return qp
     })
   }
 
-  const getFiltersFromUrl: Array<urlFilterObj> = (queryParams: Array<Entry>) => {
+  const getFiltersFromUrl = (queryParams: Array<Entry>) : Array<urlFilterObj> => {
     const currentFilters = []
 
     queryParams.map(entry => {
@@ -110,7 +123,11 @@ const Filters = ({
   const markFiltersFromUrlInUI = (filtersFromUrl: Array<urlFilterObj>) => {
     filtersFromUrl.map(item => {
       if (item.name === 'color') {
-
+        if (item.value) {
+          setIsRedColorChecked(true)
+        } else {
+          setIsRedColorChecked(false)
+        }
       }
     })
   }
@@ -142,8 +159,9 @@ const Filters = ({
   }
 
   const queryParams = getQueryParamsFromUrl()
-  getFiltersFromUrl(queryParams)
+  const _filters = getFiltersFromUrl(queryParams)
   getNonFilterQueryParamsFromUrl(queryParams)
+  markFiltersFromUrlInUI(_filters)
   
   return (
     <div>
@@ -190,7 +208,7 @@ const Filters = ({
                 <Checkbox 
                   value="red" 
                   onChange={toggleColorInUrl} 
-                  checked={false}
+                  checked={isRedColorChecked}
                 />} 
               label="Czerwony" 
             />
