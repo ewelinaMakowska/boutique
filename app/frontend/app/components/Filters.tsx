@@ -2,7 +2,7 @@
 
 import { Button, IconButton, Drawer, Toolbar, Divider, FormControlLabel, FormGroup, Checkbox } from "@mui/material"
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { FilterAlt, Close, Inbox, Mail } from '@mui/icons-material'
 
 const availableFilters = ['color', 'length']
@@ -36,6 +36,15 @@ const Filters = ({
     }
     setOpen(!open)
   }
+
+  useEffect(() => {
+    const queryParams = new URLSearchParams(searchParams)
+    const newFilters = { 
+      color: queryParams.getAll('color'), 
+      length: queryParams.getAll('length')
+    }
+    setFilters(newFilters)
+  }, [searchParams])
  
   const getQueryParamsFromUrl = () : Array<Entry> => {
     return Array.from(searchParams.entries())
