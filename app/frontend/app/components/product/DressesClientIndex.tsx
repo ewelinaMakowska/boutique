@@ -16,10 +16,10 @@ import Filters from "../Filters"
 
 interface DressesClientIndexProps {
   dresses: Dresses | null
-  totalItems: number | string
-  totalPages: number | string
-  currentPage: number | string
-  pageSize: number | string
+  totalItems: number | string | null
+  totalPages: number | string | null
+  currentPage: number | string | null
+  pageSize: number | string | null
 }
 
 const DressesClientIndex = ({
@@ -129,26 +129,37 @@ const DressesClientIndex = ({
 
       {(loaded && !loading) 
         ? (
-          <Grid size={12}>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "2rem",
-                justifyContent: "space-between",
-              }}
-            >
-              {intDresses.map((p) => (
-                <ProductThumb 
-                  key={p.id} 
-                  id={p.id} 
-                  name={p.name} 
-                  image={p.image} 
-                  price={p.price} 
+          <div>
+              <Grid size={12}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "2rem",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  {intDresses.map((p) => (
+                    <ProductThumb 
+                      key={p.id} 
+                      id={p.id} 
+                      name={p.name} 
+                      image={p.image} 
+                      price={p.price} 
+                    />
+                  ))}
+                </div>
+              </Grid>
+              <Grid size={12}>
+                <CustomPagination
+                  parentFetchFn={fetchMoreDresses}
+                  currentPage={currentPage}
+                  totalPages={Number(totalPages)}
+                  totalItems={Number(totalItems)}
+                  pageSize={Number(pageSize)}
                 />
-              ))}
-            </div>
-          </Grid>
+              </Grid>
+          </div>
         ) 
         : null
       }
@@ -174,15 +185,6 @@ const DressesClientIndex = ({
         :null
       }
 
-      <Grid size={12}>
-        <CustomPagination
-          parentFetchFn={fetchMoreDresses}
-          currentPage={currentPage}
-          totalPages={Number(totalPages)}
-          totalItems={Number(totalItems)}
-          pageSize={Number(pageSize)}
-        />
-      </Grid>
     </Grid>
   )
 }

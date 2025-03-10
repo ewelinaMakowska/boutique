@@ -14,7 +14,7 @@ exports.getAllProductsPatterns = async (req, res) => {
 exports.getProductPatterns = async (req, res) => {
   console.log('📍 Endpoint: /productPatterns', req.query)
 
-  const { page = 1, limit = 10, category_id = 1, sort } = req.query
+  let { page = 1, limit = 10, category_id = 1, sort } = req.query
 
   const pageNumber = parseInt(page)
   const pageSize = parseInt(limit)
@@ -24,21 +24,16 @@ exports.getProductPatterns = async (req, res) => {
 
   console.log('🛠️ Query params:', req.query)
 
-  const getOrder = () => {
-    console.log('get order method sort:', sort)
-    switch (sort) {
-      case 'price_asc':
-        return [['price', 'ASC'], ['id', 'ASC']]
-      case 'price_desc':
-        return [['price', 'DESC'], ['id', 'ASC']]
-      case 'old_first':
-        return [['createdAt', 'ASC'], ['id', 'ASC']]
-      default:
-        return [['createdAt', 'DESC'], ['id', 'ASC']]
-    }
+  if (!sort) sort = 'default'
+
+  const orderMappings = {
+    default: [['createdAt', 'DESC'], ['id', 'ASC']],
+    price_asc: [['price', 'ASC'], ['id', 'ASC']],
+    price_desc: [['price', 'DESC'], ['id', 'ASC']],
+    old_first: [['createdAt', 'ASC'], ['id', 'ASC']],
   }
 
-  const order = getOrder()
+  const order = orderMappings[sort]
   console.log('📋 Sortowanie:', order)
 
   try {
