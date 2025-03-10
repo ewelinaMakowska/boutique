@@ -46,93 +46,44 @@ const Filters = ({
     setFilters(newFilters)
   }, [searchParams])
  
-  const getQueryParamsFromUrl = () : Array<Entry> => {
-    return Array.from(searchParams.entries())
-  }
+  const updateUrlWithFilters = (newFilters: typeof filters) => {
+    const newQueryParams = new URLSearchParams(searchParams)
 
-  const getNonFilterQueryParamsFromUrl = (queryParams: Array<Entry>) : Array<Entry> => {
-    return queryParams.map(qp => {
-      if (!availableFilters.includes(qp[0])) return qp
-    })
-  }
+    newQueryParams.delete('color')
+    newQueryParams.delete('length')
 
-  const getFiltersFromUrl = (queryParams: Array<Entry>) : Array<urlFilterObj> => {
-    const currentFilters = []
+    newFilters.color.forEach(color => newQueryParams.append('color', color))
+    newFilters.length.forEach(length => newQueryParams.append('length', length))
 
-    queryParams.map(entry => {
-      const urlFilter: urlFilterObj = {
-        name: entry[0],
-        value: entry[1]
-      }
-      if (urlFilter.value && availableFilters.includes(urlFilter.name)) currentFilters.push(urlFilter)
-    })
-
-    console.log('currentFilters', currentFilters)
-    return currentFilters
-  }
-
-  const markFiltersFromUrlInUI = (filtersFromUrl: Array<urlFilterObj>) => {
-    filtersFromUrl.map(item => {
-      if (item.name === 'color') {
-      }
-    })
+    router.push(`?${newQueryParams.toString()}`, { scroll: false })
   }
 
   const toggleColorInState = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value, checked } = event.target
-    setFilters((prev) => {
-     return {
-       ...prev,
-       color : checked 
-         ? [...prev.color, value]
-         : prev.color.filter(item => item !== value)
-     }
+    setFilters(prev => {
+      const newColors = checked
+      ? [...prev.color, value]
+      : prev.color.filter(color => color !== value)
+
+      const newFilters = { ...prev, color: newColors }
+      updateUrlWithFilters(newFilters)
+      return newFilters
     })
-    //update url
   }
 
   const toggleLengthInState = (event: React.ChangeEvent<HTMLInputElement>) => {
       const { value, checked } = event.target
-     setFilters((prev) => {
-      return {
-        ...prev,
-        length : checked 
-          ? [...prev.color, value]
-          : prev.color.filter(item => item !== value)
-      }
-     })
-     //update url
+      setFilters(prev => {
+        const newLengths = checked
+        ? [...prev.length, value]
+        : prev.length.filter(length => length !== value)
+
+        const newFilters = { ...prev, length: newLengths}
+        updateUrlWithFilters(newFilters)
+        return newFilters
+      })
   }
-
-  const createNewFiltersObj = () => {
-    /*
-      Filtry wybrane w UI: {
-        color: ['black', 'red']
-        length: []
-      } 
-    */
-
-  }
-
-  const createParamsFromFiltersObj = () => {
-    /* 
-      1: {
-        color: ['black', 'red']
-        length: []
-      }
-      2: color=red&color=black
-    */
-  }
-
-  const createNewQueryParams = () => {
-
-  }
-
-  const queryParams = getQueryParamsFromUrl()
-  const _filters = getFiltersFromUrl(queryParams)
-  getNonFilterQueryParamsFromUrl(queryParams)
-  markFiltersFromUrlInUI(_filters)
-  
+ 
   return (
     <div>
       <Button 
