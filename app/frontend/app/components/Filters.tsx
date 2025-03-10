@@ -45,6 +45,10 @@ const Filters = ({
     }
     setFilters(newFilters)
   }, [searchParams])
+
+  useEffect(() => {
+    updateUrlWithFilters(filters)
+  }, [filters])
  
   const updateUrlWithFilters = (newFilters: typeof filters) => {
     const newQueryParams = new URLSearchParams(searchParams)
@@ -66,7 +70,6 @@ const Filters = ({
       : prev.color.filter(color => color !== value)
 
       const newFilters = { ...prev, color: newColors }
-      updateUrlWithFilters(newFilters)
       return newFilters
     })
   }
@@ -79,7 +82,6 @@ const Filters = ({
         : prev.length.filter(length => length !== value)
 
         const newFilters = { ...prev, length: newLengths}
-        updateUrlWithFilters(newFilters)
         return newFilters
       })
   }
