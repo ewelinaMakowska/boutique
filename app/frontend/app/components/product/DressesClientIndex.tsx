@@ -35,6 +35,7 @@ const DressesClientIndex = ({
   const currentSort = searchParams.get('sort') || ''
 
   useEffect(() => {
+    console.log('main use effect')
     fetchMoreDresses()
   }, [searchParams])
 
@@ -88,7 +89,7 @@ const DressesClientIndex = ({
       setIntDresses(resJson.data)
 
       setIntTotalPages(resJson.pagination.totalPages)
-      
+
       setLoaded(true)
       if (resJson.data.length === 0) setNoProducts(true)
       return resJson

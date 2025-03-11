@@ -25,8 +25,6 @@ const getDresses = async (params: QueryParams) => {
     next: { revalidate: 60 },
   }
 
-  apiUrl.search = reqParams.toString()
-
   try {
     const res = await fetch(apiUrl.toString(), nextFetchOptions)
     if (!res.ok) return null
