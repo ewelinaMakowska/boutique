@@ -32,7 +32,7 @@ const DressesClientIndex = ({
 
   const searchParams = useSearchParams()
   const currentPage = searchParams.get('page') || '1'
-  //const sort = searchParams.get('sort') || ''
+  const currentSort = searchParams.get('sort') || ''
 
   useEffect(() => {
     fetchMoreDresses()
@@ -115,7 +115,11 @@ const DressesClientIndex = ({
          tutaj będą filtry
 
           <div>
-            tu będzie sortowanie
+            <SortSelect 
+              currentSort={currentSort || ''}
+              defaultValue={""}
+              sortOptions={sortOptions}
+            />
           </div>
         </div>
       </Grid>

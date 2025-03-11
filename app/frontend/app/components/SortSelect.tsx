@@ -10,52 +10,33 @@ interface SortOption {
 }
 
 interface SortSelectProps {
-  value: string,
+  currentSort: string,
   defaultValue: string,
   sortOptions : Array<SortOption>
-  parentOnSortChange: (...args: any[]) => any
 }
 
 const SortSelect = ({
-  value,
+  currentSort,
   defaultValue,
   sortOptions,
-  parentOnSortChange,
 }: SortSelectProps) => {
   const router = useRouter()
-  const [intValue, setIntValue] = useState(value)
+  const [intSortValue, setIntSortValue] = useState(currentSort)
   const searchParams = useSearchParams()
   //const prevSortRef = useRef<string | null>(null)
 
-  const getSearchParamsAndFetch = () => {
-    const newSearchParams = window.location.search
-    const params = new URLSearchParams(newSearchParams) 
-    const currentPage = params.get('page') || 1
-    const additionalParams = Object.fromEntries(searchParams.entries())
-    delete additionalParams.page
-    parentOnSortChange(currentPage, additionalParams)
-  }
-
   useEffect(() => {
-    console.log('SortSelect: 1st useEffect')
-    //const actualSortChange = prevSortRef.current !== null && (prevSortRef.current !== value)
+    setIntSortValue(currentSort)
+  }, [currentSort])
 
-    getSearchParamsAndFetch()
-
-    //prevSortRef.current = value
-  }, [searchParams.get('sort')])
-
-  const intHandleSortChange = async event => {
-    console.log('intHandleSortChange...')
-
+  const changeSort = event => {
+    console.log('sort: change sort')
     const newSortValue = event.target.value as string
-    const newParams = new URLSearchParams(searchParams)
-    const oldSortValue = searchParams.get('sort')
-    if (oldSortValue === newSortValue) return
-    if (Number(searchParams.get('page')) > 1) newParams.set('page', '1')
-    newParams.set('sort', newSortValue)
-    await router.push(`?${newParams.toString()}`, { scroll: false })
-    setIntValue(newSortValue)   
+    setIntSortValue(newSortValue)
+
+    const params = new URLSearchParams(searchParams.toString())
+    params.set("sort", newSortValue.toString())
+    router.push(`?${params.toString()}`, { scroll: false })
   }
  
   return (
@@ -63,9 +44,9 @@ const SortSelect = ({
     fullWidth
   >
       <Select
-        value={intValue}
+        value={intSortValue}
         defaultValue={defaultValue}
-        onChange={intHandleSortChange}
+        onChange={changeSort}
         displayEmpty
       >
         {
