@@ -2,7 +2,7 @@
 
 import Grid from "@mui/material/Grid2"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from 'next/navigation'
 
 import Dresses from "../../models/Dresses"
@@ -34,6 +34,10 @@ const DressesClientIndex = ({
   const currentPage = searchParams.get('page') || '1'
   //const sort = searchParams.get('sort') || ''
 
+  useEffect(() => {
+    fetchMoreDresses()
+  }, [searchParams])
+
   const sortOptions = [
     {
       value: '',
@@ -57,15 +61,14 @@ const DressesClientIndex = ({
     }
   ]
 
-  const fetchMoreDresses = async (page: string, additionalParams: any) => {
+  const fetchMoreDresses = async () => {
     console.log('CLIENT FETCH PRODUCTS')
-    console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
     setNoProducts(false)
 
     const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
-    
+
     const reqParams = new URLSearchParams(searchParams)
     reqParams.category_id = '1'
     reqParams.limit = '12'
