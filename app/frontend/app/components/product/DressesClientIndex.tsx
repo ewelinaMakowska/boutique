@@ -158,8 +158,6 @@ const DressesClientIndex = ({
                 <CustomPagination
                   currentPage={Number(currentPage) || 1}
                   totalPages={Number(intTotalPages)}
-                  totalItems={Number(initialResponse.totalItems) || null}
-                  pageSize={Number(initialResponse.pageSize || null)}
                 />
               </Grid>
           </div>

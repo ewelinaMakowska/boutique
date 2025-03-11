@@ -7,23 +7,16 @@ import { useRouter, useSearchParams } from "next/navigation"
 interface CustomPaginationProps {
   currentPage: number | string
   totalPages: number | string
-  totalItems: number | string
-  pageSize: number | string
 }
 
 const CustomPagination = ({
   currentPage,
   totalPages,
-  totalItems,
-  pageSize,
 }: CustomPaginationProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [intPage, setIntPage] = useState(Number(currentPage))
   const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
-
-  //const [intPageSize, setIntPageSize] = useState(Number(pageSize))
-  //const [intTotalItems, setIntTotalItems] = useState(Number(totalItems))
 
   useEffect(() => {
     setIntPage(Number(currentPage))
