@@ -34,10 +34,18 @@ const DressesClientIndex = ({
   const currentPage = searchParams.get('page') || '1'
   const currentSort = searchParams.get('sort') || ''
 
+  //refresh data when response from server fetch is available
   useEffect(() => {
+    console.log('use effect')
+    setIntDresses(initialResponse.data)
+    setIntTotalPages(initialResponse.pagination.totalPages)
+  }, [initialResponse])
+
+/*   useEffect(() => {
     console.log('main use effect')
+    if (loaded) return
     fetchMoreDresses()
-  }, [searchParams])
+  }, [searchParams]) */
 
   const sortOptions = [
     {
