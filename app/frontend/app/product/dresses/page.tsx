@@ -45,7 +45,7 @@ export default async function DressesPage({ searchParams }) {
   }
 
   const response = await getDresses(queryParams)
-  console.log('response', response)
+  console.log('server fetch response', response)
   const dresses : Dresses = response?.data || null
   const totalItems = response.hasOwnProperty('pagination') ? response.pagination.totalItems : null
   const pageSize = response.hasOwnProperty('pagination') ? response.pagination.pageSize : null
