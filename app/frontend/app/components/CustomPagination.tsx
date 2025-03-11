@@ -23,7 +23,7 @@ const CustomPagination = ({
   pageSize,
   parentFetchFn,
 }: CustomPaginationProps) => {
-  const [page, setPage] = useState(Number(currentPage))
+  const [intPage, setIntPage] = useState(Number(currentPage))
   const [intTotalPages, setIntTotalPages] = useState(Number(totalPages))
   const [intPageSize, setIntPageSize] = useState(Number(pageSize))
   const [intTotalItems, setIntTotalItems] = useState(Number(totalItems))
@@ -31,7 +31,7 @@ const CustomPagination = ({
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  const fetchAndGetPaginationInfo = async () => {
+ /*  const fetchAndGetPaginationInfo = async () => {
     const newParams = window.location.search
     const params = new URLSearchParams(newParams) 
     const _currentPage = params.get('page') || '1'
@@ -43,32 +43,37 @@ const CustomPagination = ({
     setIntTotalPages(res.pagination.totalPages)
     setIntPageSize(res.pagination.pageSize)
     setIntTotalItems(res.pagination.totalItems)
-  }
+  } */
 
-  useEffect(() => {
+/*   useEffect(() => {
     setTimeout(() => fetchAndGetPaginationInfo())
-  }, [searchParams.get('page')])
+  }, [searchParams.get('page')]) */
  
-  useEffect(() => {
+/*   useEffect(() => {
     console.log('pagination use effect, currentPage', currentPage)
     if (page !== Number(currentPage)) setPage(Number(currentPage))
-  }, [currentPage])
+  }, [currentPage]) */
 
-  const handleChange = async (event: React.ChangeEvent<unknown>, value: number) => {
+/*   const handleChange = async (event: React.ChangeEvent<unknown>, value: number) => {
     console.log('handle pagination change')
-    setPage(value)
+    setIntPage(value)
 
     const params = new URLSearchParams(searchParams.toString())
     params.set("page", value.toString())
     await router.push(`?${params.toString()}`, { scroll: false })
+  } */
+
+  const changePage = async (event: React.ChangeEvent<unknown>, value: number) => {
+    console.log('pagination: change page', value)
+    setIntPage(value)
   }
 
   return (
     <Pagination
       count={Number(intTotalPages)}
-      page={page}
+      page={intPage}
       shape="rounded"
-      onChange={handleChange}
+      onChange={changePage}
       className="pagination"
     />
   )

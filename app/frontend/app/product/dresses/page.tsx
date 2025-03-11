@@ -6,6 +6,9 @@ interface QueryParams {
   [paramName: string]: string | null
 }
 
+let loading = false
+let loaded = false
+
 const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
@@ -35,29 +38,15 @@ const getDresses = async (params: QueryParams) => {
 }
 
 export default async function DressesPage({ searchParams }) {
-  const { page, sort } = await searchParams
-  const currentPage = page ? parseInt(page) : 1
-  const _sort = sort || null
+  const initialQueryParams = await searchParams
+  const initialResponse = await getDresses(initialQueryParams)
 
-  const queryParams = {
-    page: currentPage,
-    sort: _sort
-  }
-
-  const response = await getDresses(queryParams)
-  console.log('server fetch response', response)
-  const dresses : Dresses = response?.data || null
-  const totalItems = response.hasOwnProperty('pagination') ? response.pagination.totalItems : null
-  const pageSize = response.hasOwnProperty('pagination') ? response.pagination.pageSize : null
-  const totalPages = response.hasOwnProperty('pagination') ? response.pagination.totalPages : null
+  console.log('server fetch response', initialResponse)
 
   return (
     <DressesClientIndex
-      dresses={dresses}
-      currentPage={currentPage}
-      totalItems={totalItems}
-      totalPages={totalPages}
-      pageSize={pageSize}
+      initialQueryParams={initialQueryParams}
+      initialResponse={initialResponse}
     />
   )
 }

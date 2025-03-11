@@ -15,30 +15,24 @@ import SortSelect from "../SortSelect"
 import Filters from "../Filters"
 
 interface DressesClientIndexProps {
-  dresses: Dresses | null
-  totalItems: number | string | null
-  totalPages: number | string | null
-  currentPage: number | string | null
-  pageSize: number | string | null
+  initialQueryParams: any
+  initialResponse: any
 }
 
 const DressesClientIndex = ({
-  dresses,
-  totalItems,
-  totalPages,
-  currentPage,
-  pageSize,
+  initialQueryParams,
+  initialResponse,
 }: DressesClientIndexProps) => {
-  const [intDresses, setIntDresses] = useState(dresses)
+  const [intDresses, setIntDresses] = useState(initialResponse.data)
   const [loading, setLoading] = useState(false)
-  const [loaded, setLoaded] = useState(Array.isArray(dresses))
+  const [loaded, setLoaded] = useState(Array.isArray(initialResponse.data))
   const [noProducts, setNoProducts] = useState(false)
 
   const router = useRouter()
 
   const searchParams = useSearchParams()
-  const page = searchParams.get('page') || '1'
-  const sort = searchParams.get('sort') || ''
+  const currentPage = searchParams.get('page') || '1'
+  //const sort = searchParams.get('sort') || ''
 
   const sortOptions = [
     {
@@ -118,12 +112,7 @@ const DressesClientIndex = ({
          tutaj będą filtry
 
           <div>
-            <SortSelect 
-              value={sort || ''}
-              defaultValue={""}
-              sortOptions={sortOptions}
-              parentOnSortChange={fetchMoreDresses}
-            />
+            tu będzie sortowanie
           </div>
         </div>
       </Grid>
@@ -155,9 +144,9 @@ const DressesClientIndex = ({
                 <CustomPagination
                   parentFetchFn={fetchMoreDresses}
                   currentPage={currentPage}
-                  totalPages={Number(totalPages)}
-                  totalItems={Number(totalItems)}
-                  pageSize={Number(pageSize)}
+                  totalPages={Number(initialResponse.pagination.totalPages)}
+                  totalItems={Number(initialResponse.totalItems)}
+                  pageSize={Number(initialResponse.pageSize)}
                 />
               </Grid>
           </div>
