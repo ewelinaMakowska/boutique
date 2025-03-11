@@ -115,7 +115,7 @@ const DressesClientIndex = ({
             justifyContent: 'space-between'
           }}
         >
-          <Filters />
+         tutaj będą filtry
 
           <div>
             <SortSelect 

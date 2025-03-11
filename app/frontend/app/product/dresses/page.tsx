@@ -1,25 +1,26 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
 import Dresses from "../../models/Dresses"
 
+  
 interface QueryParams {
-  page: string | number,
-  sort: string | null
+  [paramName: string]: string | null
 }
 
 const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
-  const queryParams = new URLSearchParams({
-    page: params.page.toString(),
-    sort: params.sort,
-    category_id: "1",
-    limit: "12",
-  })
+
+  const reqParams = new URLSearchParams(params)
+  reqParams.category_id = '1'
+  reqParams.limit = '12'
+  if (!reqParams.sort) reqParams.sort = null
+  if (!reqParams.page) reqParams.page = '1'
+
   const nextFetchOptions = {
     next: { revalidate: 60 },
   }
 
-  apiUrl.search = queryParams.toString()
+  apiUrl.search = reqParams.toString()
 
   try {
     const res = await fetch(apiUrl.toString(), nextFetchOptions)
