@@ -7,6 +7,7 @@ interface QueryParams {
 }
 
 const getDresses = async (params: QueryParams) => {
+  console.log('SERVER FETCH PRODUCTS')
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
   const queryParams = new URLSearchParams({
     page: params.page.toString(),

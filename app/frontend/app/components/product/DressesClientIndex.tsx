@@ -64,6 +64,7 @@ const DressesClientIndex = ({
   ]
 
   const fetchMoreDresses = async (page: string, additionalParams: any) => {
+    console.log('CLIENT FETCH PRODUCTS')
     console.log("Fetching more dresses...", page, additionalParams.sort)
     setLoading(true)
     setLoaded(false)
