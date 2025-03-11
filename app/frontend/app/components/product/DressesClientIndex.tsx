@@ -65,14 +65,14 @@ const DressesClientIndex = ({
     setNoProducts(false)
 
     const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
-    const queryParams = new URLSearchParams({
-      page,
-      category_id: "1",
-      limit: "12",
-      ...(additionalParams.sort ? { sort: additionalParams.sort } : {})
-    })
+    
+    const reqParams = new URLSearchParams(searchParams)
+    reqParams.category_id = '1'
+    reqParams.limit = '12'
+    if (!reqParams.sort) reqParams.sort = null
+    if (!reqParams.page) reqParams.page = '1'
 
-    apiUrl.search = queryParams.toString()
+    apiUrl.search = reqParams.toString()
 
     try {
       const res = await fetch(apiUrl.toString())
