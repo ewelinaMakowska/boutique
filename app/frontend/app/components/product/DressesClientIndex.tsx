@@ -15,12 +15,10 @@ import SortSelect from "../SortSelect"
 import Filters from "../Filters"
 
 interface DressesClientIndexProps {
-  initialQueryParams: any
   initialResponse: any
 }
 
 const DressesClientIndex = ({
-  initialQueryParams,
   initialResponse,
 }: DressesClientIndexProps) => {
   const [intDresses, setIntDresses] = useState(initialResponse.data)
@@ -68,14 +66,17 @@ const DressesClientIndex = ({
     setNoProducts(false)
 
     const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products`)
+    console.log('searchParams', searchParams)
 
-    const reqParams = new URLSearchParams(searchParams)
+    const reqParams = Object.fromEntries(searchParams.entries())
     reqParams.category_id = '1'
     reqParams.limit = '12'
     if (!reqParams.sort) reqParams.sort = null
     if (!reqParams.page) reqParams.page = '1'
 
-    apiUrl.search = reqParams.toString()
+    console.log('reqParams', reqParams)
+
+    apiUrl.search = new URLSearchParams(reqParams).toString()
 
     try {
       const res = await fetch(apiUrl.toString())
@@ -149,7 +150,6 @@ const DressesClientIndex = ({
               </Grid>
               <Grid size={12}>
                 <CustomPagination
-                  parentFetchFn={fetchMoreDresses}
                   currentPage={currentPage}
                   totalPages={Number(initialResponse.pagination.totalPages)}
                   totalItems={Number(initialResponse.totalItems)}
