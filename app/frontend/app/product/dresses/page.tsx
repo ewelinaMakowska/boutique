@@ -4,6 +4,14 @@ interface QueryParams {
   [paramName: string]: string | null
 }
 
+const availableQueryParams = ['page', 'sort', 'color', 'length']
+const paramsConfig = {
+  page: 'number',
+  sort: ['', 'price_asc', 'price_desc', 'old_first', "new_first"],
+  color: ['black', 'green', 'red'],
+  length: ['midi', 'maxi', 'mini']
+}
+
 const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
@@ -36,6 +44,9 @@ const getDresses = async (params: QueryParams) => {
 
 export default async function DressesPage({ searchParams }) {
   const initialQueryParams = await searchParams
+  console.log('initialQueryParams', initialQueryParams)
+  //trzeba odfiltrować te, które nie mają wpływu na request
+  //trzeba zrobić walidację
   const initialResponse = await getDresses(initialQueryParams)
 
   console.log('server fetch response', initialResponse.pagination)
