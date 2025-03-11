@@ -22,7 +22,9 @@ const DressesClientIndex = ({
   initialResponse,
 }: DressesClientIndexProps) => {
   const [intDresses, setIntDresses] = useState(initialResponse.data)
-  const [loading, setLoading] = useState(false)
+  const [intLoading, setIntLoading] = useState(false)
+  const [intTotalPages, setIntTotalPages] = useState(initialResponse.pagination.totalPages)
+
   const [loaded, setLoaded] = useState(Array.isArray(initialResponse.data))
   const [noProducts, setNoProducts] = useState(false)
 
@@ -61,7 +63,7 @@ const DressesClientIndex = ({
 
   const fetchMoreDresses = async () => {
     console.log('CLIENT FETCH PRODUCTS')
-    setLoading(true)
+    setIntLoading(true)
     setLoaded(false)
     setNoProducts(false)
 
@@ -71,7 +73,7 @@ const DressesClientIndex = ({
     const reqParams = Object.fromEntries(searchParams.entries())
     reqParams.category_id = '1'
     reqParams.limit = '12'
-    if (!reqParams.sort) reqParams.sort = null
+    if (!reqParams.sort) reqParams.sort = ''
     if (!reqParams.page) reqParams.page = '1'
 
     console.log('reqParams', reqParams)
@@ -84,6 +86,9 @@ const DressesClientIndex = ({
 
       const resJson = await res.json()
       setIntDresses(resJson.data)
+
+      setIntTotalPages(resJson.pagination.totalPages)
+      
       setLoaded(true)
       if (resJson.data.length === 0) setNoProducts(true)
       return resJson
@@ -92,7 +97,7 @@ const DressesClientIndex = ({
       setLoaded(false)
       return null
     } finally {
-      setLoading(false)
+      setIntLoading(false)
     }
   }
 
@@ -125,7 +130,7 @@ const DressesClientIndex = ({
         </div>
       </Grid>
 
-      {(loaded && !loading) 
+      {(loaded && !intLoading) 
         ? (
           <div>
               <Grid size={12}>
@@ -150,10 +155,10 @@ const DressesClientIndex = ({
               </Grid>
               <Grid size={12}>
                 <CustomPagination
-                  currentPage={currentPage}
-                  totalPages={Number(initialResponse.pagination.totalPages)}
-                  totalItems={Number(initialResponse.totalItems)}
-                  pageSize={Number(initialResponse.pageSize)}
+                  currentPage={Number(currentPage) || 1}
+                  totalPages={Number(intTotalPages)}
+                  totalItems={Number(initialResponse.totalItems) || null}
+                  pageSize={Number(initialResponse.pageSize || null)}
                 />
               </Grid>
           </div>
@@ -161,7 +166,7 @@ const DressesClientIndex = ({
         : null
       }
       
-      {loading 
+      {intLoading 
         ? (
         <Grid 
           size={12} 
@@ -172,7 +177,7 @@ const DressesClientIndex = ({
         : null
       }
 
-      { (!loading && !loaded) 
+      { (!intLoading && !loaded) 
         ? (<FetchFailedErrorInfo />)
         : null
       }

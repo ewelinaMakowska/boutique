@@ -14,7 +14,7 @@ const getDresses = async (params: QueryParams) => {
   const reqParams = {...params}
   reqParams.category_id = '1'
   reqParams.limit = '12'
-  if (!reqParams.sort) reqParams.sort = null
+  if (!reqParams.sort) reqParams.sort = ''
   if (!reqParams.page) reqParams.page = '1'
 
   console.log('reqParams', reqParams)
@@ -43,7 +43,7 @@ export default async function DressesPage({ searchParams }) {
   const initialQueryParams = await searchParams
   const initialResponse = await getDresses(initialQueryParams)
 
-  console.log('server fetch response', initialResponse)
+  console.log('server fetch response', initialResponse.pagination)
 
   return (
     <DressesClientIndex

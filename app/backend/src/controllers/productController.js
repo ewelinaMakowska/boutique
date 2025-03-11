@@ -14,11 +14,11 @@ exports.getAllProductsPatterns = async (req, res) => {
 exports.getProductPatterns = async (req, res) => {
   console.log('📍 Endpoint: /productPatterns', req.query)
 
-  let { page = 1, limit = 10, category_id = 1, sort } = req.query
+  let { page, limit, category_id, sort } = req.query
 
-  const pageNumber = parseInt(page)
-  const pageSize = parseInt(limit)
-  const categoryId = parseInt(category_id)
+  const pageNumber = parseInt(page) || 1
+  const pageSize = parseInt(limit) || 10
+  const categoryId = parseInt(category_id) || 1
 
   const offset = (pageNumber - 1) * pageSize
 
@@ -43,6 +43,8 @@ exports.getProductPatterns = async (req, res) => {
       offset,
       order,
     })
+
+    console.log('pageSize', pageSize)
 
     const totalPages = Math.ceil(count / pageSize)
 
