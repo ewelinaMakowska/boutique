@@ -1,5 +1,6 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
-import { redirect } from 'next/navigation';
+import { redirect } from 'next/navigation'
+import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 
 interface QueryParams {
   [paramName: string]: string | null
@@ -24,37 +25,6 @@ const paramsConfig = {
     available: ['', 'midi', 'maxi', 'mini']
   }
 }
-
-const validateParam = (paramKind: string, paramValue: any) => {
-  if (!availableQueryParams.includes(paramKind)) return ''
-  return paramsConfig[paramKind].available.includes(paramValue) ? paramValue : paramsConfig[paramKind].default 
-}
-
-const areParamsChanged = (prevQueryParams, nextQueryParams) : boolean => {
-  for (const k of Object.keys(prevQueryParams)) {
-    if (prevQueryParams[k] !== nextQueryParams[k]) return true
-  }
-  return false
-}
-
-const validateAllParams = params => {
-  const validatedQueryParams = {}
-  for (const entry of Object.entries(params)) validatedQueryParams[entry[0]] = validateParam(entry[0], entry[1])
-  
-  if (areParamsChanged(params, validatedQueryParams)) {
-    return {
-      result: false,
-      params: validatedQueryParams
-    }
-  }
-
-  return {
-    result: true,
-    params: params
-  }
-}
-
-const makeParamsUsableInUrl = params => new URLSearchParams(params).toString()
 
 const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
@@ -88,7 +58,7 @@ const getDresses = async (params: QueryParams) => {
 
 export default async function DressesPage({ searchParams }) {
   const initialQueryParams = await searchParams
-  const { result, params } = validateAllParams(initialQueryParams)
+  const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
   if (!result) {
     const paramsString = makeParamsUsableInUrl(params)
     redirect(`?${paramsString.toString()}`)
