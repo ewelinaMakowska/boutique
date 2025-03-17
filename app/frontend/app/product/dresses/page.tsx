@@ -26,6 +26,7 @@ const paramsConfig = {
 }
 
 const validateParam = (paramKind: string, paramValue: any) => {
+  if (!availableQueryParams.includes(paramKind)) return ''
   return paramsConfig[paramKind].available.includes(paramValue) ? paramValue : paramsConfig[paramKind].default 
 }
 
@@ -41,21 +42,19 @@ const validateAllParams = params => {
   for (const entry of Object.entries(params)) validatedQueryParams[entry[0]] = validateParam(entry[0], entry[1])
   
   if (areParamsChanged(params, validatedQueryParams)) {
-    const _validatedQueryParams = new URLSearchParams(validatedQueryParams).toString()
     return {
       result: false,
-      params: _validatedQueryParams
+      params: validatedQueryParams
     }
   }
 
-  console.log('params', params)
-  console.log('params', new URLSearchParams(params))
-
   return {
     result: true,
-    params: new URLSearchParams(params).toString()
+    params: params
   }
 }
+
+const makeParamsUsableInUrl = params => new URLSearchParams(params).toString()
 
 const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
@@ -89,9 +88,11 @@ const getDresses = async (params: QueryParams) => {
 
 export default async function DressesPage({ searchParams }) {
   const initialQueryParams = await searchParams
-  console.log('initialQueryParams', initialQueryParams)
   const { result, params } = validateAllParams(initialQueryParams)
-  if (!result) redirect(`?${params.toString()}`)
+  if (!result) {
+    const paramsString = makeParamsUsableInUrl(params)
+    redirect(`?${paramsString.toString()}`)
+  }
 
   const initialResponse = await getDresses(initialQueryParams)
   console.log('server fetch response', initialResponse.pagination)
