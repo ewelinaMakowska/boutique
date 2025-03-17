@@ -1,15 +1,39 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
-  
+import { redirect } from 'next/navigation';
+
 interface QueryParams {
   [paramName: string]: string | null
 }
 
 const availableQueryParams = ['page', 'sort', 'color', 'length']
 const paramsConfig = {
-  page: 'number',
-  sort: ['', 'price_asc', 'price_desc', 'old_first', "new_first"],
-  color: ['black', 'green', 'red'],
-  length: ['midi', 'maxi', 'mini']
+  page: {
+    default: '1',
+    available: ['1', '2', '3', '4', '5', '6', '7']
+  },
+  sort: {
+    default: '',
+    available: ['price_asc', 'price_desc', 'old_first', "new_first"]
+  },
+  color: {
+    default: '',
+    available: ['black', 'green', 'red'],
+  },
+  length: {
+    default: '',
+    available: ['midi', 'maxi', 'mini']
+  }
+}
+
+const validateParam = (paramKind: string, paramValue: any) => {
+  return paramsConfig[paramKind].available.includes(paramValue) ? paramValue : paramsConfig[paramKind].default 
+}
+
+const areParamsChanged = (prevQueryParams, nextQueryParams) : boolean => {
+  for (const k of Object.keys(prevQueryParams)) {
+    if (prevQueryParams[k] !== nextQueryParams[k]) return true
+  }
+  return false
 }
 
 const getDresses = async (params: QueryParams) => {
@@ -45,10 +69,16 @@ const getDresses = async (params: QueryParams) => {
 export default async function DressesPage({ searchParams }) {
   const initialQueryParams = await searchParams
   console.log('initialQueryParams', initialQueryParams)
-  //trzeba odfiltrować te, które nie mają wpływu na request
-  //trzeba zrobić walidację
-  const initialResponse = await getDresses(initialQueryParams)
+  const validatedQueryParams = {}
+  for (const entry of Object.entries(initialQueryParams)) validatedQueryParams[entry[0]] = validateParam(entry[0], entry[1])
+  console.log('validatedQueryParams', validatedQueryParams)
 
+  if (areParamsChanged(initialQueryParams, validatedQueryParams)) {
+    const _validatedQueryParams = new URLSearchParams(validatedQueryParams).toString()
+    redirect(`?${_validatedQueryParams.toString()}`)
+  }
+
+  const initialResponse = await getDresses(validatedQueryParams)
   console.log('server fetch response', initialResponse.pagination)
 
   return (
