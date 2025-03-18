@@ -1,0 +1,142 @@
+import { Request, Response } from "express"
+const { Product, ProductPattern, ProductOptions } = require("../models/associations")
+
+export const getAllProductsPatterns = async (req: Request, res: Response) => {
+  console.log('products index route')
+  try {
+    const products = await ProductPattern.findAll()
+    res.json(products)
+  } catch (error) {
+    console.error("❌ Błąd pobierania produktów:", error)
+    res.status(500).json({ message: "Błąd serwera", error })
+  }
+}
+
+interface ProductPatternsQuery {
+  page?: string
+  limit?: string
+  category_id?: string
+  sort?: string
+}
+
+export const getProductPatterns = async (
+  req: Request<{}, {}, {}, ProductPatternsQuery>,
+  res: Response
+) => {
+  console.log('📍 Endpoint: /productPatterns', req.query)
+
+  let { page, limit, category_id, sort } = req.query
+
+  const pageNumber = parseInt(page || '1')
+  const pageSize = parseInt(limit || '10')
+  const categoryId = parseInt(category_id || '1')
+
+  const offset = (pageNumber - 1) * pageSize
+
+  if (!sort) sort = 'default'
+
+  const orderMappings = {
+    default: [['createdAt', 'DESC'], ['id', 'ASC']] as const,
+    price_asc: [['price', 'ASC'], ['id', 'ASC']] as const,
+    price_desc: [['price', 'DESC'], ['id', 'ASC']] as const,
+    old_first: [['createdAt', 'ASC'], ['id', 'ASC']] as const,
+  }
+
+  type SortKey = keyof typeof orderMappings
+
+  const validSort = (Object.keys(orderMappings) as SortKey[]).includes(sort as SortKey)
+    ? (sort as SortKey)
+    : 'default'
+
+  const order = orderMappings[validSort]
+
+  try {
+    const { count, rows } = await ProductPattern.findAndCountAll({
+      where: { categoryId },
+      limit: pageSize,
+      offset,
+      order,
+    })
+
+    const totalPages = Math.ceil(count / pageSize)
+
+    return res.status(200).json({
+      data: rows,
+      pagination: {
+        totalItems: count,
+        totalPages,
+        currentPage: pageNumber,
+        pageSize,
+      },
+    })
+  } catch (error: any) {
+    console.error("❌ Błąd pobierania produktów:", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania produktów.' })
+  }
+}
+
+export const getProductPattern = async (req: Request<{ id: string }>, res: Response) => {
+  try {
+    const product = await ProductPattern.findByPk(req.params.id)
+    res.json(product)
+  } catch (error) {
+    console.error("❌ Błąd pobierania produktu:", error)
+    res.status(500).json({ message: "Błąd serwera", error })
+  }
+}
+
+const isNumberish = (value: any): boolean => {
+  if (Number.isInteger(value)) return true
+  if (typeof value === 'string') {
+    const parsed = Number(value)
+    return Number.isInteger(parsed)
+  }
+  return false
+}
+
+export const getProductOptions = async (
+  req: Request<{}, {}, {}, { categoryId?: string }>,
+  res: Response
+) => {
+  const { categoryId } = req.query
+
+  if (!isNumberish(categoryId)) {
+    return res.status(400).json({
+      error: 'Validation failed',
+      details: {
+        categoryId: 'Must represent a number',
+      },
+    })
+  }
+
+  try {
+    const result = await ProductOptions.findOne({
+      where: { categoryId: Number(categoryId) },
+    })
+
+    return res.status(200).json({ data: result })
+  } catch (error: any) {
+    console.error("❌ Błąd pobierania opcji produktów:", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania opcji produktów.' })
+  }
+}
+
+export const getProductStock = async (
+  req: Request<{ product_pattern_id: string size: string }>,
+  res: Response
+) => {
+  try {
+    const data = await Product.findOne({
+      where: {
+        product_pattern_id: req.params.product_pattern_id,
+        size: req.params.size,
+      },
+      attributes: ['stock'],
+    })
+
+    res.json(data?.stock ?? 0)
+  } catch (error) {
+    console.error("❌ Błąd pobierania stanu produktu:", error)
+    res.status(500).json({ message: "Błąd serwera", error })
+  }
+}

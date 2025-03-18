@@ -10,7 +10,6 @@ const availableQueryParams = ['page', 'sort', 'color', 'length']
 const paramsConfig = {
   page: {
     default: '1',
-    available: ['1', '2', '3', '4', '5', '6', '7']
   },
   sort: {
     default: '',
