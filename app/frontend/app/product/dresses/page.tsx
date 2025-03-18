@@ -25,6 +25,29 @@ const paramsConfig = {
   }
 }
 
+const getDressesOptions = async () => {
+  console.log('load dresses options')
+  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products/options`)
+
+  const reqParams = { categoryId: '1'}
+  apiUrl.search = new URLSearchParams(reqParams).toString()
+  const nextFetchOptions = {
+    next: { revalidate: 60 },
+  }
+
+  try {
+    const res = await fetch(apiUrl.toString(), nextFetchOptions)
+
+    const resJson = await res.json()
+    console.log('opcje', resJson)
+    return resJson
+
+  } catch (error)  {
+    console.error("Błąd pobierania opcji sukienek:", error)
+    return error
+  }
+}
+
 const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
@@ -45,8 +68,6 @@ const getDresses = async (params: QueryParams) => {
 
   try {
     const res = await fetch(apiUrl.toString(), nextFetchOptions)
-    if (!res.ok) return null
-
     const resJson = await res.json()
     return resJson
   } catch (error) {
@@ -57,6 +78,8 @@ const getDresses = async (params: QueryParams) => {
 
 export default async function DressesPage({ searchParams }) {
   const initialQueryParams = await searchParams
+  const opts = await getDressesOptions()
+  console.log('opts', opts)
   const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
   if (!result) {
     const paramsString = makeParamsUsableInUrl(params)

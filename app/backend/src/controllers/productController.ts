@@ -1,5 +1,6 @@
 import { Request, Response } from "express"
-const { Product, ProductPattern, ProductOptions } = require("../models/associations")
+const { Product, ProductPattern } = require("../models/associations")
+const ProductOptions = require("../models/ProductOptions") 
 
 export const getAllProductsPatterns = async (req: Request, res: Response) => {
   console.log('products index route')

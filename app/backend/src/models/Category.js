@@ -11,7 +11,6 @@ const Category = sequelize.define('category', {
   name: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true
   },
   parentId: {
     type: DataTypes.UUID,
