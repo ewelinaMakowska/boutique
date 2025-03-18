@@ -43,10 +43,8 @@ export const getProductPatterns = async (
   }
 
   type SortKey = keyof typeof orderMappings
-
-  const validSort = (Object.keys(orderMappings) as SortKey[]).includes(sort as SortKey)
-    ? (sort as SortKey)
-    : 'default'
+  const isValidSortKey = (key: string): key is SortKey => key in orderMappings
+  const validSort: SortKey = isValidSortKey(sort) ? sort : 'default'
 
   const order = orderMappings[validSort]
 
@@ -122,7 +120,7 @@ export const getProductOptions = async (
 }
 
 export const getProductStock = async (
-  req: Request<{ product_pattern_id: string size: string }>,
+  req: Request<{ product_pattern_id: string; size: string }>,
   res: Response
 ) => {
   try {
