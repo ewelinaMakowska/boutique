@@ -1,6 +1,17 @@
+export const isValidPage = (value: string | number): boolean => {
+  if (Number.isInteger(value)) return true
+
+  if (typeof value === 'string') {
+    const parsed = Number(value)
+    return Number.isInteger(parsed)
+  }
+
+  return false
+}
+
 export const validateParam = (availableQueryParams: any, paramsConfig: any, paramKind: string, paramValue: any) => {
   if (!availableQueryParams.includes(paramKind)) return ''
-  
+  if (paramKind === 'page') return isValidPage(paramValue) ? paramValue : '1'
   return paramsConfig[paramKind].available.includes(paramValue) ? paramValue : paramsConfig[paramKind].default 
 }
 
