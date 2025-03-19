@@ -1,6 +1,7 @@
 import { Request, Response } from "express"
 const { Product, ProductPattern } = require("../models/associations")
 const ProductOptions = require("../models/ProductOptions") 
+const Filters = require("../models/Filters")
 
 export const getAllProductsPatterns = async (req: Request, res: Response) => {
   console.log('products index route')
@@ -117,6 +118,30 @@ export const getProductOptions = async (
   } catch (error: any) {
     console.error("❌ Błąd pobierania opcji produktów:", error.message)
     return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania opcji produktów.' })
+  }
+}
+
+export const getFilterById = async (
+  req: Request<{}, {}, {}, { filterId?: string }>,
+  res: Response
+) => {
+  const { filterId } = req.query
+
+  if (!isNumberish(filterId)) {
+    return res.status(400).json({
+      error: 'Validation failed',
+      details: {
+        categoryId: 'Must represent a number',
+      },
+    })
+  }
+
+  try {
+    const result = await Filters.findByPk(filterId)
+    return res.status(200).json({ data: result })
+  } catch (error: any) {
+    console.error("❌ Błąd pobierania danych o filtrze", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania danych o filtrze.' })
   }
 }
 

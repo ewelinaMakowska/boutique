@@ -27,16 +27,13 @@ const Filters = sequelize.define('filters', {
     possible_values: {
       type: DataTypes.STRING,
       allowNull: false,
-      defaultValue: sequelize.literal('CURRENT_TIMESTAMP')
     },
     createdAt: {
       type: DataTypes.DATE,
-      allowNull: false,
       defaultValue: sequelize.literal('CURRENT_TIMESTAMP')
     },
     updatedAt: {
       type: DataTypes.DATE,
-      allowNull: false,
       defaultValue: sequelize.literal('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
     },
   }, 
