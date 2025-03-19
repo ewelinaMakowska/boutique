@@ -6,7 +6,7 @@ interface QueryParams {
   [paramName: string]: string | null
 }
 
-const availableQueryParams = ['page', 'sort', 'color', 'length']
+const availableQueryParams = ['page', 'sort']
 const paramsConfig = {
   page: {
     default: '1',
@@ -15,15 +15,18 @@ const paramsConfig = {
     default: '',
     available: ['', 'price_asc', 'price_desc', 'old_first', "new_first"]
   },
-  color: {
+/*   color: {
     default: '',
     available: ['', 'black', 'green', 'red'],
   },
   length: {
     default: '',
     available: ['', 'midi', 'maxi', 'mini']
-  }
+  } */
 }
+
+const availableFiltersIds = []
+
 
 const getDressesOptions = async () => {
   console.log('load dresses options')
@@ -44,6 +47,27 @@ const getDressesOptions = async () => {
 
   } catch (error)  {
     console.error("Błąd pobierania opcji sukienek:", error)
+    return error
+  }
+}
+
+const getFiltersInfo = async () => {
+  console.log('load filters info')
+  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/filters`)
+
+  const nextFetchOptions = {
+    next: { revalidate: 60 },
+  }
+
+  try {
+    const res = await fetch(apiUrl.toString(), nextFetchOptions)
+
+    const resJson = await res.json()
+    console.log('filtry', resJson)
+    return resJson
+
+  } catch (error)  {
+    console.error("Błąd pobierania informacji o filtrach", error)
     return error
   }
 }
@@ -77,15 +101,28 @@ const getDresses = async (params: QueryParams) => {
 }
 
 export default async function DressesPage({ searchParams }) {
+  //get url query params
   const initialQueryParams = await searchParams
+
+  //get available filters from db
   const opts = await getDressesOptions()
-  console.log('opts', opts)
-  const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
+  const idsArr = JSON.parse(opts.data.availableFilters)
+  for (const el of idsArr) availableFiltersIds.push(el)
+
+  //get data about available filters from db
+  const filters = await getFiltersInfo()
+  console.log('filters', filters)
+
+  //add available filters to params config
+
+  //validate url params
+/*   const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
   if (!result) {
     const paramsString = makeParamsUsableInUrl(params)
     redirect(`?${paramsString.toString()}`)
-  }
+  } */
 
+  //get data about dresses
   const initialResponse = await getDresses(initialQueryParams)
   console.log('server fetch response', initialResponse.pagination)
 

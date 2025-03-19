@@ -145,6 +145,20 @@ export const getFilterById = async (
   }
 }
 
+export const getAllFilters = async (
+  req: Request<{}, {}, {}, {}>,
+  res: Response
+) => {
+ 
+  try {
+    const result = await Filters.findAll()
+    return res.status(200).json({ data: result })
+  } catch (error: any) {
+    console.error("❌ Błąd pobierania danych o filtrach", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania danych o filtrach.' })
+  }
+}
+
 export const getProductStock = async (
   req: Request<{ product_pattern_id: string; size: string }>,
   res: Response
