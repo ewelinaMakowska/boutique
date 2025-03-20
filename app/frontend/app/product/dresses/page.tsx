@@ -17,18 +17,8 @@ const paramsConfig = {
     default: '',
     available: ['', 'price_asc', 'price_desc', 'old_first', "new_first"]
   },
-/*   color: {
-    default: '',
-    available: ['', 'black', 'green', 'red'],
-  },
-  length: {
-    default: '',
-    available: ['', 'midi', 'maxi', 'mini']
-  } */
+  //here we attach more filters from db
 }
-
-const availableFiltersIds = []
-
 
 const getDressesOptions = async () => {
   console.log('load dresses options')
@@ -49,28 +39,7 @@ const getDressesOptions = async () => {
 
   } catch (error)  {
     console.error("Błąd pobierania opcji sukienek:", error)
-    return error
-  }
-}
-
-const getFiltersInfo = async () => {
-  console.log('load filters info')
-  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/filters`)
-
-  const nextFetchOptions = {
-    next: { revalidate: 60 },
-  }
-
-  try {
-    const res = await fetch(apiUrl.toString(), nextFetchOptions)
-
-    const resJson = await res.json()
-    console.log('filtry', resJson)
-    return resJson
-
-  } catch (error)  {
-    console.error("Błąd pobierania informacji o filtrach", error)
-    //trzeba obsłużyć niewczytanie filtrów
+    //todo: obsłużyć niewczytanie filtrów
     return error
   }
 }
