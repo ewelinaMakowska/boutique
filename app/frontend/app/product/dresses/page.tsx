@@ -109,9 +109,8 @@ export default async function DressesPage({ searchParams }) {
 
   //get available Product Options from db
   const opts = await getDressesOptions()
-  console.log('opts', opts)
 
-  //extract data about filters from Product Options
+  //extract data about filters from db (product_options)
   for (const el of opts.data?.availableFilters) {
     filters.push(el.name)
 
@@ -122,14 +121,12 @@ export default async function DressesPage({ searchParams }) {
     }
   }
 
-  console.log('params obj', paramsConfig)
-
   //validate url params
-/*   const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
+  const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
   if (!result) {
     const paramsString = makeParamsUsableInUrl(params)
     redirect(`?${paramsString.toString()}`)
-  } */
+  }
 
   //get data about dresses
   const initialResponse = await getDresses(initialQueryParams)
