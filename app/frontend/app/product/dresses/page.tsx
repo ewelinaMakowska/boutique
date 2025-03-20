@@ -68,6 +68,7 @@ const getFiltersInfo = async () => {
 
   } catch (error)  {
     console.error("Błąd pobierania informacji o filtrach", error)
+    //trzeba obsłużyć niewczytanie filtrów
     return error
   }
 }
@@ -104,13 +105,20 @@ export default async function DressesPage({ searchParams }) {
   //get url query params
   const initialQueryParams = await searchParams
 
-  //get available filters from db
+  //get available Product Options from db
   const opts = await getDressesOptions()
-  const idsArr = JSON.parse(opts.data.availableFilters)
-  for (const el of idsArr) availableFiltersIds.push(el)
+  console.log('opts', opts)
 
-  //get data about available filters from db
-  const filters = await getFiltersInfo()
+  //extract data about filters from Product Options
+  const filters = opts.data?.availableFilters.map(el => {
+    return {
+      [el.name]: {
+        default: '',
+        available: []
+      }
+    }
+  })
+
   console.log('filters', filters)
 
   //add available filters to params config

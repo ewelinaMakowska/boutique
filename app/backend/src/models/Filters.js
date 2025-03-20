@@ -12,18 +12,6 @@ const Filters = sequelize.define('filters', {
       type: DataTypes.STRING,
       allowNull: true,
     },
-    size: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
-    material: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
-    availableFilters: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
     possible_values: {
       type: DataTypes.STRING,
       allowNull: false,

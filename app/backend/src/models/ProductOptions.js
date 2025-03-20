@@ -18,11 +18,11 @@ const ProductOptions = sequelize.define('productOptions', {
       onDelete: 'SET NULL',
       onUpdate: 'CASCADE'
     },
-    sizes: {
+    size: {
       type: DataTypes.STRING,
       allowNull: true
     },
-    lengths: {
+    length: {
       type: DataTypes.STRING,
       allowNull: true
     },

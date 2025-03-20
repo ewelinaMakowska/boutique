@@ -110,11 +110,29 @@ export const getProductOptions = async (
   }
 
   try {
-    const result = await ProductOptions.findOne({
+    const options = await ProductOptions.findOne({
       where: { categoryId: Number(categoryId) },
     })
 
-    return res.status(200).json({ data: result })
+    if (!options) {
+      return res.status(404).json({ error: 'Nie znaleziono opcji dla tej kategorii.' })
+    }
+
+    const filtersIdsString = options.getDataValue('availableFilters')
+    const filtersIds: number[] = JSON.parse(filtersIdsString)
+
+    const filters = await Filters.findAll({
+      where: {
+        id: filtersIds,
+      },
+    })
+
+    const responseData = {
+      ...options.toJSON(),
+      availableFilters: filters,
+    }
+
+    return res.status(200).json({ data: responseData })
   } catch (error: any) {
     console.error("❌ Błąd pobierania opcji produktów:", error.message)
     return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania opcji produktów.' })
