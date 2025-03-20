@@ -112,22 +112,15 @@ export default async function DressesPage({ searchParams }) {
   console.log('opts', opts)
 
   //extract data about filters from Product Options
-  const filtersFromDB = opts.data?.availableFilters.map(el => {
+  for (const el of opts.data?.availableFilters) {
     filters.push(el.name)
 
     const possibleValues = opts.data[el.name]
-    const obj = {
-      [el.name]: {
-        default: '',
-        available: possibleValues ? ['', ...JSON.parse(possibleValues)] : ['']
-      }
-    }
     paramsConfig[el.name] = {
       default: '',
       available: possibleValues ? ['', ...JSON.parse(possibleValues)] : ['']
     }
-    return obj
-  })
+  }
 
   console.log('params obj', paramsConfig)
 
