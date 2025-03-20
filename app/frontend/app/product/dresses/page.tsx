@@ -6,7 +6,9 @@ interface QueryParams {
   [paramName: string]: string | null
 }
 
-const availableQueryParams = ['page', 'sort']
+const filters = []
+const availableQueryParams = ['page', 'sort', ...filters]
+
 const paramsConfig = {
   page: {
     default: '1',
@@ -110,18 +112,24 @@ export default async function DressesPage({ searchParams }) {
   console.log('opts', opts)
 
   //extract data about filters from Product Options
-  const filters = opts.data?.availableFilters.map(el => {
-    return {
+  const filtersFromDB = opts.data?.availableFilters.map(el => {
+    filters.push(el.name)
+
+    const possibleValues = opts.data[el.name]
+    const obj = {
       [el.name]: {
         default: '',
-        available: []
+        available: possibleValues ? ['', ...JSON.parse(possibleValues)] : ['']
       }
     }
+    paramsConfig[el.name] = {
+      default: '',
+      available: possibleValues ? ['', ...JSON.parse(possibleValues)] : ['']
+    }
+    return obj
   })
 
-  console.log('filters', filters)
-
-  //add available filters to params config
+  console.log('params obj', paramsConfig)
 
   //validate url params
 /*   const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)

@@ -26,6 +26,10 @@ const ProductOptions = sequelize.define('productOptions', {
       type: DataTypes.STRING,
       allowNull: true
     },
+    color: {
+      type: DataTypes.STRING,
+      allowNull: true
+    },
     availableFilters: {
       type: DataTypes.STRING,
       allowNull: true
