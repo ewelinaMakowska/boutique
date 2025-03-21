@@ -6,11 +6,11 @@ services:
     env_file:
       - ./app/frontend/.env.development
     volumes:
-      - ./app/frontend:/app
-      - /app/node_modules
+      - ./app/frontend:/app/frontend
     depends_on:
       - backend
     command: npm run dev
+    working_dir: /app/frontend
 
   backend:
     build: ./app/backend
@@ -19,8 +19,8 @@ services:
     env_file:
       - ./app/backend/.env.development
     volumes:
-      - ./app/backend:/app
-      - /app/node_modules
+      - ./app/backend:/app/backend
+      - /app/backend/node_modules
     depends_on:
       - db
     command: npm run dev
