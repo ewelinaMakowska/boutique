@@ -70,6 +70,8 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
     },
   }
 
+  const filtersConfig = {}
+
   // extract dynamic filters from options
   for (const el of opts.data?.availableFilters) {
     filters.push(el.name)
@@ -87,6 +89,9 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   console.log('availableQueryParams:', availableQueryParams)
   console.log('paramsConfig:', paramsConfig)
 
+  //write data to filters config
+  for (const el of Object.entries(paramsConfig)) filtersConfig[el[0]] = el[1]
+
   // validate params
   const { result, params }: { result: boolean, params: QueryParams } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
 
@@ -100,6 +105,10 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   console.log('server fetch response', initialResponse?.pagination)
 
   return (
-    <DressesClientIndex initialResponse={initialResponse} />
+    <DressesClientIndex 
+      initialResponse={initialResponse} 
+      availableFilters={filters}
+      filtersConfig={filtersConfig}
+    />
   )
 }

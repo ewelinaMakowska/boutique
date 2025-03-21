@@ -15,11 +15,15 @@ import SortSelect from "../SortSelect"
 import Filters from "../Filters"
 
 interface DressesClientIndexProps {
-  initialResponse: any
+  initialResponse: any,
+  availableFilters: any,
+  filtersConfig: any
 }
 
 const DressesClientIndex = ({
   initialResponse,
+  availableFilters,
+  filtersConfig
 }: DressesClientIndexProps) => {
   const [intDresses, setIntDresses] = useState(initialResponse.data)
   const [intLoading, setIntLoading] = useState(false)
@@ -127,7 +131,10 @@ const DressesClientIndex = ({
             justifyContent: 'space-between'
           }}
         >
-         tutaj będą filtry
+          <Filters 
+            availableFilters={availableFilters}
+            filtersConfig={filtersConfig}
+          />
 
           <div>
             <SortSelect 

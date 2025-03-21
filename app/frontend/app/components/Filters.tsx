@@ -5,18 +5,17 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from "react"
 import { FilterAlt, Close } from '@mui/icons-material'
 
-const availableFilters = ['color', 'length']
-const filtersConfig = {
-  color: ['green', 'red', 'black'],
-  length: ['mini', 'midi', 'maxi']
-}
-
 interface FiltersProps {
-
+  availableFilters,
+  filtersConfig
 }
 
 const Filters = ({
+  availableFilters,
+  filtersConfig
 }: FiltersProps) => {
+  console.log('FILTERS', availableFilters)
+  console.log('FILTERS', filtersConfig)
   const router = useRouter()
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
