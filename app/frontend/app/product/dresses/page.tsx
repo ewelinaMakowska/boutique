@@ -6,40 +6,23 @@ interface QueryParams {
   [paramName: string]: string | null
 }
 
-const filters = []
-const availableQueryParams = ['page', 'sort', ...filters]
-
-const paramsConfig = {
-  page: {
-    default: '1',
-  },
-  sort: {
-    default: '',
-    available: ['', 'price_asc', 'price_desc', 'old_first', "new_first"]
-  },
-  //here we attach more filters from db
-}
-
 const getDressesOptions = async () => {
   console.log('load dresses options')
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products/options`)
 
-  const reqParams = { categoryId: '1'}
+  const reqParams = { categoryId: '1' }
   apiUrl.search = new URLSearchParams(reqParams).toString()
+
   const nextFetchOptions = {
     next: { revalidate: 60 },
   }
 
   try {
     const res = await fetch(apiUrl.toString(), nextFetchOptions)
-
     const resJson = await res.json()
-    console.log('opcje', resJson)
     return resJson
-
-  } catch (error)  {
+  } catch (error) {
     console.error("Błąd pobierania opcji sukienek:", error)
-    //todo: obsłużyć niewczytanie filtrów
     return error
   }
 }
@@ -48,13 +31,11 @@ const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
   const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
 
-  const reqParams = {...params}
+  const reqParams = { ...params }
   reqParams.category_id = '1'
   reqParams.limit = '12'
   if (!reqParams.sort) reqParams.sort = ''
   if (!reqParams.page) reqParams.page = '1'
-
-  console.log('reqParams', reqParams)
 
   apiUrl.search = new URLSearchParams(reqParams).toString()
 
@@ -72,38 +53,53 @@ const getDresses = async (params: QueryParams) => {
   }
 }
 
-export default async function DressesPage({ searchParams }) {
-  //get url query params
-  const initialQueryParams = await searchParams
+export default async function DressesPage({ searchParams }: { searchParams: Promise<QueryParams> }) {
+  const initialQueryParams: QueryParams = await searchParams
 
-  //get available Product Options from db
+  // get available filters from DB
   const opts = await getDressesOptions()
 
-  //extract data about filters from db (product_options)
+  const filters: string[] = []
+  const paramsConfig: { [paramName: string]: { default: string, available?: string[] } } = {
+    page: {
+      default: '1',
+    },
+    sort: {
+      default: '',
+      available: ['', 'price_asc', 'price_desc', 'old_first', 'new_first'],
+    },
+  }
+
+  // extract dynamic filters from options
   for (const el of opts.data?.availableFilters) {
     filters.push(el.name)
 
-    const possibleValues = opts.data[el.name]
+    const possibleValues = JSON.parse(opts.data[el.name]).map((elem: string) => elem.replace(/"/g, ''))
+    console.log(`possibleValues for ${el.name}:`, possibleValues)
+
     paramsConfig[el.name] = {
       default: '',
-      available: possibleValues ? ['', ...JSON.parse(possibleValues)] : ['']
+      available: ['', ...possibleValues],
     }
   }
 
-  //validate url params
-  const { result, params } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
+  const availableQueryParams = ['page', 'sort', ...filters]
+  console.log('availableQueryParams:', availableQueryParams)
+  console.log('paramsConfig:', paramsConfig)
+
+  // validate params
+  const { result, params }: { result: boolean, params: QueryParams } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
+
   if (!result) {
     const paramsString = makeParamsUsableInUrl(params)
+    console.log('Redirecting to:', paramsString.toString())
     redirect(`?${paramsString.toString()}`)
   }
 
-  //get data about dresses
   const initialResponse = await getDresses(initialQueryParams)
-  console.log('server fetch response', initialResponse.pagination)
+  console.log('server fetch response', initialResponse?.pagination)
 
   return (
-    <DressesClientIndex
-      initialResponse={initialResponse}
-    />
+    <DressesClientIndex initialResponse={initialResponse} />
   )
 }
