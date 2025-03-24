@@ -16,6 +16,10 @@ const Filters = sequelize.define('filters', {
       type: DataTypes.STRING,
       allowNull: false,
     },
+    handler: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
     createdAt: {
       type: DataTypes.DATE,
       defaultValue: sequelize.literal('CURRENT_TIMESTAMP')
