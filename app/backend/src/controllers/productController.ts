@@ -98,6 +98,8 @@ export const getProductOptions = async (
   req: Request<{}, {}, {}, { categoryId?: string }>,
   res: Response
 ) => {
+  console.log('📍 Endpoint: /productOptions', req.query)
+
   const { categoryId } = req.query
 
   if (!isNumberish(categoryId)) {
@@ -126,6 +128,9 @@ export const getProductOptions = async (
         id: filtersIds,
       },
     })
+
+    console.log('options', options)
+    console.log('filters', filters)
 
     const responseData = {
       ...options.toJSON(),

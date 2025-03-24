@@ -8,7 +8,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-sequelize.sync({ alter: true })
+sequelize.sync({ alter: false })
   .then(() => console.log("✅ Synchronizacja wykonana!"))
   .catch((err: Error) => console.error("❌ Błąd synchronizacji:", err))
 

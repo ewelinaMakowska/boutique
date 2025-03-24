@@ -76,33 +76,39 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   for (const el of opts.data?.availableFilters) {
     filters.push(el.name)
 
-    const possibleValues = JSON.parse(opts.data[el.name]).map((elem: string) => elem.replace(/"/g, ''))
-    console.log(`possibleValues for ${el.name}:`, possibleValues)
+    const rawPossibleValues = opts.data[el.name]
+    console.log('rawpossibleValues', rawPossibleValues)
 
-    paramsConfig[el.name] = {
-      default: '',
-      available: ['', ...possibleValues],
+    if (rawPossibleValues === 'boolean') {
+      paramsConfig[el.name] = {
+        default: '',
+        available: ['', 'true', 'false'],
+      }
+    } else if (Array.isArray(rawPossibleValues)) {
+      const possibleValues = JSON.parse(opts.data[el.name]).map((elem: string) => elem.replace(/"/g, ''))
+      paramsConfig[el.name] = {
+        default: '',
+        available: ['', ...possibleValues],
+      }
     }
   }
 
   const availableQueryParams = ['page', 'sort', ...filters]
-  console.log('availableQueryParams:', availableQueryParams)
-  console.log('paramsConfig:', paramsConfig)
 
   //write data to filters config
   for (const el of Object.entries(paramsConfig)) filtersConfig[el[0]] = el[1]
+
+  console.log('filters config:', filtersConfig)
 
   // validate params
   const { result, params }: { result: boolean, params: QueryParams } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
 
   if (!result) {
     const paramsString = makeParamsUsableInUrl(params)
-    console.log('Redirecting to:', paramsString.toString())
     redirect(`?${paramsString.toString()}`)
   }
 
   const initialResponse = await getDresses(initialQueryParams)
-  console.log('server fetch response', initialResponse?.pagination)
 
   return (
     <DressesClientIndex 
