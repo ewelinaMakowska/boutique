@@ -34,6 +34,10 @@ const ProductOptions = sequelize.define('productOptions', {
       type: DataTypes.STRING,
       allowNull: true
     },
+    novelty: {
+      type: DataTypes.STRING,
+      allowNull: true
+    },
     createdAt: {
       type: DataTypes.DATE,
       allowNull: false,
