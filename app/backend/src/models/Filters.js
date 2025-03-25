@@ -16,7 +16,7 @@ const Filters = sequelize.define('filters', {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    handler: {
+    ui_handler: {
       type: DataTypes.STRING,
       allowNull: true,
     },
