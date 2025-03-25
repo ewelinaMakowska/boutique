@@ -15,7 +15,7 @@ const Filters = ({
   filtersConfig
 }: FiltersProps) => {
   console.log('FILTERS', availableFilters)
-  console.log('FILTERS', filtersConfig)
+  console.log('FILTERS config', filtersConfig)
   const router = useRouter()
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
