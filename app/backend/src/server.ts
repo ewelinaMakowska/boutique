@@ -8,9 +8,9 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-sequelize.sync({ alter: false })
+/* sequelize.sync({ alter: false })
   .then(() => console.log("✅ Synchronizacja wykonana!"))
-  .catch((err: Error) => console.error("❌ Błąd synchronizacji:", err))
+  .catch((err: Error) => console.error("❌ Błąd synchronizacji:", err)) */
 
 app.use('/api/products', productRoutes)
 app.use('/api/products/:id', productRoutes)
