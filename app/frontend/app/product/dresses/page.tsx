@@ -86,6 +86,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
       filtersConfig[el.name] = {
         default: '',
         available: ['', 'true', 'false'],
+        uiHandler: el.handler
       }
     } else if (Array.isArray(JSON.parse(rawPossibleValues))) {
       const possibleValues = JSON.parse(opts.data[el.name]).map((elem: string) => elem.replace(/"/g, ''))
@@ -96,6 +97,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
       filtersConfig[el.name] = {
         default: '',
         available: ['', ...possibleValues],
+        uiHandler: el.handler
       }
     }
   }
