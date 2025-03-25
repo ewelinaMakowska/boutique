@@ -22,6 +22,7 @@
     "bq:test": "cd .. && docker-compose -f docker-compose.test.yml up --build"
   },
   "devDependencies": {
+    "sequelize-cli": "^6.6.2",
     "ts-node": "^10.9.2"
   },
   "dependencies": {
