@@ -38,7 +38,7 @@ const Filters = ({
   }
 
   //read filter values from url and apply to state
-  useEffect(() => {
+/*   useEffect(() => {
     const queryParams = new URLSearchParams(searchParams)
     console.log(queryParams.getAll('color'))
 
@@ -50,12 +50,12 @@ const Filters = ({
       length: newLengthFilters
     }
     setCurrentFilters(newFilters)
-  }, [searchParams])
+  }, [searchParams]) */
 
   //read filters state and apply to url
-  useEffect(() => {
+/*   useEffect(() => {
     updateUrlWithFilters(currentFilters)
-  }, [currentFilters])
+  }, [currentFilters]) */
  
   const updateUrlWithFilters = (newFilters: typeof currentFilters) => {
     const newQueryParams = new URLSearchParams(searchParams)
@@ -74,16 +74,29 @@ const Filters = ({
 
   const toggleColorInState = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value, checked } = event.target
-    setCurrentFilters(prev => {
-      const newColors = checked
-      ? [...prev.color, value]
-      : prev.color.filter(color => color !== value)
+    console.log(`toggleColorInState, value: ${value}; checked: ${checked}`)
+    console.log('current state', currentFilters.color)
 
-      const validatedNewColors = newColors.filter(item => validateFilter(item, 'color') === item)
+    if (checked) {
+      const newValue = validateFilter(value, 'color')
+      if (newValue === null) return
 
-      const newFilters = { ...prev, color: validatedNewColors }
-      return newFilters
-    })
+      setCurrentFilters(prev => {
+        const newFilters = { 
+          ...prev,
+          color: [...prev.color, newValue]
+        }
+        return newFilters
+      })
+    } else {
+      setCurrentFilters(prev => {
+        const newFilters = {
+          ...prev,
+          color: prev.color.filter(color => color !== value)
+        }
+        return newFilters
+      })
+    }
   }
 
   const toggleLengthInState = (event: React.ChangeEvent<HTMLInputElement>) => {
