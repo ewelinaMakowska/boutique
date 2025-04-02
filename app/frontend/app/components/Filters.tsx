@@ -72,19 +72,20 @@ const Filters = ({
     router.push(`?${newQueryParams.toString()}`, { scroll: false })
   }
 
-  const toggleColorInState = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const toggleFilterInState = (event: React.ChangeEvent<HTMLInputElement>, filterType: string) => {
     const { value, checked } = event.target
     console.log(`toggleColorInState, value: ${value}; checked: ${checked}`)
+    console.log('filter type', filterType )
     console.log('current state', currentFilters.color)
 
     if (checked) {
-      const newValue = validateFilter(value, 'color')
+      const newValue = validateFilter(value, filterType)
       if (newValue === null) return
 
       setCurrentFilters(prev => {
         const newFilters = { 
           ...prev,
-          color: [...prev.color, newValue]
+          [filterType]: [...prev[filterType], newValue]
         }
         return newFilters
       })
@@ -92,27 +93,13 @@ const Filters = ({
       setCurrentFilters(prev => {
         const newFilters = {
           ...prev,
-          color: prev.color.filter(color => color !== value)
+          [filterType]: prev[filterType].filter(item => item !== value)
         }
         return newFilters
       })
     }
   }
 
-  const toggleLengthInState = (event: React.ChangeEvent<HTMLInputElement>) => {
-      const { value, checked } = event.target
-      setCurrentFilters(prev => {
-        const newLengths = checked
-        ? [...prev.length, value]
-        : prev.length.filter(length => length !== value)
-
-        const validatedNewLengths = newLengths.filter(item => validateFilter(item, 'length') === item)
-
-        const newFilters = { ...prev, length: validatedNewLengths}
-        return newFilters
-      })
-  }
- 
   return (
     <div>
       <Button 
@@ -148,7 +135,7 @@ const Filters = ({
               control={
                 <Checkbox 
                   value="black" 
-                  onChange={toggleColorInState} 
+                  onChange={event => toggleFilterInState(event, 'color')} 
                   checked={currentFilters.color.includes('black')}
                   />} 
               label="Czarny" 
@@ -157,7 +144,7 @@ const Filters = ({
               control={
                 <Checkbox 
                   value="red" 
-                  onChange={toggleColorInState} 
+                  onChange={event => toggleFilterInState(event, 'color')} 
                   checked={currentFilters.color.includes('red')}
                 />} 
               label="Czerwony" 
@@ -166,7 +153,7 @@ const Filters = ({
               control={
               <Checkbox 
                 value="green" 
-                onChange={toggleColorInState} 
+                onChange={event => toggleFilterInState(event, 'color')} 
                 checked={currentFilters.color.includes('green')}
               />} 
               label="Zielony" 
@@ -180,30 +167,32 @@ const Filters = ({
         <div>
           <FormGroup>
             <FormControlLabel 
-              control={
-              <Checkbox 
-                value="mini" 
-                onChange={toggleLengthInState} />} 
+                control={
+                  <Checkbox 
+                    value="mini" 
+                    onChange={event => toggleFilterInState(event, 'length')} 
+                    checked={currentFilters.length.includes('mini')}
+                    />} 
                 label="Mini" 
-                checked={currentFilters.length.includes('mini')}
-            />
-            <FormControlLabel 
-              control={
-              <Checkbox 
-                value="midi" 
-                onChange={toggleLengthInState} />} 
-                label="Midi" 
-                checked={currentFilters.length.includes('midi')}
               />
-            <FormControlLabel 
-              control={
-              <Checkbox 
-                value="maxi" 
-                onChange={toggleLengthInState} 
-                checked={currentFilters.length.includes('maxi')}
-              />} 
-              label="Maxi" 
-            />
+              <FormControlLabel 
+                control={
+                  <Checkbox 
+                    value="midi" 
+                    onChange={event => toggleFilterInState(event, 'length')} 
+                    checked={currentFilters.length.includes('midi')}
+                  />} 
+                label="Midi" 
+              />
+              <FormControlLabel 
+                control={
+                <Checkbox 
+                  value="maxi" 
+                  onChange={event => toggleFilterInState(event, 'length')} 
+                  checked={currentFilters.color.includes('maxi')}
+                />} 
+                label="Maxi" 
+              />
           </FormGroup>
         </div>
       </div>
