@@ -20,7 +20,7 @@ const Filters = ({
   const searchParams = useSearchParams()
   const [open, setOpen] = useState(false)
 
-  const [filters, setFilters] = useState({
+  const [currentFilters, setCurrentFilters] = useState({
     color: [] as Array<string>,
     length: [] as Array<string>
   })
@@ -34,7 +34,7 @@ const Filters = ({
   }
 
   const validateFilter = (value: any, filterKind: string) => {
-    return filtersConfig[filterKind].includes(value) ? value : null
+    return filtersConfig[filterKind].available.includes(value) ? value : null
   }
 
   //read filter values from url and apply to state
@@ -49,15 +49,15 @@ const Filters = ({
       color: newColorFilters,
       length: newLengthFilters
     }
-    setFilters(newFilters)
+    setCurrentFilters(newFilters)
   }, [searchParams])
 
   //read filters state and apply to url
   useEffect(() => {
-    updateUrlWithFilters(filters)
-  }, [filters])
+    updateUrlWithFilters(currentFilters)
+  }, [currentFilters])
  
-  const updateUrlWithFilters = (newFilters: typeof filters) => {
+  const updateUrlWithFilters = (newFilters: typeof currentFilters) => {
     const newQueryParams = new URLSearchParams(searchParams)
 
     newQueryParams.delete('color')
@@ -74,7 +74,7 @@ const Filters = ({
 
   const toggleColorInState = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value, checked } = event.target
-    setFilters(prev => {
+    setCurrentFilters(prev => {
       const newColors = checked
       ? [...prev.color, value]
       : prev.color.filter(color => color !== value)
@@ -88,7 +88,7 @@ const Filters = ({
 
   const toggleLengthInState = (event: React.ChangeEvent<HTMLInputElement>) => {
       const { value, checked } = event.target
-      setFilters(prev => {
+      setCurrentFilters(prev => {
         const newLengths = checked
         ? [...prev.length, value]
         : prev.length.filter(length => length !== value)
@@ -136,7 +136,7 @@ const Filters = ({
                 <Checkbox 
                   value="black" 
                   onChange={toggleColorInState} 
-                  checked={filters.color.includes('black')}
+                  checked={currentFilters.color.includes('black')}
                   />} 
               label="Czarny" 
             />
@@ -145,7 +145,7 @@ const Filters = ({
                 <Checkbox 
                   value="red" 
                   onChange={toggleColorInState} 
-                  checked={filters.color.includes('red')}
+                  checked={currentFilters.color.includes('red')}
                 />} 
               label="Czerwony" 
             />
@@ -154,7 +154,7 @@ const Filters = ({
               <Checkbox 
                 value="green" 
                 onChange={toggleColorInState} 
-                checked={filters.color.includes('green')}
+                checked={currentFilters.color.includes('green')}
               />} 
               label="Zielony" 
             />
@@ -172,7 +172,7 @@ const Filters = ({
                 value="mini" 
                 onChange={toggleLengthInState} />} 
                 label="Mini" 
-                checked={filters.length.includes('mini')}
+                checked={currentFilters.length.includes('mini')}
             />
             <FormControlLabel 
               control={
@@ -180,14 +180,14 @@ const Filters = ({
                 value="midi" 
                 onChange={toggleLengthInState} />} 
                 label="Midi" 
-                checked={filters.length.includes('midi')}
+                checked={currentFilters.length.includes('midi')}
               />
             <FormControlLabel 
               control={
               <Checkbox 
                 value="maxi" 
                 onChange={toggleLengthInState} 
-                checked={filters.length.includes('maxi')}
+                checked={currentFilters.length.includes('maxi')}
               />} 
               label="Maxi" 
             />
