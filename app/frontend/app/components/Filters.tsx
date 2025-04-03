@@ -38,7 +38,7 @@ const Filters = ({
   }
 
   //read filter values from url and apply to state
-/*   useEffect(() => {
+  useEffect(() => {
     const queryParams = new URLSearchParams(searchParams)
     console.log(queryParams.getAll('color'))
 
@@ -50,12 +50,12 @@ const Filters = ({
       length: newLengthFilters
     }
     setCurrentFilters(newFilters)
-  }, [searchParams]) */
+  }, [searchParams])
 
   //read filters state and apply to url
-/*   useEffect(() => {
+  useEffect(() => {
     updateUrlWithFilters(currentFilters)
-  }, [currentFilters]) */
+  }, [currentFilters])
  
   const updateUrlWithFilters = (newFilters: typeof currentFilters) => {
     const newQueryParams = new URLSearchParams(searchParams)
