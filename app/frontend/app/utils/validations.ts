@@ -38,23 +38,35 @@ export const validateParam = (availableQueryParams: any, paramsConfig: any, para
 }
 
 export const areParamsChanged = (prevQueryParams, nextQueryParams) : boolean => {
-  for (const k of Object.keys(prevQueryParams)) {
-    if (prevQueryParams[k] !== nextQueryParams[k]) return true
-  }
-  return false
+  if (prevQueryParams === nextQueryParams) return false
+
+  if (typeof prevQueryParams !== 'object' || typeof nextQueryParams !== 'object' || prevQueryParams === null || nextQueryParams === null)
+    return true
+
+  const keysA = Object.keys(prevQueryParams)
+  const keysB = Object.keys(nextQueryParams)
+  if (keysA.length !== keysB.length) return true
+
+  return keysA.every(key => keysB.includes(key) && areParamsChanged(prevQueryParams[key], nextQueryParams[key]))
 }
 
 export const validateAllParams = (params, availableQueryParams, paramsConfig) => {
   console.log('validateAllParams with params config', paramsConfig, params)
   const validatedQueryParams = {}
   for (const entry of Object.entries(params)) validatedQueryParams[entry[0]] = validateParam(availableQueryParams, paramsConfig, entry[0], entry[1])
+
+  console.log('BEFORE', params)
+  console.log('AFTER', validatedQueryParams)
   
   if (areParamsChanged(params, validatedQueryParams)) {
+    console.log('CHANGED')
     return {
       result: false,
       params: validatedQueryParams
     }
   }
+
+  console.log('UNCHANGED')
 
   return {
     result: true,
