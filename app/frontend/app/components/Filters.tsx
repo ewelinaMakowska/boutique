@@ -48,6 +48,7 @@ const Filters = ({
     console.log('filters search params use effect')
     const newFilters = {}
 
+    //url is validated in main component
     for (let el of availableFilters) { newFilters[el] = searchParams.getAll(el) }
     if(areParamsChanged(currentFilters, newFilters)) {
       console.log("FILTERS HAVE CHANGED", currentFilters, newFilters)
@@ -59,22 +60,20 @@ const Filters = ({
   //read filters state and apply to url
   useEffect(() => {
     console.log('filters current filters use effect')
-    //updateUrlWithFilters(currentFilters)
+    updateUrlWithFilters(currentFilters)
   }, [currentFilters])
  
   const updateUrlWithFilters = (newFilters: typeof currentFilters) => {
     const newQueryParams = new URLSearchParams(searchParams)
 
-    newQueryParams.delete('color')
-    newQueryParams.delete('length')
-
-    const validatedNewColorFilters = newFilters.color.filter(item => item === validateFilter(item, 'color'))
-    const validatedNewLengthFilters = newFilters.length.filter(item => item === validateFilter(item, 'length'))
-
-    validatedNewColorFilters.forEach(color => newQueryParams.append('color', color))
-    validatedNewLengthFilters.forEach(length => newQueryParams.append('length', length))
-
-    router.push(`?${newQueryParams.toString()}`, { scroll: false })
+    for (let el of availableFilters) {
+      //delete old filters from url 
+      newQueryParams.delete(el) 
+      
+      //take new state (currentFilters) and add them to url
+      newFilters[el].forEach(elem => newQueryParams.append(el, elem))
+      router.push(`?${newQueryParams.toString()}`, { scroll: false }) 
+    }
   }
 
   const toggleFilterInState = (event: React.ChangeEvent<HTMLInputElement>, filterType: string) => {
