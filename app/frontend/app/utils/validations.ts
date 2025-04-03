@@ -25,10 +25,7 @@ export const validateParam = (availableQueryParams: any, paramsConfig: any, para
   if (Array.isArray(paramValue)) {
     const validatedValues = paramValue.filter((val) => permittedValues.includes(val))
 
-    if (validatedValues.length === 0) {
-      console.log('O NIE! ŻADEN Z PARAMETRÓW NIE PRZESZEDŁ WALIDACJI!', paramKind, paramValue)
-      return defaultValue
-    }
+    if (validatedValues.length === 0) return defaultValue
 
     return validatedValues
   }
@@ -54,19 +51,13 @@ export const validateAllParams = (params, availableQueryParams, paramsConfig) =>
   console.log('validateAllParams with params config', paramsConfig, params)
   const validatedQueryParams = {}
   for (const entry of Object.entries(params)) validatedQueryParams[entry[0]] = validateParam(availableQueryParams, paramsConfig, entry[0], entry[1])
-
-  console.log('BEFORE', params)
-  console.log('AFTER', validatedQueryParams)
-  
+ 
   if (areParamsChanged(params, validatedQueryParams)) {
-    console.log('CHANGED')
     return {
       result: false,
       params: validatedQueryParams
     }
   }
-
-  console.log('UNCHANGED')
 
   return {
     result: true,
@@ -74,4 +65,16 @@ export const validateAllParams = (params, availableQueryParams, paramsConfig) =>
   }
 }
 
-export const makeParamsUsableInUrl = params => new URLSearchParams(params).toString()
+export const makeParamsUsableInUrl = (params: Record<string, any>): string => {
+  const searchParams = new URLSearchParams()
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      value.forEach(v => searchParams.append(key, v))
+    } else if (value !== undefined && value !== null) {
+      searchParams.append(key, value)
+    }
+  });
+
+  return searchParams.toString()
+};

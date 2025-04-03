@@ -55,6 +55,7 @@ const getDresses = async (params: QueryParams) => {
 
 export default async function DressesPage({ searchParams }: { searchParams: Promise<QueryParams> }) {
   const initialQueryParams: QueryParams = await searchParams
+  console.log('initialQueryParams', initialQueryParams)
 
   // get available filters from DB
   const opts = await getDressesOptions()
@@ -108,7 +109,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   const { result, params }: { result: boolean, params: QueryParams } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
 
   if (!result) {
-    const paramsString = makeParamsUsableInUrl(params)
+    const paramsString = makeParamsUsableInUrl(params) 
     redirect(`?${paramsString.toString()}`)
   }
 
