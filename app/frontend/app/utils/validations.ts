@@ -10,9 +10,31 @@ export const isValidPage = (value: string | number): boolean => {
 }
 
 export const validateParam = (availableQueryParams: any, paramsConfig: any, paramKind: string, paramValue: any) => {
+  //it can handle multiple options passed as an array
+
+  //check if param is permitted at all
   if (!availableQueryParams.includes(paramKind)) return ''
+
+  //handle pages
   if (paramKind === 'page') return isValidPage(paramValue) ? paramValue : '1'
-  return paramsConfig[paramKind].available.includes(paramValue) ? paramValue : paramsConfig[paramKind].default 
+
+  const permittedValues = paramsConfig[paramKind].available
+  const defaultValue = paramsConfig[paramKind].default 
+
+  //if there were multiple params of the same type and value is an array
+  if (Array.isArray(paramValue)) {
+    const validatedValues = paramValue.filter((val) => permittedValues.includes(val))
+
+    if (validatedValues.length === 0) {
+      console.log('O NIE! ŻADEN Z PARAMETRÓW NIE PRZESZEDŁ WALIDACJI!', paramKind, paramValue)
+      return defaultValue
+    }
+
+    return validatedValues
+  }
+
+  //simple cases
+  return permittedValues.includes(paramValue) ? paramValue : defaultValue 
 }
 
 export const areParamsChanged = (prevQueryParams, nextQueryParams) : boolean => {
@@ -23,6 +45,7 @@ export const areParamsChanged = (prevQueryParams, nextQueryParams) : boolean => 
 }
 
 export const validateAllParams = (params, availableQueryParams, paramsConfig) => {
+  console.log('validateAllParams with params config', paramsConfig, params)
   const validatedQueryParams = {}
   for (const entry of Object.entries(params)) validatedQueryParams[entry[0]] = validateParam(availableQueryParams, paramsConfig, entry[0], entry[1])
   
