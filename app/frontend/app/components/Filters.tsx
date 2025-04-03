@@ -4,6 +4,7 @@ import { Button, IconButton, Drawer, Divider, FormControlLabel, FormGroup, Check
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from "react"
 import { FilterAlt, Close } from '@mui/icons-material'
+import { areParamsChanged } from "../utils/validations"
 
 interface FiltersProps {
   availableFilters,
@@ -16,8 +17,10 @@ const Filters = ({
 }: FiltersProps) => {
   console.log('FILTERS', availableFilters)
   console.log('FILTERS config', filtersConfig)
+
   const router = useRouter()
   const searchParams = useSearchParams()
+
   const [open, setOpen] = useState(false)
 
   const [currentFilters, setCurrentFilters] = useState({
@@ -39,22 +42,17 @@ const Filters = ({
 
   //read filter values from url and apply to state
   useEffect(() => {
-    const queryParams = new URLSearchParams(searchParams)
-    console.log(queryParams.getAll('color'))
+    console.log('filters search params use effect')
+    const newFilters = {}
 
-    const newColorFilters = queryParams.getAll('color').filter(item => item === validateFilter(item, 'color'))
-    const newLengthFilters = queryParams.getAll('length').filter(item => item === validateFilter(item, 'length'))
-
-    const newFilters = { 
-      color: newColorFilters,
-      length: newLengthFilters
-    }
-    setCurrentFilters(newFilters)
+    for (let el of availableFilters) { newFilters[el] = searchParams.getAll(el) }
+    if(areParamsChanged(currentFilters, newFilters)) setCurrentFilters(newFilters)
   }, [searchParams])
 
   //read filters state and apply to url
   useEffect(() => {
-    updateUrlWithFilters(currentFilters)
+    console.log('filters current filters use effect')
+    //updateUrlWithFilters(currentFilters)
   }, [currentFilters])
  
   const updateUrlWithFilters = (newFilters: typeof currentFilters) => {

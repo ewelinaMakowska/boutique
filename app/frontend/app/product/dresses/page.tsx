@@ -76,7 +76,6 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
     filters.push(el.name)
 
     const rawPossibleValues = opts.data[el.name]
-    console.log('rawpossibleValues', rawPossibleValues)
 
     if (rawPossibleValues === 'boolean') {
       paramsConfig[el.name] = {

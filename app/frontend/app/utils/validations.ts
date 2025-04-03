@@ -64,7 +64,7 @@ export const areParamsChanged = (prev: any, next: any): boolean => {
   
 
 export const validateAllParams = (params, availableQueryParams, paramsConfig) => {
-  console.log('validateAllParams with params config', paramsConfig, params)
+  //console.log('validateAllParams with params config', paramsConfig, params)
   const validatedQueryParams = {}
   for (const entry of Object.entries(params)) validatedQueryParams[entry[0]] = validateParam(availableQueryParams, paramsConfig, entry[0], entry[1])
  
