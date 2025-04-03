@@ -23,10 +23,13 @@ const Filters = ({
 
   const [open, setOpen] = useState(false)
 
-  const [currentFilters, setCurrentFilters] = useState({
-    color: [] as Array<string>,
-    length: [] as Array<string>
-  })
+  const initFiltersObj = () => {
+    const newFilters = {}
+    for (let el of availableFilters) { newFilters[el] = searchParams.getAll(el) }
+    return newFilters
+  }
+
+  const [currentFilters, setCurrentFilters] = useState(initFiltersObj)
 
   const toggleDrawer = value => {
     if (value) {
@@ -46,7 +49,11 @@ const Filters = ({
     const newFilters = {}
 
     for (let el of availableFilters) { newFilters[el] = searchParams.getAll(el) }
-    if(areParamsChanged(currentFilters, newFilters)) setCurrentFilters(newFilters)
+    if(areParamsChanged(currentFilters, newFilters)) {
+      console.log("FILTERS HAVE CHANGED", currentFilters, newFilters)
+      setCurrentFilters(newFilters)
+      console.log('CURRENT FILTERS', currentFilters)
+    }
   }, [searchParams])
 
   //read filters state and apply to url
