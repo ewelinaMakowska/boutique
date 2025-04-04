@@ -161,94 +161,62 @@ const Filters = ({
       <h3>Filtry</h3>
       <Divider />
 
-      <div className="filters-drawer__section">
-        <h4>Kolor</h4>
-        <div>
-          <FormGroup>
-            <FormControlLabel 
-              control={
-                <Checkbox 
-                  value="black" 
-                  onChange={event => changeFilterInState(event, 'color')} 
-                  checked={currentFilters.color.includes('black')}
-                  />} 
-              label="Czarny" 
-            />
-            <FormControlLabel 
-              control={
-                <Checkbox 
-                  value="red" 
-                  onChange={event => changeFilterInState(event, 'color')} 
-                  checked={currentFilters.color.includes('red')}
-                />} 
-              label="Czerwony" 
-            />
-            <FormControlLabel 
-              control={
-              <Checkbox 
-                value="green" 
-                onChange={event => changeFilterInState(event, 'color')} 
-                checked={currentFilters.color.includes('green')}
-              />} 
-              label="Zielony" 
-            />
-          </FormGroup>
-        </div>
-      </div>
+      {
+        (
+          Object.entries(filtersConfig).map((entry, i) => {
+            const configKey = entry[0]
+            const configValue = entry[1]
 
-      <div className="filters-drawer__section">
-        <h4>Długość</h4>
-        <div>
-          <FormGroup>
-            <FormControlLabel 
-                control={
-                  <Checkbox 
-                    value="mini" 
-                    onChange={event => toggleFilterInState(event, 'length')} 
-                    checked={currentFilters.length.includes('mini')}
-                    />} 
-                label="Mini" 
-              />
-              <FormControlLabel 
-                control={
-                  <Checkbox 
-                    value="midi" 
-                    onChange={event => toggleFilterInState(event, 'length')} 
-                    checked={currentFilters.length.includes('midi')}
-                  />} 
-                label="Midi" 
-              />
-              <FormControlLabel 
-                control={
-                <Checkbox 
-                  value="maxi" 
-                  onChange={event => toggleFilterInState(event, 'length')} 
-                  checked={currentFilters.color.includes('maxi')}
-                />} 
-                label="Maxi" 
-              />
-          </FormGroup>
-        </div>
-      </div>
+            if (configValue.uiHandler === 'checkboxes') {
+              return (
+                <div className="filters-drawer__section" key={i}>
+                 <h4>{configKey}</h4>
+                 <div>
+                 <FormGroup>
 
-      <div className="filters-drawer__section">
-        <h4>???</h4>
-        <div>
-          <FormGroup>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={isBooleanFilterOn('novelty')}
-                  onChange={event => changeFilterInState(event, 'novelty')} 
-                  color="primary"
-                />
-              }
-              label={'Nowość'}
-          />
-          </FormGroup>
-        </div>
-      </div>
-      
+                   {configValue.available.map((el, i) => {
+                    return (
+                      <FormControlLabel 
+                        key={i}
+                        control={
+                          <Checkbox 
+                            value={el} 
+                            onChange={event => changeFilterInState(event, configKey)} 
+                            checked={currentFilters[configKey].includes(el)}
+                            />} 
+                          label={el}
+                          />
+                        )
+                      })}
+                  </FormGroup>
+                 </div>
+               </div>
+              )
+            } else if (configValue.uiHandler === 'switch') {
+              return (
+                <div className="filters-drawer__section" key={i}>
+                <h4></h4>
+                <div>
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={isBooleanFilterOn(configKey)}
+                          onChange={event => changeFilterInState(event, configKey)} 
+                          color="primary"
+                        />
+                      }
+                      label={configKey}
+                  />
+                  </FormGroup>
+                </div>
+              </div>
+              )
+            }
+          })
+        )
+      }
+  
       <Divider />
 
       </Drawer>
