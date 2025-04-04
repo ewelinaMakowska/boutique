@@ -1,6 +1,6 @@
 'use-client'
 
-import { Button, IconButton, Drawer, Divider, FormControlLabel, FormGroup, Checkbox } from "@mui/material"
+import { Button, IconButton, Drawer, Divider, FormControlLabel, FormGroup, Checkbox, Switch } from "@mui/material"
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from "react"
 import { FilterAlt, Close } from '@mui/icons-material'
@@ -25,11 +25,60 @@ const Filters = ({
 
   const initFiltersObj = () => {
     const newFilters = {}
-    for (let el of availableFilters) { newFilters[el] = searchParams.getAll(el) }
+    for (let el of availableFilters) { 
+      newFilters[el] = searchParams.getAll(el) 
+    }
     return newFilters
   }
 
   const [currentFilters, setCurrentFilters] = useState(initFiltersObj)
+
+  const isBooleanFilterOn = filterName => {
+    const isValArrEmpty = !currentFilters[filterName].length
+    const containsOnlyFalse = (currentFilters[filterName].length === 1) && ((currentFilters[filterName][0] === 'false') || currentFilters[filterName][0] === '')
+    if (isValArrEmpty || containsOnlyFalse) return false
+    return true
+  }
+
+  const switchBooleanFilter = (filterName, checked) => {
+    console.log('switchBooleanFilter', filterName, checked)
+
+    const newValue = checked ? ['true'] : ['false']
+
+    setCurrentFilters(prev => {
+      const newFilters = { 
+        ...prev,
+        [filterName]: newValue
+      }
+      return newFilters
+    })
+  }
+
+  const changeMultipleChoiceFilter = (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => {
+    console.log('changeMultipleChoiceFilter')
+    const { value, checked } = event.target
+
+    if (checked) {
+      const newValue = validateFilter(value, filterName)
+      if (newValue === null) return
+
+      setCurrentFilters(prev => {
+        const newFilters = { 
+          ...prev,
+          [filterName]: [...prev[filterName], newValue]
+        }
+        return newFilters
+      })
+    } else {
+      setCurrentFilters(prev => {
+        const newFilters = {
+          ...prev,
+          [filterName]: prev[filterName].filter(item => item !== value)
+        }
+        return newFilters
+      })
+    }
+  }
 
   const toggleDrawer = value => {
     if (value) {
@@ -76,32 +125,13 @@ const Filters = ({
     }
   }
 
-  const toggleFilterInState = (event: React.ChangeEvent<HTMLInputElement>, filterType: string) => {
-    const { value, checked } = event.target
-    console.log(`toggleColorInState, value: ${value}; checked: ${checked}`)
-    console.log('filter type', filterType )
-    console.log('current state', currentFilters.color)
-
-    if (checked) {
-      const newValue = validateFilter(value, filterType)
-      if (newValue === null) return
-
-      setCurrentFilters(prev => {
-        const newFilters = { 
-          ...prev,
-          [filterType]: [...prev[filterType], newValue]
-        }
-        return newFilters
-      })
-    } else {
-      setCurrentFilters(prev => {
-        const newFilters = {
-          ...prev,
-          [filterType]: prev[filterType].filter(item => item !== value)
-        }
-        return newFilters
-      })
-    }
+  const changeFilterInState = (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => {
+   if (filtersConfig[filterName].uiHandler === 'checkboxes') {
+    changeMultipleChoiceFilter(event, filterName)
+   } else if (filtersConfig[filterName].uiHandler === 'switch') {
+    const { checked } = event.target
+    switchBooleanFilter(filterName, checked)
+   } 
   }
 
   return (
@@ -139,7 +169,7 @@ const Filters = ({
               control={
                 <Checkbox 
                   value="black" 
-                  onChange={event => toggleFilterInState(event, 'color')} 
+                  onChange={event => changeFilterInState(event, 'color')} 
                   checked={currentFilters.color.includes('black')}
                   />} 
               label="Czarny" 
@@ -148,7 +178,7 @@ const Filters = ({
               control={
                 <Checkbox 
                   value="red" 
-                  onChange={event => toggleFilterInState(event, 'color')} 
+                  onChange={event => changeFilterInState(event, 'color')} 
                   checked={currentFilters.color.includes('red')}
                 />} 
               label="Czerwony" 
@@ -157,7 +187,7 @@ const Filters = ({
               control={
               <Checkbox 
                 value="green" 
-                onChange={event => toggleFilterInState(event, 'color')} 
+                onChange={event => changeFilterInState(event, 'color')} 
                 checked={currentFilters.color.includes('green')}
               />} 
               label="Zielony" 
@@ -197,6 +227,24 @@ const Filters = ({
                 />} 
                 label="Maxi" 
               />
+          </FormGroup>
+        </div>
+      </div>
+
+      <div className="filters-drawer__section">
+        <h4>???</h4>
+        <div>
+          <FormGroup>
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={isBooleanFilterOn('novelty')}
+                  onChange={event => changeFilterInState(event, 'novelty')} 
+                  color="primary"
+                />
+              }
+              label={'Nowość'}
+          />
           </FormGroup>
         </div>
       </div>
