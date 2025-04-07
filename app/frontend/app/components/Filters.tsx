@@ -173,11 +173,11 @@ const Filters = ({ availableFilters, filtersConfig }: FiltersProps) => {
           if (configValue.uiHandler === 'checkboxes') {
             return (
               <div className="filters-drawer__section" key={i}>
-                <h4>{configKey}</h4>
+                <h4>{lang.t(configKey, true)}</h4>
                 <FormGroup>
-                  {configValue.available.map((el, idx) => (
+                  {configValue.available.map((el, id) => (
                     <FormControlLabel
-                      key={idx}
+                      key={id}
                       control={
                         <Checkbox
                           value={el}
@@ -185,7 +185,7 @@ const Filters = ({ availableFilters, filtersConfig }: FiltersProps) => {
                           checked={currentFilters[configKey].includes(el)}
                         />
                       }
-                      label={el}
+                      label={lang.t(el)}
                     />
                   ))}
                 </FormGroup>
@@ -196,7 +196,7 @@ const Filters = ({ availableFilters, filtersConfig }: FiltersProps) => {
           if (configValue.uiHandler === 'switch') {
             return (
               <div className="filters-drawer__section" key={i}>
-                <h4>{configKey}</h4>
+                <h4>{lang.t(configKey, true)}</h4>
                 <FormGroup>
                   <FormControlLabel
                     control={
@@ -206,7 +206,7 @@ const Filters = ({ availableFilters, filtersConfig }: FiltersProps) => {
                         color="primary"
                       />
                     }
-                    label={configKey}
+                    label={lang.t(configKey)}
                   />
                 </FormGroup>
               </div>

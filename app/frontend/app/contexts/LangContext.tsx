@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext } from 'react'
+import LangHelper from '../models/LangHelper'
 
 export type LangItem = {
   id: string | number
@@ -25,9 +26,10 @@ export const LangProvider = ({
   children: React.ReactNode
   langData: LangContextType
 }) => {
+  const langHelper = new LangHelper(langData)
   return (
     <LangContext.Provider 
-      value={langData}
+      value={langHelper}
     >
       {children}
     </LangContext.Provider>

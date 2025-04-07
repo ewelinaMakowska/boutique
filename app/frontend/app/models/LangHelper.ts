@@ -1,0 +1,39 @@
+type langDataItemFromDb = {
+  id: string | number,
+  keyEng: string,
+  textPl: string,
+  updatedAt: string,
+  createdAt: string
+}
+
+type langData = Array<langDataItemFromDb>
+
+const capitalizeFirst = (str: string): string => {
+  if (!str) return ''
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+
+export default class LangHelper {
+  constructor(langData) {
+    this.data = {}
+
+    for (const el of langData) {
+      const key = el.keyEng
+
+      this.data[key] = {
+        textPl: el.textPl
+      }
+    }
+  }
+
+  t (key: string, capitalize: boolean = false): string {
+    const ret = this.data[key]?.textPl
+
+    if (ret) {
+      return capitalize ? capitalizeFirst(ret) : ret
+    } else {
+      console.log(`Nie znaleziono tłumaczenia dla klucza ${key}`)
+      return key
+    }
+  }
+}
