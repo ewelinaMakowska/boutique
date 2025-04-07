@@ -14,6 +14,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { FilterAlt, Close } from '@mui/icons-material'
 import { areParamsChanged } from '../utils/validations'
+import { useLang } from '../contexts/LangContext'
 
 interface FiltersConfigItem {
   uiHandler: 'checkboxes' | 'switch'
@@ -28,6 +29,8 @@ interface FiltersProps {
 type CurrentFilters = Record<string, string[]>
 
 const Filters = ({ availableFilters, filtersConfig }: FiltersProps) => {
+  const lang = useLang()
+
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -138,6 +141,8 @@ const Filters = ({ availableFilters, filtersConfig }: FiltersProps) => {
   useEffect(() => {
     updateUrlWithFilters(currentFilters)
   }, [currentFilters])
+
+  console.log('lang', lang)
 
   return (
     <div>
