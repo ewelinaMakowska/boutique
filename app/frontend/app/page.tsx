@@ -1,6 +1,7 @@
 import Header from "./components/Header"
 
-const Home = () => {
+export default async function Home () {
+
   return (
     <div>
       <Header />
@@ -14,10 +15,3 @@ const Home = () => {
   )
 }
 
-/* 
-potrzebne informacje o:
-- czy użytkownik jest zalogowany i jakie ma uprawnienia
-- czy w koszyku są produkty i ile
-*/
-
-export default Home

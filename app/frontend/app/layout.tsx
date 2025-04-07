@@ -24,7 +24,28 @@ export const metadata: Metadata = {
   description: "Elegant and feminine",
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const getLangData = async () => {
+  console.log('load lang options')
+  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/lang`)
+
+  const nextFetchOptions = {
+    next: { revalidate: 60 },
+  }
+
+  try {
+    const res = await fetch(apiUrl.toString(), nextFetchOptions)
+    const resJson = await res.json()
+    return resJson
+  } catch (error) {
+    console.error("Błąd pobierania danych jezykowych:", error)
+    return error
+  }
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const langOpts = await getLangData()
+  console.log('langOpts', langOpts)
+  
   return (
     <html lang="pl">
       <body 
@@ -44,3 +65,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   )
 }
+
+
+/* 
+potrzebne informacje o:
+- czy użytkownik jest zalogowany i jakie ma uprawnienia
+- czy w koszyku są produkty i ile
+- o ustawieniach
+*/
