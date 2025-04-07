@@ -3,6 +3,7 @@ const cors = require('cors')
 const sequelize = require('./config/database')
 const productRoutes = require('./routes/productRoutes')
 const { getAllFilters } = require('./controllers/productController')
+const langRoutes = require('./routes/langRoutes')
 
 const app = express()
 app.use(cors())
@@ -14,6 +15,8 @@ app.use('/api/products/stock/:product_pattern_id/:size', productRoutes)
 app.use('/api/products/options', productRoutes)
 
 app.use('/api/filters', getAllFilters)
+
+app.use('/api/lang', langRoutes)
 
 
 app.listen(5000, () => console.log('Backend działa na http://localhost:5000'))
