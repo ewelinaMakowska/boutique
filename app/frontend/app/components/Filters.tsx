@@ -175,19 +175,22 @@ const Filters = ({ availableFilters, filtersConfig }: FiltersProps) => {
               <div className="filters-drawer__section" key={i}>
                 <h4>{lang.t(configKey, true)}</h4>
                 <FormGroup>
-                  {configValue.available.map((el, id) => (
-                    <FormControlLabel
-                      key={id}
-                      control={
-                        <Checkbox
-                          value={el}
-                          onChange={event => changeFilterInState(event, configKey)}
-                          checked={currentFilters[configKey].includes(el)}
-                        />
-                      }
-                      label={lang.t(el)}
-                    />
-                  ))}
+                  {configValue.available.map((el, id) => {
+                    if (el === '') return null
+                    return (
+                      <FormControlLabel
+                        key={id}
+                        control={
+                          <Checkbox
+                            value={el}
+                            onChange={event => changeFilterInState(event, configKey)}
+                            checked={currentFilters[configKey].includes(el)}
+                          />
+                        }
+                        label={lang.t(el)}
+                      />
+                    )}
+                  )}
                 </FormGroup>
               </div>
             )
