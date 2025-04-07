@@ -6,6 +6,7 @@ import CustomBreadcrumbs from "./components/CustomBreadcrumbs"
 import Footer from "./components/Footer"
 import "../styles/globals.scss"
 import { Croissant_One, Lato } from "next/font/google"
+import { LangProvider } from './contexts/LangContext'
 
 const croissantOne = Croissant_One({
   variable: "--font-croissant-one",
@@ -45,27 +46,30 @@ const getLangData = async () => {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const langOpts = await getLangData()
   console.log('langOpts', langOpts)
-  
+
   return (
     <html lang="pl">
       <body 
         className={`${croissantOne.variable} ${lato.variable} antialiased`}
       >
         <ClientProviders>
-          <Navbar />
-            <div className="main-wrapper">
-              <main>
-                <CustomBreadcrumbs />
-                {children}
-              </main>
-            </div>
-          <Footer />
+          <LangProvider 
+            langData={langOpts}
+          >
+            <Navbar />
+              <div className="main-wrapper">
+                <main>
+                  <CustomBreadcrumbs />
+                  {children}
+                </main>
+              </div>
+            <Footer />
+          </LangProvider>
         </ClientProviders>
       </body>
     </html>
   )
 }
-
 
 /* 
 potrzebne informacje o:
