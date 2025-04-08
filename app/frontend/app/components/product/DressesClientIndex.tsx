@@ -17,13 +17,11 @@ import Filters from "../../models/Filters"
 
 interface DressesClientIndexProps {
   initialResponse: any,
-  availableFilters: any,
   initialFiltersData: any,
 }
 
 const DressesClientIndex = ({
   initialResponse,
-  availableFilters,
   initialFiltersData,
 }: DressesClientIndexProps) => {
   const [intDresses, setIntDresses] = useState(initialResponse.data)

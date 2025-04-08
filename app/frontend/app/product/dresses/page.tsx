@@ -66,7 +66,6 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   return (
     <DressesClientIndex 
       initialResponse={initialResponse} 
-      availableFilters={filtersNames}
       initialFiltersData={initialFiltersData}
     />
   )
