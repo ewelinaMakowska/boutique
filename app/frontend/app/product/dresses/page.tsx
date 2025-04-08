@@ -62,6 +62,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   const opts = await getDressesOptions()
   const filters = new Filters(opts.data)
   const filtersNames: string[] = filters.allFiltersNames
+  const filtersConfig = filters.filtersUiBase
 
   const paramsConfig: { [paramName: string]: { default: string, available?: string[] } } = {
     page: {
@@ -71,29 +72,8 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
       default: '',
       available: ['', 'price_asc', 'price_desc', 'old_first', 'new_first'],
     },
+    ...filtersConfig
   }
-  const filtersConfig = filters.filtersUiBase
-
-  // extract dynamic filters from options - create paramsConfig
-  for (const el of opts.data?.availableFilters) {
-    const rawPossibleValues = opts.data[el.name]
-
-    console.log('rawPossibleValues', rawPossibleValues)
-
-    if (rawPossibleValues === 'boolean') {
-      paramsConfig[el.name] = {
-        default: '',
-        available: ['', 'true', 'false'],
-      }
-    } else if (Array.isArray(JSON.parse(rawPossibleValues))) {
-      const possibleValues = JSON.parse(opts.data[el.name]).map((elem: string) => elem.replace(/"/g, ''))
-      paramsConfig[el.name] = {
-        default: '',
-        available: ['', ...possibleValues],
-      }
-    }
-  }
-
   const availableQueryParams = ['page', 'sort', ...filtersNames]
 
   // validate params
