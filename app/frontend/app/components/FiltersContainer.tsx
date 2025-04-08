@@ -14,7 +14,6 @@ interface FiltersConfigItem {
 interface FiltersProps {
   availableFilters: string[]
   filtersConfig: Record<string, FiltersConfigItem>
-  filters: any
 }
 
 type CurrentFilters = Record<string, string[]>

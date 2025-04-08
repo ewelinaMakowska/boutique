@@ -14,7 +14,6 @@ type initialData = {
 export default class Filters {
   availableFilters = [] //tablica nazw wszystkich dostępnych filtrów
   filtersConfig = {} //obiekt na podstawie którego można wyrenderować UI filtrów
-  stateObj = {}
 
   constructor (dataFromDb: initialData) { //.data
     for (const el of dataFromDb.availableFilters) {
@@ -48,12 +47,6 @@ export default class Filters {
 
   get filtersUiBase () {
     return this.filtersConfig
-  }
-
-  updateStateObjByFiltersFromUrl (searchParams) {
-    for (const el of availableFilters) {
-      this.stateObj = searchParams.getAll(el)
-    }
   }
 
   validateFilter () {
