@@ -12,7 +12,7 @@ import CircularLoader from "../CircularLoader"
 import FetchFailedErrorInfo from "./FetchFailedErrorInfo"
 import NoProducts from "./NoProducts"
 import SortSelect from "../SortSelect"
-import Filters from "../Filters"
+import FiltersContainer from "../FiltersContainer"
 
 interface DressesClientIndexProps {
   initialResponse: any,
@@ -131,7 +131,7 @@ const DressesClientIndex = ({
             justifyContent: 'space-between'
           }}
         >
-          <Filters 
+          <FiltersContainer
             availableFilters={availableFilters}
             filtersConfig={filtersConfig}
           />
