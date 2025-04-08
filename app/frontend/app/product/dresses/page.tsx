@@ -1,6 +1,7 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
+import Filters from '../../models/Filters'
 
 interface QueryParams {
   [paramName: string]: string | null
@@ -20,6 +21,7 @@ const getDressesOptions = async () => {
   try {
     const res = await fetch(apiUrl.toString(), nextFetchOptions)
     const resJson = await res.json()
+    console.log('dresses options:', resJson)
     return resJson
   } catch (error) {
     console.error("Błąd pobierania opcji sukienek:", error)
@@ -58,8 +60,9 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
 
   // get available filters from DB
   const opts = await getDressesOptions()
+  const filtersObj = new Filters(opts.data)
+  const filters: string[] = filtersObj.allFiltersNames //nazwy filtrów
 
-  const filters: string[] = []
   const paramsConfig: { [paramName: string]: { default: string, available?: string[] } } = {
     page: {
       default: '1',
@@ -69,12 +72,10 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
       available: ['', 'price_asc', 'price_desc', 'old_first', 'new_first'],
     },
   }
-  const filtersConfig = {}
+  const filtersConfig = filtersObj.filtersUiBase
 
-  // extract dynamic filters from options
+  // extract dynamic filters from options - create paramsConfig
   for (const el of opts.data?.availableFilters) {
-    filters.push(el.name)
-
     const rawPossibleValues = opts.data[el.name]
 
     console.log('rawPossibleValues', rawPossibleValues)
@@ -84,21 +85,11 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
         default: '',
         available: ['', 'true', 'false'],
       }
-      filtersConfig[el.name] = {
-        default: '',
-        available: ['', 'true', 'false'],
-        uiHandler: el.handler
-      }
     } else if (Array.isArray(JSON.parse(rawPossibleValues))) {
       const possibleValues = JSON.parse(opts.data[el.name]).map((elem: string) => elem.replace(/"/g, ''))
       paramsConfig[el.name] = {
         default: '',
         available: ['', ...possibleValues],
-      }
-      filtersConfig[el.name] = {
-        default: '',
-        available: ['', ...possibleValues],
-        uiHandler: el.handler
       }
     }
   }
