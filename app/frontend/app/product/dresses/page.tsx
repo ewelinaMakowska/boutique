@@ -60,8 +60,8 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
 
   // get available filters from DB
   const opts = await getDressesOptions()
-  const filtersObj = new Filters(opts.data)
-  const filtersNames: string[] = filtersObj.allFiltersNames //nazwy filtrów
+  const filters = new Filters(opts.data)
+  const filtersNames: string[] = filters.allFiltersNames
 
   const paramsConfig: { [paramName: string]: { default: string, available?: string[] } } = {
     page: {
@@ -72,7 +72,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
       available: ['', 'price_asc', 'price_desc', 'old_first', 'new_first'],
     },
   }
-  const filtersConfig = filtersObj.filtersUiBase
+  const filtersConfig = filters.filtersUiBase
 
   // extract dynamic filters from options - create paramsConfig
   for (const el of opts.data?.availableFilters) {
