@@ -21,7 +21,6 @@ const getDressesOptions = async () => {
   try {
     const res = await fetch(apiUrl.toString(), nextFetchOptions)
     const resJson = await res.json()
-    console.log('dresses options:', resJson)
     return resJson
   } catch (error) {
     console.error("Błąd pobierania opcji sukienek:", error)
@@ -58,9 +57,8 @@ const getDresses = async (params: QueryParams) => {
 export default async function DressesPage({ searchParams }: { searchParams: Promise<QueryParams> }) {
   const initialQueryParams: QueryParams = await searchParams
 
-  // get available filters from DB
-  const opts = await getDressesOptions()
-  const filters = new Filters(opts.data)
+  const initialFiltersData = await getDressesOptions()
+  const filters = new Filters(initialFiltersData.data)
   const filtersNames: string[] = filters.allFiltersNames
   const filtersConfig = filters.filtersUiBase
 
