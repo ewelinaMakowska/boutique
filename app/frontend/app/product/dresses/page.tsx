@@ -2,30 +2,10 @@ import DressesClientIndex from '../../components/product/DressesClientIndex'
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import Filters from '../../models/Filters'
+import { createFilters } from '../../factories/DressesFiltersFactory'
 
 interface QueryParams {
   [paramName: string]: string | null
-}
-
-const getDressesOptions = async () => {
-  console.log('load dresses options')
-  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products/options`)
-
-  const reqParams = { categoryId: '1' }
-  apiUrl.search = new URLSearchParams(reqParams).toString()
-
-  const nextFetchOptions = {
-    next: { revalidate: 60 },
-  }
-
-  try {
-    const res = await fetch(apiUrl.toString(), nextFetchOptions)
-    const resJson = await res.json()
-    return resJson
-  } catch (error) {
-    console.error("Błąd pobierania opcji sukienek:", error)
-    return error
-  }
 }
 
 const getDresses = async (params: QueryParams) => {
@@ -57,8 +37,7 @@ const getDresses = async (params: QueryParams) => {
 export default async function DressesPage({ searchParams }: { searchParams: Promise<QueryParams> }) {
   const initialQueryParams: QueryParams = await searchParams
 
-  const initialFiltersData = await getDressesOptions()
-  const filters = new Filters(initialFiltersData.data)
+  const filters = await createFilters()
   const filtersNames: string[] = filters.allFiltersNames
   const filtersConfig = filters.filtersUiBase
 
