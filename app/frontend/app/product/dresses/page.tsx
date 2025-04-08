@@ -61,7 +61,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   // get available filters from DB
   const opts = await getDressesOptions()
   const filtersObj = new Filters(opts.data)
-  const filters: string[] = filtersObj.allFiltersNames //nazwy filtrów
+  const filtersNames: string[] = filtersObj.allFiltersNames //nazwy filtrów
 
   const paramsConfig: { [paramName: string]: { default: string, available?: string[] } } = {
     page: {
@@ -94,7 +94,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
     }
   }
 
-  const availableQueryParams = ['page', 'sort', ...filters]
+  const availableQueryParams = ['page', 'sort', ...filtersNames]
 
   // validate params
   const { result, params }: { result: boolean, params: QueryParams } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
@@ -109,7 +109,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   return (
     <DressesClientIndex 
       initialResponse={initialResponse} 
-      availableFilters={filters}
+      availableFilters={filtersNames}
       filtersConfig={filtersConfig}
     />
   )
