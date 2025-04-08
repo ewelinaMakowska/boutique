@@ -77,8 +77,8 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   // validate params
   const { result, params }: { result: boolean, params: QueryParams } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
 
-  if (!result) {
-    const paramsString = makeParamsUsableInUrl(params) 
+  if (!result) { //if result is empty it means that some params didn't pass validation
+    const paramsString = makeParamsUsableInUrl(params) //corrected params
     redirect(`?${paramsString.toString()}`)
   }
 
