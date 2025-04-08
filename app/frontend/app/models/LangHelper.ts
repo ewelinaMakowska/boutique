@@ -14,7 +14,11 @@ const capitalizeFirst = (str: string): string => {
 }
 
 export default class LangHelper {
-  constructor(langData) {
+  private data: Record<string, {
+    textPl: string
+  }>
+
+  constructor(langData: langData) {
     this.data = {}
 
     for (const el of langData) {
