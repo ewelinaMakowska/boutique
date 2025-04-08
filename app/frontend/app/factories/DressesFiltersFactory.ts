@@ -23,5 +23,8 @@ export const getFiltersData = async () => {
 export const createFilters = async () => {
   const data = await getFiltersData()
   const filters = new Filters(data.data)
-  return filters
+  return {
+    initialFiltersData: data,
+    filters
+  }
 }

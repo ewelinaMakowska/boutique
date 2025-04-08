@@ -13,17 +13,18 @@ import FetchFailedErrorInfo from "./FetchFailedErrorInfo"
 import NoProducts from "./NoProducts"
 import SortSelect from "../SortSelect"
 import FiltersContainer from "../FiltersContainer"
+import Filters from "../../models/Filters"
 
 interface DressesClientIndexProps {
   initialResponse: any,
   availableFilters: any,
-  filtersConfig: any,
+  initialFiltersData: any,
 }
 
 const DressesClientIndex = ({
   initialResponse,
   availableFilters,
-  filtersConfig,
+  initialFiltersData,
 }: DressesClientIndexProps) => {
   const [intDresses, setIntDresses] = useState(initialResponse.data)
   const [intLoading, setIntLoading] = useState(false)
@@ -37,6 +38,10 @@ const DressesClientIndex = ({
   const searchParams = useSearchParams()
   const currentPage = searchParams.get('page') || '1'
   const currentSort = searchParams.get('sort') || ''
+
+  const filters = new Filters(initialFiltersData.data)
+  const filtersConfig = filters.filtersUiBase
+  const filtersNames = filters.allFiltersNames
 
   //refresh data when response from server fetch is available
   useEffect(() => {
@@ -132,7 +137,7 @@ const DressesClientIndex = ({
           }}
         >
           <FiltersContainer
-            availableFilters={availableFilters}
+            availableFilters={filtersNames}
             filtersConfig={filtersConfig}
           />
 
