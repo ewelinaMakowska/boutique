@@ -8,16 +8,17 @@ import { CurrentFilters, IFiltersClass, Filter } from '../../types/FiltersTypes'
 
 interface FiltersProps {
   filters: IFiltersClass,
+  loadingError: Boolean,
 }
 
-const FiltersContainer = ({ filters }: FiltersProps) => {
+const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
   const [open, setOpen] = useState(false)
 
-  const availableFilters: Array<string> = filters.allFiltersNames
-  const filtersConfig: Filter = filters.filtersUiBase
+  const availableFilters: Array<string> = filters ? filters.allFiltersNames : []
+  const filtersConfig: Filter = filters ? filters.filtersUiBase : {}
 
   const initFiltersObj = (): CurrentFilters => {
     const newFilters: CurrentFilters = {}
@@ -101,7 +102,8 @@ const FiltersContainer = ({ filters }: FiltersProps) => {
   return (
     <FiltersView
       filtersConfig={filtersConfig}
-      
+      loadingError={loadingError}
+
       open={open}
       toggleDrawer={toggleDrawer}
       currentFilters={currentFilters}

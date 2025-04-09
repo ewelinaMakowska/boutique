@@ -12,7 +12,8 @@ import FiltersSwitch from './FiltersSwitch'
 import { Filter } from '../../types/FiltersTypes'
 
 interface FiltersViewProps {
-  filtersConfig: Filter,
+  filtersConfig: Filter | null,
+  loadingError: Boolean,
 
   open: boolean
   toggleDrawer: (value?: boolean) => void
@@ -23,6 +24,7 @@ interface FiltersViewProps {
 
 const FiltersView = ({
   filtersConfig,
+  loadingError,
 
   open,
   toggleDrawer,
@@ -30,62 +32,70 @@ const FiltersView = ({
   changeFilterInState,
   isBooleanFilterOn,
 }: FiltersViewProps) => {
-  return (
-    <div>
-      <Button
-        onClick={() => toggleDrawer()}
-        variant="outlined"
-        size="large"
-        startIcon={<FilterAlt className="filters-btn__icon" />}
-        className="filters-btn"
-      >
-        Filtry
-      </Button>
-
-      <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
-        <IconButton
-          aria-label="close"
-          onClick={() => toggleDrawer(false)}
-          className="filters-drawer__close-btn"
+  if (loadingError) {
+    return (
+      <div>
+        <p>Błędzik</p>
+      </div>
+    )
+  } else {
+    return (
+      <div>
+        <Button
+          onClick={() => toggleDrawer()}
+          variant="outlined"
+          size="large"
+          startIcon={<FilterAlt className="filters-btn__icon" />}
+          className="filters-btn"
         >
-          <Close />
-        </IconButton>
-
-        <Divider />
-        <h3>Filtry</h3>
-        <Divider />
-
-        {Object.entries(filtersConfig).map(([configKey, configValue], i) => {
-          if (configValue.uiHandler === 'checkboxes') {
-            return (
-              <FiltersCheckboxes 
-                key={i}
-                filter={{[configKey]: configValue}}
-                changeFilterInState={changeFilterInState}
-                currentFilters={currentFilters}
-              />
-            )
-          }
-
-          if (configValue.uiHandler === 'switch') {
-            return (
-              <FiltersSwitch 
-                key={i}
-                isBooleanFilterOn={isBooleanFilterOn}
-                filter={{[configKey]: configValue}}
-                changeFilterInState={changeFilterInState}
-                currentFilters={currentFilters}
-              />
-            )
-          }
-
-          return null
-        })}
-
-        <Divider />
-      </Drawer>
-    </div>
-  )
+          Filtry
+        </Button>
+  
+        <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
+          <IconButton
+            aria-label="close"
+            onClick={() => toggleDrawer(false)}
+            className="filters-drawer__close-btn"
+          >
+            <Close />
+          </IconButton>
+  
+          <Divider />
+          <h3>Filtry</h3>
+          <Divider />
+  
+          {Object.entries(filtersConfig).map(([configKey, configValue], i) => {
+            if (configValue.uiHandler === 'checkboxes') {
+              return (
+                <FiltersCheckboxes 
+                  key={i}
+                  filter={{[configKey]: configValue}}
+                  changeFilterInState={changeFilterInState}
+                  currentFilters={currentFilters}
+                />
+              )
+            }
+  
+            if (configValue.uiHandler === 'switch') {
+              return (
+                <FiltersSwitch 
+                  key={i}
+                  isBooleanFilterOn={isBooleanFilterOn}
+                  filter={{[configKey]: configValue}}
+                  changeFilterInState={changeFilterInState}
+                  currentFilters={currentFilters}
+                />
+              )
+            }
+  
+            return null
+          })}
+  
+          <Divider />
+        </Drawer>
+      </div>
+    )
+  }
 }
 
 export default FiltersView
