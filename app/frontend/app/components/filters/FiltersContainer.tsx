@@ -4,10 +4,10 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { areParamsChanged } from '../../utils/validations'
 import FiltersView from './FiltersView'
-import { FiltersConfigItem, CurrentFilters } from '../../types/FiltersTypes'
+import { CurrentFilters, IFiltersClass, Filter } from '../../types/FiltersTypes'
 
 interface FiltersProps {
-  filters: any,
+  filters: IFiltersClass,
 }
 
 const FiltersContainer = ({ filters }: FiltersProps) => {
@@ -17,7 +17,7 @@ const FiltersContainer = ({ filters }: FiltersProps) => {
   const [open, setOpen] = useState(false)
 
   const availableFilters: Array<string> = filters.allFiltersNames
-  const filtersConfig: Record<string, FiltersConfigItem> = filters.filtersUiBase
+  const filtersConfig: Filter = filters.filtersUiBase
 
   const initFiltersObj = (): CurrentFilters => {
     const newFilters: CurrentFilters = {}
@@ -100,9 +100,10 @@ const FiltersContainer = ({ filters }: FiltersProps) => {
 
   return (
     <FiltersView
+      filtersConfig={filtersConfig}
+      
       open={open}
       toggleDrawer={toggleDrawer}
-      filtersConfig={filtersConfig}
       currentFilters={currentFilters}
       changeFilterInState={changeFilterInState}
       isBooleanFilterOn={isBooleanFilterOn}

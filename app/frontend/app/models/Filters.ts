@@ -1,6 +1,6 @@
-import { initialFiltersData } from "../types/FiltersTypes"
+import { initialFiltersData, IFiltersClass } from "../types/FiltersTypes"
 
-export default class Filters {
+export default class Filters implements IFiltersClass {
   availableFilters = [] //tablica nazw wszystkich dostępnych filtrów
   filtersConfig = {} //obiekt na podstawie którego można wyrenderować UI filtrów
 

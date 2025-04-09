@@ -9,21 +9,23 @@ import {
 import { FilterAlt, Close } from '@mui/icons-material'
 import FiltersCheckboxes from './FilterCheckboxes'
 import FiltersSwitch from './FiltersSwitch'
-import { FiltersConfigItem } from '../../types/FiltersTypes'
+import { Filter } from '../../types/FiltersTypes'
 
 interface FiltersViewProps {
+  filtersConfig: Filter,
+
   open: boolean
   toggleDrawer: (value?: boolean) => void
-  filtersConfig: Record<string, FiltersConfigItem>
   currentFilters: Record<string, string[]>
   changeFilterInState: (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => void
   isBooleanFilterOn: (filterName: string) => boolean
 }
 
 const FiltersView = ({
+  filtersConfig,
+
   open,
   toggleDrawer,
-  filtersConfig,
   currentFilters,
   changeFilterInState,
   isBooleanFilterOn,

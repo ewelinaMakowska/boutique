@@ -4,6 +4,14 @@ export interface FiltersConfigItem {
   default: string
 }
 
+export interface Filter {
+  [key: string]: {
+    available: Array<string>,
+    uiHandler: string,
+    default: string
+  } 
+}
+
 export type CurrentFilters = Record<string, string[]>
 
 export interface dbFilterObj {
@@ -19,10 +27,12 @@ export interface initialFiltersData {
   availableFilters: Array<dbFilterObj>
 }
 
-export interface Filter {
-  [key: string]: {
-    available: Array<string>,
-    uiHandler: string,
-    default: string
-  } 
+export interface IFiltersClass {
+  availableFilters: string[]
+  filtersConfig: Filter
+
+  readonly allFiltersNames: string[]
+  readonly filtersUiBase: Filter
+
+  validateFilter(value: string, filterKind: string): string | null
 }

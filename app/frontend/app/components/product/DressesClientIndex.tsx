@@ -37,7 +37,7 @@ const DressesClientIndex = ({
   const currentPage = searchParams.get('page') || '1'
   const currentSort = searchParams.get('sort') || ''
 
-  const filters = new Filters(initialFiltersData.data)
+  const filters: Filters = new Filters(initialFiltersData.data)
 
   //refresh data when response from server fetch is available
   useEffect(() => {
