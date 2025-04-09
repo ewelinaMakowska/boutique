@@ -11,10 +11,12 @@ import {
   Switch,
 } from '@mui/material'
 import { FilterAlt, Close } from '@mui/icons-material'
+import FiltersCheckboxes from './FilterCheckboxes'
 
 interface FiltersConfigItem {
   uiHandler: 'checkboxes' | 'switch'
-  available: string[]
+  available: string[],
+  default: string
 }
 
 interface FiltersViewProps {
@@ -64,27 +66,13 @@ const FiltersView = ({
         {Object.entries(filtersConfig).map(([configKey, configValue], i) => {
           if (configValue.uiHandler === 'checkboxes') {
             return (
-              <div className="filters-drawer__section" key={i}>
-                <h4>{lang.t(configKey, true)}</h4>
-                <FormGroup>
-                  {configValue.available.map((el, id) => {
-                    if (el === '') return null
-                    return (
-                      <FormControlLabel
-                        key={id}
-                        control={
-                          <Checkbox
-                            value={el}
-                            onChange={event => changeFilterInState(event, configKey)}
-                            checked={currentFilters[configKey].includes(el)}
-                          />
-                        }
-                        label={lang.t(el)}
-                      />
-                    )
-                  })}
-                </FormGroup>
-              </div>
+              <FiltersCheckboxes 
+                key={i}
+                filter={{[configKey]: configValue}}
+                changeFilterInState={changeFilterInState}
+                currentFilters={currentFilters}
+                lang={lang}
+              />
             )
           }
 
