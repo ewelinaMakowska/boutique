@@ -8,15 +8,16 @@ import { FiltersConfigItem, CurrentFilters } from '../../types/FiltersTypes'
 
 interface FiltersProps {
   filters: any,
-  availableFilters: string[]
-  filtersConfig: Record<string, FiltersConfigItem>
 }
 
-const FiltersContainer = ({ filters, availableFilters, filtersConfig }: FiltersProps) => {
+const FiltersContainer = ({ filters }: FiltersProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
   const [open, setOpen] = useState(false)
+
+  const availableFilters: Array<string> = filters.allFiltersNames
+  const filtersConfig: Record<string, FiltersConfigItem> = filters.filtersUiBase
 
   const initFiltersObj = (): CurrentFilters => {
     const newFilters: CurrentFilters = {}

@@ -38,8 +38,6 @@ const DressesClientIndex = ({
   const currentSort = searchParams.get('sort') || ''
 
   const filters = new Filters(initialFiltersData.data)
-  const filtersConfig = filters.filtersUiBase
-  const filtersNames = filters.allFiltersNames
 
   //refresh data when response from server fetch is available
   useEffect(() => {
@@ -136,8 +134,6 @@ const DressesClientIndex = ({
         >
           <FiltersContainer
             filters={filters}
-            availableFilters={filtersNames}
-            filtersConfig={filtersConfig}
           />
 
           <div>
