@@ -2,8 +2,8 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { areParamsChanged } from '../utils/validations'
-import { useLang } from '../contexts/LangContext'
+import { areParamsChanged } from '../../utils/validations'
+import { useLang } from '../../contexts/LangContext'
 import FiltersView from './FiltersView'
 
 interface FiltersConfigItem {
@@ -18,7 +18,7 @@ interface FiltersProps {
 
 type CurrentFilters = Record<string, string[]>
 
-const FiltersContainer = ({ availableFilters, filtersConfig, filters }: FiltersProps) => {
+const FiltersContainer = ({ availableFilters, filtersConfig }: FiltersProps) => {
   const lang = useLang()
   const router = useRouter()
   const searchParams = useSearchParams()

@@ -12,7 +12,7 @@ import CircularLoader from "../CircularLoader"
 import FetchFailedErrorInfo from "./FetchFailedErrorInfo"
 import NoProducts from "./NoProducts"
 import SortSelect from "../SortSelect"
-import FiltersContainer from "../FiltersContainer"
+import FiltersContainer from "../filters/FiltersContainer"
 import Filters from "../../models/Filters"
 
 interface DressesClientIndexProps {

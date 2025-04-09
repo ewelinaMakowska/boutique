@@ -49,6 +49,8 @@ export default class Filters {
     return this.filtersConfig
   }
 
+  //create current filters from url
+
   validateFilter () {
     //walidacja filtra - jeżeli udana zwraca filtr, jeżeli nie zwraca null
   }
