@@ -8,7 +8,7 @@ import { CurrentFilters, IFiltersClass, Filter } from '../../types/FiltersTypes'
 
 interface FiltersProps {
   filters: IFiltersClass,
-  loadingError: Boolean,
+  loadingError: boolean,
 }
 
 const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
