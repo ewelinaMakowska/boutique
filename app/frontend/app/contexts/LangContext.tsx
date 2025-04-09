@@ -7,11 +7,13 @@ export type LangItem = {
   id: string | number
   keyEng: string
   textPl: string
+  updatedAt: string,
+  createdAt: string
 }
 
-type LangContextType = LangItem[]
+type LangContextType = LangHelper
 
-const LangContext = createContext<LangContextType | null>(null) //<> przekazuje typ do funkcji generycznej
+const LangContext = createContext<LangContextType | null>(null)
 
 export const useLang = () => {
   const ctx = useContext(LangContext)
@@ -19,18 +21,15 @@ export const useLang = () => {
   return ctx
 }
 
-export const LangProvider = ({
-  children,
-  langData
-}: {
+interface LangProviderProps {
   children: React.ReactNode
-  langData: LangContextType
-}) => {
+  langData: LangItem[]
+}
+
+export const LangProvider = ({ children, langData }: LangProviderProps) => {
   const langHelper = new LangHelper(langData)
   return (
-    <LangContext.Provider 
-      value={langHelper}
-    >
+    <LangContext.Provider value={langHelper}>
       {children}
     </LangContext.Provider>
   )
