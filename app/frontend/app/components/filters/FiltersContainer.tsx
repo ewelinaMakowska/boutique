@@ -4,16 +4,15 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { areParamsChanged } from '../../utils/validations'
 import FiltersView from './FiltersView'
-import { FiltersConfigItem } from '../../types/FiltersTypes'
+import { FiltersConfigItem, CurrentFilters } from '../../types/FiltersTypes'
 
 interface FiltersProps {
+  filters: any,
   availableFilters: string[]
   filtersConfig: Record<string, FiltersConfigItem>
 }
 
-type CurrentFilters = Record<string, string[]>
-
-const FiltersContainer = ({ availableFilters, filtersConfig }: FiltersProps) => {
+const FiltersContainer = ({ filters, availableFilters, filtersConfig }: FiltersProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -66,17 +65,13 @@ const FiltersContainer = ({ availableFilters, filtersConfig }: FiltersProps) => 
     setCurrentFilters(prev => ({ ...prev, [filterName]: newValue }))
   }
 
-  const validateFilter = (value: string, filterKind: string): string | null => {
-    return filtersConfig[filterKind].available.includes(value) ? value : null
-  }
-
   const changeMultipleChoiceFilter = (
     event: React.ChangeEvent<HTMLInputElement>,
     filterName: string
   ): void => {
     const { value, checked } = event.target
     if (checked) {
-      const newValue = validateFilter(value, filterName)
+      const newValue = filters.validateFilter(value, filterName)
       if (newValue === null) return
       setCurrentFilters(prev => ({
         ...prev,

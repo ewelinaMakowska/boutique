@@ -1,4 +1,4 @@
-import { dbFilterObj, initialFiltersData } from "../types/FiltersTypes"
+import { initialFiltersData } from "../types/FiltersTypes"
 
 export default class Filters {
   availableFilters = [] //tablica nazw wszystkich dostępnych filtrów
@@ -40,7 +40,8 @@ export default class Filters {
 
   //create current filters from url
 
-  validateFilter () {
-    //walidacja filtra - jeżeli udana zwraca filtr, jeżeli nie zwraca null
+  validateFilter (value: string, filterKind: string): string | null {
+    if (!this.availableFilters.includes(filterKind)) return null
+    return this.filtersConfig[filterKind].available.includes(value) ? value : null
   }
 }

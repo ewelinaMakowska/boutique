@@ -135,6 +135,7 @@ const DressesClientIndex = ({
           }}
         >
           <FiltersContainer
+            filters={filters}
             availableFilters={filtersNames}
             filtersConfig={filtersConfig}
           />
