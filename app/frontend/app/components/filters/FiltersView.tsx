@@ -5,24 +5,15 @@ import {
   IconButton,
   Drawer,
   Divider,
-  FormControlLabel,
-  FormGroup,
-  Checkbox,
-  Switch,
 } from '@mui/material'
 import { FilterAlt, Close } from '@mui/icons-material'
 import FiltersCheckboxes from './FilterCheckboxes'
-
-interface FiltersConfigItem {
-  uiHandler: 'checkboxes' | 'switch'
-  available: string[],
-  default: string
-}
+import FiltersSwitch from './FiltersSwitch'
+import { FiltersConfigItem } from '../../types/FiltersTypes'
 
 interface FiltersViewProps {
   open: boolean
   toggleDrawer: (value?: boolean) => void
-  lang: any
   filtersConfig: Record<string, FiltersConfigItem>
   currentFilters: Record<string, string[]>
   changeFilterInState: (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => void
@@ -32,7 +23,6 @@ interface FiltersViewProps {
 const FiltersView = ({
   open,
   toggleDrawer,
-  lang,
   filtersConfig,
   currentFilters,
   changeFilterInState,
@@ -71,28 +61,19 @@ const FiltersView = ({
                 filter={{[configKey]: configValue}}
                 changeFilterInState={changeFilterInState}
                 currentFilters={currentFilters}
-                lang={lang}
               />
             )
           }
 
           if (configValue.uiHandler === 'switch') {
             return (
-              <div className="filters-drawer__section" key={i}>
-                <h4>{lang.t(configKey, true)}</h4>
-                <FormGroup>
-                  <FormControlLabel
-                    control={
-                      <Switch
-                        checked={isBooleanFilterOn(configKey)}
-                        onChange={event => changeFilterInState(event, configKey)}
-                        color="primary"
-                      />
-                    }
-                    label={lang.t(configKey)}
-                  />
-                </FormGroup>
-              </div>
+              <FiltersSwitch 
+                key={i}
+                isBooleanFilterOn={isBooleanFilterOn}
+                filter={{[configKey]: configValue}}
+                changeFilterInState={changeFilterInState}
+                currentFilters={currentFilters}
+              />
             )
           }
 

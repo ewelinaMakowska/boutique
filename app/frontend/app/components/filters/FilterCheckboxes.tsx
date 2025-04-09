@@ -5,29 +5,23 @@ import {
   FormGroup,
   Checkbox,
 } from '@mui/material'
-
-interface Filter {
-  [key: string]: {
-    available: Array<string>,
-    uiHandler: string,
-    default: string
-  } 
-}
+import { useLang } from '../../contexts/LangContext'
+import { Filter } from "../../types/FiltersTypes"
 
 interface FiltersCheckboxesProps {
   filter: Filter
   changeFilterInState: (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => void
   currentFilters: Record<string, string[]>
-  lang: any
 }
 
 const FiltersCheckboxes = ({
   filter,
   changeFilterInState,
   currentFilters,
-  lang,
 }: FiltersCheckboxesProps) => {
   const filterName = Object.keys(filter)[0]
+  const lang = useLang()
+  
   return (
     <div className="filters-drawer__section">
       <h4>{lang.t(filterName, true)}</h4>

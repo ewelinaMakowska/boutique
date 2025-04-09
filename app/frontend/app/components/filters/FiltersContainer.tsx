@@ -3,13 +3,8 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { areParamsChanged } from '../../utils/validations'
-import { useLang } from '../../contexts/LangContext'
 import FiltersView from './FiltersView'
-
-interface FiltersConfigItem {
-  uiHandler: 'checkboxes' | 'switch'
-  available: string[]
-}
+import { FiltersConfigItem } from '../../types/FiltersTypes'
 
 interface FiltersProps {
   availableFilters: string[]
@@ -19,7 +14,6 @@ interface FiltersProps {
 type CurrentFilters = Record<string, string[]>
 
 const FiltersContainer = ({ availableFilters, filtersConfig }: FiltersProps) => {
-  const lang = useLang()
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -112,7 +106,6 @@ const FiltersContainer = ({ availableFilters, filtersConfig }: FiltersProps) => 
     <FiltersView
       open={open}
       toggleDrawer={toggleDrawer}
-      lang={lang}
       filtersConfig={filtersConfig}
       currentFilters={currentFilters}
       changeFilterInState={changeFilterInState}

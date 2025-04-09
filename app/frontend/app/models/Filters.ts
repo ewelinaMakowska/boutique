@@ -1,21 +1,10 @@
-type dbFilterObj = {
-  id: string | number,
-  createdAt: any,
-  updatedAt: any,
-  name: string,
-  possibleValues: Array<any>,
-  handler: string
-}
-
-type initialData = {
-  availableFilters: Array<dbFilterObj>
-}
+import { dbFilterObj, initialFiltersData } from "../types/FiltersTypes"
 
 export default class Filters {
   availableFilters = [] //tablica nazw wszystkich dostępnych filtrów
   filtersConfig = {} //obiekt na podstawie którego można wyrenderować UI filtrów
 
-  constructor (dataFromDb: initialData) { //.data
+  constructor (dataFromDb: initialFiltersData) { //.data
     for (const el of dataFromDb.availableFilters) {
       console.log('dataFromDb.availableFilters', dataFromDb.availableFilters)
       this.availableFilters.push(el.name)
