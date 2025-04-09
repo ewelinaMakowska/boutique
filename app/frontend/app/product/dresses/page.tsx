@@ -37,7 +37,7 @@ const getDresses = async (params: QueryParams) => {
 export default async function DressesPage({ searchParams }: { searchParams: Promise<QueryParams> }) {
   const initialQueryParams: QueryParams = await searchParams
 
-  const { filters, initialFiltersData, filtersLoadingError } = await createFilters()
+  const { filters, initialFiltersData } = await createFilters()
 
   const filtersNames: string[] = filters? filters.allFiltersNames : []
   const filtersConfig = filters?.filtersUiBase

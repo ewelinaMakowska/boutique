@@ -134,7 +134,7 @@ const DressesClientIndex = ({
         >
           <FiltersContainer
             filters={filters}
-            loadingError={!!filters}
+            loadingError={!filters}
           />
 
           <div>
