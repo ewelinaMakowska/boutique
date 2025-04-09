@@ -38,8 +38,6 @@ export default class Filters implements IFiltersClass {
     return this.filtersConfig
   }
 
-  //create current filters from url
-
   validateFilter (value: string, filterKind: string): string | null {
     if (!this.availableFilters.includes(filterKind)) return null
     return this.filtersConfig[filterKind].available.includes(value) ? value : null
