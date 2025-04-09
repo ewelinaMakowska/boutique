@@ -12,8 +12,8 @@ import FiltersSwitch from './FiltersSwitch'
 import { Filter } from '../../types/FiltersTypes'
 
 interface FiltersViewProps {
-  filtersConfig: Filter | null,
-  loadingError: Boolean,
+  filtersConfig: Filter | null
+  loadingError: boolean
 
   open: boolean
   toggleDrawer: (value?: boolean) => void
@@ -32,70 +32,71 @@ const FiltersView = ({
   changeFilterInState,
   isBooleanFilterOn,
 }: FiltersViewProps) => {
-  if (loadingError) {
-    return (
-      <div>
-        <p>Błędzik</p>
-      </div>
-    )
-  } else {
-    return (
-      <div>
-        <Button
-          onClick={() => toggleDrawer()}
-          variant="outlined"
-          size="large"
-          startIcon={<FilterAlt className="filters-btn__icon" />}
-          className="filters-btn"
+  return (
+    <div>
+      <Button
+        onClick={() => toggleDrawer()}
+        variant="outlined"
+        size="large"
+        startIcon={<FilterAlt className="filters-btn__icon" />}
+        className="filters-btn"
+      >
+        Filtry
+      </Button>
+
+      <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
+        <IconButton
+          aria-label="close"
+          onClick={() => toggleDrawer(false)}
+          className="filters-drawer__close-btn"
         >
-          Filtry
-        </Button>
-  
-        <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
-          <IconButton
-            aria-label="close"
-            onClick={() => toggleDrawer(false)}
-            className="filters-drawer__close-btn"
+          <Close />
+        </IconButton>
+
+        <Divider />
+        <h3>Filtry</h3>
+        <Divider />
+
+        {loadingError ? (
+          <p 
+            style={{ padding: '1rem', textAlign: 'center' }}
           >
-            <Close />
-          </IconButton>
-  
-          <Divider />
-          <h3>Filtry</h3>
-          <Divider />
-  
-          {Object.entries(filtersConfig).map(([configKey, configValue], i) => {
+            Nie udało się załadować filtrów. Spróbuj ponownie, odświeżając stronę.
+          </p>
+        ) : (
+          filtersConfig &&
+          Object.entries(filtersConfig).map(([configKey, configValue], i) => {
             if (configValue.uiHandler === 'checkboxes') {
               return (
-                <FiltersCheckboxes 
+                <FiltersCheckboxes
                   key={i}
-                  filter={{[configKey]: configValue}}
+                  filter={{ [configKey]: configValue }}
                   changeFilterInState={changeFilterInState}
                   currentFilters={currentFilters}
                 />
               )
             }
-  
+
             if (configValue.uiHandler === 'switch') {
               return (
-                <FiltersSwitch 
+                <FiltersSwitch
                   key={i}
                   isBooleanFilterOn={isBooleanFilterOn}
-                  filter={{[configKey]: configValue}}
+                  filter={{ [configKey]: configValue }}
                   changeFilterInState={changeFilterInState}
                   currentFilters={currentFilters}
                 />
               )
             }
-  
+
             return null
-          })}
-  
-          <Divider />
-        </Drawer>
-      </div>
-    )
-  }
+          })
+        )}
+
+        <Divider />
+      </Drawer>
+    </div>
+  )
 }
 
 export default FiltersView

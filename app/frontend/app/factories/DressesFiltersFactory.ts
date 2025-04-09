@@ -1,7 +1,7 @@
 import Filters from '../models/Filters'
 
 export const getFiltersData = async () => {
-  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products/optionss`)
+  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products/options`)
 
   const reqParams = { categoryId: '1' }
   apiUrl.search = new URLSearchParams(reqParams).toString()
