@@ -1,4 +1,4 @@
-import DressesClientIndex from '../../components/product/DressesClientIndex'
+import DressesClientIndexContainer from '../../components/product/DressesClientIndexContainer'
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/DressesFiltersFactory'
@@ -64,7 +64,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
   const initialResponse = await getDresses(initialQueryParams)
 
   return (
-    <DressesClientIndex 
+    <DressesClientIndexContainer
       initialResponse={initialResponse} 
       initialFiltersData={initialFiltersData}
     />
