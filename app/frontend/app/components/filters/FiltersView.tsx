@@ -44,13 +44,19 @@ const FiltersView = ({
         Filtry
       </Button>
 
-      <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
+      <Drawer 
+        open={open} 
+        onClose={() => toggleDrawer(false)} 
+        className="filters-drawer"
+      >
         <IconButton
           aria-label="close"
           onClick={() => toggleDrawer(false)}
           className="filters-drawer__close-btn"
         >
-          <Close />
+          <Close 
+            fontSize="small" 
+          />
         </IconButton>
 
         <Divider />
