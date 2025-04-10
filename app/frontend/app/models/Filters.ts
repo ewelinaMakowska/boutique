@@ -6,13 +6,10 @@ export default class Filters implements IFiltersClass {
 
   constructor (dataFromDb: initialFiltersData) { //.data
     for (const el of dataFromDb.availableFilters) {
-      console.log('dataFromDb.availableFilters', dataFromDb.availableFilters)
       this.availableFilters.push(el.name)
   
       const rawPossibleValues = dataFromDb[el.name]
-  
-      console.log('rawPossibleValues', rawPossibleValues)
-  
+    
       if (rawPossibleValues === 'boolean') {
         this.filtersConfig[el.name] = {
           default: '',
