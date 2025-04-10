@@ -1,41 +1,44 @@
-import { initialFiltersData, IFiltersClass } from "../types/FiltersTypes"
+import { initialFiltersData, IFiltersClass } from '../types/FiltersTypes'
 
 export default class Filters implements IFiltersClass {
   availableFilters = [] //tablica nazw wszystkich dostępnych filtrów
   filtersConfig = {} //obiekt na podstawie którego można wyrenderować UI filtrów
 
-  constructor (dataFromDb: initialFiltersData) { //.data
+  constructor(dataFromDb: initialFiltersData) {
+    //.data
     for (const el of dataFromDb.availableFilters) {
       this.availableFilters.push(el.name)
-  
+
       const rawPossibleValues = dataFromDb[el.name]
-    
+
       if (rawPossibleValues === 'boolean') {
         this.filtersConfig[el.name] = {
           default: '',
           available: ['', 'true', 'false'],
-          uiHandler: el.handler
+          uiHandler: el.handler,
         }
       } else if (Array.isArray(JSON.parse(rawPossibleValues))) {
-        const possibleValues = JSON.parse(dataFromDb[el.name]).map((elem: string) => elem.replace(/"/g, ''))
+        const possibleValues = JSON.parse(dataFromDb[el.name]).map((elem: string) =>
+          elem.replace(/"/g, '')
+        )
         this.filtersConfig[el.name] = {
           default: '',
           available: ['', ...possibleValues],
-          uiHandler: el.handler
+          uiHandler: el.handler,
         }
       }
     }
   }
 
-  get allFiltersNames () {
+  get allFiltersNames() {
     return this.availableFilters
   }
 
-  get filtersUiBase () {
+  get filtersUiBase() {
     return this.filtersConfig
   }
 
-  validateFilter (value: string, filterKind: string): string | null {
+  validateFilter(value: string, filterKind: string): string | null {
     if (!this.availableFilters.includes(filterKind)) return null
     return this.filtersConfig[filterKind].available.includes(value) ? value : null
   }

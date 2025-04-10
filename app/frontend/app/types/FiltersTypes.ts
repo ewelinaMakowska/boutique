@@ -6,20 +6,20 @@ export interface FiltersConfigItem {
 
 export interface Filter {
   [key: string]: {
-    available: Array<string>,
-    uiHandler: string,
+    available: Array<string>
+    uiHandler: string
     default: string
-  } 
+  }
 }
 
 export type CurrentFilters = Record<string, string[]>
 
 export interface dbFilterObj {
-  id: string | number,
-  createdAt: any,
-  updatedAt: any,
-  name: string,
-  possibleValues: Array<any>,
+  id: string | number
+  createdAt: any
+  updatedAt: any
+  name: string
+  possibleValues: Array<any>
   handler: string
 }
 

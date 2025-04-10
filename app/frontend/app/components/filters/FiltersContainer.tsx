@@ -7,8 +7,8 @@ import FiltersView from './FiltersView'
 import { CurrentFilters, IFiltersClass, Filter } from '../../types/FiltersTypes'
 
 interface FiltersProps {
-  filters: IFiltersClass,
-  loadingError: boolean,
+  filters: IFiltersClass
+  loadingError: boolean
 }
 
 const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
@@ -36,7 +36,7 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     const newQueryParams = new URLSearchParams(searchParams)
     for (const el of availableFilters) {
       newQueryParams.delete(el)
-      newFilters[el].forEach(elem => newQueryParams.append(el, elem))
+      newFilters[el].forEach((elem) => newQueryParams.append(el, elem))
     }
     router.push(`?${newQueryParams.toString()}`, { scroll: false })
   }
@@ -63,7 +63,8 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     setCurrentFilters(newFilters)
   }
 
-  const anyFiltersOn = (): boolean => !(Object.values(currentFilters).every(item => Array.isArray(item) && item.length === 0))
+  const anyFiltersOn = (): boolean =>
+    !Object.values(currentFilters).every((item) => Array.isArray(item) && item.length === 0)
 
   const isBooleanFilterOn = (filterName: string): boolean => {
     const value = currentFilters[filterName]
@@ -74,7 +75,7 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
 
   const switchBooleanFilter = (filterName: string, checked: boolean): void => {
     const newValue = checked ? ['true'] : ['false']
-    setCurrentFilters(prev => ({ ...prev, [filterName]: newValue }))
+    setCurrentFilters((prev) => ({ ...prev, [filterName]: newValue }))
   }
 
   const changeMultipleChoiceFilter = (
@@ -85,14 +86,14 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     if (checked) {
       const newValue = filters.validateFilter(value, filterName)
       if (newValue === null) return
-      setCurrentFilters(prev => ({
+      setCurrentFilters((prev) => ({
         ...prev,
         [filterName]: [...prev[filterName], newValue!],
       }))
     } else {
-      setCurrentFilters(prev => ({
+      setCurrentFilters((prev) => ({
         ...prev,
-        [filterName]: prev[filterName].filter(item => item !== value),
+        [filterName]: prev[filterName].filter((item) => item !== value),
       }))
     }
   }
@@ -115,7 +116,6 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     <FiltersView
       filtersConfig={filtersConfig}
       loadingError={loadingError}
-
       open={open}
       toggleDrawer={toggleDrawer}
       currentFilters={currentFilters}

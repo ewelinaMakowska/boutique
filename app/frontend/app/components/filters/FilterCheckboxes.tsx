@@ -1,12 +1,8 @@
 'use client'
 
-import {
-  FormControlLabel,
-  FormGroup,
-  Checkbox,
-} from '@mui/material'
+import { FormControlLabel, FormGroup, Checkbox } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
-import { Filter } from "../../types/FiltersTypes"
+import { Filter } from '../../types/FiltersTypes'
 
 interface FiltersCheckboxesProps {
   filter: Filter
@@ -21,7 +17,7 @@ const FiltersCheckboxes = ({
 }: FiltersCheckboxesProps) => {
   const filterName = Object.keys(filter)[0]
   const lang = useLang()
-  
+
   return (
     <FormGroup>
       {filter[filterName].available.map((el, id) => {
@@ -32,7 +28,7 @@ const FiltersCheckboxes = ({
             control={
               <Checkbox
                 value={el}
-                onChange={event => changeFilterInState(event, filterName)}
+                onChange={(event) => changeFilterInState(event, filterName)}
                 checked={currentFilters[filterName].includes(el)}
               />
             }

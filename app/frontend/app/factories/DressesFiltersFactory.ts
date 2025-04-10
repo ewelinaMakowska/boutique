@@ -31,7 +31,7 @@ export const createFilters = async () => {
       filtersLoadingError: false,
     }
   } catch (error) {
-    console.log("Nie udało się stworzyć filtrów", error)
+    console.log('Nie udało się stworzyć filtrów', error)
     return {
       initialFiltersData: null,
       filters: null,

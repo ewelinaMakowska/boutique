@@ -1,12 +1,12 @@
-"use client"
+'use client'
 
 interface ProductStockProps {
-  stock: number,
-  isStockLoading: boolean,
+  stock: number
+  isStockLoading: boolean
   stockLoadingError: string
 }
 
-const ProductStock = ({stock, isStockLoading, stockLoadingError} :ProductStockProps) => {
+const ProductStock = ({ stock, isStockLoading, stockLoadingError }: ProductStockProps) => {
   return (
     <div>
       <h3>Dostępność:</h3>

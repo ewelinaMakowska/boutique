@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation"
-import ProductClient from "../../components/product/ProductClient"
+import { notFound } from 'next/navigation'
+import ProductClient from '../../components/product/ProductClient'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -10,9 +10,9 @@ interface Product {
   name: string
   description: string
   image: string
-  price: number,
-  material: string,
-  sizes: string,
+  price: number
+  material: string
+  sizes: string
   defaultColor: string
 }
 
@@ -21,15 +21,15 @@ const getProductPatternInfo = async (id: string): Promise<Product | null> => {
     console.log('server component: get product', process.env.NEXT_PUBLIC_API_URL)
     const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}/pattern`
     console.log('url', url)
-    const res = await fetch(url, { 
-    next: { revalidate: 60 }
-    //cache: 'no-store',
-  })
+    const res = await fetch(url, {
+      next: { revalidate: 60 },
+      //cache: 'no-store',
+    })
 
     if (!res.ok) return null
     return res.json()
   } catch (error) {
-    console.error("Błąd pobierania produktu:", error)
+    console.error('Błąd pobierania produktu:', error)
     return null
   }
 }
@@ -49,10 +49,10 @@ const ProductPage = async ({ params }: PageProps) => {
       <p>Materiał: {productPattern.material}</p>
       <p>{productPattern.description}</p>
       <p>Cena: {productPattern.price} zł</p>
-      <br/>
+      <br />
 
-      <ProductClient 
-        productPatternId={productPattern.id} 
+      <ProductClient
+        productPatternId={productPattern.id}
         sizes={productPattern.sizes}
         defaultColor={productPattern.defaultColor}
       />

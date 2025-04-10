@@ -7,7 +7,7 @@ export type LangItem = {
   id: string | number
   keyEng: string
   textPl: string
-  updatedAt: string,
+  updatedAt: string
   createdAt: string
 }
 
@@ -17,7 +17,7 @@ const LangContext = createContext<LangContextType | null>(null)
 
 export const useLang = () => {
   const ctx = useContext(LangContext)
-  if (!ctx) throw new Error("useLang must be used within LangProvider")
+  if (!ctx) throw new Error('useLang must be used within LangProvider')
   return ctx
 }
 
@@ -28,9 +28,5 @@ interface LangProviderProps {
 
 export const LangProvider = ({ children, langData }: LangProviderProps) => {
   const langHelper = new LangHelper(langData)
-  return (
-    <LangContext.Provider value={langHelper}>
-      {children}
-    </LangContext.Provider>
-  )
+  return <LangContext.Provider value={langHelper}>{children}</LangContext.Provider>
 }

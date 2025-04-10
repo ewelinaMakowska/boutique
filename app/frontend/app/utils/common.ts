@@ -23,5 +23,5 @@ export const areObjectsDifferent = (prev: any, next: any): boolean => {
   const keysB = Object.keys(next)
   if (keysA.length !== keysB.length) return true
 
-  return keysA.some(key => !keysB.includes(key) || areObjectsDifferent(prev[key], next[key]))
+  return keysA.some((key) => !keysB.includes(key) || areObjectsDifferent(prev[key], next[key]))
 }

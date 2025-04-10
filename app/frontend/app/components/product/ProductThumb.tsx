@@ -1,32 +1,27 @@
-import Link from "next/link"
-import MoneyDisplay from "../MoneyDisplay"
+import Link from 'next/link'
+import MoneyDisplay from '../MoneyDisplay'
 
 interface ProductThumbProps {
-  id: string,
-  name: string,
-  image: string,
+  id: string
+  name: string
+  image: string
   price: number
 }
 
-const ProductThumb = ({name, image, price, id}: ProductThumbProps) => {
-  let src = image ? image : 'https://i.imgur.com/eXhgvfT.png'  
+const ProductThumb = ({ name, image, price, id }: ProductThumbProps) => {
+  const src = image ? image : 'https://i.imgur.com/eXhgvfT.png'
   return (
-    <Link 
-      href={`${id}`} 
-      className="thumb"
-    >
+    <Link href={`${id}`} className="thumb">
       <div>
-        <img 
+        <img
           style={{
-            width: '300px'
+            width: '300px',
           }}
-          src={src} 
+          src={src}
         />
         <p className="thumb__name">{name}</p>
         <p className="thumb__price">
-          <MoneyDisplay 
-            amount={price}
-          />
+          <MoneyDisplay amount={price} />
         </p>
       </div>
     </Link>

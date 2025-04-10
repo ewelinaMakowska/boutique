@@ -28,20 +28,24 @@ const getDresses = async (params: QueryParams) => {
     const resJson = await res.json()
     return resJson
   } catch (error) {
-    console.error("Błąd pobierania sukienek:", error)
+    console.error('Błąd pobierania sukienek:', error)
     return null
   }
 }
 
-export default async function DressesPage({ searchParams }: { searchParams: Promise<QueryParams> }) {
+export default async function DressesPage({
+  searchParams,
+}: {
+  searchParams: Promise<QueryParams>
+}) {
   const initialQueryParams: QueryParams = await searchParams
 
   const { filters, initialFiltersData } = await createFilters()
 
-  const filtersNames: string[] = filters? filters.allFiltersNames : []
+  const filtersNames: string[] = filters ? filters.allFiltersNames : []
   const filtersConfig = filters?.filtersUiBase
 
-  const paramsConfig: { [paramName: string]: { default: string, available?: string[] } } = {
+  const paramsConfig: { [paramName: string]: { default: string; available?: string[] } } = {
     page: {
       default: '1',
     },
@@ -49,14 +53,19 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
       default: '',
       available: ['', 'price_asc', 'price_desc', 'old_first', 'new_first'],
     },
-    ...filtersConfig
+    ...filtersConfig,
   }
   const availableQueryParams = ['page', 'sort', ...filtersNames]
 
   // validate params
-  const { result, params }: { result: boolean, params: QueryParams } = validateAllParams(initialQueryParams, availableQueryParams, paramsConfig)
+  const { result, params }: { result: boolean; params: QueryParams } = validateAllParams(
+    initialQueryParams,
+    availableQueryParams,
+    paramsConfig
+  )
 
-  if (!result) { //if result is empty it means that some params didn't pass validation
+  if (!result) {
+    //if result is empty it means that some params didn't pass validation
     const paramsString = makeParamsUsableInUrl(params) //corrected params
     redirect(`?${paramsString.toString()}`)
   }
@@ -65,7 +74,7 @@ export default async function DressesPage({ searchParams }: { searchParams: Prom
 
   return (
     <DressesClientIndexContainer
-      initialResponse={initialResponse} 
+      initialResponse={initialResponse}
       initialFiltersData={initialFiltersData}
     />
   )

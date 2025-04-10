@@ -1,9 +1,9 @@
 'use client'
 
-import { routesMap } from "../config/routes"
-import { usePathname } from "next/navigation"
-import { Breadcrumbs, Link } from "@mui/material"
-import Grid from "@mui/material/Grid2"
+import { routesMap } from '../config/routes'
+import { usePathname } from 'next/navigation'
+import { Breadcrumbs, Link } from '@mui/material'
+import Grid from '@mui/material/Grid2'
 
 const CustomBreadcrumbs = () => {
   const pathname = usePathname()
@@ -13,20 +13,9 @@ const CustomBreadcrumbs = () => {
 
   if (routeInfo?.showBreadcrumbs) {
     return (
-      <Grid
-        size={12}
-      >
-        <Breadcrumbs
-          aria-label="breadcrumb"
-          className="breadcrumbs"
-          separator="›"
-        >
-          <Link
-            underline="hover"
-            color="inherit"
-            href="/"
-            className="breadcrumbs__link"
-          >
+      <Grid size={12}>
+        <Breadcrumbs aria-label="breadcrumb" className="breadcrumbs" separator="›">
+          <Link underline="hover" color="inherit" href="/" className="breadcrumbs__link">
             Strona główna
           </Link>
 
@@ -42,15 +31,13 @@ const CustomBreadcrumbs = () => {
                 {routesMap[segment].title}
               </Link>
             )
-          })
-          }
+          })}
         </Breadcrumbs>
       </Grid>
     )
   } else {
     return null
   }
-
 }
 
 export default CustomBreadcrumbs

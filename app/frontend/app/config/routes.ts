@@ -11,18 +11,18 @@ interface RoutesMap {
 }
 
 export const routesMap: RoutesMap = {
-  "/": { 
-    title: "Strona główna", 
+  '/': {
+    title: 'Strona główna',
     name: 'home',
     url: '/',
     urlArray: [],
-    showBreadcrumbs: false 
+    showBreadcrumbs: false,
   },
-  "/product/dresses": { 
-    title: "Sukienki", 
+  '/product/dresses': {
+    title: 'Sukienki',
     name: 'dresses',
     url: '/product/dresses',
     urlArray: ['/product/dresses'],
-    showBreadcrumbs: true 
+    showBreadcrumbs: true,
   },
 }

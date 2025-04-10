@@ -1,11 +1,6 @@
 'use client'
 
-import {
-  Button,
-  IconButton,
-  Drawer,
-  Divider,
-} from '@mui/material'
+import { Button, IconButton, Drawer, Divider } from '@mui/material'
 import { FilterAlt, Close } from '@mui/icons-material'
 import FiltersCheckboxes from './FilterCheckboxes'
 import FiltersSwitch from './FiltersSwitch'
@@ -21,7 +16,7 @@ interface FiltersViewProps {
   currentFilters: Record<string, string[]>
   changeFilterInState: (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => void
   isBooleanFilterOn: (filterName: string) => boolean
-  resetFilters: () => void,
+  resetFilters: () => void
   anyFiltersOn: boolean
 }
 
@@ -35,7 +30,7 @@ const FiltersView = ({
   changeFilterInState,
   isBooleanFilterOn,
   resetFilters,
-  anyFiltersOn
+  anyFiltersOn,
 }: FiltersViewProps) => {
   const lang = useLang()
 
@@ -51,11 +46,7 @@ const FiltersView = ({
         Filtry
       </Button>
 
-      <Drawer 
-        open={open} 
-        onClose={() => toggleDrawer(false)} 
-        className="filters-drawer"
-      >
+      <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
         <IconButton
           aria-label="close"
           onClick={() => toggleDrawer(false)}
@@ -65,7 +56,7 @@ const FiltersView = ({
         </IconButton>
 
         <Divider />
-          <h3 className="text-lg font-semibold p-4">Filtry</h3>
+        <h3 className="text-lg font-semibold p-4">Filtry</h3>
         <Divider />
 
         <Button
@@ -73,35 +64,24 @@ const FiltersView = ({
           variant="outlined"
           size="small"
           sx={{
-            marginTop: '20px'
+            marginTop: '20px',
           }}
           disabled={!anyFiltersOn}
         >
           Zresetuj filtry
         </Button>
 
-        <div
-          style={{ marginBottom: '20px' }}
-        >
+        <div style={{ marginBottom: '20px' }}>
           {loadingError ? (
-            <p 
-              style={{ padding: '1rem', textAlign: 'center' }}
-            >
+            <p style={{ padding: '1rem', textAlign: 'center' }}>
               Nie udało się załadować filtrów. Spróbuj ponownie, odświeżając stronę.
             </p>
           ) : (
             filtersConfig &&
             Object.entries(filtersConfig).map(([configKey, configValue], i) => (
-              <div
-                key={i}
-                className="filters-drawer__section"
-              >
-                <h4 
-                  style={{ marginBottom: '10px' }}
-                >
-                  {lang.t(configKey, true)}
-                </h4>
-    
+              <div key={i} className="filters-drawer__section">
+                <h4 style={{ marginBottom: '10px' }}>{lang.t(configKey, true)}</h4>
+
                 {configValue.uiHandler === 'checkboxes' && (
                   <FiltersCheckboxes
                     filter={{ [configKey]: configValue }}

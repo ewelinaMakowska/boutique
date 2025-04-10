@@ -1,12 +1,8 @@
 'use client'
 
-import {
-  FormControlLabel,
-  FormGroup,
-  Switch
-} from '@mui/material'
+import { FormControlLabel, FormGroup, Switch } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
-import { Filter } from "../../types/FiltersTypes"
+import { Filter } from '../../types/FiltersTypes'
 
 interface FiltersSwitchProps {
   filter: Filter
@@ -15,11 +11,7 @@ interface FiltersSwitchProps {
   isBooleanFilterOn: Function
 }
 
-const FiltersSwitch = ({
-  filter,
-  changeFilterInState,
-  isBooleanFilterOn
-}: FiltersSwitchProps) => {
+const FiltersSwitch = ({ filter, changeFilterInState, isBooleanFilterOn }: FiltersSwitchProps) => {
   const filterName = Object.keys(filter)[0]
   const lang = useLang()
 
@@ -29,7 +21,7 @@ const FiltersSwitch = ({
         control={
           <Switch
             checked={isBooleanFilterOn(filterName)}
-            onChange={event => changeFilterInState(event, filterName)}
+            onChange={(event) => changeFilterInState(event, filterName)}
             color="primary"
           />
         }

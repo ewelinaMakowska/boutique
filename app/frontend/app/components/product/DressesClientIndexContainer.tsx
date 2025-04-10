@@ -1,14 +1,14 @@
-"use client"
+'use client'
 
-import { useState, useEffect } from "react"
+import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 
-import Filters from "../../models/Filters"
-import DressesClientIndexView from "./DressesClientIndexView"
+import Filters from '../../models/Filters'
+import DressesClientIndexView from './DressesClientIndexView'
 
 interface DressesClientIndexProps {
-  initialResponse: any,
-  initialFiltersData: any,
+  initialResponse: any
+  initialFiltersData: any
 }
 
 const DressesClientIndexContainer = ({
@@ -30,7 +30,7 @@ const DressesClientIndexContainer = ({
 
   const sortOptions = [
     { value: '', text: 'Domyślne sortowanie' },
-    { value: "price_asc", text: 'Cena - od najniższej' },
+    { value: 'price_asc', text: 'Cena - od najniższej' },
     { value: 'price_desc', text: 'Cena - od najwyższej' },
     { value: 'new_first', text: 'Od najnowszych' },
     { value: 'old_first', text: 'Od najstarszych' },

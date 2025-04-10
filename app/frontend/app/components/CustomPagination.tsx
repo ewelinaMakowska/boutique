@@ -1,18 +1,15 @@
-"use client"
+'use client'
 
-import Pagination from "@mui/material/Pagination"
-import { useState, useEffect } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
+import Pagination from '@mui/material/Pagination'
+import { useState, useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 interface CustomPaginationProps {
   currentPage: number | string
   totalPages: number | string
 }
 
-const CustomPagination = ({
-  currentPage,
-  totalPages,
-}: CustomPaginationProps) => {
+const CustomPagination = ({ currentPage, totalPages }: CustomPaginationProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [intPage, setIntPage] = useState(Number(currentPage))
@@ -27,7 +24,7 @@ const CustomPagination = ({
     setIntPage(value)
 
     const params = new URLSearchParams(searchParams.toString())
-    params.set("page", value.toString())
+    params.set('page', value.toString())
     router.push(`?${params.toString()}`, { scroll: false })
   }
 

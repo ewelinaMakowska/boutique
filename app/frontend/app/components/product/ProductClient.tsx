@@ -1,15 +1,14 @@
-"use client"
+'use client'
 
-import { useEffect, useState } from "react"
-import ProductStock from "./ProductStock"
-import { ToggleButton } from "@mui/material"
-import { ToggleButtonGroup } from "@mui/material"
-import { useRouter, useSearchParams } from "next/navigation"
-
+import { useEffect, useState } from 'react'
+import ProductStock from './ProductStock'
+import { ToggleButton } from '@mui/material'
+import { ToggleButtonGroup } from '@mui/material'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 interface ProductClientProps {
-  productPatternId: string,
-  sizes: string,
+  productPatternId: string
+  sizes: string
   defaultColor: string
 }
 
@@ -20,7 +19,7 @@ const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientP
 
   const router = useRouter()
   const searchParams = useSearchParams()
-  const selectedSizeFromURL = searchParams.get("size")
+  const selectedSizeFromURL = searchParams.get('size')
 
   const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     console.log('handle size choice')
@@ -38,14 +37,18 @@ const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientP
       setStockLoadingError(null)
 
       try {
-       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${productPatternId}/${selectedSizeFromURL}`)  
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${productPatternId}/${selectedSizeFromURL}`
+        )
         if (res.ok) {
           setStock(await res.json())
-        }  
+        }
       } catch (error) {
         console.log('Błąd pobierania stanu produktu (client component)', error)
-        setStockLoadingError((error as Error).message || "Błąd pobierania informacji o stanie produktu")
-      } 
+        setStockLoadingError(
+          (error as Error).message || 'Błąd pobierania informacji o stanie produktu'
+        )
+      }
       setIsStockLoading(false)
     }
 
@@ -54,32 +57,26 @@ const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientP
 
   return (
     <div>
-       <p>Wybierz rozmiar:</p>
+      <p>Wybierz rozmiar:</p>
       <ToggleButtonGroup
         value={selectedSizeFromURL}
         exclusive
         onClick={handleSizeChoice}
         aria-label="text alignment"
       >
-          {
-            JSON.parse(sizes).map(sizeOpt => (
-              <ToggleButton 
-                key={sizeOpt}
-                value={sizeOpt} 
-                aria-label={sizeOpt}
-              >
-                {sizeOpt.toUpperCase()}
-            </ToggleButton>
-            ))
-          }
+        {JSON.parse(sizes).map((sizeOpt) => (
+          <ToggleButton key={sizeOpt} value={sizeOpt} aria-label={sizeOpt}>
+            {sizeOpt.toUpperCase()}
+          </ToggleButton>
+        ))}
       </ToggleButtonGroup>
 
       <p>Wybierz kolor: {defaultColor} </p>
 
-      <ProductStock 
+      <ProductStock
         stock={stock}
         isStockLoading={isStockLoading}
-        stockLoadingError={stockLoadingError} 
+        stockLoadingError={stockLoadingError}
       />
     </div>
   )

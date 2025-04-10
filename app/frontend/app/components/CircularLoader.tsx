@@ -1,39 +1,36 @@
-import { CircularProgress } from "@mui/material"
+import { CircularProgress } from '@mui/material'
 
 const CircularLoader = () => {
-    return (
+  return (
+    <div
+      style={{
+        marginTop: '30px',
+        marginBottom: '60px',
+      }}
+    >
       <div
         style={{
-          marginTop: '30px',
-          marginBottom: '60px'
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          margin: '30px 0',
+          color: '#190034',
         }}
       >
-        <div 
+        <CircularProgress size="4rem" color="inherit" />
+      </div>
+
+      <div>
+        <p
           style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            margin: '30px 0',
-            color: '#190034'
+            textAlign: 'center',
           }}
         >
-          <CircularProgress 
-            size="4rem"
-            color="inherit"
-          />
-        </div>
-
-        <div>
-          <p 
-            style={{
-              textAlign: 'center'
-            }}
-          >
-            Ładowanie produktów...
-          </p>
-        </div>
+          Ładowanie produktów...
+        </p>
       </div>
-    )
+    </div>
+  )
 }
 
 export default CircularLoader

@@ -1,8 +1,8 @@
 type langDataItemFromDb = {
-  id: string | number,
-  keyEng: string,
-  textPl: string,
-  updatedAt: string,
+  id: string | number
+  keyEng: string
+  textPl: string
+  updatedAt: string
   createdAt: string
 }
 
@@ -14,9 +14,12 @@ const capitalizeFirst = (str: string): string => {
 }
 
 export default class LangHelper {
-  private data: Record<string, {
-    textPl: string
-  }>
+  private data: Record<
+    string,
+    {
+      textPl: string
+    }
+  >
 
   constructor(langData: langData) {
     this.data = {}
@@ -25,12 +28,12 @@ export default class LangHelper {
       const key = el.keyEng
 
       this.data[key] = {
-        textPl: el.textPl
+        textPl: el.textPl,
       }
     }
   }
 
-  t (key: string, capitalize: boolean = false): string {
+  t(key: string, capitalize: boolean = false): string {
     const ret = this.data[key]?.textPl
 
     if (ret) {
