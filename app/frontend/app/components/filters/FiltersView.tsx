@@ -21,6 +21,8 @@ interface FiltersViewProps {
   currentFilters: Record<string, string[]>
   changeFilterInState: (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => void
   isBooleanFilterOn: (filterName: string) => boolean
+  resetFilters: () => void,
+  anyFiltersOn: boolean
 }
 
 const FiltersView = ({
@@ -32,6 +34,8 @@ const FiltersView = ({
   currentFilters,
   changeFilterInState,
   isBooleanFilterOn,
+  resetFilters,
+  anyFiltersOn
 }: FiltersViewProps) => {
   const lang = useLang()
 
@@ -61,8 +65,20 @@ const FiltersView = ({
         </IconButton>
 
         <Divider />
-        <h3 className="text-lg font-semibold p-4">Filtry</h3>
+          <h3 className="text-lg font-semibold p-4">Filtry</h3>
         <Divider />
+
+        <Button
+          onClick={resetFilters}
+          variant="outlined"
+          size="small"
+          sx={{
+            marginTop: '20px'
+          }}
+          disabled={!anyFiltersOn}
+        >
+          Zresetuj filtry
+        </Button>
 
         <div
           style={{ marginBottom: '20px' }}

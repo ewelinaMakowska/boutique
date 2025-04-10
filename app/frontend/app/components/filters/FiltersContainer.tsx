@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 import { areParamsChanged } from '../../utils/validations'
 import FiltersView from './FiltersView'
 import { CurrentFilters, IFiltersClass, Filter } from '../../types/FiltersTypes'
+import { arrayBuffer } from 'node:stream/consumers'
 
 interface FiltersProps {
   filters: IFiltersClass,
@@ -55,6 +56,16 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     updateUrlWithFilters(currentFilters)
   }, [currentFilters])
 
+  const resetFilters = () => {
+    const newFilters = {}
+    for (const el of availableFilters) {
+      newFilters[el] = []
+    }
+    setCurrentFilters(newFilters)
+  }
+
+  const anyFiltersOn = (): boolean => !(Object.values(currentFilters).every(item => Array.isArray(item) && item.length === 0))
+
   const isBooleanFilterOn = (filterName: string): boolean => {
     const value = currentFilters[filterName]
     const isValArrEmpty = !value.length
@@ -99,6 +110,8 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     }
   }
 
+  const anyFiltersOnRes = anyFiltersOn()
+
   return (
     <FiltersView
       filtersConfig={filtersConfig}
@@ -109,6 +122,8 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
       currentFilters={currentFilters}
       changeFilterInState={changeFilterInState}
       isBooleanFilterOn={isBooleanFilterOn}
+      resetFilters={resetFilters}
+      anyFiltersOn={anyFiltersOnRes}
     />
   )
 }
