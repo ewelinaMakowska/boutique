@@ -2,10 +2,9 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { areParamsChanged } from '../../utils/validations'
+import { areObjectsDifferent } from '../../utils/common'
 import FiltersView from './FiltersView'
 import { CurrentFilters, IFiltersClass, Filter } from '../../types/FiltersTypes'
-import { arrayBuffer } from 'node:stream/consumers'
 
 interface FiltersProps {
   filters: IFiltersClass,
@@ -47,7 +46,7 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     for (const el of availableFilters) {
       newFilters[el] = searchParams.getAll(el)
     }
-    if (areParamsChanged(currentFilters, newFilters)) {
+    if (areObjectsDifferent(currentFilters, newFilters)) {
       setCurrentFilters(newFilters)
     }
   }, [searchParams])

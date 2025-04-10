@@ -1,3 +1,5 @@
+import { areObjectsDifferent } from "./common"
+
 export const isValidPage = (value: string | number): boolean => {
   if (Number.isInteger(value)) return true
 
@@ -34,41 +36,12 @@ export const validateParam = (availableQueryParams: any, paramsConfig: any, para
   return permittedValues.includes(paramValue) ? paramValue : defaultValue 
 }
 
-export const areParamsChanged = (prev: any, next: any): boolean => {
-  if (prev === next) return false
-
-  if (typeof prev !== 'object' || typeof next !== 'object' || prev === null || next === null)
-    return true
-
-  if (Array.isArray(prev) && Array.isArray(next)) {
-    if (prev.length !== next.length) return true
-
-    const sortedPrev = [...prev].sort()
-    const sortedNext = [...next].sort()
-
-    for (let i = 0; i < sortedPrev.length; i++) {
-      if (areParamsChanged(sortedPrev[i], sortedNext[i])) return true
-    }
-
-    return false
-  }
-
-  if (Array.isArray(prev) !== Array.isArray(next)) return true
-
-  const keysA = Object.keys(prev)
-  const keysB = Object.keys(next)
-  if (keysA.length !== keysB.length) return true
-
-  return keysA.some(key => !keysB.includes(key) || areParamsChanged(prev[key], next[key]))
-}
-  
-
 export const validateAllParams = (params, availableQueryParams, paramsConfig) => {
   //console.log('validateAllParams with params config', paramsConfig, params)
   const validatedQueryParams = {}
   for (const entry of Object.entries(params)) validatedQueryParams[entry[0]] = validateParam(availableQueryParams, paramsConfig, entry[0], entry[1])
  
-  if (areParamsChanged(params, validatedQueryParams)) {
+  if (areObjectsDifferent(params, validatedQueryParams)) {
     return {
       result: false,
       params: validatedQueryParams
