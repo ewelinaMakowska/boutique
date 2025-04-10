@@ -2,7 +2,7 @@
 
 import { FormControl, Select, MenuItem } from "@mui/material"
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 interface SortOption {
   value: string,
@@ -23,11 +23,6 @@ const SortSelect = ({
   const router = useRouter()
   const [intSortValue, setIntSortValue] = useState(currentSort)
   const searchParams = useSearchParams()
-  //const prevSortRef = useRef<string | null>(null)
-
-  useEffect(() => {
-    setIntSortValue(currentSort)
-  }, [currentSort])
 
   const changeSort = event => {
     console.log('sort: change sort')
