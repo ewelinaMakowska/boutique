@@ -24,21 +24,18 @@ const FiltersSwitch = ({
   const lang = useLang()
 
   return (
-    <div className="filters-drawer__section">
-      <h4>{lang.t(filterName, true)}</h4>
-      <FormGroup>
-        <FormControlLabel
-          control={
-            <Switch
-              checked={isBooleanFilterOn(filterName)}
-              onChange={event => changeFilterInState(event, filterName)}
-              color="primary"
-            />
-          }
-          label={lang.t(filterName)}
-        />
-      </FormGroup>
-    </div>
+    <FormGroup>
+      <FormControlLabel
+        control={
+          <Switch
+            checked={isBooleanFilterOn(filterName)}
+            onChange={event => changeFilterInState(event, filterName)}
+            color="primary"
+          />
+        }
+        label={lang.t(filterName)}
+      />
+    </FormGroup>
   )
 }
 

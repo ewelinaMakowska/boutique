@@ -10,6 +10,7 @@ import { FilterAlt, Close } from '@mui/icons-material'
 import FiltersCheckboxes from './FilterCheckboxes'
 import FiltersSwitch from './FiltersSwitch'
 import { Filter } from '../../types/FiltersTypes'
+import { useLang } from '../../contexts/LangContext'
 
 interface FiltersViewProps {
   filtersConfig: Filter | null
@@ -32,6 +33,8 @@ const FiltersView = ({
   changeFilterInState,
   isBooleanFilterOn,
 }: FiltersViewProps) => {
+  const lang = useLang()
+
   return (
     <div>
       <Button
@@ -54,13 +57,11 @@ const FiltersView = ({
           onClick={() => toggleDrawer(false)}
           className="filters-drawer__close-btn"
         >
-          <Close 
-            fontSize="small" 
-          />
+          <Close fontSize="small" />
         </IconButton>
 
         <Divider />
-        <h3>Filtry</h3>
+        <h3 className="text-lg font-semibold p-4">Filtry</h3>
         <Divider />
 
         {loadingError ? (
@@ -71,32 +72,31 @@ const FiltersView = ({
           </p>
         ) : (
           filtersConfig &&
-          Object.entries(filtersConfig).map(([configKey, configValue], i) => {
-            if (configValue.uiHandler === 'checkboxes') {
-              return (
+          Object.entries(filtersConfig).map(([configKey, configValue], i) => (
+            <div
+              key={i}
+              className="filters-drawer__section"
+            >
+              <h4>{lang.t(configKey, true)}</h4>
+  
+              {configValue.uiHandler === 'checkboxes' && (
                 <FiltersCheckboxes
-                  key={i}
                   filter={{ [configKey]: configValue }}
                   changeFilterInState={changeFilterInState}
                   currentFilters={currentFilters}
                 />
-              )
-            }
+              )}
 
-            if (configValue.uiHandler === 'switch') {
-              return (
+              {configValue.uiHandler === 'switch' && (
                 <FiltersSwitch
-                  key={i}
                   isBooleanFilterOn={isBooleanFilterOn}
                   filter={{ [configKey]: configValue }}
                   changeFilterInState={changeFilterInState}
                   currentFilters={currentFilters}
                 />
-              )
-            }
-
-            return null
-          })
+              )}
+            </div>
+          ))
         )}
 
         <Divider />
