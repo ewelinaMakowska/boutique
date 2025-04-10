@@ -64,42 +64,48 @@ const FiltersView = ({
         <h3 className="text-lg font-semibold p-4">Filtry</h3>
         <Divider />
 
-        {loadingError ? (
-          <p 
-            style={{ padding: '1rem', textAlign: 'center' }}
-          >
-            Nie udało się załadować filtrów. Spróbuj ponownie, odświeżając stronę.
-          </p>
-        ) : (
-          filtersConfig &&
-          Object.entries(filtersConfig).map(([configKey, configValue], i) => (
-            <div
-              key={i}
-              className="filters-drawer__section"
+        <div
+          style={{ marginBottom: '20px' }}
+        >
+          {loadingError ? (
+            <p 
+              style={{ padding: '1rem', textAlign: 'center' }}
             >
-              <h4>{lang.t(configKey, true)}</h4>
-  
-              {configValue.uiHandler === 'checkboxes' && (
-                <FiltersCheckboxes
-                  filter={{ [configKey]: configValue }}
-                  changeFilterInState={changeFilterInState}
-                  currentFilters={currentFilters}
-                />
-              )}
+              Nie udało się załadować filtrów. Spróbuj ponownie, odświeżając stronę.
+            </p>
+          ) : (
+            filtersConfig &&
+            Object.entries(filtersConfig).map(([configKey, configValue], i) => (
+              <div
+                key={i}
+                className="filters-drawer__section"
+              >
+                <h4 
+                  style={{ marginBottom: '10px' }}
+                >
+                  {lang.t(configKey, true)}
+                </h4>
+    
+                {configValue.uiHandler === 'checkboxes' && (
+                  <FiltersCheckboxes
+                    filter={{ [configKey]: configValue }}
+                    changeFilterInState={changeFilterInState}
+                    currentFilters={currentFilters}
+                  />
+                )}
 
-              {configValue.uiHandler === 'switch' && (
-                <FiltersSwitch
-                  isBooleanFilterOn={isBooleanFilterOn}
-                  filter={{ [configKey]: configValue }}
-                  changeFilterInState={changeFilterInState}
-                  currentFilters={currentFilters}
-                />
-              )}
-            </div>
-          ))
-        )}
-
-        <Divider />
+                {configValue.uiHandler === 'switch' && (
+                  <FiltersSwitch
+                    isBooleanFilterOn={isBooleanFilterOn}
+                    filter={{ [configKey]: configValue }}
+                    changeFilterInState={changeFilterInState}
+                    currentFilters={currentFilters}
+                  />
+                )}
+              </div>
+            ))
+          )}
+        </div>
       </Drawer>
     </div>
   )
