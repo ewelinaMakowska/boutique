@@ -1,7 +1,6 @@
 import DressesClientIndex from '../../components/product/DressesClientIndex'
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
-import Filters from '../../models/Filters'
 import { createFilters } from '../../factories/DressesFiltersFactory'
 
 interface QueryParams {
