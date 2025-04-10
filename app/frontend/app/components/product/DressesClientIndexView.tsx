@@ -18,15 +18,8 @@ interface DressesClientIndexViewProps {
   currentPage: string
   currentSort: string
   filters: Filters | null
+  sortOptions: { value: string, text: string }[]
 }
-
-const sortOptions = [
-  { value: '', text: 'Domyślne sortowanie' },
-  { value: "price_asc", text: 'Cena - od najniższej' },
-  { value: 'price_desc', text: 'Cena - od najwyższej' },
-  { value: 'new_first', text: 'Od najnowszych' },
-  { value: 'old_first', text: 'Od najstarszych' },
-]
 
 const DressesClientIndexView = ({
   dresses,
@@ -37,15 +30,22 @@ const DressesClientIndexView = ({
   currentPage,
   currentSort,
   filters,
+  sortOptions
 }: DressesClientIndexViewProps) => {
   return (
-    <Grid container spacing={2} className="page-container">
+    <Grid 
+      container 
+      spacing={2} 
+      className="page-container"
+    >
       <Grid size={12}>
         <h1>Sukienki</h1>
       </Grid>
 
       <Grid size={12}>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div 
+          style={{ display: 'flex', justifyContent: 'space-between' }}
+        >
           <FiltersContainer 
             filters={filters} 
             loadingError={!filters} 
