@@ -13,7 +13,9 @@ services:
     working_dir: /app/frontend
 
   backend:
-    build: ./app/backend
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile
     ports:
       - "5000:5000"
     env_file:
@@ -24,6 +26,7 @@ services:
     depends_on:
       - db
     command: npm run dev
+    working_dir: /app/backend
 
   db:
     image: mysql:8.0
