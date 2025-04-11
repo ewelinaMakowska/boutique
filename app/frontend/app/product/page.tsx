@@ -25,7 +25,6 @@ const getProducts = async (): Promise<Product[] | null> => {
 
 const ProductsIndex = async () => {
   const products = await getProducts()
-  console.log('Products:', products)
 
   if (!products || products.length === 0) {
     return notFound()

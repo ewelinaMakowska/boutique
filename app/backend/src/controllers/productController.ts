@@ -16,14 +16,9 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
 
 interface ProductPatternsQuery {
   category_id?: string
-  sort?: string,
-  pagination: {
-    page: string,
-    limit: string
-  },
-  filters: {
-
-  }
+  sort: string,
+  page: string,
+  limit: string
 }
 
 export const getProductPatterns = async (
@@ -33,9 +28,9 @@ export const getProductPatterns = async (
   console.log('📍 Endpoint: /products (product patterns)', req.query)
   //permitted params: page, limit, category_id
 
-  let { pagination, category_id, sort } = req.query
-  let { page, limit } = pagination
+  let { category_id, sort, page, limit } = req.query
 
+  console.log('PAGE', page)
   const pageNumber = parseInt(page || '1')
   const pageSize = parseInt(limit || '10')
   const categoryId = parseInt(category_id || '1')
@@ -82,17 +77,21 @@ export const getProductPatterns = async (
   }
 }
 
+interface filters {
+  length: [],
+  novelty: boolean,
+  color: []
+}
+
+interface pagination {
+  page: string,
+  limit: string
+}
+
 interface DressesQuery {
   sort?: string,
-  filters?: {
-    length: [],
-    novelty: boolean,
-    color: []
-  },
-  pagination?: {
-    page: string,
-    limit: string
-  },
+  filters: filters,
+  pagination: pagination
 }
 export const getDresses = async (
   req: Request<{}, {}, {}, DressesQuery>,
@@ -205,9 +204,6 @@ export const getProductOptions = async (
         id: filtersIds,
       },
     })
-
-    console.log('options', options)
-    console.log('filters', filters)
 
     const responseData = {
       ...options.toJSON(),

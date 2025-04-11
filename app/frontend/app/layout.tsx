@@ -44,7 +44,6 @@ const getLangData = async () => {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const langOpts = await getLangData()
-  console.log('langOpts', langOpts)
 
   return (
     <html lang="pl">

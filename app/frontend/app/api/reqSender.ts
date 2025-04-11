@@ -7,13 +7,14 @@ const defaultNextOpts: RequestInit = {
 export default class ReqSender {
   static async sendGet(
     endpoint: string,
-    params: Record<string, string> = {},
+    params: Record<string, any> = {},
     nextOpts: RequestInit = defaultNextOpts
   ) {
     const query = new URLSearchParams(params).toString()
     const url = `${baseUrl}/${endpoint}${query ? `?${query}` : ''}`
 
     console.log('URL' , url)
+    console.log('PARAMS', params)
 
     try {
       const res = await fetch(url, nextOpts)

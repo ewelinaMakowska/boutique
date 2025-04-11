@@ -67,14 +67,13 @@ export default async function DressesPage({
     return filters
   }
   
+  const filterParams = createFilterParamsFromUrl()
   const queryParams = {
     categoryId: '1',
-    pagination: {
-      page: initialQueryParams.page ? initialQueryParams.page : '1',
-      limit: '12',
-    },
     sort: initialQueryParams.sort ? initialQueryParams.sort : '',
-    filters: createFilterParamsFromUrl()
+    page: initialQueryParams.page ? initialQueryParams.page : '1',
+    limit: '12',
+    ...filterParams
   }
 
   const initialResponse = await getDresses(queryParams)
