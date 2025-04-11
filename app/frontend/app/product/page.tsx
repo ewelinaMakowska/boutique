@@ -37,7 +37,7 @@ const ProductsIndex = async () => {
       <ul>
         {products.map((product) => (
           <li key={product.id}>
-            <strong>{product.name}</strong> - {product.price} zł
+            <strong>{product.name}</strong> -{product.price} zł
           </li>
         ))}
       </ul>

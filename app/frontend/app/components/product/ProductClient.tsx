@@ -71,7 +71,10 @@ const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientP
         ))}
       </ToggleButtonGroup>
 
-      <p>Wybierz kolor: {defaultColor} </p>
+      <p>
+        Wybierz kolor:
+        {defaultColor}
+      </p>
 
       <ProductStock
         stock={stock}

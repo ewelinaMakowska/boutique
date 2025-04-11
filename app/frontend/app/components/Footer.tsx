@@ -98,8 +98,10 @@ const Footer = () => {
 
       <Box textAlign="right">
         <Typography variant="body2" sx={{ opacity: 0.6 }}>
-          © {new Date().getFullYear()} Belle & Co. Wszelkie prawa zastrzeżone.
-        </Typography>
+          © {new Date().getFullYear()}
+{' '}
+Belle & Co. Wszelkie prawa zastrzeżone.
+</Typography>
       </Box>
     </Box>
   )

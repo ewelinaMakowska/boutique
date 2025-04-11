@@ -17,7 +17,7 @@ const ProductStock = ({ stock, isStockLoading, stockLoadingError }: ProductStock
           Nie udało się sprawdzić dostępności produktu. Spróbuj odświeżyć stronę.
         </p>
       ) : stock > 0 ? (
-        <p className="text-green-500">Dostępność: {stock} szt.</p>
+        <p className="text-green-500">Dostępność:{stock} szt.</p>
       ) : stock === 0 ? (
         <p className="text-gray-500">Produkt niedostępny</p>
       ) : (
