@@ -11,7 +11,7 @@ interface QueryParams {
 const getDresses = async (params) => {
   console.log('params', params)
   try {
-    const res = await ReqSender.sendGet('products', params)
+    const res = await ReqSender.sendGet('productss', params)
     return res
   } catch (error) {
     console.error('Błąd pobierania sukienek:', error)

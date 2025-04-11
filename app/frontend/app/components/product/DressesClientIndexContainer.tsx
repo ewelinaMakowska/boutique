@@ -15,10 +15,10 @@ const DressesClientIndexContainer = ({
   initialResponse,
   initialFiltersData,
 }: DressesClientIndexProps) => {
-  const [intDresses, setIntDresses] = useState(initialResponse.data)
-  const [intTotalPages, setIntTotalPages] = useState(initialResponse.pagination.totalPages)
+  const [intDresses, setIntDresses] = useState(initialResponse?.data)
+  const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination.totalPages)
 
-  const loaded = Array.isArray(initialResponse.data)
+  const loaded = Array.isArray(initialResponse?.data)
   const noProducts = false
   const intLoading = false
 
@@ -37,8 +37,8 @@ const DressesClientIndexContainer = ({
   ]
 
   useEffect(() => {
-    setIntDresses(initialResponse.data)
-    setIntTotalPages(initialResponse.pagination.totalPages)
+    setIntDresses(initialResponse?.data)
+    setIntTotalPages(initialResponse?.pagination.totalPages)
   }, [initialResponse])
 
   return (
