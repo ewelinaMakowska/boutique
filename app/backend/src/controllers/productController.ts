@@ -25,7 +25,8 @@ export const getProductPatterns = async (
   req: Request<{}, {}, {}, ProductPatternsQuery>,
   res: Response
 ) => {
-  console.log('📍 Endpoint: /productPatterns', req.query)
+  console.log('📍 Endpoint: /products (product patterns)', req.query)
+  //permitted params: page, limit, category_id
 
   let { page, limit, category_id, sort } = req.query
 
@@ -72,6 +73,73 @@ export const getProductPatterns = async (
   } catch (error: any) {
     console.error("❌ Błąd pobierania produktów:", error.message)
     return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania produktów.' })
+  }
+}
+
+interface DressesQuery {
+  page?: string
+  limit?: string
+  sort?: string,
+  filters?: {
+    length: [],
+    novelty: boolean,
+    color: []
+  }
+}
+export const getDresses = async (
+  req: Request<{}, {}, {}, DressesQuery>,
+  res: Response
+) => {
+  console.log('📍 Endpoint: /products (product patterns - dresses)', req.query)
+  //permitted params: page, limit, category_id
+  //+ filters: length, novelty, color
+  //category id wiadomo jakie
+
+  let { page, limit, sort, filters } = req.query
+  let { length, novelty, color } = filters
+
+  const pageNumber = parseInt(page || '1')
+  const pageSize = parseInt(limit || '10')
+
+  const offset = (pageNumber - 1) * pageSize
+
+  if (!sort) sort = 'default'
+
+  const orderMappings = {
+    default: [['createdAt', 'DESC'], ['id', 'ASC']] as const,
+    price_asc: [['price', 'ASC'], ['id', 'ASC']] as const,
+    price_desc: [['price', 'DESC'], ['id', 'ASC']] as const,
+    old_first: [['createdAt', 'ASC'], ['id', 'ASC']] as const,
+  }
+
+  type SortKey = keyof typeof orderMappings
+  const isValidSortKey = (key: string): key is SortKey => key in orderMappings
+  const validSort: SortKey = isValidSortKey(sort) ? sort : 'default'
+
+  const order = orderMappings[validSort]
+
+  try {
+    const { count, rows } = await ProductPattern.findAndCountAll({
+      where: { 1 },
+      limit: pageSize,
+      offset,
+      order,
+    })
+
+    const totalPages = Math.ceil(count / pageSize)
+
+    return res.status(200).json({
+      data: rows,
+      pagination: {
+        totalItems: count,
+        totalPages,
+        currentPage: pageNumber,
+        pageSize,
+      },
+    })
+  } catch (error: any) {
+    console.error("❌ Błąd pobierania produktów (sukienek):", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania produktów (sukienek).' })
   }
 }
 
