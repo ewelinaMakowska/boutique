@@ -9,8 +9,6 @@ interface QueryParams {
 }
 
 const getDresses = async (params: QueryParams) => {
-  console.log('SERVER FETCH PRODUCTS')
-  console.log('PARAMS', params)
   const queryParams = {
     ...params,
     categoryId: '1',
