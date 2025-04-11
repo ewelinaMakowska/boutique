@@ -32,13 +32,27 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
 
   const toggleDrawer = (value?: boolean) => setOpen(value ?? !open)
 
+  const buildFiltersObjFromUrl = () => {
+    const oldFilters: CurrentFilters = {} as CurrentFilters
+    for (const el of availableFilters) {
+      oldFilters[el] = searchParams.getAll(el)
+    }
+    return oldFilters
+  }
+
   const updateUrlWithFilters = (newFilters: CurrentFilters) => {
+    const oldFilters = buildFiltersObjFromUrl()
+
     const newQueryParams = new URLSearchParams(searchParams)
     for (const el of availableFilters) {
       newQueryParams.delete(el)
       newFilters[el].forEach((elem) => newQueryParams.append(el, elem))
     }
-    router.push(`?${newQueryParams.toString()}`, { scroll: false })
+
+    if (areObjectsDifferent(oldFilters, newFilters)) {
+      newQueryParams.set("page", "1")
+      router.push(`?${newQueryParams.toString()}`, { scroll: false })
+    }
   }
 
   useEffect(() => {
