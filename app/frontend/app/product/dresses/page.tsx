@@ -2,6 +2,7 @@ import DressesClientIndexContainer from '../../components/product/DressesClientI
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/DressesFiltersFactory'
+import ReqSender from '../../api/reqSender'
 
 interface QueryParams {
   [paramName: string]: string | null
@@ -9,24 +10,18 @@ interface QueryParams {
 
 const getDresses = async (params: QueryParams) => {
   console.log('SERVER FETCH PRODUCTS')
-  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
-
-  const reqParams = { ...params }
-  reqParams.category_id = '1'
-  reqParams.limit = '12'
-  if (!reqParams.sort) reqParams.sort = ''
-  if (!reqParams.page) reqParams.page = '1'
-
-  apiUrl.search = new URLSearchParams(reqParams).toString()
-
-  const nextFetchOptions = {
-    next: { revalidate: 60 },
+  console.log('PARAMS', params)
+  const queryParams = {
+    ...params,
+    categoryId: '1',
+    limit: 12,
+    sort: params.sort ? params.sort : '',
+    page: params.page ? params.page : '1'
   }
 
   try {
-    const res = await fetch(apiUrl.toString(), nextFetchOptions)
-    const resJson = await res.json()
-    return resJson
+    const res = await ReqSender.sendGet('products', queryParams)
+    return res
   } catch (error) {
     console.error('Błąd pobierania sukienek:', error)
     return null
