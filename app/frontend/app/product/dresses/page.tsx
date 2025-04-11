@@ -8,17 +8,10 @@ interface QueryParams {
   [paramName: string]: string | null
 }
 
-const getDresses = async (params: QueryParams) => {
-  const queryParams = {
-    ...params,
-    categoryId: '1',
-    limit: '12',
-    sort: params.sort ? params.sort : '',
-    page: params.page ? params.page : '1'
-  }
-
+const getDresses = async (params) => {
+  console.log('params', params)
   try {
-    const res = await ReqSender.sendGet('products', queryParams)
+    const res = await ReqSender.sendGet('products', params)
     return res
   } catch (error) {
     console.error('Błąd pobierania sukienek:', error)
@@ -63,7 +56,26 @@ export default async function DressesPage({
     redirect(`?${paramsString.toString()}`)
   }
 
-  const initialResponse = await getDresses(initialQueryParams)
+  const createFilterParamsFromUrl = () => {
+    const urlParams = new URLSearchParams(initialQueryParams)
+
+    const filters = {}
+    for (const el of filtersNames) {
+      filters[el] = urlParams.getAll(el)
+    }
+
+    return filters
+  }
+  
+  const queryParams = {
+    categoryId: '1',
+    limit: '12',
+    sort: initialQueryParams.sort ? initialQueryParams.sort : '',
+    page: initialQueryParams.page ? initialQueryParams.page : '1',
+    filters: createFilterParamsFromUrl()
+  }
+
+  const initialResponse = await getDresses(queryParams)
 
   return (
     <DressesClientIndexContainer
