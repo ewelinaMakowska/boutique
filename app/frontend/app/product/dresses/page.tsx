@@ -14,7 +14,7 @@ const getDresses = async (params: QueryParams) => {
   const queryParams = {
     ...params,
     categoryId: '1',
-    limit: 12,
+    limit: '12',
     sort: params.sort ? params.sort : '',
     page: params.page ? params.page : '1'
   }
