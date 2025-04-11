@@ -15,10 +15,15 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
 }
 
 interface ProductPatternsQuery {
-  page?: string
-  limit?: string
   category_id?: string
-  sort?: string
+  sort?: string,
+  pagination: {
+    page: string,
+    limit: string
+  },
+  filters: {
+
+  }
 }
 
 export const getProductPatterns = async (
@@ -28,7 +33,8 @@ export const getProductPatterns = async (
   console.log('📍 Endpoint: /products (product patterns)', req.query)
   //permitted params: page, limit, category_id
 
-  let { page, limit, category_id, sort } = req.query
+  let { pagination, category_id, sort } = req.query
+  let { page, limit } = pagination
 
   const pageNumber = parseInt(page || '1')
   const pageSize = parseInt(limit || '10')
@@ -77,14 +83,16 @@ export const getProductPatterns = async (
 }
 
 interface DressesQuery {
-  page?: string
-  limit?: string
   sort?: string,
   filters?: {
     length: [],
     novelty: boolean,
     color: []
-  }
+  },
+  pagination?: {
+    page: string,
+    limit: string
+  },
 }
 export const getDresses = async (
   req: Request<{}, {}, {}, DressesQuery>,
@@ -95,8 +103,9 @@ export const getDresses = async (
   //+ filters: length, novelty, color
   //category id wiadomo jakie
 
-  let { page, limit, sort, filters } = req.query
+  let { sort, filters, pagination } = req.query
   let { length, novelty, color } = filters
+  let { limit, page } = pagination
 
   const pageNumber = parseInt(page || '1')
   const pageSize = parseInt(limit || '10')
@@ -120,7 +129,7 @@ export const getDresses = async (
 
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({
-      where: { 1 },
+      where: { category_id: 1 },
       limit: pageSize,
       offset,
       order,

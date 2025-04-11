@@ -69,9 +69,11 @@ export default async function DressesPage({
   
   const queryParams = {
     categoryId: '1',
-    limit: '12',
+    pagination: {
+      page: initialQueryParams.page ? initialQueryParams.page : '1',
+      limit: '12',
+    },
     sort: initialQueryParams.sort ? initialQueryParams.sort : '',
-    page: initialQueryParams.page ? initialQueryParams.page : '1',
     filters: createFilterParamsFromUrl()
   }
 
