@@ -1,6 +1,6 @@
 'use client'
 
-import { AppBar, Toolbar, Box, Button } from '@mui/material'
+import { AppBar, Toolbar, Box } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'

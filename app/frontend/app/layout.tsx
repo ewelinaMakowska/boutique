@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import Navbar from './components/Navbar'
 import ClientProviders from './components/ClientProviders'
 import CustomBreadcrumbs from './components/CustomBreadcrumbs'

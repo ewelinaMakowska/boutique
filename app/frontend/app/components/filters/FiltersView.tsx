@@ -74,13 +74,15 @@ const FiltersView = ({
         <div style={{ marginBottom: '20px' }}>
           {loadingError ? (
             <p style={{ padding: '1rem', textAlign: 'center' }}>
-              Nie udało się załadować filtrów. Spróbuj ponownie, odświeżając stronę.
+              Nie udało się załadować filtrów. Spróbuj ponownie, odświeżając stronę.
             </p>
           ) : (
             filtersConfig &&
             Object.entries(filtersConfig).map(([configKey, configValue], i) => (
               <div key={i} className="filters-drawer__section">
-                <h4 style={{ marginBottom: '10px' }}>{lang.t(configKey, true)}</h4>
+                <h4 style={{ marginBottom: '10px' }}>
+                  {lang.t(configKey, true)}
+                </h4>
 
                 {configValue.uiHandler === 'checkboxes' && (
                   <FiltersCheckboxes

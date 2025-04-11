@@ -8,7 +8,7 @@ interface FiltersSwitchProps {
   filter: Filter
   changeFilterInState: (event: React.ChangeEvent<HTMLInputElement>, filterName: string) => void
   currentFilters: Record<string, string[]>
-  isBooleanFilterOn: Function
+  isBooleanFilterOn: (filterName: string) => boolean
 }
 
 const FiltersSwitch = ({ filter, changeFilterInState, isBooleanFilterOn }: FiltersSwitchProps) => {

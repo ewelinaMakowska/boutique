@@ -16,10 +16,10 @@ export type CurrentFilters = Record<string, string[]>
 
 export interface dbFilterObj {
   id: string | number
-  createdAt: any
-  updatedAt: any
+  createdAt: string
+  updatedAt: string
   name: string
-  possibleValues: Array<any>
+  possibleValues: Array<string | boolean>
   handler: string
 }
 

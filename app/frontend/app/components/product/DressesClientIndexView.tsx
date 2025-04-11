@@ -10,9 +10,9 @@ import FiltersContainer from '../filters/FiltersContainer'
 import Filters from '../../models/Filters'
 
 interface DressesClientIndexViewProps {
-  dresses: any[]
+  dresses:  Array<Record<string, any>>
   loading: boolean
-  totalPages: number
+  totalPages: number | string
   loaded: boolean
   noProducts: boolean
   currentPage: string
@@ -35,7 +35,9 @@ const DressesClientIndexView = ({
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>
-        <h1>Sukienki</h1>
+        <h1>
+          Sukienki
+        </h1>
       </Grid>
 
       <Grid size={12}>

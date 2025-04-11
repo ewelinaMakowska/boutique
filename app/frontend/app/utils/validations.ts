@@ -12,10 +12,10 @@ export const isValidPage = (value: string | number): boolean => {
 }
 
 export const validateParam = (
-  availableQueryParams: any,
-  paramsConfig: any,
+  availableQueryParams: Array<string>,
+  paramsConfig: Record<string, any>,
   paramKind: string,
-  paramValue: any
+  paramValue
 ) => {
   //it can handle multiple options passed as an array
 

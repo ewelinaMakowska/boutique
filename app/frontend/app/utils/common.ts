@@ -1,4 +1,4 @@
-export const areObjectsDifferent = (prev: any, next: any): boolean => {
+export const areObjectsDifferent = (prev: Record<string, any>, next: Record<string, any>): boolean => {
   if (prev === next) return false
 
   if (typeof prev !== 'object' || typeof next !== 'object' || prev === null || next === null)

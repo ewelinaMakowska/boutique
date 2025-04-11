@@ -7,8 +7,8 @@ import Filters from '../../models/Filters'
 import DressesClientIndexView from './DressesClientIndexView'
 
 interface DressesClientIndexProps {
-  initialResponse: any
-  initialFiltersData: any
+  initialResponse: Record<string, any>
+  initialFiltersData: Record<string, any>
 }
 
 const DressesClientIndexContainer = ({
@@ -16,11 +16,11 @@ const DressesClientIndexContainer = ({
   initialFiltersData,
 }: DressesClientIndexProps) => {
   const [intDresses, setIntDresses] = useState(initialResponse.data)
-  const [intLoading, setIntLoading] = useState(false)
   const [intTotalPages, setIntTotalPages] = useState(initialResponse.pagination.totalPages)
 
-  const [loaded, setLoaded] = useState(Array.isArray(initialResponse.data))
-  const [noProducts, setNoProducts] = useState(false)
+  const loaded = Array.isArray(initialResponse.data)
+  const noProducts = false
+  const intLoading = false
 
   const searchParams = useSearchParams()
   const currentPage = searchParams.get('page') || '1'
