@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import MoneyDisplay from '../MoneyDisplay'
+import CustomChip from '../CustomChip'
 
 interface ProductThumbProps {
   id: string
@@ -13,12 +14,16 @@ const ProductThumb = ({ name, image, price, id }: ProductThumbProps) => {
   return (
     <Link href={`${id}`} className="thumb">
       <div>
-        <img
-          style={{
-            width: '300px',
-          }}
-          src={src}
-        />
+        <div style={{position: 'relative'}}>
+          <CustomChip text='Nowość' />
+
+          <img
+            style={{
+              width: '300px',
+            }}
+            src={src}
+          />
+        </div>
         <p className="thumb__name">{name}</p>
         <p className="thumb__price">
           <MoneyDisplay amount={price} />
