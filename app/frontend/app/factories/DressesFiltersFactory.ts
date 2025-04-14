@@ -1,20 +1,14 @@
 import Filters from '../models/Filters'
+import ReqSender from '../api/reqSender'
 
 export const getFiltersData = async () => {
-  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/products/options`)
-
-  const reqParams = { categoryId: '1' }
-  apiUrl.search = new URLSearchParams(reqParams).toString()
-
-  const nextFetchOptions = {
-    next: { revalidate: 60 },
+  const params = {
+    categoryId: '1'
   }
 
   try {
-    const res = await fetch(apiUrl.toString(), nextFetchOptions)
-    const resJson = await res.json()
-
-    return resJson
+    const res = await ReqSender.sendGet('products/options', params)
+    return res
   } catch (error) {
     console.log(error)
   }
