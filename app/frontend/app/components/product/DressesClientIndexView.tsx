@@ -11,7 +11,6 @@ import Filters from '../../models/Filters'
 
 interface DressesClientIndexViewProps {
   dresses:  Array<Record<string, any>>
-  loading: boolean
   totalPages: number | string
   loaded: boolean
   noProducts: boolean
@@ -23,7 +22,6 @@ interface DressesClientIndexViewProps {
 
 const DressesClientIndexView = ({
   dresses,
-  loading,
   totalPages,
   loaded,
   noProducts,
@@ -50,7 +48,7 @@ const DressesClientIndexView = ({
         </div>
       </Grid>
 
-      {loaded && !loading && (
+      {loaded && (
         <>
           <Grid size={12}>
             <div
@@ -75,13 +73,7 @@ const DressesClientIndexView = ({
         </>
       )}
 
-      {loading && (
-        <Grid size={12} sx={{ textAlign: 'center', marginTop: '20px' }}>
-          <CircularLoader />
-        </Grid>
-      )}
-
-      {!loading && !loaded && <FetchFailedErrorInfo />}
+      {!loaded && <FetchFailedErrorInfo />}
       {noProducts && <NoProducts />}
     </Grid>
   )

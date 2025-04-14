@@ -20,7 +20,6 @@ const DressesClientIndexContainer = ({
 
   const loaded = Array.isArray(initialResponse?.data)
   const noProducts = false
-  const intLoading = false
 
   const searchParams = useSearchParams()
   const currentPage = searchParams.get('page') || '1'
@@ -44,7 +43,6 @@ const DressesClientIndexContainer = ({
   return (
     <DressesClientIndexView
       dresses={intDresses}
-      loading={intLoading}
       totalPages={intTotalPages}
       loaded={loaded}
       noProducts={noProducts}
