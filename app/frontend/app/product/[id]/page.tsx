@@ -43,23 +43,9 @@ const ProductPage = async ({ params }: PageProps) => {
   }
 
   return (
-    <div>
-      <h1>{productPattern.name}</h1>
-      <img src={productPattern.image} alt={productPattern.name} width="300" />
-      <p>
-        Materiał:
-        {productPattern.material}
-      </p>
-      <p>{productPattern.description}</p>
-      <p>Cena:{productPattern.price} zł</p>
-      <br />
-
-      <ProductClient
-        productPatternId={productPattern.id}
-        sizes={productPattern.sizes}
-        defaultColor={productPattern.defaultColor}
-      />
-    </div>
+    <ProductClient
+      productPattern={productPattern}
+    />
   )
 }
 

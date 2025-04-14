@@ -7,12 +7,10 @@ import { ToggleButtonGroup } from '@mui/material'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 interface ProductClientProps {
-  productPatternId: string
-  sizes: string
-  defaultColor: string
+  productPattern: any
 }
 
-const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientProps) => {
+const ProductClient = ({ productPattern }: ProductClientProps) => {
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
@@ -57,6 +55,18 @@ const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientP
 
   return (
     <div>
+      <div>
+          <h1>{productPattern.name}</h1>
+          <img src={productPattern.image} alt={productPattern.name} width="300" />
+          <p>
+            Materiał:
+            {productPattern.material}
+          </p>
+          <p>{productPattern.description}</p>
+          <p>Cena:{productPattern.price} zł</p>
+          <br />
+        </div>
+
       <p>Wybierz rozmiar:</p>
       <ToggleButtonGroup
         value={selectedSizeFromURL}
@@ -64,7 +74,7 @@ const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientP
         onClick={handleSizeChoice}
         aria-label="text alignment"
       >
-        {JSON.parse(sizes).map((sizeOpt) => (
+        {JSON.parse(productPattern.sizes).map((sizeOpt) => (
           <ToggleButton key={sizeOpt} value={sizeOpt} aria-label={sizeOpt}>
             {sizeOpt.toUpperCase()}
           </ToggleButton>
@@ -73,7 +83,7 @@ const ProductClient = ({ productPatternId, sizes, defaultColor }: ProductClientP
 
       <p>
         Wybierz kolor:
-        {defaultColor}
+        {productPattern.defaultColor}
       </p>
 
       <ProductStock
