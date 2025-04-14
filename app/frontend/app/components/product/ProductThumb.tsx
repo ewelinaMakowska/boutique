@@ -7,16 +7,16 @@ interface ProductThumbProps {
   name: string
   image: string
   price: number
+  novelty: boolean
 }
 
-const ProductThumb = ({ name, image, price, id }: ProductThumbProps) => {
+const ProductThumb = ({ name, image, price, id, novelty }: ProductThumbProps) => {
   const src = image ? image : 'https://i.imgur.com/eXhgvfT.png'
   return (
     <Link href={`${id}`} className="thumb">
       <div>
         <div style={{position: 'relative'}}>
-          <CustomChip text='Nowość' />
-
+          {novelty && <CustomChip text='Nowość' />}
           <img
             style={{
               width: '300px',

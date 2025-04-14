@@ -19,7 +19,14 @@ const ProductList = ({
         }}
       >
         {products.map((p) => (
-          <ProductThumb key={p.id} id={p.id} name={p.name} image={p.image} price={p.price} />
+          <ProductThumb 
+            key={p.id} 
+            id={p.id} 
+            name={p.name} 
+            image={p.image} 
+            price={p.price} 
+            novelty={p.novelty}
+          />
         ))}
       </div>
     </Grid>
