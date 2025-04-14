@@ -10,8 +10,9 @@ import FiltersContainer from '../filters/FiltersContainer'
 import Filters from '../../models/Filters'
 import ProductList from './ProductList'
 
-interface DressesClientIndexViewProps {
-  dresses:  Array<Record<string, any>>
+interface ProductIndexTemplateProps {
+  title: string,
+  products:  Array<Record<string, any>>
   totalPages: number | string
   loaded: boolean
   noProducts: boolean
@@ -21,8 +22,9 @@ interface DressesClientIndexViewProps {
   sortOptions: { value: string; text: string }[]
 }
 
-const DressesClientIndexView = ({
-  dresses,
+const ProductIndexTemplate = ({
+  title,
+  products,
   totalPages,
   loaded,
   noProducts,
@@ -30,12 +32,12 @@ const DressesClientIndexView = ({
   currentSort,
   filters,
   sortOptions,
-}: DressesClientIndexViewProps) => {
+}: ProductIndexTemplateProps) => {
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>
         <h1>
-          Sukienki
+          {title}
         </h1>
       </Grid>
 
@@ -51,7 +53,7 @@ const DressesClientIndexView = ({
 
       {loaded && (
         <>
-          <ProductList products={dresses} />
+          <ProductList products={products} />
           <Grid size={12}>
             <CustomPagination
               currentPage={Number(currentPage) || 1}
@@ -67,4 +69,4 @@ const DressesClientIndexView = ({
   )
 }
 
-export default DressesClientIndexView
+export default ProductIndexTemplate

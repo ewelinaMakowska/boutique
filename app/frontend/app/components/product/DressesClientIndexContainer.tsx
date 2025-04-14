@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 
 import Filters from '../../models/Filters'
 import DressesClientIndexView from './DressesClientIndexView'
+import ProductIndexTemplate from './ProductIndexTemplate'
 
 interface DressesClientIndexProps {
   initialResponse: Record<string, any>
@@ -15,6 +16,7 @@ const DressesClientIndexContainer = ({
   initialResponse,
   initialFiltersData,
 }: DressesClientIndexProps) => {
+  const title = 'Sukienki'
   const [intDresses, setIntDresses] = useState(initialResponse?.data)
   const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination.totalPages)
 
@@ -41,8 +43,9 @@ const DressesClientIndexContainer = ({
   }, [initialResponse])
 
   return (
-    <DressesClientIndexView
-      dresses={intDresses}
+    <ProductIndexTemplate
+      title={title}
+      products={intDresses}
       totalPages={intTotalPages}
       loaded={loaded}
       noProducts={noProducts}
