@@ -44,7 +44,7 @@ static initModel(
 ) {
   return this.init(attributes, {
     sequelize: this.sequelize,
-    modelName: this.name,
+    modelName: options.modelName,
     ...options
   })
 }
