@@ -41,4 +41,4 @@ async function connectToDB () {
 
 connectToDB()
 
-module.exports = sequelize
+export default sequelize

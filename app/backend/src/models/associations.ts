@@ -1,6 +1,6 @@
-const Product = require("./Product")
-const ProductPattern = require("./ProductPattern")
-const Category = require('./Category')
+import Product from "./Product"
+import ProductPattern from "./ProductPattern"
+import Category from "./Category"
 
 ProductPattern.hasMany(Product, { foreignKey: "product_pattern_id", as: "copies" })
 Product.belongsTo(ProductPattern, { foreignKey: "product_pattern_id", as: "pattern" })

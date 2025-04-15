@@ -25,7 +25,7 @@ export type DBScopes = {
   [scopeName: string]: object | ((...args: any[]) => object)
 }
 
-export interface BaseModelOptions extends Omit<InitOptions, 'sequelize' | 'modelName'> {
+export interface BaseModelOptions extends Omit<InitOptions, 'sequelize' > {
   tableName: string
   timestamps: boolean
   underscored: boolean
@@ -35,7 +35,7 @@ export interface BaseModelOptions extends Omit<InitOptions, 'sequelize' | 'model
   scopes?: DBScopes
 }
 
-export default abstract class BaseModel<
+export default class BaseModel<
   TAttributes extends {} = any,
   TCreationAttributes extends {} = TAttributes
 > extends Model<TAttributes, TCreationAttributes> {
@@ -45,7 +45,7 @@ export default abstract class BaseModel<
     attributes: ModelAttributes,
     options: BaseModelOptions
   ) {
-    return super.init(attributes, {
+    return this.init(attributes, {
       sequelize: this.sequelize,
       modelName: this.name,
       ...options
