@@ -1,5 +1,4 @@
-const Product = require('./models/Product')
-const ProductPattern = require('./models/ProductPattern')
+import { Product, ProductPattern } from './models/initModels'
 
 export async function updateEmptyStocks(productId: number) {
   console.log('update empty stocks fn 🚀')

@@ -1,16 +1,7 @@
 import { DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
-import BaseModel from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
+import BaseModel from './BaseModel'
 import type { BaseModelOptions } from './BaseModel'
-
-export default class Product extends BaseModel {
-  static initModel(
-    attributes: ModelAttributes,
-    options: BaseModelOptions
-  ) {
-    return super.initModel(attributes, options)
-  }
-}
 
 export const productAttributes: ModelAttributes = {
   id: {

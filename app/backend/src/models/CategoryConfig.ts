@@ -2,12 +2,6 @@ import { DataTypes, type ModelAttributes } from 'sequelize'
 import BaseModel from './BaseModel'
 import type { BaseModelOptions } from './BaseModel'
 
-export default class Category extends BaseModel {
-  static initModel(attributes: ModelAttributes, options: BaseModelOptions) {
-    return super.initModel(attributes, options)
-  }
-}
-
 export const categoryAttributes: ModelAttributes = {
   id: {
     type: DataTypes.UUID,

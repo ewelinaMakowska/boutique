@@ -3,15 +3,6 @@ import BaseModel from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import type { BaseModelOptions } from './BaseModel'
 
-export default class ProductPattern extends BaseModel {
-  static initModel(
-    attributes: ModelAttributes,
-    options: BaseModelOptions
-  ) {
-    return super.initModel(attributes, options)
-  }
-}
-
 export const productPatternAttributes: ModelAttributes = {
   id: {
     type: DataTypes.UUID,
