@@ -1,7 +1,7 @@
 const Product = require('./models/Product')
 const ProductPattern = require('./models/ProductPattern')
 
-async function updateEmptyStocks(productId: number) {
+export async function updateEmptyStocks(productId: number) {
   console.log('update empty stocks fn 🚀')
 
   const product: typeof Product | null = await Product.findByPk(productId)

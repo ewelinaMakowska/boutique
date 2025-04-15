@@ -22,14 +22,20 @@ export default class LangHelper {
   >
 
   constructor(langData: langData) {
+    console.log('langData', langData)
     this.data = {}
 
-    for (const el of langData) {
-      const key = el.keyEng
+    try {
+      for (const el of langData) {
+        const key = el.keyEng
 
-      this.data[key] = {
-        textPl: el.textPl,
+        this.data[key] = {
+          textPl: el.textPl,
+        }
       }
+    } catch (error) {
+      console.log(error)
+      console.log('langData', langData)
     }
   }
 
