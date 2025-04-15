@@ -9,7 +9,7 @@ const Product = sequelize.define('product', {
     primaryKey: true,
     allowNull: false
   },
-  product_pattern_id: {
+  productPatternId: {
     type: DataTypes.UUID,
     allowNull: true
   },
