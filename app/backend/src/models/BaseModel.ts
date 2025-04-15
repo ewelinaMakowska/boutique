@@ -25,7 +25,7 @@ export type DBScopes = {
   [scopeName: string]: object | ((...args: any[]) => object)
 }
 
-export interface BaseModelOptions extends Omit<InitOptions, 'sequelize' > {
+export interface BaseModelOptions extends Omit<InitOptions, 'sequelize'> {
   tableName: string
   timestamps: boolean
   underscored: boolean
@@ -35,25 +35,22 @@ export interface BaseModelOptions extends Omit<InitOptions, 'sequelize' > {
   scopes?: DBScopes
 }
 
-export default class BaseModel<
-  TAttributes extends {} = any,
-  TCreationAttributes extends {} = TAttributes
-> extends Model<TAttributes, TCreationAttributes> {
-  static sequelize: Sequelize = sequelizeInstance
+export default class BaseModel extends Model {
+static sequelize: Sequelize = sequelizeInstance
 
-  static initModel(
-    attributes: ModelAttributes,
-    options: BaseModelOptions
-  ) {
-    return this.init(attributes, {
-      sequelize: this.sequelize,
-      modelName: this.name,
-      ...options
-    })
-  }
+static initModel(
+  attributes: ModelAttributes,
+  options: BaseModelOptions
+) {
+  return this.init(attributes, {
+    sequelize: this.sequelize,
+    modelName: this.name,
+    ...options
+  })
+}
 
-  toJSON(): Record<string, unknown>  {
-    const attributes = { ...this.get({ plain: true }) as any }
+  toJSON(): Record<string, unknown> {
+    const attributes = { ...this.get({ plain: true }) as Record<string, unknown> }
     delete attributes.createdAt
     delete attributes.updatedAt
     return attributes

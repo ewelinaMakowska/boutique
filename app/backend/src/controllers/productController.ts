@@ -1,5 +1,8 @@
 import { Request, Response } from "express"
-const { Product, ProductPattern, ProductOptions, Filters } = require("../models/initModels")
+import {
+  Product, ProductPattern, ProductOptions, Filters
+} from '../models/initModels'
+import type { Order } from 'sequelize'
 
 export const getAllProductsPatterns = async (req: Request, res: Response) => {
   console.log('products index route')
@@ -13,7 +16,7 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
 }
 
 interface ProductPatternsQuery {
-  category_id?: string
+  categoryId?: string,
   sort: string,
   page: string,
   limit: string
@@ -24,35 +27,35 @@ export const getProductPatterns = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
-  //permitted params: page, limit, category_id
+  //permitted params: page, limit, categoryId
 
-  let { category_id, sort, page, limit } = req.query
+  let { categoryId, sort, page, limit } = req.query
 
   console.log('PAGE', page)
   const pageNumber = parseInt(page || '1')
   const pageSize = parseInt(limit || '10')
-  const categoryId = parseInt(category_id || '1')
+  const _categoryId = parseInt(categoryId || '1')
 
   const offset = (pageNumber - 1) * pageSize
 
   if (!sort) sort = 'default'
 
   const orderMappings = {
-    default: [['createdAt', 'DESC'], ['id', 'ASC']] as const,
-    price_asc: [['price', 'ASC'], ['id', 'ASC']] as const,
-    price_desc: [['price', 'DESC'], ['id', 'ASC']] as const,
-    old_first: [['createdAt', 'ASC'], ['id', 'ASC']] as const,
+    default: [['createdAt', 'DESC'], ['id', 'ASC']],
+    price_asc: [['price', 'ASC'], ['id', 'ASC']],
+    price_desc: [['price', 'DESC'], ['id', 'ASC']],
+    old_first: [['createdAt', 'ASC'], ['id', 'ASC']],
   }
 
   type SortKey = keyof typeof orderMappings
   const isValidSortKey = (key: string): key is SortKey => key in orderMappings
   const validSort: SortKey = isValidSortKey(sort) ? sort : 'default'
 
-  const order = orderMappings[validSort]
+  const order: any = orderMappings[validSort]
 
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({
-      where: { categoryId },
+      where: { categoryId: _categoryId },
       limit: pageSize,
       offset,
       order,
@@ -96,7 +99,7 @@ export const getDresses = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns - dresses)', req.query)
-  //permitted params: page, limit, category_id
+  //permitted params: page, limit, categoryId
   //+ filters: length, novelty, color
   //category id wiadomo jakie
 
@@ -111,11 +114,11 @@ export const getDresses = async (
 
   if (!sort) sort = 'default'
 
-  const orderMappings = {
-    default: [['createdAt', 'DESC'], ['id', 'ASC']] as const,
-    price_asc: [['price', 'ASC'], ['id', 'ASC']] as const,
-    price_desc: [['price', 'DESC'], ['id', 'ASC']] as const,
-    old_first: [['createdAt', 'ASC'], ['id', 'ASC']] as const,
+  const orderMappings: Record<string, Order> = {
+    default: [['createdAt', 'DESC'], ['id', 'ASC']],
+    price_asc: [['price', 'ASC'], ['id', 'ASC']],
+    price_desc: [['price', 'DESC'], ['id', 'ASC']],
+    old_first: [['createdAt', 'ASC'], ['id', 'ASC']],
   }
 
   type SortKey = keyof typeof orderMappings
@@ -126,7 +129,7 @@ export const getDresses = async (
 
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({
-      where: { category_id: 1 },
+      where: { categoryId: 1 },
       limit: pageSize,
       offset,
       order,
@@ -260,13 +263,13 @@ export const getProductStock = async (
   try {
     const data = await Product.findOne({
       where: {
-        product_pattern_id: req.params.product_pattern_id,
+        productPatternId: req.params.product_pattern_id,
         size: req.params.size,
       },
       attributes: ['stock'],
     })
 
-    res.json(data?.stock ?? 0)
+    res.json((data as any)?.stock ?? 0)
   } catch (error) {
     console.error("❌ Błąd pobierania stanu produktu:", error)
     res.status(500).json({ message: "Błąd serwera", error })
