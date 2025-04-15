@@ -1,5 +1,5 @@
 import type { Request, Response } from "express"
-import LangMapping from "../models/LangMappingConfig"
+import { LangMapping } from "../models/initModels"
 
 const getLangMappings = async (req: Request, res: Response) => {
   console.log("lang mappings index route")

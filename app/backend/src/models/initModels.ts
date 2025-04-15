@@ -12,9 +12,3 @@ export const ProductOptions = BaseModel.initModel(productOptionsAttributes, prod
 export const Category = BaseModel.initModel(categoryAttributes, categoryOptions)
 export const Filters = BaseModel.initModel(filtersAttributes, filtersOptions)
 export const LangMapping = BaseModel.initModel(langMappingAttributes, langMappingOptions)
-
-ProductPattern.hasMany(Product, { foreignKey: 'product_pattern_id', as: 'copies' })
-Product.belongsTo(ProductPattern, { foreignKey: 'product_pattern_id', as: 'pattern' })
-
-Category.hasMany(Category, { foreignKey: 'parent_id', as: 'subcategories' })
-Category.belongsTo(Category, { foreignKey: 'parent_id', as: 'parentCategory' })
