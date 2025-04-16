@@ -23,6 +23,7 @@ export function parseInteger(value: unknown): number | false {
 }
 
 export function parseBoolean (value: unknown): boolean | null {
+  console.log('PARSE BOOLEAN', value)
   if (value === true || value === 'true' || value === 1 || value === '1') return true
   if (value === false || value === 'false' || value === 0 || value === '0') return false
   return null
@@ -78,7 +79,7 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
       details: `Wartość parametru ${paramName} musi być liczbą całkowitą. `
     }
   } else if (permittedValues === 'booleans') {
-    if (!parseBoolean(paramValue as string | boolean)) return {
+    if (parseBoolean(paramValue as string | boolean) === null) return {
       result: false,
       details: `Wartość parametru ${paramName} powinna reprezentować true lub false `
     }
