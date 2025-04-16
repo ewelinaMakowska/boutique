@@ -37,7 +37,7 @@ const availableCategories = [1]
 const availableSortOpts = ['price_asc', 'price_desc', 'old_first', 'new_first', '']
 const availableLimits = 'integers'
 const availablePages = 'integers'
-const availableColors = ['white', 'grey', 'silver', 'gold', 'beige', 'cream', 'pink', 'violet', 'purple', 'red', 'orange', 'yellow', 'green', 'blue']
+const availableColors = ['white', 'black', 'grey', 'silver', 'gold', 'beige', 'cream', 'pink', 'violet', 'purple', 'red', 'orange', 'yellow', 'green', 'blue']
 const availableLengths = ['mini', 'midi', 'maxi']
 const availableNovelties = 'booleans'
 

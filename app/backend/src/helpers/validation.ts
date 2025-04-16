@@ -22,8 +22,25 @@ export function parseInteger(value: unknown): number | false {
   return false
 }
 
-export function parseBoolean (value: boolean | string) {
-  return [true, false, 'true', 'false', 0, 1, '0', '1'].includes(value) ? true : false
+export function parseBoolean (value: boolean | string): boolean | null {
+  if ([true, 'true', 1, '1'].includes(value)) {
+    return true
+  } else if ([false, 'false', 0, '0'].includes(value)) {
+    return false
+  }
+  return null
+}
+
+export function extendedArrayIncludes (array: Array<any>, value: any) {
+  if (array.includes(value)) return true
+
+  const parsedInt = parseInteger(value)
+  if (parsedInt !== false && array.includes(parsedInt)) return true
+
+  const parsedBool = parseBoolean(value)
+  if (parsedBool !== false && array.includes(parsedBool)) return true
+
+  return false
 }
 
 interface validationResult {
@@ -37,8 +54,8 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
   console.log('VALIDATING PARAM', paramName, paramValue, permittedValues)
 
   if (Array.isArray(permittedValues)) {
-    console.log(permittedValues, 'includes', paramValue, permittedValues.includes(paramValue))
-    if (!permittedValues.includes(paramValue)) return {
+    console.log(permittedValues, 'extendedIncludes', paramValue, extendedArrayIncludes(permittedValues, paramValue))
+    if (!extendedArrayIncludes(permittedValues, paramValue)) return {
       result: false,
       details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`
     }
