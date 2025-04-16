@@ -6,3 +6,68 @@ export const isNumberish = (value: any): boolean => {
   }
   return false
 }
+
+export function parseInteger(value: unknown): number | false {
+  if (Number.isInteger(value)) {
+    return value as number
+  }
+
+  if (typeof value === 'string') {
+    const parsed = Number(value)
+    if (Number.isInteger(parsed)) {
+      return parsed
+    }
+  }
+
+  return false
+}
+
+export function parseBoolean (value: boolean | string) {
+  return [true, false, 'true', 'false', 0, 1, '0', '1'].includes(value) ? true : false
+}
+
+
+interface validationResult {
+  result: boolean,
+  details: string | null
+}
+export const validateParams = (incomingParams: Record<string, unknown>, permittedParams: Record<string, unknown>): validationResult => {
+  //checking if there's no unpermitted param
+  const permittedParamsList = Object.keys(permittedParams)
+  const incomingParamsList = Object.keys(incomingParams)
+  for (const param of incomingParamsList) {
+    if (!permittedParamsList.includes(param)) return {
+      result: false,
+      details: `Niedozwolony parametr ${param}.`
+    }
+  }
+
+  //checking actualValues
+  for (const param of Object.entries(incomingParams)) {
+    const paramName = param[0]
+    const paramValue = param[1]
+
+    const permittedValues = permittedParams[paramName] 
+    if (Array.isArray(permittedValues)) {
+      if (!permittedValues.includes(paramValue)) return {
+        result: false,
+        details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`
+      }
+    } else if (permittedValues === 'integers') {
+      if (!parseInteger(paramValue)) return {
+        result: false,
+        details: `Wartość parametru ${paramName} musi być liczbą całkowitą. `
+      }
+    } else if (permittedValues === 'booleans') {
+      if (!parseBoolean(paramValue as string | boolean)) return {
+        result: false,
+        details: `Wartość parametru ${paramName} powinna być reprezentować true lub false `
+      }
+    }
+  }
+
+  return {
+    result: true,
+    details: null
+  }
+}

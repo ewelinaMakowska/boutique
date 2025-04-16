@@ -5,7 +5,7 @@ import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
 import { Filters } from '../models/Filters'
 
-import { isNumberish } from '../helpers/validation'
+import { isNumberish, validateParams } from '../helpers/validation'
 import { getSortOrder } from '../helpers/misc'
 import { getPaginationBasis, getTotalPages } from '../helpers/pagination'
 
@@ -33,6 +33,14 @@ interface DressesQuery {
   pagination: pagination
 }
 
+const availableCategories = [1]
+const availableSortOpts = ['price_asc', 'price_desc', 'old_first', 'new_first', '']
+const availableLimits = 'integers'
+const availablePages = 'integers'
+const availableColors = ['white', 'black', 'grey', 'silver', 'gold', 'beige', 'cream', 'pink', 'violet', 'purple', 'red', 'orange', 'yellow', 'green', 'blue']
+const availableLengths = ['mini', 'midi', 'maxi']
+const availableNovelties = 'booleans'
+
 export const getAllProductsPatterns = async (req: Request, res: Response) => {
   console.log('products index route')
   try {
@@ -49,13 +57,42 @@ export const getProductPatterns = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
+  console.log('REQ QUERY', req.query)
+  /* 
+     categoryId: '1',
+web-1      |   sort: 'price_asc',
+web-1      |   page: '1',
+web-1      |   limit: '12',
+web-1      |   color: [ 'pink,blue,purple,green' ],
+web-1      |   length: [],
+web-1      |   novelty: []
+web-1      | }
 
+  */
   const { 
     categoryId, 
     sort, 
     page, 
     limit 
   } = req.query
+
+  const filters = {
+    color: availableColors,
+    length: availableLengths,
+    novelty: availableNovelties
+  }
+
+  const permittedParams = {
+    categoryId: availableCategories,
+    sort: availableSortOpts,
+    page: availablePages,
+    limit: availableLimits
+  }
+  const {result, details} = validateParams({}, permittedParams)
+  if (result) return res.status(400).json({
+    error: 'Validation failed',
+    details
+  })
 
   const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
   const order = getSortOrder(sort)
