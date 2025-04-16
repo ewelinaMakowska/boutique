@@ -1,6 +1,7 @@
 const express = require('express')
 const cors = require('cors')
 const sequelize = require('./config/database')
+require('./models/modelsRegistration') 
 const productRoutes = require('./routes/productRoutes')
 const { getAllFilters } = require('./controllers/productController')
 const langRoutes = require('./routes/langRoutes')
