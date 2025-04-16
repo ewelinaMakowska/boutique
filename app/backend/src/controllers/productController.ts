@@ -1,10 +1,13 @@
 import { Request, Response } from 'express'
+
 import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
 import { Filters } from '../models/Filters'
+
 import { isNumberish } from '../helpers/validation'
 import { getSortOrder } from '../helpers/misc'
+import { getPaginationBasis, getTotalPages } from '../helpers/pagination'
 
 interface filters {
   length: [],
@@ -18,7 +21,7 @@ interface pagination {
 }
 
 interface ProductPatternsQuery {
-  categoryId?: string,
+  categoryId: string,
   sort: string,
   page: string,
   limit: string
@@ -46,28 +49,26 @@ export const getProductPatterns = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
-  //permitted params: page, limit, categoryId
 
-  let { categoryId, sort, page, limit } = req.query
+  let { 
+    categoryId, 
+    sort, 
+    page, 
+    limit 
+  } = req.query
 
-  console.log('PAGE', page)
-  const pageNumber = parseInt(page || '1')
-  const pageSize = parseInt(limit || '10')
-  const _categoryId = parseInt(categoryId || '1')
-
-  const offset = (pageNumber - 1) * pageSize
-
+  const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
   const order = getSortOrder(sort)
 
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({
-      where: { categoryId: _categoryId },
+      where: { categoryId },
       limit: pageSize,
       offset,
       order,
     })
 
-    const totalPages = Math.ceil(count / pageSize)
+    const totalPages = getTotalPages(count, pageSize)
 
     return res.status(200).json({
       data: rows,
