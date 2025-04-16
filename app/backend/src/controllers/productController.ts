@@ -1,4 +1,5 @@
 import { Request, Response } from 'express'
+import { Op } from 'sequelize'
 
 import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
@@ -25,7 +26,7 @@ interface ProductPatternsQuery {
   sort: string,
 }
 
-type FullQuery = ProductPatternsQuery & Pagination & Filters
+type FullQuery = ProductPatternsQuery & Pagination & FiltersInterface
 
 const availableCategories = [1]
 const availableSortOpts = ['price_asc', 'price_desc', 'old_first', 'new_first', '']
@@ -85,9 +86,32 @@ export const getProductPatterns = async (
   const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
   const order = getSortOrder(sort)
 
+  const where: Record<string, any> = {}
+
+  if (categoryId) where.categoryId = Number(categoryId)
+
+/*   if (req.query.color) {
+    const colorValues = Array.isArray(req.query.color)
+      ? req.query.color
+      : req.query.color.split(',')
+    if (colorValues.length > 0) where.colors = { [Op.in]: colorValues }
+  } */
+
+/*   if (req.query.length) {
+    const lengthValues = Array.isArray(req.query.length)
+      ? req.query.length
+      : req.query.length.split(',')
+    if (lengthValues.length > 0) where.length = { [Op.in]: lengthValues }
+  } */
+
+  if (req.query.novelty !== undefined) {
+    const noveltyValue = req.query.novelty === 'true' ? 1 : 0
+    where.novelty = noveltyValue
+  }
+
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({
-      where: { categoryId },
+      where,
       limit: pageSize,
       offset,
       order
