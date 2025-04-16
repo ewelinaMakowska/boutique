@@ -26,6 +26,27 @@ export function parseBoolean (value: boolean | string) {
   return [true, false, 'true', 'false', 0, 1, '0', '1'].includes(value) ? true : false
 }
 
+export const validateParamValue = (paramName: string, paramValue: any, permittedParams: Record<string, unknown>) => {
+  const permittedValues = permittedParams[paramName] 
+
+  if (Array.isArray(permittedValues)) {
+    if (!permittedValues.includes(paramValue)) return {
+      result: false,
+      details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`
+    }
+  } else if (permittedValues === 'integers') {
+    if (!parseInteger(paramValue)) return {
+      result: false,
+      details: `Wartość parametru ${paramName} musi być liczbą całkowitą. `
+    }
+  } else if (permittedValues === 'booleans') {
+    if (!parseBoolean(paramValue as string | boolean)) return {
+      result: false,
+      details: `Wartość parametru ${paramName} powinna być reprezentować true lub false `
+    }
+  }
+}
+
 
 interface validationResult {
   result: boolean,
@@ -47,23 +68,7 @@ export const validateParams = (incomingParams: Record<string, unknown>, permitte
     const paramName = param[0]
     const paramValue = param[1]
 
-    const permittedValues = permittedParams[paramName] 
-    if (Array.isArray(permittedValues)) {
-      if (!permittedValues.includes(paramValue)) return {
-        result: false,
-        details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`
-      }
-    } else if (permittedValues === 'integers') {
-      if (!parseInteger(paramValue)) return {
-        result: false,
-        details: `Wartość parametru ${paramName} musi być liczbą całkowitą. `
-      }
-    } else if (permittedValues === 'booleans') {
-      if (!parseBoolean(paramValue as string | boolean)) return {
-        result: false,
-        details: `Wartość parametru ${paramName} powinna być reprezentować true lub false `
-      }
-    }
+    validateParamValue(paramName, paramValue, permittedParams)
   }
 
   return {
