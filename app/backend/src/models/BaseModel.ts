@@ -35,19 +35,21 @@ export interface BaseModelOptions extends Omit<InitOptions, 'sequelize'> {
   scopes?: DBScopes
 }
 
-export default class BaseModel extends Model {
-static sequelize: Sequelize = sequelizeInstance
+export default abstract class BaseModel extends Model {
+  static sequelize: Sequelize = sequelizeInstance
+  attributes = {}
+  options = {}
 
-static initModel(
-  attributes: ModelAttributes,
-  options: BaseModelOptions
-) {
-  return this.init(attributes, {
-    sequelize: this.sequelize,
-    modelName: options.modelName,
-    ...options
-  })
-}
+  static initModel(
+    attributes: ModelAttributes,
+    options: BaseModelOptions
+  ) {
+    return super.init(attributes, {
+      sequelize: this.sequelize,
+      modelName: options.modelName,
+      ...options
+    })
+  }
 
   toJSON(): Record<string, unknown> {
     const attributes = { ...this.get({ plain: true }) as Record<string, unknown> }

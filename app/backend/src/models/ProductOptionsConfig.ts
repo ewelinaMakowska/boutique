@@ -59,3 +59,5 @@ export const productOptionsOptions: BaseModelOptions = {
   timestamps: true,
   underscored: true
 }
+
+export class ProductOptions extends BaseModel {}

@@ -53,3 +53,6 @@ export const productOptions: BaseModelOptions = {
     afterUpdate: updateEmptyStocks
   }
 }
+
+export class Product extends BaseModel {
+}

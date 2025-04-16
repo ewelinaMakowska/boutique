@@ -38,3 +38,5 @@ export const filtersOptions: BaseModelOptions = {
   timestamps: true,
   underscored: true
 }
+
+export class Filters extends BaseModel {}

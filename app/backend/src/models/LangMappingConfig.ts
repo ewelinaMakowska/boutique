@@ -35,3 +35,5 @@ export const langMappingOptions: BaseModelOptions = {
   timestamps: true,
   underscored: true
 }
+
+export class LangMapping extends BaseModel {}

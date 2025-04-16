@@ -1,4 +1,4 @@
-import { Product, ProductPattern, Category } from './initModels'
+import { Product, ProductPattern, Category } from './modelsRegistration'
 
 ProductPattern.hasMany(Product, {
   foreignKey: 'product_pattern_id',

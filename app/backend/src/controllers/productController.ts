@@ -1,7 +1,7 @@
 import { Request, Response } from "express"
 import {
   Product, ProductPattern, ProductOptions, Filters
-} from '../models/initModels'
+} from '../models/modelsRegistration'
 import type { Order } from 'sequelize'
 
 export const getAllProductsPatterns = async (req: Request, res: Response) => {

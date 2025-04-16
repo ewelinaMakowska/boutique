@@ -32,3 +32,5 @@ export const categoryOptions: BaseModelOptions = {
   underscored: true,
   timestamps: false
 }
+
+export class Category extends BaseModel {}
