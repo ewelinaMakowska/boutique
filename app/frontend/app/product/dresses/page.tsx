@@ -1,6 +1,6 @@
 import DressesClientIndexContainer from '../../components/product/DressesClientIndexContainer'
 import { redirect } from 'next/navigation'
-import { validateAllParams, makeParamsUsableInUrl, parseStringList } from '../../utils/validations'
+import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/DressesFiltersFactory'
 import ReqSender from '../../api/reqSender'
 

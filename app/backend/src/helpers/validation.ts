@@ -22,12 +22,9 @@ export function parseInteger(value: unknown): number | false {
   return false
 }
 
-export function parseBoolean (value: boolean | string): boolean | null {
-  if ([true, 'true', 1, '1'].includes(value)) {
-    return true
-  } else if ([false, 'false', 0, '0'].includes(value)) {
-    return false
-  }
+export function parseBoolean (value: unknown): boolean | null {
+  if (value === true || value === 'true' || value === 1 || value === '1') return true
+  if (value === false || value === 'false' || value === 0 || value === '0') return false
   return null
 }
 
@@ -83,7 +80,7 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
   } else if (permittedValues === 'booleans') {
     if (!parseBoolean(paramValue as string | boolean)) return {
       result: false,
-      details: `Wartość parametru ${paramName} powinna być reprezentować true lub false `
+      details: `Wartość parametru ${paramName} powinna reprezentować true lub false `
     }
   }
 
