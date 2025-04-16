@@ -26,10 +26,18 @@ export function parseBoolean (value: boolean | string) {
   return [true, false, 'true', 'false', 0, 1, '0', '1'].includes(value) ? true : false
 }
 
-export const validateParamValue = (paramName: string, paramValue: any, permittedParams: Record<string, unknown>) => {
+interface validationResult {
+  result: boolean,
+  details: string | null
+}
+
+export const validateParamValue = (paramName: string, paramValue: any, permittedParams: Record<string, unknown>): validationResult => {
   const permittedValues = permittedParams[paramName] 
 
+  console.log('VALIDATING PARAM', paramName, paramValue, permittedValues)
+
   if (Array.isArray(permittedValues)) {
+    console.log(permittedValues, 'includes', paramValue, permittedValues.includes(paramValue))
     if (!permittedValues.includes(paramValue)) return {
       result: false,
       details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`
@@ -45,13 +53,13 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
       details: `Wartość parametru ${paramName} powinna być reprezentować true lub false `
     }
   }
+
+  return {
+    result: true,
+    details: null
+  }
 }
 
-
-interface validationResult {
-  result: boolean,
-  details: string | null
-}
 export const validateParams = (incomingParams: Record<string, unknown>, permittedParams: Record<string, unknown>): validationResult => {
   //checking if there's no unpermitted param
   const permittedParamsList = Object.keys(permittedParams)
@@ -68,7 +76,25 @@ export const validateParams = (incomingParams: Record<string, unknown>, permitte
     const paramName = param[0]
     const paramValue = param[1]
 
-    validateParamValue(paramName, paramValue, permittedParams)
+    if (Array.isArray(paramValue)) {
+      for (const val of paramValue) {
+        const { result, details } = validateParamValue(paramName, val, permittedParams)
+        if (!result) {
+          return {
+            result,
+            details
+          }
+        }
+      }
+    } else {
+      const { result, details } = validateParamValue(paramName, paramValue, permittedParams)
+      if (!result) {
+        return {
+          result,
+          details
+        }
+      }
+    }
   }
 
   return {
