@@ -1,8 +1,9 @@
-import { Request, Response } from "express"
-import {
-  Product, ProductPattern, ProductOptions, Filters
-} from '../models/modelsRegistration'
+import { Request, Response } from 'express'
 import type { Order } from 'sequelize'
+import { Product } from '../models/Product'
+import { ProductPattern } from '../models/ProductPattern'
+import { ProductOptions } from '../models/ProductOptions'
+import { Filters } from '../models/Filters'
 
 export const getAllProductsPatterns = async (req: Request, res: Response) => {
   console.log('products index route')

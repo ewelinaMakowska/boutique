@@ -13,9 +13,6 @@ export default class ReqSender {
     const query = new URLSearchParams(params).toString()
     const url = `${baseUrl}/${endpoint}${query ? `?${query}` : ''}`
 
-    console.log('URL' , url)
-    console.log('PARAMS', params)
-
     try {
       const res = await fetch(url, nextOpts)
       if (!res.ok) throw new Error(`Błąd: ${res.status}`)

@@ -1,5 +1,5 @@
-const Product = require('./models/initModels')
-const ProductPattern = require('./models/initModels')
+const { Product } = require('./models/Product')
+const { ProductPattern } = require('./models/ProductPattern')
 
 export async function updateEmptyStocks(productId) {
   console.log('update empty stocks fn 🚀')

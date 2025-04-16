@@ -22,7 +22,6 @@ export default class LangHelper {
   >
 
   constructor(langData: langData) {
-    console.log('langData', langData)
     this.data = {}
 
     try {
@@ -35,7 +34,6 @@ export default class LangHelper {
       }
     } catch (error) {
       console.log(error)
-      console.log('langData', langData)
     }
   }
 
