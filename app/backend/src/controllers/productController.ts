@@ -4,6 +4,31 @@ import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
 import { Filters } from '../models/Filters'
+import { isNumberish } from '../helpers/validation'
+
+interface ProductPatternsQuery {
+  categoryId?: string,
+  sort: string,
+  page: string,
+  limit: string
+}
+
+interface filters {
+  length: [],
+  novelty: boolean,
+  color: []
+}
+
+interface pagination {
+  page: string,
+  limit: string
+}
+
+interface DressesQuery {
+  sort?: string,
+  filters: filters,
+  pagination: pagination
+}
 
 export const getAllProductsPatterns = async (req: Request, res: Response) => {
   console.log('products index route')
@@ -14,13 +39,6 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
     console.error("❌ Błąd pobierania produktów:", error)
     res.status(500).json({ message: "Błąd serwera", error })
   }
-}
-
-interface ProductPatternsQuery {
-  categoryId?: string,
-  sort: string,
-  page: string,
-  limit: string
 }
 
 export const getProductPatterns = async (
@@ -79,22 +97,6 @@ export const getProductPatterns = async (
   }
 }
 
-interface filters {
-  length: [],
-  novelty: boolean,
-  color: []
-}
-
-interface pagination {
-  page: string,
-  limit: string
-}
-
-interface DressesQuery {
-  sort?: string,
-  filters: filters,
-  pagination: pagination
-}
 export const getDresses = async (
   req: Request<{}, {}, {}, DressesQuery>,
   res: Response
@@ -161,15 +163,6 @@ export const getProductPattern = async (req: Request<{ id: string }>, res: Respo
     console.error("❌ Błąd pobierania produktu:", error)
     res.status(500).json({ message: "Błąd serwera", error })
   }
-}
-
-const isNumberish = (value: any): boolean => {
-  if (Number.isInteger(value)) return true
-  if (typeof value === 'string') {
-    const parsed = Number(value)
-    return Number.isInteger(parsed)
-  }
-  return false
 }
 
 export const getProductOptions = async (
