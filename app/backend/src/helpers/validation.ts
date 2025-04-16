@@ -43,6 +43,22 @@ export function extendedArrayIncludes (array: Array<any>, value: any) {
   return false
 }
 
+export function parseStringList(input: string | string[] | undefined | null): string[] {
+  if (!input) return []
+
+  if (Array.isArray(input)) {
+    return input
+      .map(item => item.trim().replace(/^"|"$/g, ''))
+      .filter(Boolean)
+  }
+
+  return input
+    .replace(/^"|"$/g, '')
+    .split(',')
+    .map(item => item.trim())
+    .filter(Boolean)
+}
+
 interface validationResult {
   result: boolean,
   details: string | null
@@ -93,8 +109,10 @@ export const validateParams = (incomingParams: Record<string, unknown>, permitte
     const paramName = param[0]
     const paramValue = param[1]
 
-    if (Array.isArray(paramValue)) {
-      for (const val of paramValue) {
+    const parsedParamValue = typeof paramValue === 'string' ? parseStringList(paramValue) : paramValue
+
+    if (Array.isArray(parsedParamValue)) {
+      for (const val of parsedParamValue) {
         const { result, details } = validateParamValue(paramName, val, permittedParams)
         if (!result) {
           return {
@@ -104,7 +122,7 @@ export const validateParams = (incomingParams: Record<string, unknown>, permitte
         }
       }
     } else {
-      const { result, details } = validateParamValue(paramName, paramValue, permittedParams)
+      const { result, details } = validateParamValue(paramName, parsedParamValue, permittedParams)
       if (!result) {
         return {
           result,

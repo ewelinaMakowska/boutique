@@ -57,18 +57,8 @@ export const getProductPatterns = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
-  console.log('REQ QUERY', req.query)
-  /* 
-     categoryId: '1',
-web-1      |   sort: 'price_asc',
-web-1      |   page: '1',
-web-1      |   limit: '12',
-web-1      |   color: [ 'pink,blue,purple,green' ],
-web-1      |   length: [],
-web-1      |   novelty: []
-web-1      | }
+  console.log('REQ query', req.query)
 
-  */
   const { 
     categoryId, 
     sort, 
