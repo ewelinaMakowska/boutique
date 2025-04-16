@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 import Filters from '../../models/Filters'
-import DressesClientIndexView from './DressesClientIndexView'
 import ProductIndexTemplate from './ProductIndexTemplate'
 
 interface DressesClientIndexProps {
