@@ -9,13 +9,13 @@ import { isNumberish, validateParams } from '../helpers/validation'
 import { getSortOrder } from '../helpers/misc'
 import { getPaginationBasis, getTotalPages } from '../helpers/pagination'
 
-interface filters {
-  length: [],
-  novelty: boolean,
-  color: []
+interface FiltersInterface {
+  length: Array<string> | string,
+  novelty: boolean | string,
+  color: Array<string> | string
 }
 
-interface pagination {
+interface Pagination {
   page: string,
   limit: string
 }
@@ -23,14 +23,14 @@ interface pagination {
 interface ProductPatternsQuery {
   categoryId: string,
   sort: string,
-  page: string,
-  limit: string
 }
+
+type FullQuery = ProductPatternsQuery & Pagination & Filters
 
 interface DressesQuery {
   sort?: string,
-  filters: filters,
-  pagination: pagination
+  filters: FiltersInterface,
+  pagination: Pagination
 }
 
 const availableCategories = [1]
@@ -53,7 +53,7 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
 }
 
 export const getProductPatterns = async (
-  req: Request<{}, {}, {}, ProductPatternsQuery>,
+  req: Request<{}, {}, {}, FullQuery>,
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
@@ -86,10 +86,11 @@ web-1      | }
     categoryId: availableCategories,
     sort: availableSortOpts,
     page: availablePages,
-    limit: availableLimits
+    limit: availableLimits,
+    ...filters
   }
-  const {result, details} = validateParams({}, permittedParams)
-  if (result) return res.status(400).json({
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, permittedParams)
+  if (!result) return res.status(400).json({
     error: 'Validation failed',
     details
   })
