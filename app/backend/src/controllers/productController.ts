@@ -27,12 +27,6 @@ interface ProductPatternsQuery {
 
 type FullQuery = ProductPatternsQuery & Pagination & Filters
 
-interface DressesQuery {
-  sort?: string,
-  filters: FiltersInterface,
-  pagination: Pagination
-}
-
 const availableCategories = [1]
 const availableSortOpts = ['price_asc', 'price_desc', 'old_first', 'new_first', '']
 const availableLimits = 'integers'
@@ -66,7 +60,7 @@ export const getProductPatterns = async (
     limit 
   } = req.query
 
-  const filters = {
+  const permittedFilters = {
     color: availableColors,
     length: availableLengths,
     novelty: availableNovelties
@@ -77,7 +71,7 @@ export const getProductPatterns = async (
     sort: availableSortOpts,
     page: availablePages,
     limit: availableLimits,
-    ...filters
+    ...permittedFilters
   }
   const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, permittedParams)
     if (!result) {
