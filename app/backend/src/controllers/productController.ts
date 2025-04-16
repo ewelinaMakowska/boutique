@@ -90,10 +90,13 @@ web-1      | }
     ...filters
   }
   const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, permittedParams)
-  if (!result) return res.status(400).json({
-    error: 'Validation failed',
-    details
-  })
+    if (!result) {
+      console.log(details)
+      return res.status(400).json({
+        error: 'Validation failed',
+        details
+    })
+  }
 
   const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
   const order = getSortOrder(sort)

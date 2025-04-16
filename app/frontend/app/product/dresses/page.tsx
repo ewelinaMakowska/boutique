@@ -14,7 +14,7 @@ const getDresses = async (params) => {
     const res = await ReqSender.sendGet('products', params)
     return res
   } catch (error) {
-    console.error('Błąd pobierania sukienek:', error)
+    console.error('Błąd pobierania sukienek:', error, error.details)
     return null
   }
 }
@@ -69,7 +69,7 @@ export default async function DressesPage({
   
   const filterParams = createFilterParamsFromUrl()
   const queryParams = {
-    categoryId: '1',
+    categoryId: 1,
     sort: initialQueryParams.sort ? initialQueryParams.sort : '',
     page: initialQueryParams.page ? initialQueryParams.page : '1',
     limit: '12',
