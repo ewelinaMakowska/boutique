@@ -1,17 +1,10 @@
 import { Request, Response } from 'express'
-import type { Order } from 'sequelize'
 import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
 import { Filters } from '../models/Filters'
 import { isNumberish } from '../helpers/validation'
-
-interface ProductPatternsQuery {
-  categoryId?: string,
-  sort: string,
-  page: string,
-  limit: string
-}
+import { getSortOrder } from '../helpers/misc'
 
 interface filters {
   length: [],
@@ -20,6 +13,13 @@ interface filters {
 }
 
 interface pagination {
+  page: string,
+  limit: string
+}
+
+interface ProductPatternsQuery {
+  categoryId?: string,
+  sort: string,
   page: string,
   limit: string
 }
@@ -115,20 +115,12 @@ export const getDresses = async (
 
   const offset = (pageNumber - 1) * pageSize
 
-  if (!sort) sort = 'default'
-
-  const orderMappings: Record<string, Order> = {
-    default: [['createdAt', 'DESC'], ['id', 'ASC']],
-    price_asc: [['price', 'ASC'], ['id', 'ASC']],
-    price_desc: [['price', 'DESC'], ['id', 'ASC']],
-    old_first: [['createdAt', 'ASC'], ['id', 'ASC']],
-  }
-
-  type SortKey = keyof typeof orderMappings
+/*   type SortKey = keyof typeof orderMappings
   const isValidSortKey = (key: string): key is SortKey => key in orderMappings
   const validSort: SortKey = isValidSortKey(sort) ? sort : 'default'
 
-  const order = orderMappings[validSort]
+  const order = orderMappings[validSort] */
+  const order = getSortOrder(sort)
 
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({
