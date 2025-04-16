@@ -50,7 +50,7 @@ export const getProductPatterns = async (
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
 
-  let { 
+  const { 
     categoryId, 
     sort, 
     page, 
@@ -65,7 +65,7 @@ export const getProductPatterns = async (
       where: { categoryId },
       limit: pageSize,
       offset,
-      order,
+      order
     })
 
     const totalPages = getTotalPages(count, pageSize)
