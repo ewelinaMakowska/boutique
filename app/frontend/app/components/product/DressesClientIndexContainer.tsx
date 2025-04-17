@@ -20,7 +20,7 @@ const DressesClientIndexContainer = ({
   const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination.totalPages)
 
   const loaded = Array.isArray(initialResponse?.data)
-  const noProducts = false
+  const noProducts = loaded && !initialResponse?.data.length
 
   const searchParams = useSearchParams()
   const currentPage = searchParams.get('page') || '1'

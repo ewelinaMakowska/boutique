@@ -12,6 +12,7 @@ const getDresses = async (params) => {
   console.log('params', params)
   try {
     const res = await ReqSender.sendGet('products', params)
+    console.log('res', res)
     return res
   } catch (error) {
     console.error('Błąd pobierania sukienek:', error, error.details)

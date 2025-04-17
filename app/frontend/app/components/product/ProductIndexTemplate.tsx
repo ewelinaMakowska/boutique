@@ -49,7 +49,7 @@ const ProductIndexTemplate = ({
         </div>
       </Grid>
 
-      {loaded && (
+      {(loaded && !noProducts) && (
         <>
           <ProductList products={products} />
           <Grid size={12}>
