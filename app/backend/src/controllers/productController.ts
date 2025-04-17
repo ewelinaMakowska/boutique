@@ -9,6 +9,7 @@ import { Filters } from '../models/Filters'
 import { isNumberish, validateParams } from '../helpers/validation'
 import { getSortOrder } from '../helpers/misc'
 import { getPaginationBasis, getTotalPages } from '../helpers/pagination'
+import { getMultipleFilterCondition } from '../helpers/misc'
 
 interface FiltersInterface {
   length: Array<string> | string,
@@ -47,33 +48,13 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
   }
 }
 
-const applyMultipleFilter = (filterName: string, options: Array<string> | string, whereObj: any) => {
-  const optionsValues = Array.isArray(options)
-  ? options
-  : options.split(',')
-
-  if (optionsValues.length > 0) {
-    const conditions = optionsValues.map(opt => ({
-      [filterName]: { [Op.like]: `%"${opt}"%` }
-    }))
-    
-    whereObj[Op.or] = [...(whereObj[Op.or] || []), ...conditions]
-  }
-}
-
 export const getProductPatterns = async (
   req: Request<{}, {}, {}, FullQuery>,
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
-  console.log('REQ query', req.query)
 
-  const { 
-    categoryId, 
-    sort, 
-    page, 
-    limit 
-  } = req.query
+  const { categoryId, sort, page, limit } = req.query
 
   const permittedFilters = {
     color: availableColors,
@@ -88,28 +69,37 @@ export const getProductPatterns = async (
     limit: availableLimits,
     ...permittedFilters
   }
+
   const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, permittedParams)
-    if (!result) {
-      console.log(details)
-      return res.status(400).json({
-        error: 'Validation failed',
-        details
+  if (!result) {
+    console.log(details)
+    return res.status(400).json({
+      error: 'Validation failed',
+      details
     })
   }
 
-  const where: any = {}
-
   const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
-
   const order = getSortOrder(sort)
 
-  if (categoryId) where.categoryId = Number(categoryId)
-  if (req.query.length) applyMultipleFilter('length', req.query.length, where)
-  if (req.query.color) applyMultipleFilter('colors', req.query.color, where)
+  const filters: any = []
+
+  if (categoryId) {
+    filters.push({ categoryId: Number(categoryId) })
+  }
+
+  const colorFilter = getMultipleFilterCondition('colors', req.query.color)
+  if (colorFilter) filters.push(colorFilter)
+
+  const lengthFilter = getMultipleFilterCondition('length', req.query.length)
+  if (lengthFilter) filters.push(lengthFilter)
+
   if (req.query.novelty !== undefined) {
     const noveltyValue = req.query.novelty === 'true' ? 1 : 0
-    where.novelty = noveltyValue
+    filters.push({ novelty: noveltyValue })
   }
+
+  const where: any = filters.length ? { [Op.and]: filters } : {}
 
   try {
     const { count, rows } = await ProductPattern.findAndCountAll({
@@ -221,7 +211,6 @@ export const getAllFilters = async (
   req: Request<{}, {}, {}, {}>,
   res: Response
 ) => {
- 
   try {
     const result = await Filters.findAll()
     return res.status(200).json({ data: result })
