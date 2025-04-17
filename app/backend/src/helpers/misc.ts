@@ -45,6 +45,12 @@ export const deepSnakeCase = (input: any): any => {
   }
 
   if (typeof input === 'string') {
+    if (input.includes(',')) {
+      return input
+        .split(',')
+        .map(value => snakeCase(value.trim()))
+        .join(',')
+    }
     return snakeCase(input)
   }
 

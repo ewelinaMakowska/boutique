@@ -93,14 +93,14 @@ export const getProductPattern = async (req: Request<{ id: string }>, res: Respo
 }
 
 export const getProductOptions = async (
-  req: Request<{}, {}, {}, { categoryId?: string }>,
+  req: Request<{}, {}, {}, { category_id?: string }>,
   res: Response
 ) => {
   console.log('📍 Endpoint: /productOptions', req.query)
 
-  const { categoryId } = req.query
+  const { category_id } = req.query
 
-  if (!isNumberish(categoryId)) {
+  if (!isNumberish(category_id)) {
     return res.status(400).json({
       error: 'Validation failed',
       details: {
@@ -111,7 +111,7 @@ export const getProductOptions = async (
 
   try {
     const options = await ProductOptions.findOne({
-      where: { categoryId: Number(categoryId) },
+      where: { categoryId: Number(category_id) },
     })
 
     if (!options) {
@@ -140,12 +140,12 @@ export const getProductOptions = async (
 }
 
 export const getFilterById = async (
-  req: Request<{}, {}, {}, { filterId?: string }>,
+  req: Request<{}, {}, {}, { filter_id?: string }>,
   res: Response
 ) => {
-  const { filterId } = req.query
+  const { filter_id } = req.query
 
-  if (!isNumberish(filterId)) {
+  if (!isNumberish(filter_id)) {
     return res.status(400).json({
       error: 'Validation failed',
       details: {
@@ -155,7 +155,7 @@ export const getFilterById = async (
   }
 
   try {
-    const result = await Filters.findByPk(filterId)
+    const result = await Filters.findByPk(filter_id)
     return res.status(200).json({ data: result })
   } catch (error: any) {
     console.error("❌ Błąd pobierania danych o filtrze", error.message)
