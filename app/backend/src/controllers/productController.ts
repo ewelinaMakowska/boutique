@@ -101,9 +101,9 @@ export const getProductPatterns = async (
   const order = getSortOrder(sort)
 
   const where: any = {}
-
   if (categoryId) where.categoryId = Number(categoryId)
   if (req.query.length) applyMulipleFilter('length', req.query.length, where)
+  if (req.query.color) applyMulipleFilter('colors', req.query.color, where)
   if (req.query.novelty !== undefined) {
     const noveltyValue = req.query.novelty === 'true' ? 1 : 0
     where.novelty = noveltyValue
