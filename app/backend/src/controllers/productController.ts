@@ -86,7 +86,7 @@ export const getProductPatterns = async (
   const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
   const order = getSortOrder(sort)
 
-  const where: Record<string, any> = {}
+  const where: any = {}
 
   if (categoryId) where.categoryId = Number(categoryId)
 
@@ -97,13 +97,20 @@ export const getProductPatterns = async (
     if (colorValues.length > 0) where.colors = { [Op.in]: colorValues }
   } */
 
-/*   if (req.query.length) {
+  if (req.query.length) {
     const lengthValues = Array.isArray(req.query.length)
       ? req.query.length
       : req.query.length.split(',')
-    if (lengthValues.length > 0) where.length = { [Op.in]: lengthValues }
-  } */
-
+  
+    if (lengthValues.length > 0) {
+      const lengthConditions = lengthValues.map(l => ({
+        length: { [Op.like]: `%"${l}"%` }
+      }))
+  
+      where[Op.or] = [...(where[Op.or] || []), ...lengthConditions]
+    }
+  }
+    
   if (req.query.novelty !== undefined) {
     const noveltyValue = req.query.novelty === 'true' ? 1 : 0
     where.novelty = noveltyValue
