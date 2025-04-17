@@ -22,10 +22,10 @@ export function parseInteger(value: unknown): number | false {
   return false
 }
 
-export function parseBoolean (value: unknown): boolean | null {
+export function parseBoolean (value: boolean | string | number): boolean | null {
   console.log('PARSE BOOLEAN', value)
-  if (value === true || value === 'true' || value === 1 || value === '1') return true
-  if (value === false || value === 'false' || value === 0 || value === '0') return false
+  if ([true, 'true', 1, '1'].includes(value)) return true
+  if ([false, 'false', 0, '0'].includes(value)) return false
   return null
 }
 
