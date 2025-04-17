@@ -13,7 +13,6 @@ const CustomPagination = ({ currentPage, totalPages }: CustomPaginationProps) =>
   const router = useRouter()
   const searchParams = useSearchParams()
   const [intPage, setIntPage] = useState(Number(currentPage))
-  const [intTotalPages] = useState(Number(totalPages))
 
   useEffect(() => {
     setIntPage(Number(currentPage))
@@ -30,7 +29,7 @@ const CustomPagination = ({ currentPage, totalPages }: CustomPaginationProps) =>
 
   return (
     <Pagination
-      count={Number(intTotalPages)}
+      count={Number(totalPages)}
       page={intPage}
       shape="rounded"
       onChange={changePage}

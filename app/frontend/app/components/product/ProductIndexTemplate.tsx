@@ -1,8 +1,6 @@
 import Grid from '@mui/material/Grid2'
 
-import ProductThumb from './ProductThumb'
 import CustomPagination from '../CustomPagination'
-import CircularLoader from '../CircularLoader'
 import FetchFailedErrorInfo from './FetchFailedErrorInfo'
 import NoProducts from './NoProducts'
 import SortSelect from '../SortSelect'
