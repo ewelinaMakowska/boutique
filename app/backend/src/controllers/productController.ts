@@ -47,6 +47,20 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
   }
 }
 
+const applyMulipleFilter = (filterName: string, options: Array<string> | string, whereObj: any) => {
+  const optionsValues = Array.isArray(options)
+  ? options
+  : options.split(',')
+
+  if (optionsValues.length > 0) {
+    const conditions = optionsValues.map(opt => ({
+      [filterName]: { [Op.like]: `%"${opt}"%` }
+    }))
+    
+    whereObj[Op.or] = [...(whereObj[Op.or] || []), ...conditions]
+  }
+}
+
 export const getProductPatterns = async (
   req: Request<{}, {}, {}, FullQuery>,
   res: Response
@@ -89,28 +103,7 @@ export const getProductPatterns = async (
   const where: any = {}
 
   if (categoryId) where.categoryId = Number(categoryId)
-
-/*   if (req.query.color) {
-    const colorValues = Array.isArray(req.query.color)
-      ? req.query.color
-      : req.query.color.split(',')
-    if (colorValues.length > 0) where.colors = { [Op.in]: colorValues }
-  } */
-
-  if (req.query.length) {
-    const lengthValues = Array.isArray(req.query.length)
-      ? req.query.length
-      : req.query.length.split(',')
-  
-    if (lengthValues.length > 0) {
-      const lengthConditions = lengthValues.map(l => ({
-        length: { [Op.like]: `%"${l}"%` }
-      }))
-  
-      where[Op.or] = [...(where[Op.or] || []), ...lengthConditions]
-    }
-  }
-    
+  if (req.query.length) applyMulipleFilter('length', req.query.length, where)
   if (req.query.novelty !== undefined) {
     const noveltyValue = req.query.novelty === 'true' ? 1 : 0
     where.novelty = noveltyValue
