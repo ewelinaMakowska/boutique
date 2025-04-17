@@ -42,7 +42,6 @@ export const validateParam = (
 }
 
 export const validateAllParams = (params, availableQueryParams, paramsConfig) => {
-  //console.log('validateAllParams with params config', paramsConfig, params)
   const validatedQueryParams = {}
   for (const entry of Object.entries(params))
     validatedQueryParams[entry[0]] = validateParam(

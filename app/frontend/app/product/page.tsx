@@ -12,8 +12,6 @@ const getProducts = async (): Promise<Product[] | null> => {
       next: { revalidate: 60 },
       //cache: "no-store",
     })
-    console.log('Response status:', res.status)
-    console.log('Response JSON:', await res.json())
 
     if (!res.ok) return null
     return res.json()

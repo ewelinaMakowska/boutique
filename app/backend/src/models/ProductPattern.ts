@@ -119,10 +119,7 @@ export class ProductPattern extends BaseModel {
     const lengthCondition = getMultipleFilterCondition('length', length)
     if (lengthCondition) filters.push(lengthCondition)
 
-    if (novelty !== undefined) {
-      const noveltyValue = novelty === 'true' || novelty === true ? 1 : 0
-      filters.push({ novelty: noveltyValue })
-    }
+    if (novelty === 'true') filters.push({ novelty: true })
 
     const where: any = filters.length ? { [Op.and]: filters } : {}
 
@@ -135,6 +132,8 @@ export class ProductPattern extends BaseModel {
       offset,
       order
     }
+
+    console.log('where', where)
 
     const result = await ProductPattern.findAndCountAll(options)
 
