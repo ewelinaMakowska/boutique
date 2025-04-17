@@ -97,10 +97,12 @@ export const getProductPatterns = async (
     })
   }
 
+  const where: any = {}
+
   const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
+  
   const order = getSortOrder(sort)
 
-  const where: any = {}
   if (categoryId) where.categoryId = Number(categoryId)
   if (req.query.length) applyMulipleFilter('length', req.query.length, where)
   if (req.query.color) applyMulipleFilter('colors', req.query.color, where)
