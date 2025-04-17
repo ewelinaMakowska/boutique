@@ -84,9 +84,7 @@ export const getProductPatterns = async (
 
   const filters: any = []
 
-  if (categoryId) {
-    filters.push({ categoryId: Number(categoryId) })
-  }
+  if (categoryId) filters.push({ categoryId: Number(categoryId) })
 
   const colorFilter = getMultipleFilterCondition('colors', req.query.color)
   if (colorFilter) filters.push(colorFilter)
