@@ -51,7 +51,7 @@ export const getProductPatterns = async (
   console.log('📍 Endpoint: /products (product patterns)', req.query)
 
   const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, {
-    categoryId: availableCategories,
+    category_id: availableCategories,
     sort: availableSortOpts,
     page: availablePages,
     limit: availableLimits,
