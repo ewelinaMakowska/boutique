@@ -5,10 +5,12 @@ require('./models/modelsRegistration')
 const productRoutes = require('./routes/productRoutes')
 const { getAllFilters } = require('./controllers/productController')
 const langRoutes = require('./routes/langRoutes')
+import { convertQueryToSnakeCase } from './middleware/convertQueryToSnakeCase'
 
 const app = express()
 app.use(cors())
 app.use(express.json())
+app.use(convertQueryToSnakeCase)
 
 app.use('/api/products', productRoutes)
 app.use('/api/products/:id', productRoutes)
