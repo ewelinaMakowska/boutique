@@ -7,5 +7,3 @@ export const getPaginationBasis = ( page?: string, limit?: string ) => {
     pageSize
   }
 }
-
-export const getTotalPages = (count: number, pageSize: number) => Math.ceil(count / pageSize)

@@ -1,7 +1,8 @@
-import { DataTypes, type ModelAttributes } from 'sequelize'
-import BaseModel from './BaseModel'
+import { Op, DataTypes, type ModelAttributes } from 'sequelize'
+import { BaseModel, type BaseModelOptions} from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
-import type { BaseModelOptions } from './BaseModel'
+import { getPaginationBasis } from '../helpers/pagination'
+import { getSortOrder, getMultipleFilterCondition } from '../helpers/misc'
 
 export const productPatternAttributes: ModelAttributes = {
   id: {
@@ -91,8 +92,57 @@ export const productPatternOptions: BaseModelOptions = {
   underscored: true,
   hooks: {
     afterUpdate: updateEmptyStocks
-  }
+  },
 }
 
 export class ProductPattern extends BaseModel {
+  static async indexWithFiltersAndPagination (query: Record<string, any>) {
+    const {
+      categoryId,
+      sort,
+      page,
+      limit,
+      color,
+      length,
+      novelty
+    } = query
+
+    const filters: any = []
+
+    if (categoryId) {
+      filters.push({ categoryId })
+    }
+
+    const colorCondition = getMultipleFilterCondition('colors', color)
+    if (colorCondition) filters.push(colorCondition)
+
+    const lengthCondition = getMultipleFilterCondition('length', length)
+    if (lengthCondition) filters.push(lengthCondition)
+
+    if (novelty !== undefined) {
+      const noveltyValue = novelty === 'true' || novelty === true ? 1 : 0
+      filters.push({ novelty: noveltyValue })
+    }
+
+    const where: any = filters.length ? { [Op.and]: filters } : {}
+
+    const { offset, pageSize, pageNumber } = getPaginationBasis(page, limit)
+    const order = getSortOrder(sort)
+
+    const options = {
+      where,
+      limit: pageSize,
+      offset,
+      order
+    }
+
+    const result = await ProductPattern.findAndCountAll(options)
+
+    return {
+      rows: result.rows,
+      count: result.count,
+      page: pageNumber,
+      pageSize
+    }
+  }
 }

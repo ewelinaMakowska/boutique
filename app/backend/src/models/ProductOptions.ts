@@ -1,6 +1,5 @@
-import { DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
-import BaseModel from './BaseModel'
-import type { BaseModelOptions } from './BaseModel'
+import { DataTypes, type ModelAttributes } from 'sequelize'
+import { BaseModel, type BaseModelOptions } from './BaseModel'
 
 export const productOptionsAttributes: ModelAttributes = {
   id: {

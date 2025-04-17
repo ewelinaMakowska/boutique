@@ -35,7 +35,7 @@ export interface BaseModelOptions extends Omit<InitOptions, 'sequelize'> {
   scopes?: DBScopes
 }
 
-export default abstract class BaseModel extends Model {
+export abstract class BaseModel extends Model {
   static sequelize: Sequelize = sequelizeInstance
   attributes = {}
   options = {}

@@ -1,6 +1,5 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
-import BaseModel from './BaseModel'
-import type { BaseModelOptions } from './BaseModel'
+import { BaseModel, type BaseModelOptions } from './BaseModel'
 
 export const categoryAttributes: ModelAttributes = {
   id: {

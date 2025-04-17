@@ -1,5 +1,4 @@
 import { Request, Response } from 'express'
-import { Op } from 'sequelize'
 
 import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
@@ -7,9 +6,6 @@ import { ProductOptions } from '../models/ProductOptions'
 import { Filters } from '../models/Filters'
 
 import { isNumberish, validateParams } from '../helpers/validation'
-import { getSortOrder } from '../helpers/misc'
-import { getPaginationBasis, getTotalPages } from '../helpers/pagination'
-import { getMultipleFilterCondition } from '../helpers/misc'
 
 interface FiltersInterface {
   length: Array<string> | string,
@@ -54,69 +50,31 @@ export const getProductPatterns = async (
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
 
-  const { categoryId, sort, page, limit } = req.query
-
-  const permittedFilters = {
-    color: availableColors,
-    length: availableLengths,
-    novelty: availableNovelties
-  }
-
-  const permittedParams = {
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, {
     categoryId: availableCategories,
     sort: availableSortOpts,
     page: availablePages,
     limit: availableLimits,
-    ...permittedFilters
-  }
+    color: availableColors,
+    length: availableLengths,
+    novelty: availableNovelties,
+  })
 
-  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, permittedParams)
   if (!result) {
-    console.log(details)
-    return res.status(400).json({
-      error: 'Validation failed',
-      details
-    })
+    return res.status(400).json({ error: 'Validation failed', details })
   }
-
-  const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
-  const order = getSortOrder(sort)
-
-  const filters: any = []
-
-  if (categoryId) filters.push({ categoryId: Number(categoryId) })
-
-  const colorFilter = getMultipleFilterCondition('colors', req.query.color)
-  if (colorFilter) filters.push(colorFilter)
-
-  const lengthFilter = getMultipleFilterCondition('length', req.query.length)
-  if (lengthFilter) filters.push(lengthFilter)
-
-  if (req.query.novelty !== undefined) {
-    const noveltyValue = req.query.novelty === 'true' ? 1 : 0
-    filters.push({ novelty: noveltyValue })
-  }
-
-  const where: any = filters.length ? { [Op.and]: filters } : {}
 
   try {
-    const { count, rows } = await ProductPattern.findAndCountAll({
-      where,
-      limit: pageSize,
-      offset,
-      order
-    })
-
-    const totalPages = getTotalPages(count, pageSize)
+    const { rows, count, page, pageSize } = await ProductPattern.indexWithFiltersAndPagination(req.query)
 
     return res.status(200).json({
       data: rows,
       pagination: {
         totalItems: count,
-        totalPages,
-        currentPage: pageNumber,
-        pageSize,
-      },
+        totalPages: Math.ceil(count / pageSize),
+        currentPage: page,
+        pageSize
+      }
     })
   } catch (error: any) {
     console.error("❌ Błąd pobierania produktów:", error.message)

@@ -1,7 +1,6 @@
 import { DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
 import { updateEmptyStocks } from '../triggers'
-import BaseModel from './BaseModel'
-import type { BaseModelOptions } from './BaseModel'
+import { BaseModel, type BaseModelOptions } from './BaseModel'
 
 export const productAttributes: ModelAttributes = {
   id: {
