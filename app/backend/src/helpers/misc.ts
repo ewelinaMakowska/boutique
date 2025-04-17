@@ -1,6 +1,5 @@
-import type { Order } from 'sequelize'
-import { Op, WhereOptions } from 'sequelize' 
-import _ from 'lodash'
+import { Op, WhereOptions, type Order } from 'sequelize' 
+import { mapValues, mapKeys, snakeCase, isPlainObject } from 'lodash'
 
 export const getSortOrder = (sort: string | undefined): Order => {
   const orderMappings: Record<string, Order> = {
@@ -36,17 +35,17 @@ export const getMultipleFilterCondition = (
 }
 
 export const deepSnakeCase = (input: any): any => {
-  if (_.isArray(input)) {
+  if (Array.isArray(input)) {
     return input.map(deepSnakeCase)
   }
 
-  if (_.isPlainObject(input)) {
-    const snakeCased = _.mapKeys(input, (_, key) => _.snakeCase(key))
-    return _.mapValues(snakeCased, deepSnakeCase) // 🔁 konwertujemy też wartości
+  if (isPlainObject(input)) {
+    const snakeCased = mapKeys(input, (_, key) => snakeCase(key))
+    return mapValues(snakeCased, deepSnakeCase)
   }
 
   if (typeof input === 'string') {
-    return _.snakeCase(input)
+    return snakeCase(input)
   }
 
   return input

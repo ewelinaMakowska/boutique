@@ -6,5 +6,5 @@
     "strict": true,
     "noImplicitAny": false
   },
-  "include": ["src/server.ts"]
+  "include": ["src/**/*"]
 }
