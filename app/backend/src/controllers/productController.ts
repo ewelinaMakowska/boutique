@@ -47,7 +47,7 @@ export const getAllProductsPatterns = async (req: Request, res: Response) => {
   }
 }
 
-const applyMulipleFilter = (filterName: string, options: Array<string> | string, whereObj: any) => {
+const applyMultipleFilter = (filterName: string, options: Array<string> | string, whereObj: any) => {
   const optionsValues = Array.isArray(options)
   ? options
   : options.split(',')
@@ -100,12 +100,12 @@ export const getProductPatterns = async (
   const where: any = {}
 
   const { offset, pageNumber, pageSize } = getPaginationBasis(page, limit)
-  
+
   const order = getSortOrder(sort)
 
   if (categoryId) where.categoryId = Number(categoryId)
-  if (req.query.length) applyMulipleFilter('length', req.query.length, where)
-  if (req.query.color) applyMulipleFilter('colors', req.query.color, where)
+  if (req.query.length) applyMultipleFilter('length', req.query.length, where)
+  if (req.query.color) applyMultipleFilter('colors', req.query.color, where)
   if (req.query.novelty !== undefined) {
     const noveltyValue = req.query.novelty === 'true' ? 1 : 0
     where.novelty = noveltyValue
