@@ -40,7 +40,7 @@ export const filtersOptions: BaseModelOptions = {
 }
 
 export class Filters extends BaseModel {
-  static sendableAttributes: ['id', 'name', 'possibleValues', 'handler']
+  static sendableAttributes = ['id', 'name', 'possibleValues', 'handler']
 
   static async getById (query: Record<string, any>) {
     try {
