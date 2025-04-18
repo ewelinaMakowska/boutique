@@ -100,12 +100,19 @@ export const validateParams = (incomingParams: Record<string, unknown>, permitte
   }
 
   const incomingParamsList = Object.keys(incomingParams)
+  if (!incomingParamsList.length && permittedParamsList.length) return {
+    result: false,
+    details: 'Nie przesłano parametrów'
+  }
+
   for (const param of incomingParamsList) {
     if (!permittedParamsList.includes(param)) return {
       result: false,
       details: `Niedozwolony parametr ${param}.`
     }
   }
+
+  //todo: handle required params
 
   //checking actualValues
   for (const param of Object.entries(incomingParams)) {
