@@ -63,9 +63,16 @@ interface validationResult {
 }
 
 export const validateParamValue = (paramName: string, paramValue: any, permittedParams: Record<string, unknown>): validationResult => {
+  //important: function return false only if unpermitted value is being passed, when empty it returns true
   const permittedValues = permittedParams[paramName] 
 
+  if (paramValue === undefined) return {
+    result: true,
+    details: null
+  }
+
   console.log('VALIDATING PARAM', paramName, paramValue, permittedValues)
+  if (paramValue)
 
   if (Array.isArray(permittedValues)) {
     console.log(permittedValues, 'extendedIncludes', paramValue, extendedArrayIncludes(permittedValues, paramValue))
@@ -91,8 +98,9 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
   }
 }
 
-export const validateParams = (incomingParams: Record<string, unknown>, permittedParams: Record<string, unknown>): validationResult => {
+export const validateParams = (incomingParams: Record<string, unknown>, requiredParams: Record<string, unknown>, permittedParams: Record<string, unknown>): validationResult => {
   //checking if there's no unpermitted param
+  console.log('validateParams', incomingParams)
   const permittedParamsList = Object.keys(permittedParams)
   if (!permittedParamsList.length && incomingParams.length) return {
     result: false,
@@ -100,9 +108,18 @@ export const validateParams = (incomingParams: Record<string, unknown>, permitte
   }
 
   const incomingParamsList = Object.keys(incomingParams)
-  if (!incomingParamsList.length && permittedParamsList.length) return {
+  const requiredParamsList = Object.keys(requiredParams)
+
+  if (!incomingParamsList.length && requiredParamsList.length) return {
     result: false,
     details: 'Nie przesłano parametrów'
+  }
+
+  for (const param of requiredParamsList) {
+    if (!incomingParamsList.includes(param)) return {
+      result: false,
+      details: `Nie przesłano wymaganego parametru ${param}.`
+    }
   }
 
   for (const param of incomingParamsList) {
@@ -111,8 +128,6 @@ export const validateParams = (incomingParams: Record<string, unknown>, permitte
       details: `Niedozwolony parametr ${param}.`
     }
   }
-
-  //todo: handle required params
 
   //checking actualValues
   for (const param of Object.entries(incomingParams)) {

@@ -49,16 +49,21 @@ export const getProductPatterns = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /products (product patterns)', req.query)
-
-  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, {
+  const requiredParams = { 
     category_id: availableCategories,
     sort: availableSortOpts,
     page: availablePages,
     limit: availableLimits,
+   }
+
+  const permittedParams = {
+    ...requiredParams,
     color: availableColors,
     length: availableLengths,
     novelty: availableNovelties,
-  })
+  }
+
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
 
   if (!result) {
     return res.status(400).json({ error: 'Validation failed', details })
@@ -97,28 +102,22 @@ export const getProductOptions = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /productOptions', req.query)
+  console.log('req.query', req.query)
 
-  const { category_id } = req.query
+  const requiredParams = { category_id: 'numbers'}
+  const permittedParams = { ...requiredParams }
 
-  if (!isNumberish(category_id)) {
-    return res.status(400).json({
-      error: 'Validation failed',
-      details: {
-        categoryId: 'Must represent a number',
-      },
-    })
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
+
+  if (!result) {
+    return res.status(400).json({ error: 'Validation failed', details })
   }
 
   try {
-    const options = await ProductOptions.findOne({
-      where: { categoryId: Number(category_id) },
-    })
+    const options = await ProductOptions.findOneForCategoryId(req.query)
+    if (!options) return res.status(404).json({ error: 'Nie znaleziono opcji dla tej kategorii.' })
 
-    if (!options) {
-      return res.status(404).json({ error: 'Nie znaleziono opcji dla tej kategorii.' })
-    }
-
-    const filtersIdsString = options.getDataValue('availableFilters')
+    const filtersIdsString: string = options.availableFilters as string
     const filtersIds: number[] = JSON.parse(filtersIdsString)
 
     const filters = await Filters.findAll({
@@ -128,7 +127,7 @@ export const getProductOptions = async (
     })
 
     const responseData = {
-      ...options.toJSON(),
+      ...options,
       availableFilters: filters,
     }
 

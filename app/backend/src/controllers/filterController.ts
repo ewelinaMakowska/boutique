@@ -7,8 +7,10 @@ export const getFilterById = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /filters', req.query)
+  const requiredParams = { id: 'numbers' }
+  const permittedParams = { ...requiredParams }
 
-  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, {})
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
 
   if (!result) {
     return res.status(400).json({ error: 'Validation failed', details })
@@ -29,7 +31,10 @@ export const getAllFilters = async (
 ) => {
   console.log('📍 Endpoint: /filters', req.query)
 
-  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, {})
+  const permittedParams = {}
+  const requiredParams = {}
+
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
 
   if (!result) {
     return res.status(400).json({ error: 'Validation failed', details })
