@@ -13,7 +13,6 @@ export const getSortOrder = (sort: string | undefined): Order => {
   return orderMappings[sort]
 }
 
-
 export const getMultipleFilterCondition = (
   filterName: string,
   options: string[] | string | undefined
