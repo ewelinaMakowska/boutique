@@ -54,11 +54,11 @@ export const productPatternAttributes: ModelAttributes = {
     type: DataTypes.STRING,
     allowNull: true
   },
-  default_size: {
+  defaultSize: {
     type: DataTypes.STRING,
     allowNull: false
   },
-  default_color: {
+  defaultColor: {
     type: DataTypes.STRING,
     allowNull: true
   },
@@ -95,7 +95,16 @@ export const productPatternOptions: BaseModelOptions = {
   },
 }
 
+interface Result {
+  count: number,
+  rows: ProductPattern[]
+}
+
 export class ProductPattern extends BaseModel {
+  static sendableAttributes = [
+    'id', 'name', 'price', 'image', 'description', 'categoryId', 'length', 'material', 'sizes', 'colors', 'defaultSize', 'defaultColor', 'emptyStocks', 'novelty'
+  ]
+
   static async indexWithFiltersAndPagination (query: Record<string, any>) {
     const {
       categoryId,
@@ -133,12 +142,15 @@ export class ProductPattern extends BaseModel {
       order
     }
 
-    console.log('where', where)
-
-    const result = await ProductPattern.findAndCountAll(options)
+    const result: Result = await ProductPattern.findAndCountAll(options)
+    const sendableData = result.rows.map(row => {
+      const sendableObj = {}
+      for (const attr of this.sendableAttributes) sendableObj[attr] = row.dataValues[attr]
+      return sendableObj
+    })
 
     return {
-      rows: result.rows,
+      rows: sendableData,
       count: result.count,
       page: pageNumber,
       pageSize
