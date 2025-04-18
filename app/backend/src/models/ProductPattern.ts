@@ -142,14 +142,19 @@ export class ProductPattern extends BaseModel {
       order
     }
 
-    const result: Result = await ProductPattern.findAndCountAll(options)
-    const sendableRows = makeRowsSendableWithSelectedAttributes(result.rows, this.sendableAttributes)
+    try {
+      const result: Result = await ProductPattern.findAndCountAll(options)
+      const sendableRows = makeRowsSendableWithSelectedAttributes(result.rows, this.sendableAttributes)
 
-    return {
-      rows: sendableRows,
-      count: result.count,
-      page: pageNumber,
-      pageSize
+      return {
+        rows: sendableRows,
+        count: result.count,
+        page: pageNumber,
+        pageSize
+      }
+    } catch (error) {
+      console.error("❌ Błąd przy pobieraniu produktów z bazy:", error)
+      throw error
     }
   }
 }
