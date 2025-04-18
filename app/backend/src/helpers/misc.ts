@@ -56,3 +56,11 @@ export const deepSnakeCase = (input: any): any => {
 
   return input
 }
+
+export const makeObjectSendable = (object: Record<string, any>, sendableAttributes: Array<string>): Record<string, unknown> => {
+  const sendableObj = {}
+  for (const attr of sendableAttributes) sendableObj[attr] = object.dataValues[attr]
+  return sendableObj
+}
+
+export const makeRowsSendableWithSelectedAttributes = (rows: Array<any>, sendableAttributes: Array<string>): Array<Record<string, unknown>> => rows.map(row => makeObjectSendable(row, sendableAttributes))

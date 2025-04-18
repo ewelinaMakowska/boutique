@@ -2,7 +2,7 @@ import { Op, DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions} from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
-import { getSortOrder, getMultipleFilterCondition } from '../helpers/misc'
+import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes } from '../helpers/misc'
 
 export const productPatternAttributes: ModelAttributes = {
   id: {
@@ -143,14 +143,10 @@ export class ProductPattern extends BaseModel {
     }
 
     const result: Result = await ProductPattern.findAndCountAll(options)
-    const sendableData = result.rows.map(row => {
-      const sendableObj = {}
-      for (const attr of this.sendableAttributes) sendableObj[attr] = row.dataValues[attr]
-      return sendableObj
-    })
+    const sendableRows = makeRowsSendableWithSelectedAttributes(result.rows, this.sendableAttributes)
 
     return {
-      rows: sendableData,
+      rows: sendableRows,
       count: result.count,
       page: pageNumber,
       pageSize
