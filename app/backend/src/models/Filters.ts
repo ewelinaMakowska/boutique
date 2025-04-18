@@ -1,6 +1,6 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
-import { makeRowsSendableWithSelectedAttributes } from '../helpers/misc'
+import { makeRowsSendableWithSelectedAttributes, makeObjectSendable } from '../helpers/misc'
 
 export const filtersAttributes: ModelAttributes = {
   id: {
@@ -41,6 +41,21 @@ export const filtersOptions: BaseModelOptions = {
 
 export class Filters extends BaseModel {
   static sendableAttributes: ['id', 'name', 'possibleValues', 'handler']
+
+  static async getById (query: Record<string, any>) {
+    try {
+      const result = await Filters.findByPk(query.filterId)
+      if (result) {
+        const sendableObj = makeObjectSendable(result, this.sendableAttributes)
+        return sendableObj
+      }
+
+      return null
+    } catch (error) {
+      console.error(`❌ Błąd przy pobieraniu filtra ${query.filterId} z bazy:`, error)
+      throw error
+    }
+  }
 
   static async index () {
     try {
