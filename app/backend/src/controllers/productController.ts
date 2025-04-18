@@ -102,7 +102,6 @@ export const getProductOptions = async (
   res: Response
 ) => {
   console.log('📍 Endpoint: /productOptions', req.query)
-  console.log('req.query', req.query)
 
   const requiredParams = { category_id: 'numbers'}
   const permittedParams = { ...requiredParams }
@@ -120,15 +119,11 @@ export const getProductOptions = async (
     const filtersIdsString: string = options.availableFilters as string
     const filtersIds: number[] = JSON.parse(filtersIdsString)
 
-    const filters = await Filters.findAll({
-      where: {
-        id: filtersIds,
-      },
-    })
+    const filters = await Filters.index(filtersIds)
 
     const responseData = {
       ...options,
-      availableFilters: filters,
+      availableFilters: filters.rows,
     }
 
     return res.status(200).json({ data: responseData })

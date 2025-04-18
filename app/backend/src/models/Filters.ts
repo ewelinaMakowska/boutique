@@ -57,9 +57,11 @@ export class Filters extends BaseModel {
     }
   }
 
-  static async index () {
+  static async index (ids?: Array<number>) {
+    const whereClause = ids ? { where: { id: ids } } : {}
+
     try {
-      const result: Filters[] = await Filters.findAll()
+      const result: Filters[] = await Filters.findAll(whereClause)
       const sendableRows = makeRowsSendableWithSelectedAttributes(result, this.sendableAttributes)
   
       return { rows: sendableRows }

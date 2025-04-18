@@ -5,13 +5,15 @@ export default class Filters implements IFiltersClass {
   filtersConfig = {} //obiekt na podstawie którego można wyrenderować UI filtrów
 
   constructor(dataFromDb: initialFiltersData) {
-    //.data
     for (const el of dataFromDb.availableFilters) {
       this.availableFilters.push(el.name)
 
       const rawPossibleValues = dataFromDb[el.name]
 
-      if (rawPossibleValues === 'boolean') {
+      if (rawPossibleValues === 'custom') {
+        //todo: handle
+        return
+      } else if (rawPossibleValues === 'boolean') {
         this.filtersConfig[el.name] = {
           default: '',
           available: ['', 'true', 'false'],
