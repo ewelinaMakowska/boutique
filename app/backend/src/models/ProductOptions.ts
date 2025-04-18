@@ -1,5 +1,7 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
+import { Filters } from './Filters'
+import { makeObjectSendable } from '../helpers/misc'
 
 export const productOptionsAttributes: ModelAttributes = {
   id: {
@@ -59,4 +61,24 @@ export const productOptionsOptions: BaseModelOptions = {
   underscored: true
 }
 
-export class ProductOptions extends BaseModel {}
+export class ProductOptions extends BaseModel {
+  static sendableAttributes = ['id', 'categoryId', 'size', 'length', 'color', 'availableFilters', 'novelty']
+
+  static async findOneForCategoryId (query: Record<string, any>) {
+    try {
+      const result = await ProductOptions.findOne({
+        where: { categoryId: Number(query.category_id) },
+      })
+
+      if (result) {
+        const sendableObj = makeObjectSendable(result, this.sendableAttributes)
+        return sendableObj
+      }
+
+      return null
+    } catch (error) {
+      console.error(`❌ Błąd przy pobieraniu opcji kategorii ${query.categoryId} z bazy:`, error)
+      throw error
+    }
+  }
+}

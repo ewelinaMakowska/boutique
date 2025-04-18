@@ -5,7 +5,7 @@ import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
 import { Filters } from '../models/Filters'
 
-import { isNumberish, validateParams } from '../helpers/validation'
+import { validateParams } from '../helpers/validation'
 
 interface FiltersInterface {
   length: Array<string> | string,
