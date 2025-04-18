@@ -1,5 +1,6 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
+import { makeRowsSendableWithSelectedAttributes } from '../helpers/misc'
 
 export const filtersAttributes: ModelAttributes = {
   id: {
@@ -12,7 +13,7 @@ export const filtersAttributes: ModelAttributes = {
     type: DataTypes.STRING,
     allowNull: true
   },
-  possible_values: {
+  possibleValues: {
     type: DataTypes.STRING,
     allowNull: false,
     field: 'possible_values'
@@ -38,4 +39,18 @@ export const filtersOptions: BaseModelOptions = {
   underscored: true
 }
 
-export class Filters extends BaseModel {}
+export class Filters extends BaseModel {
+  static sendableAttributes: ['id', 'name', 'possibleValues', 'handler']
+
+  static async index () {
+    try {
+      const result: Filters[] = await Filters.findAll()
+      const sendableRows = makeRowsSendableWithSelectedAttributes(result, this.sendableAttributes)
+  
+      return { rows: sendableRows }
+    } catch (error) {
+      console.error("❌ Błąd przy pobieraniu filtrów z bazy:", error)
+      throw error
+    }
+  }
+}

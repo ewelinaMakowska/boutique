@@ -94,6 +94,11 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
 export const validateParams = (incomingParams: Record<string, unknown>, permittedParams: Record<string, unknown>): validationResult => {
   //checking if there's no unpermitted param
   const permittedParamsList = Object.keys(permittedParams)
+  if (!permittedParamsList.length) return {
+    result: false,
+    details: `Niedozwolone parametry`
+  }
+
   const incomingParamsList = Object.keys(incomingParams)
   for (const param of incomingParamsList) {
     if (!permittedParamsList.includes(param)) return {
