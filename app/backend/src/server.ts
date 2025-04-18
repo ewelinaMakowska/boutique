@@ -1,10 +1,12 @@
 const express = require('express')
 const cors = require('cors')
-const sequelize = require('./config/database')
+
 require('./models/modelsRegistration') 
+
 const productRoutes = require('./routes/productRoutes')
-const { getAllFilters } = require('./controllers/productController')
+const filterRoutes = require('./routes/filterRoutes')
 const langRoutes = require('./routes/langRoutes')
+
 import { convertQueryToSnakeCase } from './middleware/convertQueryToSnakeCase'
 
 const app = express()
@@ -17,7 +19,7 @@ app.use('/api/products/:id', productRoutes)
 app.use('/api/products/stock/:product_pattern_id/:size', productRoutes)
 app.use('/api/products/options', productRoutes)
 
-app.use('/api/filters', getAllFilters)
+app.use('/api/filters', filterRoutes)
 
 app.use('/api/lang', langRoutes)
 
