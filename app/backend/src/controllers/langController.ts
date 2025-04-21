@@ -9,11 +9,12 @@ const getLangMappings = async (req: Request, res: Response) => {
   if (!result) return res.status(400).json({ error: 'Validation failed', details })
 
   try {
-    const mappings = await LangMapping.findAll()
-    res.json(mappings)
-  } catch (error) {
-    console.error("❌ Błąd pobierania słownika:", error)
-    res.status(500).json({ message: "Błąd serwera", error })
+    const response = await LangMapping.index()
+    return res.status(200).json({ data: response })
+
+  } catch (error: any) {
+    console.error("❌ Błąd pobierania słownika:", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania słownika.' })
   }
 }
 

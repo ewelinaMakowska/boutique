@@ -1,5 +1,6 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
+import { makeObjectSendable } from '../helpers/misc'
 
 export const langMappingAttributes: ModelAttributes = {
   id: {
@@ -35,4 +36,21 @@ export const langMappingOptions: BaseModelOptions = {
   underscored: true
 }
 
-export class LangMapping extends BaseModel {}
+export class LangMapping extends BaseModel {
+  static sendableAttributes = ['id', 'keyEng', 'textPl'] 
+
+  static async index () {
+    try {
+      const result = await LangMapping.findAll()
+      if (result) {
+        const sendableObj = makeObjectSendable(result, this.sendableAttributes)
+        return sendableObj
+      }
+
+      return null
+    } catch (error) {
+      console.error(`❌ Błąd przy pobieraniu słownika z bazy:`, error)
+      throw error
+    }
+  }
+}
