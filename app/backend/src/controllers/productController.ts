@@ -77,12 +77,23 @@ export const getProductPatterns = async (
 }
 
 export const getProductPattern = async (req: Request<{ id: string }>, res: Response) => {
+  console.log('📍 Endpoint: /products/:id')
+
+  const requiredParams = { id: 'numbers'}
+  const permittedParams = { ...requiredParams }
+
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
+
+  if (!result) {
+    return res.status(400).json({ error: 'Validation failed', details })
+  }
+
   try {
-    const product = await ProductPattern.findByPk(req.params.id)
-    res.json(product)
+    const product = await ProductPattern.findById(req.params)
+    return res.status(200).json({ data: product })
   } catch (error) {
     console.error("❌ Błąd pobierania produktu:", error)
-    res.status(500).json({ message: "Błąd serwera", error })
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania produktu.' })
   }
 }
 

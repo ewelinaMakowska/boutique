@@ -2,7 +2,7 @@ import { Op, DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions} from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
-import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes } from '../helpers/misc'
+import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes, makeObjectSendable } from '../helpers/misc'
 
 export const productPatternAttributes: ModelAttributes = {
   id: {
@@ -104,6 +104,21 @@ export class ProductPattern extends BaseModel {
   static sendableAttributes = [
     'id', 'name', 'price', 'image', 'description', 'categoryId', 'length', 'material', 'sizes', 'colors', 'defaultSize', 'defaultColor', 'emptyStocks', 'novelty'
   ]
+
+  static async findById (params: Record<string, any>) {
+    try {
+      const result = await ProductPattern.findByPk(params.id)
+      if (result) {
+        const sendableObj = makeObjectSendable(result, this.sendableAttributes)
+        return sendableObj
+      }
+
+      return null
+    } catch (error) {
+      console.error("❌ Błąd przy pobieraniu modelu produktu z bazy:", error)
+      throw error
+    }
+  }
 
   static async indexWithFiltersAndPagination (query: Record<string, any>) {
     const {
