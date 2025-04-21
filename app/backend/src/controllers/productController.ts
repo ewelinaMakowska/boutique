@@ -33,17 +33,6 @@ const availableColors = ['white', 'black', 'grey', 'silver', 'gold', 'beige', 'b
 const availableLengths = ['mini', 'midi', 'maxi']
 const availableNovelties = 'booleans'
 
-export const getAllProductsPatterns = async (req: Request, res: Response) => {
-  console.log('products index route')
-  try {
-    const products = await ProductPattern.findAll()
-    res.json(products)
-  } catch (error) {
-    console.error("❌ Błąd pobierania produktów:", error)
-    res.status(500).json({ message: "Błąd serwera", error })
-  }
-}
-
 export const getProductPatterns = async (
   req: Request<{}, {}, {}, FullQuery>,
   res: Response
@@ -137,6 +126,7 @@ export const getProductStock = async (
   req: Request<{ product_pattern_id: string; size: string }>,
   res: Response
 ) => {
+  //todo: requires changes
   try {
     const data = await Product.findOne({
       where: {
