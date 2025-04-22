@@ -31,9 +31,27 @@ const ProductView = ({
       </Grid>
 
       <Grid container spacing={2} size={12}>
-        {productPattern.image && <Grid size={6}>
-          <img src={productPattern.image} alt={productPattern.name} width="300" />
-        </Grid>}
+        <Grid size={6}>
+          {productPattern.image ? (
+            <img 
+              src={productPattern.image} 
+              alt={productPattern.name} 
+              width="300" 
+          />
+          ) : (
+            <div style={{
+              width: '400px',
+              height: '800px',
+              backgroundColor: '#555555',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#fff'
+            }}>
+              <p>Zdjęcie wkrótce</p>
+            </div>
+          )}
+        </Grid>
         <Grid size={6}>
           <img src={productPattern.image} alt={productPattern.name} width="300" />
           <p>Materiał: {productPattern.material}</p>
