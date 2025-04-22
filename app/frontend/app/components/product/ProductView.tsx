@@ -30,10 +30,6 @@ const ProductView = ({
           <h1>{productPattern.name}</h1>
         </Grid>
 
-        <Grid size={12}>
-          breadcrumbs
-        </Grid>
-
         <Grid container spacing={2} size={12}>
           <Grid size={6}>
             <div

@@ -2,17 +2,7 @@ import ProductClientPageContainer from '../../components/product/ProductClientPa
 import ReqSender from '../../api/reqSender'
 import { validateAllParams } from '../../utils/validations'
 import { redirect } from 'next/navigation'
-
-interface ProductPattern {
-  id: string
-  name: string
-  description: string
-  image: string
-  price: number
-  material: string
-  sizes: string
-  defaultColor: string
-}
+import { ProductPattern } from '../../models/ProductPattern'
 
 const getProductPatternInfo = async (id: string): Promise<ProductPattern | null> => {
   try {
