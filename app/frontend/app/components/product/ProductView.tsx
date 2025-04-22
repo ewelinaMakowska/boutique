@@ -1,5 +1,7 @@
 import ProductStock from "./ProductStock"
 import { ToggleButtonGroup, ToggleButton } from "@mui/material"
+import Grid from '@mui/material/Grid2'
+
 
 interface ProductViewProps {
   productPattern: any
@@ -19,38 +21,48 @@ const ProductView = ({
   stockLoadingError
 }: ProductViewProps) => {
   return (
-    <div>
-      <div>
+    <Grid container spacing={2}>
+      <Grid size={12}>
         <h1>{productPattern.name}</h1>
-        <img src={productPattern.image} alt={productPattern.name} width="300" />
-        <p>Materiał: {productPattern.material}</p>
-        <p>{productPattern.description}</p>
-        <p>Cena: {productPattern.price} zł</p>
-        <br />
-      </div>
+      </Grid>
 
-      <p>Wybierz rozmiar:</p>
-      <ToggleButtonGroup
-        value={selectedSize}
-        exclusive
-        onClick={handleSizeChoice}
-        aria-label="text alignment"
-      >
-        {JSON.parse(productPattern.sizes).map((sizeOpt) => (
-          <ToggleButton key={sizeOpt} value={sizeOpt} aria-label={sizeOpt}>
-            {sizeOpt.toUpperCase()}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      <Grid size={12}>
+        breadcrumbs
+      </Grid>
 
-      <p>Wybierz kolor: {productPattern.defaultColor}</p>
+      <Grid container spacing={2} size={12}>
+        {productPattern.image && <Grid size={6}>
+          <img src={productPattern.image} alt={productPattern.name} width="300" />
+        </Grid>}
+        <Grid size={6}>
+          <img src={productPattern.image} alt={productPattern.name} width="300" />
+          <p>Materiał: {productPattern.material}</p>
+          <p>{productPattern.description}</p>
+          <p>Cena: {productPattern.price} zł</p>
+          <p>Wybierz rozmiar:</p>
+          <ToggleButtonGroup
+            value={selectedSize}
+            exclusive
+            onClick={handleSizeChoice}
+            aria-label="text alignment"
+          >
+            {JSON.parse(productPattern.sizes).map((sizeOpt) => (
+              <ToggleButton key={sizeOpt} value={sizeOpt} aria-label={sizeOpt}>
+                {sizeOpt.toUpperCase()}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
 
-      <ProductStock
-        stock={stock}
-        isStockLoading={isStockLoading}
-        stockLoadingError={stockLoadingError}
-      />
-    </div>
+          <p>Wybierz kolor: {productPattern.defaultColor}</p>
+
+          <ProductStock
+            stock={stock}
+            isStockLoading={isStockLoading}
+            stockLoadingError={stockLoadingError}
+          />
+        </Grid>
+      </Grid>
+    </Grid>
   )
 }
 
