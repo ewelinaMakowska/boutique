@@ -1,7 +1,6 @@
-import { notFound } from 'next/navigation'
 import ProductClientPageContainer from '../../components/product/ProductClientPageContainer'
 import ReqSender from '../../api/reqSender'
-import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
+import { validateAllParams } from '../../utils/validations'
 import { redirect } from 'next/navigation'
 
 interface ProductPattern {
@@ -18,7 +17,6 @@ interface ProductPattern {
 const getProductPatternInfo = async (id: string): Promise<ProductPattern | null> => {
   try {
     const res = await ReqSender.sendGet(`products/${id}/pattern`)
-    console.log('res', res)
     return res.data
   } catch (error) {
     console.error('Błąd pobierania modelu produktu:', error, error.details)

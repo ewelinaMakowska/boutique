@@ -4,8 +4,25 @@ import { useEffect, useState } from 'react'
 import ProductView from './ProductView'
 import { useRouter, useSearchParams } from 'next/navigation'
 
+interface ProductPattern {
+  id: string,
+  name: string,
+  price: string,
+  image: string,
+  description: string
+  categoryId: string,
+  length: string,
+  material: string
+  sizes: string,
+  colors: string,
+  defaultSize: string,
+  defaultColor: string | null 
+  emptyStocks: string,
+  novelty: boolean,
+}
+
 interface ProductClientPageContainerProps {
-  productPattern: any
+  productPattern: ProductPattern
 }
 
 const ProductClientPageContainer = ({ productPattern }: ProductClientPageContainerProps) => {
