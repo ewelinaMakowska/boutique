@@ -96,7 +96,9 @@ const ProductView = ({
       </Grid>)
       :
       (<Grid container spacing={2}>
-        wololo
+        <Grid size={12} sx={{ textAlign: 'center' }}>
+          <p>Nie znaleziono produktu o podanym numerze ID.</p>
+        </Grid>
       </Grid>)
       }
     </div>
