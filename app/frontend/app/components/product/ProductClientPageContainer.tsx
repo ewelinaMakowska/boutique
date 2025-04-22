@@ -17,6 +17,8 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   const searchParams = useSearchParams()
   const selectedSizeFromURL = searchParams.get('size')
 
+  const isProductPatternAvailable = productPattern !== null 
+
   const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     const selectedSize = (event.target as HTMLInputElement).value
     router.push(`?size=${selectedSize}`, { scroll: false })
@@ -50,6 +52,7 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   return (
     <ProductView
       productPattern={productPattern}
+      isProductPatternAvailable={isProductPatternAvailable}
       selectedSize={selectedSizeFromURL}
       handleSizeChoice={handleSizeChoice}
       stock={stock}

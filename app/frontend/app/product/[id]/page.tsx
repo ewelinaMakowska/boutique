@@ -19,14 +19,15 @@ const getProductPatternInfo = async (id: string): Promise<ProductPattern | null>
   try {
     const res = await ReqSender.sendGet(`products/${id}/pattern`)
     console.log('res', res)
-    return res
+    return res.data
   } catch (error) {
     console.error('Błąd pobierania modelu produktu:', error, error.details)
     return null
   }
 }
 
-const ProductPage = async ({ params } : { params: Promise<Record<string, unknown>>}) => {
+const ProductPage = async ({ params } : { params: Promise<Record<string, string>>}) => {
+  let productPattern = null
   const initialQueryParams = await params
 
   console.log('initialQueryParams:', initialQueryParams)
@@ -59,9 +60,11 @@ const ProductPage = async ({ params } : { params: Promise<Record<string, unknown
 
   console.log('pobieram dla id', initialQueryParams.id)
 
-  const productPattern = await getProductPatternInfo(initialQueryParams.id)
-
-  if (!productPattern) return notFound()
+  if (initialQueryParams.id) {
+    productPattern = await getProductPatternInfo(initialQueryParams.id)
+  } else {
+    productPattern = null
+  }
 
   return (
     <ProductClientPageContainer
