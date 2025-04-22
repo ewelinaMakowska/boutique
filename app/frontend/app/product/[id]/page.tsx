@@ -26,11 +26,14 @@ const getProductPatternInfo = async (id: string): Promise<ProductPattern | null>
   }
 }
 
-const ProductPage = async ({ params } : { params: Promise<Record<string, string>>}) => {
-  let productPattern = null
-  const initialQueryParams = await params
+const ProductPage = async ({ params, searchParams } : { params: Promise<Record<string, string>>, searchParams: Promise<Record<string, string>>}) => {
+  const initialParams = await params
+  const initialQueryParams = await searchParams
 
-  console.log('initialQueryParams:', initialQueryParams)
+  const allParams = {
+    ...initialParams,
+    ...initialQueryParams
+  }
   
   const paramsConfig: { [paramName: string]: { default: string; available?: string[] } } = {
     id: {
@@ -47,24 +50,17 @@ const ProductPage = async ({ params } : { params: Promise<Record<string, string>
   }
   const availableQueryParams = ['id', 'size', 'color']
 
-  // validate params
   const validationResult: { result: boolean; params: Record<string, unknown> } = validateAllParams(
-    initialQueryParams,
+    allParams,
     availableQueryParams,
     paramsConfig
   )
 
-  if (!validationResult.result) {
-    //przekieruj do indexu
-  }
+  if (!validationResult.result) redirect(`/`)
 
-  console.log('pobieram dla id', initialQueryParams.id)
+  console.log('pobieram dla id', initialParams.id)
 
-  if (initialQueryParams.id) {
-    productPattern = await getProductPatternInfo(initialQueryParams.id)
-  } else {
-    productPattern = null
-  }
+  const productPattern = initialParams.id ? await getProductPatternInfo(initialParams.id) : null
 
   return (
     <ProductClientPageContainer
