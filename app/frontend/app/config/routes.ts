@@ -25,11 +25,11 @@ export const routesMap: RoutesMap = {
     urlArray: ['/product/dresses'],
     showBreadcrumbs: true,
   },
-  '/product/:id': {
-    title: 'Tytuł',
+  '/product': {
+    title: 'Strona produktu',
     name: 'productView',
     url: '/product/:id',
-    urlArray: ['/product/'],
+    urlArray: ['/product'],
     showBreadcrumbs: true,
   },
 }

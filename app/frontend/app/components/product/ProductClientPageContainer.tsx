@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import ProductView from './ProductView'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ProductPattern } from '../../models/ProductPattern'
+import { usePathname } from 'next/navigation'
 
 interface ProductClientPageContainerProps {
   productPattern: ProductPattern | null
@@ -13,6 +14,8 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
+  const pathname = usePathname()
+  console.log('ŚCIEŻKA', pathname)
 
   const router = useRouter()
   const searchParams = useSearchParams()
