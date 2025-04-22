@@ -22,7 +22,7 @@ const getDresses = async (params) => {
 
 export default async function DressesPage({
   searchParams,
-}: {
+} : {
   searchParams: Promise<QueryParams>
 }) {
   const initialQueryParams: QueryParams = await searchParams

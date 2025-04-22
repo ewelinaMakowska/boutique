@@ -1,10 +1,8 @@
 import { notFound } from 'next/navigation'
 import ProductClientPageContainer from '../../components/product/ProductClientPageContainer'
 import ReqSender from '../../api/reqSender'
-
-interface PageProps {
-  params: Promise<{ id?: string }>
-}
+import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
+import { redirect } from 'next/navigation'
 
 interface ProductPattern {
   id: string
@@ -28,9 +26,38 @@ const getProductPatternInfo = async (id: string): Promise<ProductPattern | null>
   }
 }
 
-const ProductPage = async ({ params }: PageProps) => {
-  const resolvedParams = await params
-  const productPattern = await getProductPatternInfo(resolvedParams.id)
+const ProductPage = async ({ searchParams } : { searchParams: Promise<Record<string, unknown>>}) => {
+  const initialQueryParams = await searchParams
+  
+  const paramsConfig: { [paramName: string]: { default: string; available?: string[] } } = {
+    id: {
+      default: ''
+    },
+    size: {
+      default: '',
+      available: ['xs, s, m, l, xl, xxl, xxxl', 'sm', 'md', 'lg', '32', '34', '36', '38', '40', '42', '44', '46', '48', '50']
+    },
+    color: {
+      default: '',
+      available: ['white', 'black']
+    }
+  }
+  const availableQueryParams = ['id', 'size', 'color']
+
+  // validate params
+  const { result, params }: { result: boolean; params: Record<string, unknown> } = validateAllParams(
+    initialQueryParams,
+    availableQueryParams,
+    paramsConfig
+  )
+
+  if (!result) {
+    //if result is empty it means that some params didn't pass validation
+    const paramsString = makeParamsUsableInUrl(params) //corrected params
+    redirect(`?${paramsString.toString()}`)
+  }
+
+  const productPattern = searchParams['id'] ? await getProductPatternInfo(searchParams['id']) : null
 
   if (!productPattern) return notFound()
 
