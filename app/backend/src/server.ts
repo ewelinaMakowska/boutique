@@ -15,9 +15,9 @@ app.use(express.json())
 app.use(convertQueryToSnakeCase)
 
 app.use('/api/products', productRoutes)
-app.use('/api/products/:id', productRoutes)
+/* app.use('/api/products/:id', productRoutes)
 app.use('/api/products/stock/:product_pattern_id/:size', productRoutes)
-app.use('/api/products/options', productRoutes)
+app.use('/api/products/options', productRoutes) */
 
 app.use('/api/filters', filterRoutes)
 

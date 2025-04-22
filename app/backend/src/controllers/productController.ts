@@ -82,7 +82,7 @@ export const getProductPattern = async (req: Request<{ id: string }>, res: Respo
   const requiredParams = { id: 'numbers'}
   const permittedParams = { ...requiredParams }
 
-  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
+  const { result, details } = validateParams(req.params as unknown as Record<string, unknown>, requiredParams, permittedParams)
 
   if (!result) {
     return res.status(400).json({ error: 'Validation failed', details })

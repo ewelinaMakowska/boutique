@@ -23,8 +23,8 @@ export const validateParam = (
   //check if param is permitted at all
   if (!availableQueryParams.includes(paramKind)) return ''
 
-  //handle pages
-  if (paramKind === 'page') return isValidPage(paramValue) ? paramValue : '1'
+  //handle pages and ids
+  if (['page', 'id'].includes(paramKind)) return isValidPage(paramValue) ? paramValue : '1'
 
   const permittedValues = paramsConfig[paramKind].available
   const defaultValue = paramsConfig[paramKind].default
