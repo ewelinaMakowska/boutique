@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation'
 import ProductClientPageContainer from '../../components/product/ProductClientPageContainer'
+import ReqSender from '../../api/reqSender'
 
 interface PageProps {
-  params: Promise<{ id: string }>
+  params: Promise<{ id?: string }>
 }
 
-interface Product {
+interface ProductPattern {
   id: string
   name: string
   description: string
@@ -16,20 +17,13 @@ interface Product {
   defaultColor: string
 }
 
-const getProductPatternInfo = async (id: string): Promise<Product | null> => {
+const getProductPatternInfo = async (id: string): Promise<ProductPattern | null> => {
   try {
-    console.log('server component: get product', process.env.NEXT_PUBLIC_API_URL)
-    const url = `${process.env.NEXT_PUBLIC_API_URL}/api/products/${id}/pattern`
-    console.log('url', url)
-    const res = await fetch(url, {
-      next: { revalidate: 60 },
-      //cache: 'no-store',
-    })
-
-    if (!res.ok) return null
-    return res.json()
+    const res = await ReqSender.sendGet(`products/${id}/pattern`)
+    console.log('res', res)
+    return res
   } catch (error) {
-    console.error('Błąd pobierania produktu:', error)
+    console.error('Błąd pobierania modelu produktu:', error, error.details)
     return null
   }
 }
@@ -38,9 +32,7 @@ const ProductPage = async ({ params }: PageProps) => {
   const resolvedParams = await params
   const productPattern = await getProductPatternInfo(resolvedParams.id)
 
-  if (!productPattern) {
-    return notFound()
-  }
+  if (!productPattern) return notFound()
 
   return (
     <ProductClientPageContainer
