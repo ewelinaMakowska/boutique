@@ -25,3 +25,18 @@ export const areObjectsDifferent = (prev: Record<string, any>, next: Record<stri
 
   return keysA.some((key) => !keysB.includes(key) || areObjectsDifferent(prev[key], next[key]))
 }
+
+export function parseInteger(value: unknown): number | false {
+  if (Number.isInteger(value)) {
+    return value as number
+  }
+
+  if (typeof value === 'string') {
+    const parsed = Number(value)
+    if (Number.isInteger(parsed)) {
+      return parsed
+    }
+  }
+
+  return false
+}

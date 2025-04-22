@@ -4,19 +4,22 @@ import { routesMap } from '../config/routes'
 import { usePathname } from 'next/navigation'
 import { Breadcrumbs, Link } from '@mui/material'
 import Grid from '@mui/material/Grid2'
+import { parseInteger } from '../utils/common'
 
-const getPathWithoutDynamicSegment = (path: string) : string => {
+const cleanPath = (path: string) : string => {
   const segments = path.split('/').filter(Boolean)
-  const basePath = '/' + segments.slice(0, -1).join('/')
+  const lastPart = segments[segments.length-1]
 
-  return basePath
+  return parseInteger(lastPart) ? '/' + segments.slice(0, -1)+'/:id' : path
 } 
 
 const CustomBreadcrumbs = () => {
   const pathname = usePathname()
   if (!pathname) return null
 
-  const routeInfo = routesMap[getPathWithoutDynamicSegment(pathname)]
+  const routeInfo = routesMap[cleanPath(pathname)]
+  if (!routeInfo) return null
+  console.log('pathname', pathname, cleanPath(pathname), routeInfo, )
 
   if (routeInfo?.showBreadcrumbs) {
     return (
