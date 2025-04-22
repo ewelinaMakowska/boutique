@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import ProductClient from '../../components/product/ProductClient'
+import ProductClientPageContainer from '../../components/product/ProductClientPageContainer'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -43,7 +43,7 @@ const ProductPage = async ({ params }: PageProps) => {
   }
 
   return (
-    <ProductClient
+    <ProductClientPageContainer
       productPattern={productPattern}
     />
   )

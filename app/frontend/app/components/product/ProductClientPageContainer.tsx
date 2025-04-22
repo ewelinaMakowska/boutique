@@ -6,11 +6,11 @@ import { ToggleButton } from '@mui/material'
 import { ToggleButtonGroup } from '@mui/material'
 import { useRouter, useSearchParams } from 'next/navigation'
 
-interface ProductClientProps {
+interface ProductClientPageContainerProps {
   productPattern: any
 }
 
-const ProductClient = ({ productPattern }: ProductClientProps) => {
+const ProductClientPageContainer = ({ productPattern }: ProductClientPageContainerProps) => {
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
@@ -95,4 +95,4 @@ const ProductClient = ({ productPattern }: ProductClientProps) => {
   )
 }
 
-export default ProductClient
+export default ProductClientPageContainer
