@@ -64,7 +64,6 @@ export class Filters extends BaseModel {
       name
     } = query
     
-    console.log('INDEX ACTION QUERY', query)
     const whereClauseObj: Record<string, unknown> = {}
     if (id) whereClauseObj.id = parseArray(id as string | Array<string>)
     if (name) whereClauseObj.name = parseArray(name as string | Array<string>)

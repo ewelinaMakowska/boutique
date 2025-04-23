@@ -17,7 +17,6 @@ export const validateParam = (
   paramKind: string,
   paramValue
 ) => {
-  console.log('validatingParam', paramKind, paramValue)
   //it can handle multiple options passed as an array
 
   //check if param is permitted at all

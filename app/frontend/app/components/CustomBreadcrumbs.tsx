@@ -19,7 +19,6 @@ const CustomBreadcrumbs = () => {
 
   const routeInfo = routesMap[cleanPath(pathname)]
   if (!routeInfo) return null
-  console.log('pathname', pathname, cleanPath(pathname), routeInfo, )
 
   if (routeInfo?.showBreadcrumbs) {
     return (

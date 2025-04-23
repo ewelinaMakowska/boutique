@@ -17,8 +17,6 @@ export const getMultipleFilterCondition = (
   filterName: string,
   options: string[] | string | undefined
 ): WhereOptions | null => {
-  console.log('getMultipleFilterCondition', filterName, options)
-
   const values = Array.isArray(options)
     ? options
     : (options ?? '').split(',')

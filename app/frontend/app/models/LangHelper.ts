@@ -24,6 +24,7 @@ export default class LangHelper {
   constructor(langData: langData) {
     this.data = {}
 
+    console.log('langData is', langData)
     try {
       for (const el of langData) {
         const key = el.keyEng
@@ -43,7 +44,6 @@ export default class LangHelper {
     if (ret) {
       return capitalize ? capitalizeFirst(ret) : ret
     } else {
-      console.log(`Nie znaleziono tłumaczenia dla klucza ${key}`)
       return key
     }
   }

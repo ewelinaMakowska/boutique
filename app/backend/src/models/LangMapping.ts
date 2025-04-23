@@ -43,8 +43,8 @@ export class LangMapping extends BaseModel {
     try {
       const result = await LangMapping.findAll()
       if (result) {
-        const sendableObj = extractSendableAttributesFromObject(result, this.sendableAttributes)
-        return sendableObj
+        const sendableArray = result.map(obj => extractSendableAttributesFromObject(obj, this.sendableAttributes))
+        return sendableArray
       }
 
       return null

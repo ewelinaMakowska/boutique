@@ -21,7 +21,6 @@ const SortSelect = ({ currentSort, defaultValue, sortOptions }: SortSelectProps)
   const searchParams = useSearchParams()
 
   const changeSort = (event) => {
-    console.log('sort: change sort')
     const newSortValue = event.target.value as string
     setIntSortValue(newSortValue)
 

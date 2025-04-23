@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 const getLangData = async () => {
   try {
-    const res = await ReqSender.sendGet('/lang')
+    const res = await ReqSender.sendGet('lang')
     return res
   } catch (error) {
     console.error('Błąd pobierania danych jezykowych:', error)

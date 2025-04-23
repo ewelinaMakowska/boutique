@@ -37,7 +37,7 @@ export const getProductPatterns = async (
   req: Request<{}, {}, {}, FullQuery>,
   res: Response
 ) => {
-  console.log('📍 Endpoint: /products (product patterns)', req.query)
+  console.log('📍 Endpoint: /products (product patterns)')
   const requiredParams = { 
     category_id: availableCategories,
     sort: availableSortOpts,

@@ -23,7 +23,6 @@ export function parseInteger(value: unknown): number | false {
 }
 
 export function parseBoolean (value: boolean | string | number): boolean | null {
-  console.log('PARSE BOOLEAN', value)
   if ([true, 'true', 1, '1'].includes(value)) return true
   if ([false, 'false', 0, '0'].includes(value)) return false
   return null
@@ -71,11 +70,9 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
     details: null
   }
 
-  console.log('VALIDATING PARAM', paramName, paramValue, permittedValues)
   if (paramValue)
 
   if (Array.isArray(permittedValues)) {
-    console.log(permittedValues, 'extendedIncludes', paramValue, extendedArrayIncludes(permittedValues, paramValue))
     if (!extendedArrayIncludes(permittedValues, paramValue)) return {
       result: false,
       details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`
@@ -100,7 +97,6 @@ export const validateParamValue = (paramName: string, paramValue: any, permitted
 
 export const validateParams = (incomingParams: Record<string, unknown>, requiredParams: Record<string, unknown>, permittedParams: Record<string, unknown>): validationResult => {
   //checking if there's no unpermitted param
-  console.log('validateParams', incomingParams)
   const permittedParamsList = Object.keys(permittedParams)
   if (!permittedParamsList.length && incomingParams.length) return {
     result: false,

@@ -19,7 +19,6 @@ const CustomPagination = ({ currentPage, totalPages }: CustomPaginationProps) =>
   }, [currentPage])
 
   const changePage = async (event: React.ChangeEvent<unknown>, value: number) => {
-    console.log('pagination: change page', value)
     setIntPage(value)
 
     const params = new URLSearchParams(searchParams.toString())
