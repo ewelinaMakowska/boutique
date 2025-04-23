@@ -27,6 +27,6 @@ interface LangProviderProps {
 }
 
 export const LangProvider = ({ children, langData }: LangProviderProps) => {
-  const langHelper = new LangHelper(langData)
+  const langHelper = new LangHelper(langData.data)
   return <LangContext.Provider value={langHelper}>{children}</LangContext.Provider>
 }
