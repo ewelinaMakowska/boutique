@@ -119,7 +119,7 @@ export const getProductOptions = async (
     const filtersIdsString: string = options.availableFilters as string
     const filtersIds: number[] = JSON.parse(filtersIdsString)
 
-    const filters = await Filters.index(filtersIds)
+    const filters = await Filters.index({id: filtersIds})
 
     const responseData = {
       ...options,

@@ -31,17 +31,18 @@ export const getAllFilters = async (
 ) => {
   console.log('📍 Endpoint: /filters', req.query)
 
-  const permittedParams = {}
+  const permittedParams = {
+    id: 'integers',
+    name: Filters.availableNames
+  }
   const requiredParams = {}
 
   const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
 
-  if (!result) {
-    return res.status(400).json({ error: 'Validation failed', details })
-  }
+  if (!result) return res.status(400).json({ error: 'Validation failed', details })
 
   try {
-    const response = await Filters.index()
+    const response = await Filters.index(req.query)
     return res.status(200).json({ data: response })
   } catch (error: any) {
     console.error("❌ Błąd pobierania danych o filtrach", error.message)

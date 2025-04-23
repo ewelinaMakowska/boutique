@@ -41,6 +41,7 @@ export const filtersOptions: BaseModelOptions = {
 
 export class Filters extends BaseModel {
   static sendableAttributes = ['id', 'name', 'possibleValues', 'handler']
+  static availableNames = ['color', 'length', 'size', 'material', 'novelty']
 
   static async getById (query: Record<string, any>) {
     try {
@@ -57,11 +58,18 @@ export class Filters extends BaseModel {
     }
   }
 
-  static async index (ids?: Array<number>) {
-    const whereClause = ids ? { where: { id: ids } } : {}
+  static async index (query: Record<string, unknown>) {
+    const {
+      id,
+      name
+    } = query
+    
+    const whereClauseObj: Record<string, unknown> = {}
+    if (id) whereClauseObj.id = id
+    if (name) whereClauseObj.name = name
 
     try {
-      const result: Filters[] = await Filters.findAll(whereClause)
+      const result: Filters[] = await Filters.findAll({ where: whereClauseObj })
       const sendableRows = makeRowsSendableWithSelectedAttributes(result, this.sendableAttributes)
   
       return { rows: sendableRows }

@@ -49,6 +49,7 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
   console.log('pobieram dla id', initialParams.id)
 
   const productPattern = initialParams.id ? await getProductPatternInfo(initialParams.id) : null
+  //todo: fetch options - color and sizes from filters
 
   return (
     <ProductClientPageContainer
