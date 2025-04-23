@@ -30,8 +30,8 @@ const handleFiltersInfo = (filtersInfo) => {
   if (!filtersInfo.rows.length) return
 
   return {
-    color: filtersInfo.rows.find(r => r.name === 'color'),
-    size: filtersInfo.rows.find(r => r.name === 'size')
+    color: filtersInfo.rows.find(r => r.name === 'color')?.possibleValues,
+    size: filtersInfo.rows.find(r => r.name === 'size')?.possibleValues
   }
 }
 
@@ -43,6 +43,9 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
     ...initialParams,
     ...initialQueryParams
   }
+
+  const filtersInfo = await getFiltersInfo(['size', 'color'])
+  const filtersOpts = handleFiltersInfo(filtersInfo)
   
   const paramsConfig: { [paramName: string]: { default: string; available?: string[] } } = {
     id: {
@@ -50,11 +53,11 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
     },
     size: {
       default: '',
-      available: ['xs, s, m, l, xl, xxl, xxxl', 'sm', 'md', 'lg', '32', '34', '36', '38', '40', '42', '44', '46', '48', '50']
+      available: filtersOpts.size
     },
     color: {
       default: '',
-      available: ['white', 'black']
+      available: filtersOpts.color
     }
   }
   const availableQueryParams = ['id', 'size', 'color']
@@ -67,11 +70,8 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
 
   if (!validationResult.result) redirect(`/`)
 
-  console.log('pobieram dla id', initialParams.id)
-
   const productPattern = initialParams.id ? await getProductPatternInfo(initialParams.id) : null
-  const filtersInfo = await getFiltersInfo(['size', 'color'])
-  handleFiltersInfo(filtersInfo)
+
 
   return (
     <ProductClientPageContainer
