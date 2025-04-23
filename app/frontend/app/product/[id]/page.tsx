@@ -72,7 +72,6 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
 
   const productPattern = initialParams.id ? await getProductPatternInfo(initialParams.id) : null
 
-
   return (
     <ProductClientPageContainer
       productPattern={productPattern}
