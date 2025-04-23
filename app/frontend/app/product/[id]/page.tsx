@@ -22,7 +22,7 @@ const getFiltersInfo = async (names: Array<string>): Promise<any | null> => {
     return res.data
   } catch (error) {
     console.error('Błąd pobierania opcji filtrów do walidacji:', error, error.details)
-    return null
+    redirect(`/`)
   }
 }
 
