@@ -6,8 +6,8 @@ interface ImagePlaceholderProps {
 }
 
 const ImagePlaceholder = ({
-  width = '300px',
-  height = '450px',
+  width = '500px',
+  height = '750px',
   text = 'Zdjęcie wkrótce',
   fontSize = '26px'
 }: ImagePlaceholderProps) => {

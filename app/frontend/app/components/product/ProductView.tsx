@@ -42,7 +42,7 @@ const ProductView = ({
                 <img 
                   src={productPattern.image} 
                   alt="Product Photo" 
-                  width="300" 
+                  width="500" 
                 />
               ) : (
                 <ImagePlaceholder />
