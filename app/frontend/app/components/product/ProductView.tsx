@@ -1,8 +1,9 @@
 import ProductStock from "./ProductStock"
 import ImagePlaceholder from "../ImagePlaceholder"
+import MoneyDisplay from "../MoneyDisplay"
 import { ToggleButtonGroup, ToggleButton } from "@mui/material"
 import Grid from '@mui/material/Grid2'
-
+import styles from './ProductView.module.scss'
 
 interface ProductViewProps {
   productPattern: any,
@@ -50,10 +51,14 @@ const ProductView = ({
             </div>
           </Grid>
           <Grid size={6}>
-            <p>Materiał: {productPattern.material}</p>
+            <div className="price-wrapper">
+              <MoneyDisplay amount={productPattern.price} />
+            </div>
+
+         {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>
             <p>Cena: {productPattern.price} zł</p>
-            <p>Wybierz rozmiar:</p>
+            <p>Wybierz rozmiar:</p> */}
  {/*            <ToggleButtonGroup
               value={selectedSize}
               exclusive
@@ -67,8 +72,8 @@ const ProductView = ({
               ))}
             </ToggleButtonGroup> */}
 
-            <p>Wybierz kolor: {productPattern.defaultColor}</p>
-{/* 
+{/*             <p>Wybierz kolor: {productPattern.defaultColor}</p>
+ */}{/* 
             <ProductStock
               stock={stock}
               isStockLoading={isStockLoading}
