@@ -1,7 +1,7 @@
 import ProductStock from "./ProductStock"
 import ImagePlaceholder from "../ImagePlaceholder"
 import MoneyDisplay from "../MoneyDisplay"
-import { ToggleButtonGroup, ToggleButton } from "@mui/material"
+import { Divider, ToggleButtonGroup, ToggleButton } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
 
@@ -51,9 +51,10 @@ const ProductView = ({
             </div>
           </Grid>
           <Grid size={6}>
-            <div className="price-wrapper">
+            <div className={styles['price-wrapper']}>
               <MoneyDisplay amount={productPattern.price} />
             </div>
+            <Divider />
 
          {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>
