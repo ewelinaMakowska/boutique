@@ -37,6 +37,9 @@ const handleFiltersInfo = (filtersInfo) => {
 
 const ProductPage = async ({ params, searchParams } : { params: Promise<Record<string, string>>, searchParams: Promise<Record<string, string>>}) => {
   const initialParams = await params
+
+  if (!initialParams.id) redirect(`/`)
+
   const initialQueryParams = await searchParams
 
   const allParams = {
@@ -70,9 +73,7 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
 
   if (!validationResult.result) redirect(`/`)
 
-  console.log('initialParams.id', initialParams.id)
-
-  const productPattern = initialParams.id ? await getProductPatternInfo(initialParams.id) : null
+  const productPattern = await getProductPatternInfo(initialParams.id)
 
   return (
     <ProductClientPageContainer
