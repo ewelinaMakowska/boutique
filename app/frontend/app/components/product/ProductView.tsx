@@ -48,7 +48,7 @@ const ProductView = ({
                   style={{
                     width: '300px',
                     height: '451px',
-                    backgroundColor: '#777777',
+                    backgroundColor: '#a9a6ad',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
