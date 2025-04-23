@@ -63,3 +63,8 @@ export const makeObjectSendable = (object: Record<string, any>, sendableAttribut
 }
 
 export const makeRowsSendableWithSelectedAttributes = (rows: Array<any>, sendableAttributes: Array<string>): Array<Record<string, unknown>> => rows.map(row => makeObjectSendable(row, sendableAttributes))
+
+export const parseArray = (paramInput: string | Array<string> ): Array<string> => {
+  if (Array.isArray(paramInput)) return paramInput
+  return paramInput.split(',')
+}

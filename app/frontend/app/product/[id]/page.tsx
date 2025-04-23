@@ -14,6 +14,27 @@ const getProductPatternInfo = async (id: string): Promise<ProductPattern | null>
   }
 }
 
+const getFiltersInfo = async (names: Array<string>): Promise<any | null> => {
+  const params = { name: names }
+
+  try {
+    const res = await ReqSender.sendGet('filters', params)
+    return res.data
+  } catch (error) {
+    console.error('Błąd pobierania opcji filtrów do walidacji:', error, error.details)
+    return null
+  }
+}
+
+const handleFiltersInfo = (filtersInfo) => {
+  if (!filtersInfo.rows.length) return
+
+  return {
+    color: filtersInfo.rows.find(r => r.name === 'color'),
+    size: filtersInfo.rows.find(r => r.name === 'size')
+  }
+}
+
 const ProductPage = async ({ params, searchParams } : { params: Promise<Record<string, string>>, searchParams: Promise<Record<string, string>>}) => {
   const initialParams = await params
   const initialQueryParams = await searchParams
@@ -49,7 +70,8 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
   console.log('pobieram dla id', initialParams.id)
 
   const productPattern = initialParams.id ? await getProductPatternInfo(initialParams.id) : null
-  //todo: fetch options - color and sizes from filters
+  const filtersInfo = await getFiltersInfo(['size', 'color'])
+  handleFiltersInfo(filtersInfo)
 
   return (
     <ProductClientPageContainer

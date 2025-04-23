@@ -1,6 +1,6 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
-import { makeRowsSendableWithSelectedAttributes, makeObjectSendable } from '../helpers/misc'
+import { makeRowsSendableWithSelectedAttributes, makeObjectSendable, parseArray } from '../helpers/misc'
 
 export const filtersAttributes: ModelAttributes = {
   id: {
@@ -64,9 +64,10 @@ export class Filters extends BaseModel {
       name
     } = query
     
+    console.log('INDEX ACTION QUERY', query)
     const whereClauseObj: Record<string, unknown> = {}
-    if (id) whereClauseObj.id = id
-    if (name) whereClauseObj.name = name
+    if (id) whereClauseObj.id = parseArray(id as string | Array<string>)
+    if (name) whereClauseObj.name = parseArray(name as string | Array<string>)
 
     try {
       const result: Filters[] = await Filters.findAll({ where: whereClauseObj })
