@@ -90,7 +90,8 @@ export const getProductPattern = async (req: Request<{ id: string }>, res: Respo
 
   try {
     const product = await ProductPattern.findById(req.params)
-    return res.status(200).json({ data: product })
+    if (product) return res.status(200).json({ data: product })
+    return res.status(404).json('No product pattern with given id')
   } catch (error) {
     console.error("❌ Błąd pobierania modelu produktu:", error)
     return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania modelu produktu.' })
