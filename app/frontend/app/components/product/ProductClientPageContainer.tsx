@@ -15,13 +15,12 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   const [isStockLoading, setIsStockLoading] = useState(true)
   const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
   const pathname = usePathname()
-  console.log('ŚCIEŻKA', pathname)
 
   const router = useRouter()
   const searchParams = useSearchParams()
   const selectedSizeFromURL = searchParams.get('size')
 
-  const isProductPatternAvailable = productPattern !== null 
+  console.log('productPattern is', productPattern)
 
   const handleSizeChoice = (event: React.MouseEvent<HTMLInputElement>) => {
     const selectedSize = (event.target as HTMLInputElement).value
@@ -56,7 +55,6 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   return (
     <ProductView
       productPattern={productPattern}
-      isProductPatternAvailable={isProductPatternAvailable}
       selectedSize={selectedSizeFromURL}
       handleSizeChoice={handleSizeChoice}
       stock={stock}

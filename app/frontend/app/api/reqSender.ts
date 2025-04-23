@@ -17,8 +17,6 @@ export default class ReqSender {
 
     try {
       const res = await fetch(url, nextOpts)
-      if (!res.ok) throw new Error(`Błąd: ${res.status}`)
-
       return await res.json()
     } catch (error) {
       console.error('sendGet error:', error)

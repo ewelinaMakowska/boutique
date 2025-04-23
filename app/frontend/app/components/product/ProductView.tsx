@@ -5,7 +5,6 @@ import Grid from '@mui/material/Grid2'
 
 interface ProductViewProps {
   productPattern: any,
-  isProductPatternAvailable: boolean,
   selectedSize: string | null
   handleSizeChoice: (event: React.MouseEvent<HTMLInputElement>) => void
   stock: number | null
@@ -15,7 +14,6 @@ interface ProductViewProps {
 
 const ProductView = ({
   productPattern,
-  isProductPatternAvailable,
   selectedSize,
   handleSizeChoice,
   stock,
@@ -24,7 +22,7 @@ const ProductView = ({
 }: ProductViewProps) => {
   return (
     <div>
-      { isProductPatternAvailable ?
+      { productPattern ?
       (<Grid container spacing={2}>
         <Grid size={12}>
           <h1>{productPattern.name}</h1>
