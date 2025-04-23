@@ -2,7 +2,7 @@ import { Op, DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions} from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
-import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes, makeObjectSendable } from '../helpers/misc'
+import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes, extractSendableAttributesFromObject } from '../helpers/misc'
 
 export const productPatternAttributes: ModelAttributes = {
   id: {
@@ -109,7 +109,7 @@ export class ProductPattern extends BaseModel {
     try {
       const result = await ProductPattern.findByPk(params.id)
       if (result) {
-        const sendableObj = makeObjectSendable(result, this.sendableAttributes)
+        const sendableObj = extractSendableAttributesFromObject(result, this.sendableAttributes)
         return sendableObj
       }
 

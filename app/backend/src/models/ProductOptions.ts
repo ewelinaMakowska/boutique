@@ -1,7 +1,7 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { Filters } from './Filters'
-import { makeObjectSendable } from '../helpers/misc'
+import { extractSendableAttributesFromObject } from '../helpers/misc'
 
 export const productOptionsAttributes: ModelAttributes = {
   id: {
@@ -71,7 +71,7 @@ export class ProductOptions extends BaseModel {
       })
 
       if (result) {
-        const sendableObj = makeObjectSendable(result, this.sendableAttributes)
+        const sendableObj = extractSendableAttributesFromObject(result, this.sendableAttributes)
         return sendableObj
       }
 

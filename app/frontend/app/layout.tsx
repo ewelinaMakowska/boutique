@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import '../styles/globals.scss'
 import { Croissant_One, Lato } from 'next/font/google'
 import { LangProvider } from './contexts/LangContext'
+import ReqSender from './api/reqSender'
 
 const croissantOne = Croissant_One({
   variable: '--font-croissant-one',
@@ -25,17 +26,9 @@ export const metadata: Metadata = {
 }
 
 const getLangData = async () => {
-  console.log('load lang options')
-  const apiUrl = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/lang`)
-
-  const nextFetchOptions = {
-    next: { revalidate: 60 },
-  }
-
   try {
-    const res = await fetch(apiUrl.toString(), nextFetchOptions)
-    const resJson = await res.json()
-    return resJson
+    const res = await ReqSender.sendGet('/lang')
+    return res
   } catch (error) {
     console.error('Błąd pobierania danych jezykowych:', error)
     return error

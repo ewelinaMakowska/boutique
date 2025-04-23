@@ -1,6 +1,6 @@
 import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
-import { makeObjectSendable } from '../helpers/misc'
+import { extractSendableAttributesFromObject } from '../helpers/misc'
 
 export const langMappingAttributes: ModelAttributes = {
   id: {
@@ -43,7 +43,7 @@ export class LangMapping extends BaseModel {
     try {
       const result = await LangMapping.findAll()
       if (result) {
-        const sendableObj = makeObjectSendable(result, this.sendableAttributes)
+        const sendableObj = extractSendableAttributesFromObject(result, this.sendableAttributes)
         return sendableObj
       }
 
