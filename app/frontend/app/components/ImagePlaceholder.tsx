@@ -1,13 +1,15 @@
 interface ImagePlaceholderProps {
   width?: string,
   height?: string,
-  text?: string
+  text?: string,
+  fontSize?: string
 }
 
 const ImagePlaceholder = ({
   width = '300px',
   height = '450px',
-  text = 'Zdjęcie wkrótce'
+  text = 'Zdjęcie wkrótce',
+  fontSize = '26px'
 }: ImagePlaceholderProps) => {
   return (
     <div 
@@ -21,7 +23,7 @@ const ImagePlaceholder = ({
         color: '#ffffff'
       }}
     >
-      <p>{text}</p>
+      <p style={{ fontSize }}>{text}</p>
     </div>
   )
 }

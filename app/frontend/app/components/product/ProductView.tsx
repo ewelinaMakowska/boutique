@@ -1,4 +1,5 @@
 import ProductStock from "./ProductStock"
+import ImagePlaceholder from "../ImagePlaceholder"
 import { ToggleButtonGroup, ToggleButton } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 
@@ -44,19 +45,7 @@ const ProductView = ({
                   width="300" 
                 />
               ) : (
-                <div 
-                  style={{
-                    width: '300px',
-                    height: '451px',
-                    backgroundColor: '#a9a6ad',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff'
-                  }}
-                >
-                  <p>Zdjęcie wkrótce</p>
-                </div>
+                <ImagePlaceholder />
               )}
             </div>
           </Grid>
