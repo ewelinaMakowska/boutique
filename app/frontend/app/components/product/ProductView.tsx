@@ -23,7 +23,7 @@ const ProductView = ({
   return (
     <div>
       { productPattern ?
-      (<Grid container spacing={2}>
+      (<Grid container spacing={2} className="page-container">
         <Grid size={12}>
           <h1>{productPattern.name}</h1>
         </Grid>
