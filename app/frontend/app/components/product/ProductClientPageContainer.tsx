@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation'
 import { SelectChangeEvent } from '@mui/material'
 
 interface ProductClientPageContainerProps {
-  productPattern: ProductPatternInterface | null
+  productPatternInfo: ProductPatternInterface | null
 }
 
 const setColorOpts = (colorsFromDb : string) : Array<string> => {
@@ -21,12 +21,12 @@ const setSizeOpts = (sizesFromDb: string) : Array<string> => {
   return JSON.parse(sizesFromDb).map(opt => ProductPattern.mapLetterSize(opt))
 }
 
-const ProductClientPageContainer = ({ productPattern }: ProductClientPageContainerProps) => {
-  console.log('productPattern is', productPattern)
-
+const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageContainerProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
+  const productPattern = new ProductPattern(productPatternInfo)
+  console.log('productPattern is', productPattern)
 
   const selectedSizeFromURL = searchParams.get('size')
   const sizeOpts = setSizeOpts(productPattern.sizes)

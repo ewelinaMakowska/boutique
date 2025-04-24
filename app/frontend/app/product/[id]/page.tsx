@@ -73,11 +73,11 @@ const ProductPage = async ({ params, searchParams } : { params: Promise<Record<s
 
   if (!validationResult.result) redirect(`/`)
 
-  const productPattern = await getProductPatternInfo(initialParams.id)
+  const productPatternInfo = await getProductPatternInfo(initialParams.id)
 
   return (
     <ProductClientPageContainer
-      productPattern={productPattern}
+      productPatternInfo={productPatternInfo}
     />
   )
 }

@@ -7,7 +7,7 @@ export interface ProductPatternInterface {
   categoryId: string | null
   length: string | null
   material: string | null
-  sizes: Array<string | number> | null
+  sizes: string | null
   colors: Array<string> | null
   defaultSize: string | number | null
   defaultColor: string | null
@@ -24,20 +24,28 @@ export default class ProductPattern implements ProductPatternInterface {
   categoryId: string | null
   length: string | null
   material: string | null
-  sizes: Array<string | number> | null
+  sizes: string | null
   colors: Array<string> | null
   defaultSize: string | number | null
   defaultColor: string | null
   emptyStocks: null | Array<string | number>
   novelty: boolean | null
 
+  sizeOpts: Array<string> | null
+  colorOpts: Array<string> | null
+
   constructor (sourceObj: ProductPatternInterface | null) {
     if (sourceObj) {
       Object.assign(this, sourceObj)
+      this.sizeOpts = JSON.parse(this.sizes).map(opt => ProductPattern.mapLetterSize(opt))
       return
     }
 
     for (const key of Object.keys(this)) this[key] = null
+  }
+
+  get isEmpty () {
+    return !!this.id
   }
 
   //isReady
