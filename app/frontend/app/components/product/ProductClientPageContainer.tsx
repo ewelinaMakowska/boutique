@@ -28,7 +28,7 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   const sizeOpts = JSON.parse(productPattern?.sizes)
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedSize : string = event.target.value as string
-    router.push(`?color=${ProductPattern.mapLetterSize(selectedSize)}`, { scroll: false })
+    router.push(`?size=${ProductPattern.mapLetterSize(selectedSize)}`, { scroll: false })
   }
 
   const selectedColorFromURL = searchParams.get('color')
