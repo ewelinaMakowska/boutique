@@ -15,11 +15,11 @@ export interface ProductPatternInterface {
   novelty: boolean | null
 }
 
-const setColorOpts = (colorsFromDb : any) : Array<string> => {
+const setColorOpts = (colorsFromDb : Array<string> | string) : Array<string> => {
   return Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
 }
 
-const setSizeOpts = (sizesFromDb: any) : Array<string> => {
+const setSizeOpts = (sizesFromDb: Array<string> | string) : Array<string> => {
   return Array.isArray(sizesFromDb) ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) : [sizesFromDb]
 }
 
