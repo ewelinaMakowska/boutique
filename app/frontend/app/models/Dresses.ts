@@ -1,5 +1,5 @@
-import { ProductPattern } from "./ProductPattern"
+import { ProductPatternInterface } from "./ProductPattern"
 
-type Dresses = Array<ProductPattern>
+type Dresses = Array<ProductPatternInterface>
 
 export default Dresses

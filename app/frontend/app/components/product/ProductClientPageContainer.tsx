@@ -3,12 +3,13 @@
 import { useEffect, useState } from 'react'
 import ProductView from './ProductView'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { ProductPattern } from '../../models/ProductPattern'
+import ProductPattern from '../../models/ProductPattern'
+import { ProductPatternInterface } from '../../models/ProductPattern'
 import { usePathname } from 'next/navigation'
 import { SelectChangeEvent } from '@mui/material'
 
 interface ProductClientPageContainerProps {
-  productPattern: ProductPattern | null
+  productPattern: ProductPatternInterface | null
 }
 
 const setColorOpts = (colorsFromProductPattern : string) : Array<string> => {
@@ -26,8 +27,8 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   const selectedSizeFromURL = searchParams.get('size')
   const sizeOpts = JSON.parse(productPattern?.sizes)
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
-    const selectedSize = event.target.value
-    router.push(`?size=${selectedSize}`, { scroll: false })
+    const selectedSize : string = event.target.value as string
+    router.push(`?color=${ProductPattern.mapLetterSize(selectedSize)}`, { scroll: false })
   }
 
   const selectedColorFromURL = searchParams.get('color')
