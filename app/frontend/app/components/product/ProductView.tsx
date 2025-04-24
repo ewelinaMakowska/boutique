@@ -5,6 +5,7 @@ import { Divider, ToggleButtonGroup, ToggleButton, FormControl, InputLabel, Sele
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
 import { SelectChangeEvent } from '@mui/material'
+import { useLang } from '../../contexts/LangContext'
 
 interface ProductViewProps {
   productPattern: any,
@@ -31,6 +32,8 @@ const ProductView = ({
   isStockLoading,
   stockLoadingError
 }: ProductViewProps) => {
+  const lang = useLang()
+
   return (
     <div>
       { productPattern ?
@@ -97,7 +100,7 @@ const ProductView = ({
                 >
                   {colorOpts.map(opt => {
                     return (
-                      <MenuItem value={opt}>{opt}</MenuItem>
+                      <MenuItem value={opt}>{lang.t(opt)}</MenuItem>
                     )
                   })}
                 </Select>

@@ -11,6 +11,12 @@ interface ProductClientPageContainerProps {
   productPattern: ProductPattern | null
 }
 
+const setColorOpts = (colorsFromProductPattern : string | Array<string>) => {
+  console.log('setColorOpts', colorsFromProductPattern)
+  const isString = typeof colorsFromProductPattern === 'string'
+  return isString ? [JSON.parse(colorsFromProductPattern)] : colorsFromProductPattern
+}
+
 const ProductClientPageContainer = ({ productPattern }: ProductClientPageContainerProps) => {
   console.log('productPattern is', productPattern)
 
@@ -23,16 +29,6 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedSize = event.target.value
     router.push(`?size=${selectedSize}`, { scroll: false })
-  }
-
-  //web-1      |   colors: '"red"',
-//web-1      |   colors: '["red", "black"]',
-
-
-  const setColorOpts = (colorsFromProductPattern : string | Array<string>) => {
-    console.log('setColorOpts', colorsFromProductPattern)
-    const isString = typeof colorsFromProductPattern === 'string'
-    return isString ? [JSON.parse(colorsFromProductPattern)] : colorsFromProductPattern
   }
 
   const selectedColorFromURL = searchParams.get('color')
