@@ -11,10 +11,9 @@ interface ProductClientPageContainerProps {
   productPattern: ProductPattern | null
 }
 
-const setColorOpts = (colorsFromProductPattern : string | Array<string>) => {
-  console.log('setColorOpts', colorsFromProductPattern)
-  const isString = typeof colorsFromProductPattern === 'string'
-  return isString ? [JSON.parse(colorsFromProductPattern)] : colorsFromProductPattern
+const setColorOpts = (colorsFromProductPattern : string) : Array<string> => {
+  const resemblesArray = colorsFromProductPattern[0] === '['
+  return resemblesArray ? JSON.parse(colorsFromProductPattern) : [JSON.parse(colorsFromProductPattern)]
 }
 
 const ProductClientPageContainer = ({ productPattern }: ProductClientPageContainerProps) => {
