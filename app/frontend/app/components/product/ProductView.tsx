@@ -1,14 +1,18 @@
 import ProductStock from "./ProductStock"
 import ImagePlaceholder from "../ImagePlaceholder"
 import MoneyDisplay from "../MoneyDisplay"
-import { Divider, ToggleButtonGroup, ToggleButton } from "@mui/material"
+import { Divider, ToggleButtonGroup, ToggleButton, FormControl, InputLabel, Select, MenuItem } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
+import { SelectChangeEvent } from '@mui/material'
 
 interface ProductViewProps {
   productPattern: any,
   selectedSize: string | null
-  handleSizeChoice: (event: React.MouseEvent<HTMLInputElement>) => void
+  handleSizeChoice: (event: SelectChangeEvent<unknown>) => void
+  selectedSizeFromURL: string
+  sizeOpts: Array<any>
+  handleColorChoice: (event: SelectChangeEvent<unknown>) => void
   stock: number | null
   isStockLoading: boolean
   stockLoadingError: string | null
@@ -18,6 +22,9 @@ const ProductView = ({
   productPattern,
   selectedSize,
   handleSizeChoice,
+  sizeOpts,
+  selectedSizeFromURL,
+  handleColorChoice,
   stock,
   isStockLoading,
   stockLoadingError
@@ -54,6 +61,27 @@ const ProductView = ({
             <div className={styles['price-wrapper']}>
               <MoneyDisplay amount={productPattern.price} />
             </div>
+
+            <Divider />
+
+            <div style={{marginTop: '30px'}}>
+              <FormControl fullWidth>
+                <InputLabel id="size-select">Wybierz rozmiar</InputLabel>
+                <Select
+                  labelId="size-select"
+                  value={selectedSizeFromURL || ''}
+                  label="Wybierz rozmiar"
+                  onChange={handleSizeChoice}
+                >
+                  {sizeOpts.map(opt => {
+                    return (
+                      <MenuItem value={opt}>{opt}</MenuItem>
+                    )
+                  })}
+                </Select>
+              </FormControl>
+            </div>
+            
             <Divider />
 
          {/*    <p>Materiał: {productPattern.material}</p>
