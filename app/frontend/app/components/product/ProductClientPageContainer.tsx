@@ -12,9 +12,13 @@ interface ProductClientPageContainerProps {
   productPattern: ProductPatternInterface | null
 }
 
-const setColorOpts = (colorsFromProductPattern : string) : Array<string> => {
-  const resemblesArray = colorsFromProductPattern[0] === '['
-  return resemblesArray ? JSON.parse(colorsFromProductPattern) : [JSON.parse(colorsFromProductPattern)]
+const setColorOpts = (colorsFromDb : string) : Array<string> => {
+  const resemblesArray = colorsFromDb[0] === '['
+  return resemblesArray ? JSON.parse(colorsFromDb) : [JSON.parse(colorsFromDb)]
+}
+
+const setSizeOpts = (sizesFromDb: string) : Array<string> => {
+  return JSON.parse(sizesFromDb).map(opt => ProductPattern.mapLetterSize(opt))
 }
 
 const ProductClientPageContainer = ({ productPattern }: ProductClientPageContainerProps) => {
@@ -25,7 +29,7 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
 
 
   const selectedSizeFromURL = searchParams.get('size')
-  const sizeOpts = JSON.parse(productPattern?.sizes)
+  const sizeOpts = setSizeOpts(productPattern.sizes)
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedSize : string = event.target.value as string
     router.push(`?size=${ProductPattern.mapLetterSize(selectedSize)}`, { scroll: false })

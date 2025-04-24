@@ -40,6 +40,10 @@ export default class ProductPattern implements ProductPatternInterface {
     for (const key of Object.keys(this)) this[key] = null
   }
 
+  //isReady
+  //sizeOpts
+  //colorOpts
+
   static get letterSizes () : Array<string> {
     return ['xxs', 'xs', 's', 'sm', 'm', 'md', 'l', 'lg', 'xl', 'xxl', 'xxl', 'xxxl', 'xxxl']
   }
