@@ -89,7 +89,7 @@ export const getProductPattern = async (req: Request<{ id: string }>, res: Respo
   }
 
   try {
-    const product = await ProductPattern.findById(req.params)
+    const product = await ProductPattern.findByIdNumber(req.params)
     if (product) return res.status(200).json({ data: product })
     return res.status(404).json('No product pattern with given id')
   } catch (error) {

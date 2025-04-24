@@ -13,7 +13,7 @@ export default class ReqSender {
     const query = new URLSearchParams(params).toString()
     const url = `${baseUrl}/${endpoint}${query ? `?${query}` : ''}`
 
-    console.log('url:', url)
+    console.log('wysyłam req na url:', url)
 
     try {
       const res = await fetch(url, nextOpts)

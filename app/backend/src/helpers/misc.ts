@@ -66,3 +66,12 @@ export const parseArray = (paramInput: string | Array<string> ): Array<string> =
   if (Array.isArray(paramInput)) return paramInput
   return paramInput.split(',')
 }
+
+export const parseJson = (input: string) : unknown => {
+  try {
+    return JSON.parse(input)
+  } catch (error) {
+    console.log(error)
+  }
+  return input
+}

@@ -2,7 +2,7 @@ import { Op, DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions} from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
-import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes, extractSendableAttributesFromObject } from '../helpers/misc'
+import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes, extractSendableAttributesFromObject, parseJson } from '../helpers/misc'
 
 export const productPatternAttributes: ModelAttributes = {
   id: {
@@ -105,14 +105,21 @@ export class ProductPattern extends BaseModel {
     'id', 'name', 'price', 'image', 'description', 'categoryId', 'length', 'material', 'sizes', 'colors', 'defaultSize', 'defaultColor', 'emptyStocks', 'novelty'
   ]
 
-  static async findById (params: Record<string, any>) {
+  static transformPatternObjToSendable (obj) {
+    const sendableObj: Record<string, any> = extractSendableAttributesFromObject(obj, this.sendableAttributes)
+    const deserializedObj = {
+      ...sendableObj,
+      sizes: parseJson(sendableObj.sizes),
+      colors: parseJson(sendableObj.colors),
+    }
+
+    return deserializedObj
+  }
+
+  static async findByIdNumber (params: Record<string, any>) {
     try {
       const result = await ProductPattern.findByPk(params.id)
-      if (result) {
-        const sendableObj = extractSendableAttributesFromObject(result, this.sendableAttributes)
-        return sendableObj
-      }
-
+      if (result) return this.transformPatternObjToSendable(result)
       return null
     } catch (error) {
       console.error("❌ Błąd przy pobieraniu modelu produktu z bazy:", error)

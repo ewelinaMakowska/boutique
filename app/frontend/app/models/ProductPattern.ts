@@ -7,12 +7,20 @@ export interface ProductPatternInterface {
   categoryId: string | null
   length: string | null
   material: string | null
-  sizes: string | null
+  sizes: Array<string> | null
   colors: Array<string> | null
   defaultSize: string | number | null
   defaultColor: string | null
   emptyStocks: null | Array<string | number>
   novelty: boolean | null
+}
+
+const setColorOpts = (colorsFromDb : any) : Array<string> => {
+  return Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
+}
+
+const setSizeOpts = (sizesFromDb: any) : Array<string> => {
+  return Array.isArray(sizesFromDb) ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) : [sizesFromDb]
 }
 
 export default class ProductPattern implements ProductPatternInterface {
@@ -24,7 +32,7 @@ export default class ProductPattern implements ProductPatternInterface {
   categoryId: string | null
   length: string | null
   material: string | null
-  sizes: string | null
+  sizes: Array<string> | null
   colors: Array<string> | null
   defaultSize: string | number | null
   defaultColor: string | null
@@ -37,7 +45,9 @@ export default class ProductPattern implements ProductPatternInterface {
   constructor (sourceObj: ProductPatternInterface | null) {
     if (sourceObj) {
       Object.assign(this, sourceObj)
-      this.sizeOpts = JSON.parse(this.sizes).map(opt => ProductPattern.mapLetterSize(opt))
+      
+      this.sizeOpts = setSizeOpts(this.sizes)
+      this.colorOpts = setColorOpts(this.colors)
       return
     }
 
