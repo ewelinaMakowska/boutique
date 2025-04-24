@@ -8,11 +8,12 @@ import { SelectChangeEvent } from '@mui/material'
 
 interface ProductViewProps {
   productPattern: any,
-  selectedSize: string | null
   handleSizeChoice: (event: SelectChangeEvent<unknown>) => void
   selectedSizeFromURL: string
-  sizeOpts: Array<any>
+  sizeOpts: Array<string>
   handleColorChoice: (event: SelectChangeEvent<unknown>) => void
+  selectedColorFromURL: string,
+  colorOpts: Array<string>
   stock: number | null
   isStockLoading: boolean
   stockLoadingError: string | null
@@ -20,11 +21,12 @@ interface ProductViewProps {
 
 const ProductView = ({
   productPattern,
-  selectedSize,
   handleSizeChoice,
   sizeOpts,
   selectedSizeFromURL,
   handleColorChoice,
+  colorOpts,
+  selectedColorFromURL,
   stock,
   isStockLoading,
   stockLoadingError
@@ -81,8 +83,26 @@ const ProductView = ({
                 </Select>
               </FormControl>
             </div>
-            
+
             <Divider />
+
+            <div style={{marginTop: '30px'}}>
+              <FormControl fullWidth>
+                <InputLabel id="size-select">Wybierz kolor</InputLabel>
+                <Select
+                  labelId="size-select"
+                  value={selectedColorFromURL || ''}
+                  label="Wybierz rozmiar"
+                  onChange={handleColorChoice}
+                >
+                  {colorOpts.map(opt => {
+                    return (
+                      <MenuItem value={opt}>{opt}</MenuItem>
+                    )
+                  })}
+                </Select>
+              </FormControl>
+            </div>
 
          {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>

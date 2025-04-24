@@ -17,27 +17,26 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   const router = useRouter()
   const searchParams = useSearchParams()
 
+
   const selectedSizeFromURL = searchParams.get('size')
-  const selectedColorFromURL = searchParams.get('color')
-
-  const productBaseAttrs = {
-    size: selectedSizeFromURL,
-    color: selectedColorFromURL
-  }
-
-  const sizeOpts = JSON.parse(productPattern.sizes)
-
+  const sizeOpts = JSON.parse(productPattern?.sizes)
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedSize = event.target.value
     router.push(`?size=${selectedSize}`, { scroll: false })
   }
 
-/*   {JSON.parse(productPattern.sizes).map((sizeOpt) => (
-    <ToggleButton key={sizeOpt} value={sizeOpt} aria-label={sizeOpt}>
-      {sizeOpt.toUpperCase()}
-    </ToggleButton>
-  ))} */
+  //web-1      |   colors: '"red"',
+//web-1      |   colors: '["red", "black"]',
 
+
+  const setColorOpts = (colorsFromProductPattern : string | Array<string>) => {
+    console.log('setColorOpts', colorsFromProductPattern)
+    const isString = typeof colorsFromProductPattern === 'string'
+    return isString ? [JSON.parse(colorsFromProductPattern)] : colorsFromProductPattern
+  }
+
+  const selectedColorFromURL = searchParams.get('color')
+  const colorOpts = setColorOpts(productPattern.colors)
   const handleColorChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedColor = event.target.value
     router.push(`?color=${selectedColor}`, { scroll: false })
@@ -75,11 +74,12 @@ const ProductClientPageContainer = ({ productPattern }: ProductClientPageContain
   return (
     <ProductView
       productPattern={productPattern}
-      selectedSize={selectedSizeFromURL}
       handleSizeChoice={handleSizeChoice}
       selectedSizeFromURL={selectedSizeFromURL}
       sizeOpts={sizeOpts}
       handleColorChoice={handleColorChoice}
+      selectedColorFromURL={selectedColorFromURL}
+      colorOpts={colorOpts}
       stock={stock}
       isStockLoading={isStockLoading}
       stockLoadingError={stockLoadingError}
