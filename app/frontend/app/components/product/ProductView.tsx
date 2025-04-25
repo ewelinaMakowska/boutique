@@ -80,7 +80,7 @@ const ProductView = ({
                 >
                   {sizeOpts.map(opt => {
                     return (
-                      <MenuItem value={opt}>{opt}</MenuItem>
+                      <MenuItem value={opt.toLowerCase()}>{opt}</MenuItem>
                     )
                   })}
                 </Select>
