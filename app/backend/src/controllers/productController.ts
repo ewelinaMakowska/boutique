@@ -32,6 +32,7 @@ const availablePages = 'integers'
 const availableColors = ['white', 'black', 'grey', 'silver', 'gold', 'beige', 'brown','cream', 'pink', 'violet', 'purple', 'red', 'orange', 'yellow', 'green', 'blue']
 const availableLengths = ['mini', 'midi', 'maxi']
 const availableNovelties = 'booleans'
+const availableSizes = ['xxs', 'xs', 's', 'l', 'm', 'l', 'xl', 'xxl', 'xxxl', 'sm', 'lg', 'md']
 
 export const getProductPatterns = async (
   req: Request<{}, {}, {}, FullQuery>,
@@ -138,10 +139,24 @@ export const getProductStock = async (
   req: Request<{ productPatternId: string; size: string }>,
   res: Response
 ) => {
+  console.log('📍 Endpoint: /productStock', req.query)
+
+  const requiredParams = { 
+    product_pattern_id: 'numbers',
+    size: availableSizes,
+    color: availableColors
+  }
+  const permittedParams = { ...requiredParams }
+
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
+
+  if (!result) {
+    return res.status(400).json({ error: 'Validation failed', details })
+  }
+
   try {
     const data = await Product.findOneByColorAndSize(req.query)
     if (data) return res.status(200).json({ data })
-    //res.json((data as any)?.stock ?? 0)
     return res.status(404).json('No product found')
   } catch (error) {
     console.error("❌ Błąd pobierania stanu produktu:", error)
