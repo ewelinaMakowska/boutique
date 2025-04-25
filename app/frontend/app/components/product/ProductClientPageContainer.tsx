@@ -52,7 +52,7 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
         `${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${productPattern.id}/${selectedSizeFromURL}`
       ) */
       
-      const res = await ReqSender.sendGet(`stock/${productPattern.id}/${selectedSizeFromURL}`)
+      const res = await ReqSender.sendGet(`products/stock/${productPattern.id}/${selectedSizeFromURL}`)
 
       if (res.ok) {
         setStock(await res.json())

@@ -54,4 +54,24 @@ export const productOptions: BaseModelOptions = {
 }
 
 export class Product extends BaseModel {
+  static sendableAttributes = ['id', 'productPatternId', 'image', 'color', 'stock', 'size']
+
+  static async findOneByColorAndSize (query: Record<string, any>) {
+    try {
+      const data = await Product.findOne({
+        where: {
+          productPatternId: query.product_pattern_id,
+          size: query.size,
+          color: query.color
+        },
+          attributes: ['stock'],
+      })
+
+      return data
+    } catch (error) {
+      console.error("❌ Błąd przy pobieraniu produktu z bazy:", error)
+      throw error
+    }
+  
+  }
 }

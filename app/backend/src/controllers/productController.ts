@@ -138,17 +138,11 @@ export const getProductStock = async (
   req: Request<{ product_pattern_id: string; size: string }>,
   res: Response
 ) => {
-  //todo: requires changes
   try {
-    const data = await Product.findOne({
-      where: {
-        productPatternId: req.params.product_pattern_id,
-        size: req.params.size,
-      },
-      attributes: ['stock'],
-    })
-
-    res.json((data as any)?.stock ?? 0)
+    const data = await Product.findOneByColorAndSize(req.query)
+    if (data) return res.status(200).json({ data })
+    //res.json((data as any)?.stock ?? 0)
+    return res.status(404).json('No product found')
   } catch (error) {
     console.error("❌ Błąd pobierania stanu produktu:", error)
     res.status(500).json({ message: "Błąd serwera", error })
