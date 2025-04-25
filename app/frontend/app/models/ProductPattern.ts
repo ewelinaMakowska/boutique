@@ -58,10 +58,6 @@ export default class ProductPattern implements ProductPatternInterface {
     return !!this.id
   }
 
-  //isReady
-  //sizeOpts
-  //colorOpts
-
   static get letterSizes () : Array<string> {
     return ['xxs', 'xs', 's', 'sm', 'm', 'md', 'l', 'lg', 'xl', 'xxl', 'xxl', 'xxxl', 'xxxl']
   }
