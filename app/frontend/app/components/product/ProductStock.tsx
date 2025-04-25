@@ -6,23 +6,32 @@ interface ProductStockProps {
   stockLoadingError: string
 }
 
+const setStockMessage = (stock: number, isStockLoading: boolean, stockLoadingError: string) : string => {
+  if (isStockLoading) {
+    return 'Ładowanie stanu produktu...'
+  } else if (!isStockLoading && stockLoadingError) {
+    return 'Nie udało się sprawdzić dostępności produktu. Spróbuj odświeżyć stronę.'
+  } else if (!isStockLoading && !stockLoadingError && !stock) {
+    return 'Produkt niedostępny'
+  } else if (!isStockLoading && !stockLoadingError && stock) {
+    return `Dostępność: ${stock} szt.`
+  } else {
+    return 'Brak danych o dostępności.'
+  }
+}
+
 const ProductStock = ({ stock, isStockLoading, stockLoadingError }: ProductStockProps) => {
+  const message = setStockMessage(stock, isStockLoading, stockLoadingError)
+
   return (
-    <div>
+    <div style={{ marginTop: '10px' }}>
       <h3>Dostępność:</h3>
-      {isStockLoading ? (
-        <p className="text-gray-500">Ładowanie stanu produktu...</p>
-      ) : stockLoadingError ? (
-        <p className="text-gray-500">
-          Nie udało się sprawdzić dostępności produktu. Spróbuj odświeżyć stronę.
-        </p>
-      ) : stock > 0 ? (
-        <p className="text-green-500">Dostępność:{stock} szt.</p>
-      ) : stock === 0 ? (
-        <p className="text-gray-500">Produkt niedostępny</p>
-      ) : (
-        <p className="text-gray-500">Brak danych o dostępności.</p>
-      )}
+      <p 
+        className="text-gray-500"
+        style={{ marginTop: '0px' }}
+      >
+        { message }
+      </p>
     </div>
   )
 }

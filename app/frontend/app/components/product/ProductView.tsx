@@ -113,8 +113,14 @@ const ProductView = ({
                   </FormControl>
                 </div>
                 <Divider />
-            </div>
-          )}
+              </div>
+            )}
+
+            <ProductStock
+              stock={stock}
+              isStockLoading={isStockLoading}
+              stockLoadingError={stockLoadingError}
+            />
 
          {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>
