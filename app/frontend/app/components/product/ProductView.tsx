@@ -116,11 +116,11 @@ const ProductView = ({
               </div>
             )}
 
-            <ProductStock
+            {!isStockLoading && (<ProductStock
               stock={stock}
               isStockLoading={isStockLoading}
               stockLoadingError={stockLoadingError}
-            />
+            />)}
 
          {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>
