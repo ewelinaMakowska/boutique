@@ -58,14 +58,17 @@ export class Product extends BaseModel {
   static sendableAttributes = ['id', 'productPatternId', 'image', 'color', 'stock', 'size']
 
   static async findOneByColorAndSize (query: Record<string, any>) {
+    const where: Record<string, unknown> = {
+      productPatternId: query.product_pattern_id
+    }
+
+    if (query.size) where.size = query.size
+    if (query.color) where.color = query.color
+
     try {
       const data = await Product.findOne({
-        where: {
-          productPatternId: query.product_pattern_id,
-          size: query.size,
-          color: query.color
-        },
-          attributes: ['stock'],
+        where,
+        attributes: ['stock'],
       })
 
       return data ? parseJson(data as unknown as string) : null 

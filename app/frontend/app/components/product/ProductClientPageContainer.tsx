@@ -30,12 +30,32 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   }
 
   const selectedColorFromURL = searchParams.get('color')
+  console.log('selectedColorFromURL', selectedColorFromURL)
   const handleColorChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedColor = event.target.value
     const params = new URLSearchParams(searchParams.toString())
     params.set('color', selectedColor.toString())
     router.push(`?${params.toString()}`, { scroll: false })
   }
+
+  const definingAttrsMapping = {
+    color: selectedColorFromURL,
+    size: selectedSizeFromURL
+  }
+
+  const areDefiningAttrsDefined = () => {
+    if (!productPattern.definingAttrs.length) return true
+
+    const definingAttrs = Object.fromEntries(
+      Object.entries(definingAttrsMapping).filter(([key]) => productPattern.definingAttrs.includes(key))
+    )
+
+    const lackOfImportantAttr = Object.values(definingAttrs).includes(null) || Object.values(definingAttrs).includes('')
+
+    return !lackOfImportantAttr
+  }
+
+  const defined = areDefiningAttrsDefined()
 
   const [stock, setStock] = useState<number | null>(null)
   const [isStockLoading, setIsStockLoading] = useState(true)
@@ -48,13 +68,13 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
     try {
       const params = {
         productPatternId: productPattern.id,
-        size: selectedSizeFromURL,
-        color: selectedColorFromURL
+        size: selectedSizeFromURL || '',
+        color: selectedColorFromURL || ''
       }
       
       const res = await ReqSender.sendGetClient('products/stock', params)
       console.log('RES', res)
-      if (res?.data.stock) setStock(await res.data.stock.json())
+      if (res?.data.stock) setStock(await res.data.stock)
     } catch (error) {
       console.error('Błąd pobierania stanu produktu:', error, error.details)
       setStockLoadingError(
@@ -65,9 +85,9 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   }
 
   useEffect(() => {
-    if (!selectedSizeFromURL || !selectedColorFromURL) return
+    if (!defined) return
     fetchStock()
-  }, [selectedSizeFromURL, selectedColorFromURL])
+  }, [defined])
 
   return (
     <ProductView

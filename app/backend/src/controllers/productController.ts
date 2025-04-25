@@ -143,10 +143,12 @@ export const getProductStock = async (
 
   const requiredParams = { 
     product_pattern_id: 'numbers',
+  }
+  const permittedParams = { 
+    ...requiredParams,
     size: availableSizes,
     color: availableColors
   }
-  const permittedParams = { ...requiredParams }
 
   const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
 
