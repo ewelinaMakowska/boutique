@@ -69,43 +69,52 @@ const ProductView = ({
 
             <Divider />
 
-            <div style={{marginTop: '30px'}}>
-              <FormControl fullWidth>
-                <InputLabel id="size-select">Wybierz rozmiar</InputLabel>
-                <Select
-                  labelId="size-select"
-                  value={selectedSizeFromURL || ''}
-                  label="Wybierz rozmiar"
-                  onChange={handleSizeChoice}
-                >
-                  {sizeOpts.map(opt => {
-                    return (
-                      <MenuItem value={opt.toLowerCase()}>{opt}</MenuItem>
-                    )
-                  })}
-                </Select>
-              </FormControl>
-            </div>
+            {(productPattern.sizeOpts.length > 1) && (
+              <div>
+                <div style={{marginTop: '30px'}}>
+                <FormControl fullWidth>
+                  <InputLabel id="size-select">Wybierz rozmiar</InputLabel>
+                  <Select
+                    labelId="size-select"
+                    value={selectedSizeFromURL || ''}
+                    label="Wybierz rozmiar"
+                    onChange={handleSizeChoice}
+                  >
+                    {sizeOpts.map(opt => {
+                      return (
+                        <MenuItem value={opt.toLowerCase()}>{opt}</MenuItem>
+                      )
+                    })}
+                  </Select>
+                </FormControl>
+              </div>
 
-            <Divider />
-
-            <div style={{marginTop: '30px'}}>
-              <FormControl fullWidth>
-                <InputLabel id="size-select">Wybierz kolor</InputLabel>
-                <Select
-                  labelId="size-select"
-                  value={selectedColorFromURL || ''}
-                  label="Wybierz rozmiar"
-                  onChange={handleColorChoice}
-                >
-                  {colorOpts.map(opt => {
-                    return (
-                      <MenuItem value={opt}>{lang.t(opt)}</MenuItem>
-                    )
-                  })}
-                </Select>
-              </FormControl>
+              <Divider />
             </div>
+            )}
+
+            {(productPattern.colorOpts.length > 1) && (
+              <div>
+                <div style={{marginTop: '30px'}}>
+                  <FormControl fullWidth>
+                    <InputLabel id="size-select">Wybierz kolor</InputLabel>
+                    <Select
+                      labelId="size-select"
+                      value={selectedColorFromURL || ''}
+                      label="Wybierz rozmiar"
+                      onChange={handleColorChoice}
+                    >
+                      {colorOpts.map(opt => {
+                        return (
+                          <MenuItem value={opt}>{lang.t(opt)}</MenuItem>
+                        )
+                      })}
+                    </Select>
+                  </FormControl>
+                </div>
+                <Divider />
+            </div>
+          )}
 
          {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>
