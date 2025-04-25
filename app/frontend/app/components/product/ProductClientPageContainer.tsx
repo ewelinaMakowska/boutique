@@ -48,15 +48,15 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
     setStockLoadingError(null)
 
     try {
-  /*     const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL_2}/api/products/stock/${productPattern.id}/${selectedSizeFromURL}`
-      ) */
-      
-      const res = await ReqSender.sendGet(`products/stock/${productPattern.id}/${selectedSizeFromURL}`)
-
-      if (res.ok) {
-        setStock(await res.json())
+      const params = {
+        productPatternId: productPattern.id,
+        size: selectedSizeFromURL,
+        color: selectedColorFromURL
       }
+      
+      const res = await ReqSender.sendGet('products/stock', params)
+
+      if (res.ok) setStock(await res.json())
     } catch (error) {
       setStockLoadingError(
         (error as Error).message || 'Błąd pobierania informacji o stanie produktu'
