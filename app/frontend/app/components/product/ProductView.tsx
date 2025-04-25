@@ -11,10 +11,8 @@ interface ProductViewProps {
   productPattern: any,
   handleSizeChoice: (event: SelectChangeEvent<unknown>) => void
   selectedSizeFromURL: string
-  sizeOpts: Array<string>
   handleColorChoice: (event: SelectChangeEvent<unknown>) => void
   selectedColorFromURL: string,
-  colorOpts: Array<string>
   stock: number | null
   isStockLoading: boolean
   stockLoadingError: string | null
@@ -23,10 +21,8 @@ interface ProductViewProps {
 const ProductView = ({
   productPattern,
   handleSizeChoice,
-  sizeOpts,
   selectedSizeFromURL,
   handleColorChoice,
-  colorOpts,
   selectedColorFromURL,
   stock,
   isStockLoading,
@@ -80,7 +76,7 @@ const ProductView = ({
                     label="Wybierz rozmiar"
                     onChange={handleSizeChoice}
                   >
-                    {sizeOpts.map(opt => {
+                    {productPattern.sizeOpts.map(opt => {
                       return (
                         <MenuItem value={opt.toLowerCase()}>{opt}</MenuItem>
                       )
@@ -104,7 +100,7 @@ const ProductView = ({
                       label="Wybierz rozmiar"
                       onChange={handleColorChoice}
                     >
-                      {colorOpts.map(opt => {
+                      {productPattern.colorOpts.map(opt => {
                         return (
                           <MenuItem value={opt}>{lang.t(opt)}</MenuItem>
                         )
