@@ -22,7 +22,6 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   console.log('typeof sizes', typeof productPattern.sizes)
 
   const selectedSizeFromURL = searchParams.get('size')
-  const sizeOpts = productPattern.sizeOpts
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedSize : string = event.target.value as string
     const params = new URLSearchParams(searchParams.toString())
@@ -31,7 +30,6 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   }
 
   const selectedColorFromURL = searchParams.get('color')
-  const colorOpts = productPattern.colorOpts
   const handleColorChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedColor = event.target.value
     const params = new URLSearchParams(searchParams.toString())
@@ -76,10 +74,8 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
       productPattern={productPattern}
       handleSizeChoice={handleSizeChoice}
       selectedSizeFromURL={selectedSizeFromURL}
-      sizeOpts={sizeOpts}
       handleColorChoice={handleColorChoice}
       selectedColorFromURL={selectedColorFromURL}
-      colorOpts={colorOpts}
       stock={stock}
       isStockLoading={isStockLoading}
       stockLoadingError={stockLoadingError}

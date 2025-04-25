@@ -58,6 +58,23 @@ export default class ProductPattern implements ProductPatternInterface {
     return !!this.id
   }
 
+  get hasMultipleColorOpts () {
+    return this.colorOpts.length > 1
+  }
+
+  get hasMultipleSizeOpts () {
+    return this.sizeOpts.length > 1
+  }
+
+  get definingAttrs () {
+    if (this.categoryId === '1') {
+      if (this.hasMultipleColorOpts && this.hasMultipleSizeOpts) return ['color', 'size']
+      if (!this.hasMultipleColorOpts && this.hasMultipleSizeOpts) return ['size']
+      if (this.hasMultipleColorOpts && !this.hasMultipleSizeOpts) return ['color']
+      return []
+    }
+  }
+
   static get letterSizes () : Array<string> {
     return ['xxs', 'xs', 's', 'sm', 'm', 'md', 'l', 'lg', 'xl', 'xxl', 'xxl', 'xxxl', 'xxxl']
   }
