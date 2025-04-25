@@ -1,6 +1,7 @@
 import { DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
 import { updateEmptyStocks } from '../triggers'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
+import { parseJson } from '../helpers/misc'
 
 export const productAttributes: ModelAttributes = {
   id: {
@@ -67,7 +68,7 @@ export class Product extends BaseModel {
           attributes: ['stock'],
       })
 
-      return data
+      return data ? parseJson(data as unknown as string) : null 
     } catch (error) {
       console.error("❌ Błąd przy pobieraniu produktu z bazy:", error)
       throw error

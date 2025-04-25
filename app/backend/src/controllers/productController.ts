@@ -135,7 +135,7 @@ export const getProductOptions = async (
 }
 
 export const getProductStock = async (
-  req: Request<{ product_pattern_id: string; size: string }>,
+  req: Request<{ productPatternId: string; size: string }>,
   res: Response
 ) => {
   try {

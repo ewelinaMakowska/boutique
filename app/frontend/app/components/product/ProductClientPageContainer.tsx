@@ -54,10 +54,10 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
         color: selectedColorFromURL
       }
       
-      const res = await ReqSender.sendGet('products/stock', params)
-
-      if (res.ok) setStock(await res.json())
+      const res = await ReqSender.sendGetClient('products/stock', params)
+      if (res.ok) setStock(await res.data.stock.json())
     } catch (error) {
+      console.error('Błąd pobierania stanu produktu:', error, error.details)
       setStockLoadingError(
         (error as Error).message || 'Błąd pobierania informacji o stanie produktu'
       )
