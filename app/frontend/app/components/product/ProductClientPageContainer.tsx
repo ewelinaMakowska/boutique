@@ -25,14 +25,18 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   const sizeOpts = productPattern.sizeOpts
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedSize : string = event.target.value as string
-    router.push(`?size=${ProductPattern.mapLetterSize(selectedSize)}`, { scroll: false })
+    const params = new URLSearchParams(searchParams.toString())
+    params.set('size', selectedSize.toString().toLowerCase())
+    router.push(`?${params.toString()}`, { scroll: false })
   }
 
   const selectedColorFromURL = searchParams.get('color')
   const colorOpts = productPattern.colorOpts
   const handleColorChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedColor = event.target.value
-    router.push(`?color=${selectedColor}`, { scroll: false })
+    const params = new URLSearchParams(searchParams.toString())
+    params.set('color', selectedColor.toString())
+    router.push(`?${params.toString()}`, { scroll: false })
   }
 
   const [stock, setStock] = useState<number | null>(null)
