@@ -1,5 +1,5 @@
-const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/api`
-const baseUrlClient = `${process.env.PUBLIC_API_URL}/api`
+const baseUrl = `${process.env.SERVER_API_URL}/api`
+const baseUrlClient = `${process.env.NEXT_PUBLIC_API_URL}/api`
 const defaultNextOpts: RequestInit = {
   next: { revalidate: 60 },
 }

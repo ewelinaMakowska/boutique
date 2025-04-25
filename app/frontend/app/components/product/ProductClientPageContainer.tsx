@@ -55,7 +55,7 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
       }
       
       const res = await ReqSender.sendGetClient('products/stock', params)
-      if (res.ok) setStock(await res.data.stock.json())
+      //if (res.ok) setStock(await res.data.stock.json())
     } catch (error) {
       console.error('Błąd pobierania stanu produktu:', error, error.details)
       setStockLoadingError(
