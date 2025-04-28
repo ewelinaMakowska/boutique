@@ -37,8 +37,12 @@ const ColorSelect = ({
                 key={i}
               >
                 <div className={styles['option']}>
-                  <p>{lang.t(opt.value)}</p> 
-                  <p className={styles['option__description']}>dostępny</p>
+                  <p className={styles['option__text']}>
+                    {lang.t(opt.value)}
+                  </p> 
+                  <div className={styles['option__description-wrapper']}>
+                    <p className={styles['option__description']}>dostępny</p>
+                  </div>
                 </div>
               </MenuItem>
             )

@@ -1,4 +1,5 @@
 .option {
+  width: 100%;
   display: flex;
   justify-content: space-between;
 
@@ -7,10 +8,22 @@
     margin-bottom: 0;
   }
 
-  &__description {
-    font-style: italic;
-    color: #efe3e3;
+  &__text {
+    width: 60%;
   }
+
+  &__description-wrapper {
+    display: inline-block;
+    text-align: center;
+
+    .option__description {
+      font-style: italic;
+      color: #9988a7;
+      display: inline-block;
+    }
+  }
+
+
 }
 
 
