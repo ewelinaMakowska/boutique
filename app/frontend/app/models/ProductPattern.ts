@@ -66,16 +66,21 @@ export default class ProductPattern implements ProductPatternInterface {
     this.products = []
   }
 
-  get isEmpty () {
+  get isEmpty () : boolean {
     return !!this.id
   }
 
-  get hasMultipleColorOpts () {
+  get hasMultipleColorOpts () : boolean {
     return this.colorOpts.length > 1
   }
 
-  get hasMultipleSizeOpts () {
+  get hasMultipleSizeOpts () : boolean {
     return this.sizeOpts.length > 1
+  }
+
+  get isAvailable () : boolean {
+    if (!this.products.length) return false
+    return !!this.products.filter(product => product.stock > 0)
   }
 
   get definingAttrs () {
@@ -85,6 +90,11 @@ export default class ProductPattern implements ProductPatternInterface {
       if (this.hasMultipleColorOpts && !this.hasMultipleSizeOpts) return ['color']
       return []
     }
+  }
+
+  productOfSizeAndColor (size: string | null, color: string | null) : Product {
+    if (!size || !color) return
+    return this.products.filter(product => (product.size === size) && (product.color === color))
   }
 
   static get letterSizes () : Array<string> {
