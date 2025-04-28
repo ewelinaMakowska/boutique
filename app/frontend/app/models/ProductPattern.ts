@@ -23,13 +23,11 @@ export interface SourceObjInterface {
 } 
 
 interface sizeOpt {
-  displayText: string,
   value: string,
   available: boolean
 }
 
 interface colorOpt {
-  displayText: string,
   value: string,
   available: boolean
 }
@@ -137,7 +135,6 @@ export default class ProductPattern implements ProductPatternInterface {
     const valuesArray = Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
     return valuesArray.map(val => {
       return {
-        displayText: val,
         value: val,
         available: this.availableInColor(val)
       }

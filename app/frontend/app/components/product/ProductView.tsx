@@ -69,16 +69,19 @@ const ProductView = ({
               <div>
                 <div style={{marginTop: '30px'}}>
                   <FormControl fullWidth>
-                    <InputLabel id="size-select">Wybierz kolor</InputLabel>
+                    <InputLabel id="color-select">Wybierz kolor</InputLabel>
                     <Select
-                      labelId="size-select"
+                      labelId="color-select"
                       value={selectedColorFromURL || ''}
-                      label="Wybierz rozmiar"
+                      label="Wybierz kolor"
                       onChange={handleColorChoice}
                     >
-                      {productPattern.colorOpts.map(opt => {
+                      {productPattern.colorOpts.map((opt, i) => {
                         return (
-                          <MenuItem value={opt}>{lang.t(opt)}</MenuItem>
+                          <MenuItem value={opt.value} key={i}>
+                            <span>{lang.t(opt.value)}</span> 
+                            <span>Dostępny</span>
+                          </MenuItem>
                         )
                       })}
                     </Select>
