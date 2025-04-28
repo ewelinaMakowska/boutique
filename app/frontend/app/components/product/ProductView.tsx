@@ -66,35 +66,12 @@ const ProductView = ({
 
             <Divider />
 
-            {(productPattern.colorOpts.length > 1) && (
+            {(productPattern.hasMultipleColorOpts) && (
               <ColorSelect 
                 colorOpts={productPattern.colorOpts}
                 handleColorChoice={handleColorChoice}
                 selectedColorFromURL={selectedColorFromURL}
               />
-      /*         <div>
-                <div style={{marginTop: '30px'}}>
-                  <FormControl fullWidth>
-                    <InputLabel id="color-select">Wybierz kolor</InputLabel>
-                    <Select
-                      labelId="color-select"
-                      value={selectedColorFromURL || ''}
-                      label="Wybierz kolor"
-                      onChange={handleColorChoice}
-                    >
-                      {productPattern.colorOpts.map((opt, i) => {
-                        return (
-                          <MenuItem value={opt.value} key={i}>
-                            <span>{lang.t(opt.value)}</span> 
-                            <span>Dostępny</span>
-                          </MenuItem>
-                        )
-                      })}
-                    </Select>
-                  </FormControl>
-                </div>
-                <Divider />
-              </div> */
             )}
 
         {/*     {(productPattern.sizeOpts.length > 1) && (
