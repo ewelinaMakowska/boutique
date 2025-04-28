@@ -22,12 +22,12 @@ export interface SourceObjInterface {
   products: Array<ProductInterface>
 } 
 
-interface sizeOpt {
+export interface SizeOptionInterface {
   value: string,
   available: boolean
 }
 
-interface colorOpt {
+export interface ColorOptionInterface {
   value: string,
   available: boolean
 }

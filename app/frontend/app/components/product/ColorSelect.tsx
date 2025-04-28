@@ -1,9 +1,11 @@
-import { Divider, ToggleButtonGroup, ToggleButton, FormControl, InputLabel, Select, MenuItem } from "@mui/material"
+import { FormControl, InputLabel, Select, MenuItem } from "@mui/material"
 import { SelectChangeEvent } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
+import { ColorOptionInterface } from "../../models/ProductPattern"
+import styles from './OptionSelect.module.scss'
 
 interface ColorSelectProps {
-  colorOpts: Array<any>
+  colorOpts: Array<ColorOptionInterface>
   handleColorChoice: (event: SelectChangeEvent<unknown>) => void
   selectedColorFromURL: string,
 }
@@ -18,7 +20,10 @@ const ColorSelect = ({
   return (     
     <div style={{marginTop: '30px'}}>
       <FormControl fullWidth>
-        <InputLabel id="color-select">Wybierz kolor</InputLabel>
+        <InputLabel id="color-select">
+          Wybierz kolor
+        </InputLabel>
+        
         <Select
           labelId="color-select"
           value={selectedColorFromURL || ''}
@@ -27,9 +32,14 @@ const ColorSelect = ({
         >
           {colorOpts.map((opt, i) => {
             return (
-              <MenuItem value={opt.value} key={i}>
-                <span>{lang.t(opt.value)}</span> 
-                <span>Dostępny</span>
+              <MenuItem 
+                value={opt.value} 
+                key={i}
+              >
+                <div className={styles['option']}>
+                  <p>{lang.t(opt.value)}</p> 
+                  <p className={styles['option__description']}>dostępny</p>
+                </div>
               </MenuItem>
             )
           })}

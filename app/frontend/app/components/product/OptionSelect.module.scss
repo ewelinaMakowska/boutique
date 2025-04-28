@@ -1,0 +1,16 @@
+.option {
+  display: flex;
+  justify-content: space-between;
+
+  p {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  &__description {
+    font-style: italic;
+    color: #efe3e3;
+  }
+}
+
+
