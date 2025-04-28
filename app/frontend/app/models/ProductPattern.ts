@@ -1,3 +1,5 @@
+import { ProductInterface } from "./Product"
+
 export interface ProductPatternInterface {
   id: string | null
   name: string | null
@@ -14,6 +16,11 @@ export interface ProductPatternInterface {
   emptyStocks: null | Array<string | number>
   novelty: boolean | null
 }
+
+export interface SourceObjInterface {
+  data: ProductPatternInterface,
+  products: Array<ProductInterface>
+} 
 
 const setColorOpts = (colorsFromDb : Array<string> | string) : Array<string> => {
   return Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
@@ -39,12 +46,16 @@ export default class ProductPattern implements ProductPatternInterface {
   emptyStocks: null | Array<string | number>
   novelty: boolean | null
 
+  products: Array<ProductInterface>
+
   sizeOpts: Array<string> | null
   colorOpts: Array<string> | null
 
-  constructor (sourceObj: ProductPatternInterface | null) {
+  constructor (sourceObj: SourceObjInterface | null) {
     if (sourceObj) {
-      Object.assign(this, sourceObj)
+      Object.assign(this, sourceObj.productPattern)
+
+      this.products = sourceObj.products
       
       this.sizeOpts = setSizeOpts(this.sizes)
       this.colorOpts = setColorOpts(this.colors)
@@ -52,6 +63,7 @@ export default class ProductPattern implements ProductPatternInterface {
     }
 
     for (const key of Object.keys(this)) this[key] = null
+    this.products = []
   }
 
   get isEmpty () {
