@@ -22,19 +22,9 @@ export interface SourceObjInterface {
   products: Array<ProductInterface>
 } 
 
-export interface SizeOptionInterface {
+export interface OptionInterface {
   value: string,
   available: boolean
-}
-
-export interface ColorOptionInterface {
-  value: string,
-  available: boolean
-}
-
-const setSizeOpts = (sizesFromDb: Array<string> | string) : Array<string> => {
-  console.log('setSizeOpts')
-  return Array.isArray(sizesFromDb) ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) : [sizesFromDb]
 }
 
 export default class ProductPattern implements ProductPatternInterface {
@@ -55,8 +45,8 @@ export default class ProductPattern implements ProductPatternInterface {
 
   products: Array<ProductInterface>
 
-  sizeOpts: Array<string> | null
-  colorOpts: Array<ColorOptionInterface> | null
+  sizeOpts: Array<OptionInterface> | null
+  colorOpts: Array<OptionInterface> | null
 
   constructor (sourceObj: SourceObjInterface | null) {
     if (sourceObj) {
@@ -64,7 +54,7 @@ export default class ProductPattern implements ProductPatternInterface {
 
       this.products = sourceObj.products
       
-      this.sizeOpts = setSizeOpts(this.sizes)
+      this.sizeOpts = this.setSizeOpts(this.sizes)
       this.colorOpts = this.setColorOpts(this.colors)
       return
     }
@@ -120,6 +110,7 @@ export default class ProductPattern implements ProductPatternInterface {
   availableInColor (color: string | null) : boolean {
     if (!color) return null
     if (!this.products.length) return false
+
     const products = this.products.filter(product => (product.color === color) && product.stock)
     return !!products.length
   }
@@ -137,12 +128,24 @@ export default class ProductPattern implements ProductPatternInterface {
     return !!this.productOfSizeAndColor(size, color)?.stock
   }
 
-  setColorOpts = (colorsFromDb : Array<string> | string) : Array<ColorOptionInterface> => {
+  setColorOpts (colorsFromDb : Array<string> | string) : Array<OptionInterface> {
     const valuesArray = Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
     return valuesArray.map(val => {
       return {
         value: val,
         available: this.availableInColor(val)
+      }
+    })
+  }
+
+  setSizeOpts (sizesFromDb : Array<string> | string) : Array<OptionInterface> {
+    console.log('setSizeOpts')
+    const valuesArray = Array.isArray(sizesFromDb) ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) : [sizesFromDb]
+
+    return valuesArray.map(val => {
+      return {
+        value: val,
+        available: this.availableInSize(val)
       }
     })
   }

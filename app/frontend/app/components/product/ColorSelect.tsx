@@ -1,11 +1,11 @@
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material"
 import { SelectChangeEvent } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
-import { ColorOptionInterface } from "../../models/ProductPattern"
+import { OptionInterface } from "../../models/ProductPattern"
 import styles from './OptionSelect.module.scss'
 
 interface ColorSelectProps {
-  colorOpts: Array<ColorOptionInterface>
+  colorOpts: Array<OptionInterface>
   handleColorChoice: (event: SelectChangeEvent<unknown>) => void
   selectedColorFromURL: string,
 }
