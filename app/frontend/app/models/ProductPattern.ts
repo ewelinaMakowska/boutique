@@ -92,9 +92,26 @@ export default class ProductPattern implements ProductPatternInterface {
     }
   }
 
-  productOfSizeAndColor (size: string | null, color: string | null) : Product {
-    if (!size || !color) return
+  availableInSize (size: string | null) : boolean {
+    if (!size) return null
+    if (!this.productOfSizeAndColor.length) return false
+    return this.products.filter(product => {
+      const res = product.size === size
+      return res.stock > 0
+    })
+  }
+
+  productOfSizeAndColor (size: string | null, color: string | null) : Product | null {
+    if (!size || !color) return null
+    if (!this.products.length) return null
     return this.products.filter(product => (product.size === size) && (product.color === color))
+  }
+
+  availableInSizeAndColor (size: string | null, color: string | null) : boolean | null {
+    if (!size || !color) return null
+    if (!this.products.length) return false
+
+    return !!this.productOfSizeAndColor(size, color)?.stock
   }
 
   static get letterSizes () : Array<string> {
