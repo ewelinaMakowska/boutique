@@ -22,11 +22,20 @@ export interface SourceObjInterface {
   products: Array<ProductInterface>
 } 
 
-const setColorOpts = (colorsFromDb : Array<string> | string) : Array<string> => {
-  return Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
+interface sizeOpt {
+  displayText: string,
+  value: string,
+  available: boolean
+}
+
+interface colorOpt {
+  displayText: string,
+  value: string,
+  available: boolean
 }
 
 const setSizeOpts = (sizesFromDb: Array<string> | string) : Array<string> => {
+  console.log('setSizeOpts')
   return Array.isArray(sizesFromDb) ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) : [sizesFromDb]
 }
 
@@ -58,11 +67,13 @@ export default class ProductPattern implements ProductPatternInterface {
       this.products = sourceObj.products
       
       this.sizeOpts = setSizeOpts(this.sizes)
-      this.colorOpts = setColorOpts(this.colors)
+      this.colorOpts = this.setColorOpts(this.colors)
       return
     }
 
     for (const key of Object.keys(this)) this[key] = null
+    this.sizeOpts = []
+    this.colorOpts = []
     this.products = []
   }
 
@@ -71,6 +82,7 @@ export default class ProductPattern implements ProductPatternInterface {
   }
 
   get hasMultipleColorOpts () : boolean {
+    if (!Array.isArray(this.colorOpts)) return false
     return this.colorOpts.length > 1
   }
 
@@ -94,11 +106,18 @@ export default class ProductPattern implements ProductPatternInterface {
 
   availableInSize (size: string | null) : boolean {
     if (!size) return null
-    if (!this.productOfSizeAndColor.length) return false
+    if (!this.products.length) return false
     return this.products.filter(product => {
       const res = product.size === size
       return res.stock > 0
     })
+  }
+
+  availableInColor (color: string | null) : boolean {
+    if (!color) return null
+    if (!this.products.length) return false
+    const products = this.products.filter(product => (product.color === color) && product.stock)
+    return !!products.length
   }
 
   productOfSizeAndColor (size: string | null, color: string | null) : Product | null {
@@ -112,6 +131,17 @@ export default class ProductPattern implements ProductPatternInterface {
     if (!this.products.length) return false
 
     return !!this.productOfSizeAndColor(size, color)?.stock
+  }
+
+  setColorOpts = (colorsFromDb : Array<string> | string) : Array<string> => {
+    const valuesArray = Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
+    return valuesArray.map(val => {
+      return {
+        displayText: val,
+        value: val,
+        available: this.availableInColor(val)
+      }
+    })
   }
 
   static get letterSizes () : Array<string> {

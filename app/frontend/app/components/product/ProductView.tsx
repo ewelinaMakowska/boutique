@@ -65,30 +65,6 @@ const ProductView = ({
 
             <Divider />
 
-            {(productPattern.sizeOpts.length > 1) && (
-              <div>
-                <div style={{marginTop: '30px'}}>
-                <FormControl fullWidth>
-                  <InputLabel id="size-select">Wybierz rozmiar</InputLabel>
-                  <Select
-                    labelId="size-select"
-                    value={selectedSizeFromURL || ''}
-                    label="Wybierz rozmiar"
-                    onChange={handleSizeChoice}
-                  >
-                    {productPattern.sizeOpts.map(opt => {
-                      return (
-                        <MenuItem value={opt.toLowerCase()}>{opt}</MenuItem>
-                      )
-                    })}
-                  </Select>
-                </FormControl>
-              </div>
-
-              <Divider />
-            </div>
-            )}
-
             {(productPattern.colorOpts.length > 1) && (
               <div>
                 <div style={{marginTop: '30px'}}>
@@ -111,6 +87,30 @@ const ProductView = ({
                 <Divider />
               </div>
             )}
+
+        {/*     {(productPattern.sizeOpts.length > 1) && (
+              <div>
+                <div style={{marginTop: '30px'}}>
+                <FormControl fullWidth>
+                  <InputLabel id="size-select">Wybierz rozmiar</InputLabel>
+                  <Select
+                    labelId="size-select"
+                    value={selectedSizeFromURL || ''}
+                    label="Wybierz rozmiar"
+                    onChange={handleSizeChoice}
+                  >
+                    {productPattern.sizeOpts.map(opt => {
+                      return (
+                        <MenuItem value={opt.toLowerCase()}>{opt}</MenuItem>
+                      )
+                    })}
+                  </Select>
+                </FormControl>
+              </div>
+
+              <Divider />
+            </div>
+            )} */}
 
             {!isStockLoading && (<ProductStock
               stock={stock}
