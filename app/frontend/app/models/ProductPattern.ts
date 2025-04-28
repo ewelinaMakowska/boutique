@@ -119,7 +119,7 @@ export default class ProductPattern implements ProductPatternInterface {
     if (!size || !color) return null
     if (!this.products.length) return null
 
-    return this.products.find(product => (product.size === size) && (product.color === color))
+    return this.products.find(product => (product.size.toLowerCase() === size.toLowerCase()) && (product.color === color))
   }
 
   availableInSizeAndColor (size: string | null, color: string | null) : boolean | null {
@@ -156,7 +156,7 @@ export default class ProductPattern implements ProductPatternInterface {
   setSizeOptsByColor (color : string | null) {
     if (!color) return
 
-    return this.sizeOpts.map(val => {
+    this.sizeOpts = this.sizeOpts.map(val => {
       return {
         value: val.value,
         available: this.availableInSizeAndColor(val.value, color)

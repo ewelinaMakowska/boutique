@@ -8,16 +8,18 @@ import { ProductPatternInterface } from '../../models/ProductPattern'
 import ReqSender from '../../api/reqSender'
 import { usePathname } from 'next/navigation'
 import { SelectChangeEvent } from '@mui/material'
+import { ProductInterface } from '../../models/Product'
 
 interface ProductClientPageContainerProps {
-  productPatternInfo: ProductPatternInterface | null
+  productPatternInfo: {productPattern: ProductPatternInterface, products: Array<ProductInterface>} | null
 }
 
 const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageContainerProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  const productPattern = new ProductPattern(productPatternInfo)
+  const [productPattern, setProductPattern] = useState(new ProductPattern(productPatternInfo))
+
   console.log('productPattern iss', productPattern)
   console.log('typeof sizes', typeof productPattern.sizes)
 
@@ -35,7 +37,10 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
     const selectedColor = event.target.value
     const params = new URLSearchParams(searchParams.toString())
     params.set('color', selectedColor.toString())
+    params.delete('size')
     router.push(`?${params.toString()}`, { scroll: false })
+
+    productPattern.setSizeOptsByColor(selectedColor as string)
   }
 
   const definingAttrsMapping = {
