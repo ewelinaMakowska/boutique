@@ -1,6 +1,7 @@
 import ProductStock from "./ProductStock"
 import ImagePlaceholder from "../ImagePlaceholder"
 import MoneyDisplay from "../MoneyDisplay"
+import ColorSelect from "./ColorSelect"
 import { Divider, ToggleButtonGroup, ToggleButton, FormControl, InputLabel, Select, MenuItem } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
@@ -66,7 +67,12 @@ const ProductView = ({
             <Divider />
 
             {(productPattern.colorOpts.length > 1) && (
-              <div>
+              <ColorSelect 
+                colorOpts={productPattern.colorOpts}
+                handleColorChoice={handleColorChoice}
+                selectedColorFromURL={selectedColorFromURL}
+              />
+      /*         <div>
                 <div style={{marginTop: '30px'}}>
                   <FormControl fullWidth>
                     <InputLabel id="color-select">Wybierz kolor</InputLabel>
@@ -88,7 +94,7 @@ const ProductView = ({
                   </FormControl>
                 </div>
                 <Divider />
-              </div>
+              </div> */
             )}
 
         {/*     {(productPattern.sizeOpts.length > 1) && (
