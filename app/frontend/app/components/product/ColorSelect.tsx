@@ -35,13 +35,16 @@ const ColorSelect = ({
               <MenuItem 
                 value={opt.value} 
                 key={i}
+                disabled={!opt.available}
               >
                 <div className={styles['option']}>
                   <p className={styles['option__text']}>
                     {lang.t(opt.value)}
                   </p> 
                   <div className={styles['option__description-wrapper']}>
-                    <p className={styles['option__description']}>dostępny</p>
+                    <p className={styles['option__description']}>
+                      {opt.available ? 'dostępny' : 'niedostępny'}
+                    </p>
                   </div>
                 </div>
               </MenuItem>
