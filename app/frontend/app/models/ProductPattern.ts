@@ -118,14 +118,18 @@ export default class ProductPattern implements ProductPatternInterface {
   productOfSizeAndColor (size: string | null, color: string | null) : ProductInterface | null {
     if (!size || !color) return null
     if (!this.products.length) return null
-    return this.products.filter(product => (product.size === size) && (product.color === color))
+
+    return this.products.find(product => (product.size === size) && (product.color === color))
   }
 
   availableInSizeAndColor (size: string | null, color: string | null) : boolean | null {
     if (!size || !color) return null
     if (!this.products.length) return false
 
-    return !!this.productOfSizeAndColor(size, color)?.stock
+    const product = this.productOfSizeAndColor(size, color)
+    if (!product) return false
+
+    return product.stock > 0
   }
 
   setColorOpts (colorsFromDb : Array<string> | string) : Array<OptionInterface> {
@@ -139,13 +143,23 @@ export default class ProductPattern implements ProductPatternInterface {
   }
 
   setSizeOpts (sizesFromDb : Array<string> | string) : Array<OptionInterface> {
-    console.log('setSizeOpts')
     const valuesArray = Array.isArray(sizesFromDb) ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) : [sizesFromDb]
 
     return valuesArray.map(val => {
       return {
         value: val,
         available: this.availableInSize(val)
+      }
+    })
+  }
+
+  setSizeOptsByColor (color : string | null) {
+    if (!color) return
+
+    return this.sizeOpts.map(val => {
+      return {
+        value: val.value,
+        available: this.availableInSizeAndColor(val.value, color)
       }
     })
   }
