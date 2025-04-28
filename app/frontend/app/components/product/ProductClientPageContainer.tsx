@@ -5,7 +5,6 @@ import ProductView from './ProductView'
 import { useRouter, useSearchParams } from 'next/navigation'
 import ProductPattern from '../../models/ProductPattern'
 import { ProductPatternInterface } from '../../models/ProductPattern'
-import ReqSender from '../../api/reqSender'
 import { usePathname } from 'next/navigation'
 import { SelectChangeEvent } from '@mui/material'
 import { ProductInterface } from '../../models/Product'
@@ -19,9 +18,10 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   const searchParams = useSearchParams()
 
   const [productPattern, setProductPattern] = useState(new ProductPattern(productPatternInfo))
+  const [product, setProduct] = useState(null)
+  const [defined, setDefined] = useState(false)
 
   console.log('productPattern iss', productPattern)
-  console.log('typeof sizes', typeof productPattern.sizes)
 
   const selectedSizeFromURL = searchParams.get('size')
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
@@ -58,20 +58,26 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
 
     return !lackOfImportantAttr
   }
-  const defined = areDefiningAttrsDefined()
 
-  const [stock, setStock] = useState<number | null>(null)
+  useEffect(() => {
+    setDefined(areDefiningAttrsDefined())
+  }, [productPattern.definingAttrs])
+
+  useEffect(() => {
+    if (!productPattern || !defined) setProduct(null)
+    const product = productPattern.productOfSizeAndColor(selectedSizeFromURL, selectedColorFromURL)
+    setProduct(product)
+  }, [defined, selectedColorFromURL, selectedSizeFromURL])
+  
 
   return (
     <ProductView
       productPattern={productPattern}
+      product={product}
       handleSizeChoice={handleSizeChoice}
       selectedSizeFromURL={selectedSizeFromURL}
       handleColorChoice={handleColorChoice}
       selectedColorFromURL={selectedColorFromURL}
-      stock={stock}
-      isStockLoading={false}
-      stockLoadingError={false}
     />
   )
 }

@@ -8,27 +8,25 @@ import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
 import { SelectChangeEvent } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
+import { ProductInterface } from "../../models/Product"
+import ProductPattern from "../../models/ProductPattern"
 
 interface ProductViewProps {
-  productPattern: any,
+  productPattern: ProductPattern,
+  product: ProductInterface
   handleSizeChoice: (event: SelectChangeEvent<unknown>) => void
   selectedSizeFromURL: string
   handleColorChoice: (event: SelectChangeEvent<unknown>) => void
   selectedColorFromURL: string,
-  stock: number | null
-  isStockLoading: boolean
-  stockLoadingError: string | null
 }
 
 const ProductView = ({
   productPattern,
+  product,
   handleSizeChoice,
   selectedSizeFromURL,
   handleColorChoice,
   selectedColorFromURL,
-  stock,
-  isStockLoading,
-  stockLoadingError
 }: ProductViewProps) => {
   const lang = useLang()
 
@@ -83,9 +81,9 @@ const ProductView = ({
               />
             )}  
 
-            <ProductStock
-              stock={stock}
-            />
+            {product && <ProductStock
+              stock={product.stock}
+            />}
 
          {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>
