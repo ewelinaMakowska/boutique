@@ -97,17 +97,17 @@ export default class ProductPattern implements ProductPatternInterface {
     if (!size) return null
     if (!this.products.length) return []
 
-    return this.products.filter(product => product.size === size)
+    return this.products.filter(product => product.size.toLowerCase() === size.toLowerCase())
   }
 
-  availableInSize (size: string | null) : boolean {
+  availableInSize (size: string | null) : boolean | null {
     if (!size) return null
     if (!this.products.length) return false
 
-    return !!this.productsOfSize(size).filter(product => product.stock).length
+    return this.productsOfSize(size).some(product => product.stock > 0)
   }
 
-  availableInColor (color: string | null) : boolean {
+  availableInColor (color: string | null) : boolean | null {
     if (!color) return null
     if (!this.products.length) return false
 
