@@ -85,14 +85,20 @@ export const getProductPattern = async (req: Request<{ id: string }>, res: Respo
 
   const { result, details } = validateParams(req.params as unknown as Record<string, unknown>, requiredParams, permittedParams)
 
-  if (!result) {
-    return res.status(400).json({ error: 'Validation failed', details })
-  }
+  if (!result) return res.status(400).json({ error: 'Validation failed', details })
 
   try {
-    const product = await ProductPattern.findByIdNumber(req.params)
-    if (product) return res.status(200).json({ data: product })
-    return res.status(404).json('No product pattern with given id')
+    const productPattern = await ProductPattern.findByIdNumber(req.params)
+    if (!productPattern) return res.status(404).json('No product pattern with given id')
+
+    const products = await Product.indexByProductPatternId(req.params)
+    return res.status(200).json({ 
+      data: {
+        productPattern,
+        products
+      }
+    })
+
   } catch (error) {
     console.error("❌ Błąd pobierania modelu produktu:", error)
     return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania modelu produktu.' })

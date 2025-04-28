@@ -57,6 +57,23 @@ export const productOptions: BaseModelOptions = {
 export class Product extends BaseModel {
   static sendableAttributes = ['id', 'productPatternId', 'image', 'color', 'stock', 'size']
 
+  static async indexByProductPatternId (params: Record<string, any>) {
+    const where: Record<string, unknown> = {
+      productPatternId: params.id
+    }
+
+    try {
+      const data = await Product.findAll({
+        where
+      })
+
+      return data ? parseJson(data as unknown as string) : null 
+    } catch (error) {
+      console.error("❌ Błąd przy pobieraniu produktów z bazy:", error)
+      throw error
+    }
+  }
+
   static async findOneByColorAndSize (query: Record<string, any>) {
     const where: Record<string, unknown> = {
       productPatternId: query.product_pattern_id
@@ -76,6 +93,5 @@ export class Product extends BaseModel {
       console.error("❌ Błąd przy pobieraniu produktu z bazy:", error)
       throw error
     }
-  
   }
 }
