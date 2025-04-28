@@ -83,11 +83,9 @@ const ProductView = ({
               />
             )}  
 
-            {!isStockLoading && (<ProductStock
+            <ProductStock
               stock={stock}
-              isStockLoading={isStockLoading}
-              stockLoadingError={stockLoadingError}
-            />)}
+            />
 
          {/*    <p>Materiał: {productPattern.material}</p>
             <p>{productPattern.description}</p>
