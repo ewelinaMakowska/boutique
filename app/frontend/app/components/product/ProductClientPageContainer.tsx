@@ -42,7 +42,6 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
     color: selectedColorFromURL,
     size: selectedSizeFromURL
   }
-
   const areDefiningAttrsDefined = () => {
     if (!productPattern.definingAttrs.length) return true
 
@@ -54,40 +53,9 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
 
     return !lackOfImportantAttr
   }
-
   const defined = areDefiningAttrsDefined()
 
   const [stock, setStock] = useState<number | null>(null)
-  const [isStockLoading, setIsStockLoading] = useState(true)
-  const [stockLoadingError, setStockLoadingError] = useState<string | null>(null)
-
-  const fetchStock = async () => {
-    setIsStockLoading(true)
-    setStockLoadingError(null)
-
-    try {
-      const params = {
-        productPatternId: productPattern.id,
-        size: selectedSizeFromURL || '',
-        color: selectedColorFromURL || ''
-      }
-      
-      const res = await ReqSender.sendGetClient('products/stock', params)
-      console.log('RES', res)
-      if (res?.data.stock) setStock(await res.data.stock)
-    } catch (error) {
-      console.error('Błąd pobierania stanu produktu:', error, error.details)
-      setStockLoadingError(
-        (error as Error).message || 'Błąd pobierania informacji o stanie produktu'
-      )
-    }
-    setIsStockLoading(false)
-  }
-
-  useEffect(() => {
-    if (!defined) return
-    fetchStock()
-  }, [defined])
 
   return (
     <ProductView
@@ -97,8 +65,8 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
       handleColorChoice={handleColorChoice}
       selectedColorFromURL={selectedColorFromURL}
       stock={stock}
-      isStockLoading={isStockLoading}
-      stockLoadingError={stockLoadingError}
+      isStockLoading={false}
+      stockLoadingError={false}
     />
   )
 }
