@@ -18,7 +18,7 @@ export interface ProductPatternInterface {
 }
 
 export interface SourceObjInterface {
-  data: ProductPatternInterface,
+  productPattern: ProductPatternInterface,
   products: Array<ProductInterface>
 } 
 
@@ -56,7 +56,7 @@ export default class ProductPattern implements ProductPatternInterface {
   products: Array<ProductInterface>
 
   sizeOpts: Array<string> | null
-  colorOpts: Array<string> | null
+  colorOpts: Array<ColorOptionInterface> | null
 
   constructor (sourceObj: SourceObjInterface | null) {
     if (sourceObj) {
@@ -85,6 +85,7 @@ export default class ProductPattern implements ProductPatternInterface {
   }
 
   get hasMultipleSizeOpts () : boolean {
+    if (!Array.isArray(this.sizeOpts)) return false
     return this.sizeOpts.length > 1
   }
 
@@ -102,13 +103,18 @@ export default class ProductPattern implements ProductPatternInterface {
     }
   }
 
+  productsOfSize (size: string | null) : Array<ProductInterface> | null {
+    if (!size) return null
+    if (!this.products.length) return []
+
+    return this.products.filter(product => product.size === size)
+  }
+
   availableInSize (size: string | null) : boolean {
     if (!size) return null
     if (!this.products.length) return false
-    return this.products.filter(product => {
-      const res = product.size === size
-      return res.stock > 0
-    })
+
+    return !!this.productsOfSize(size).filter(product => product.stock).length
   }
 
   availableInColor (color: string | null) : boolean {
@@ -118,7 +124,7 @@ export default class ProductPattern implements ProductPatternInterface {
     return !!products.length
   }
 
-  productOfSizeAndColor (size: string | null, color: string | null) : Product | null {
+  productOfSizeAndColor (size: string | null, color: string | null) : ProductInterface | null {
     if (!size || !color) return null
     if (!this.products.length) return null
     return this.products.filter(product => (product.size === size) && (product.color === color))
@@ -131,7 +137,7 @@ export default class ProductPattern implements ProductPatternInterface {
     return !!this.productOfSizeAndColor(size, color)?.stock
   }
 
-  setColorOpts = (colorsFromDb : Array<string> | string) : Array<string> => {
+  setColorOpts = (colorsFromDb : Array<string> | string) : Array<ColorOptionInterface> => {
     const valuesArray = Array.isArray(colorsFromDb) ? colorsFromDb : [colorsFromDb]
     return valuesArray.map(val => {
       return {
