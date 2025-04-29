@@ -1,6 +1,5 @@
 import ProductStock from "./ProductStock"
 import ProductIllustration from "./ProductIllustration"
-import ImagePlaceholder from "../ImagePlaceholder"
 import MoneyDisplay from "../MoneyDisplay"
 import ColorSelect from "./ColorSelect"
 import SizeSelect from './SizeSelect'
@@ -8,7 +7,6 @@ import { Divider } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
 import { SelectChangeEvent } from '@mui/material'
-import { useLang } from '../../contexts/LangContext'
 import { ProductInterface } from "../../models/Product"
 import ProductPattern from "../../models/ProductPattern"
 
@@ -29,7 +27,6 @@ const ProductView = ({
   handleColorChoice,
   selectedColorFromURL,
 }: ProductViewProps) => {
-  const lang = useLang()
 
   return (
     <div>
