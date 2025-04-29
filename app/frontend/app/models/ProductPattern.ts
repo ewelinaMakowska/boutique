@@ -52,7 +52,7 @@ export default class ProductPattern implements ProductPatternInterface {
     if (sourceObj) {
       Object.assign(this, sourceObj.productPattern)
 
-      this.products = sourceObj.products
+      this.products = sourceObj.products || []
       
       this.sizeOpts = this.setSizeOpts(this.sizes)
       this.colorOpts = this.setColorOpts(this.colors)
@@ -67,6 +67,10 @@ export default class ProductPattern implements ProductPatternInterface {
 
   get isEmpty () : boolean {
     return !!this.id
+  }
+
+  get isNovelty () : boolean {
+    return [1, '1', true, 'true'].includes(this.novelty)
   }
 
   get hasMultipleColorOpts () : boolean {

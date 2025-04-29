@@ -44,7 +44,7 @@ const ProductView = ({
             <ProductIllustration 
               imageUrl={productPattern.image}
               available={productPattern.isAvailable}
-              new={productPattern.novelty}
+              novelty={productPattern.isNovelty}
             />
           </Grid>
           <Grid size={6}>
