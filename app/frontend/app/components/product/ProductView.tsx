@@ -82,8 +82,8 @@ const ProductView = ({
               />
             )}  
 
-            {product && <ProductStock
-              stock={product.stock}
+            {product !== null && <ProductStock
+              stock={product.stock || 0}
             />}   
           </Grid>
         </Grid>
