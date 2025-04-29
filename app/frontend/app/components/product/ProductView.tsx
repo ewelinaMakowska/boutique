@@ -84,32 +84,7 @@ const ProductView = ({
 
             {product && <ProductStock
               stock={product.stock}
-            />}
-
-         {/*    <p>Materiał: {productPattern.material}</p>
-            <p>{productPattern.description}</p>
-            <p>Cena: {productPattern.price} zł</p>
-            <p>Wybierz rozmiar:</p> */}
- {/*            <ToggleButtonGroup
-              value={selectedSize}
-              exclusive
-              onClick={handleSizeChoice}
-              aria-label="text alignment"
-            >
-              {JSON.parse(productPattern.sizes).map((sizeOpt) => (
-                <ToggleButton key={sizeOpt} value={sizeOpt} aria-label={sizeOpt}>
-                  {sizeOpt.toUpperCase()}
-                </ToggleButton>
-              ))}
-            </ToggleButtonGroup> */}
-
-{/*             <p>Wybierz kolor: {productPattern.defaultColor}</p>
- */}{/* 
-            <ProductStock
-              stock={stock}
-              isStockLoading={isStockLoading}
-              stockLoadingError={stockLoadingError}
-            /> */}
+            />}   
           </Grid>
         </Grid>
       </Grid>)

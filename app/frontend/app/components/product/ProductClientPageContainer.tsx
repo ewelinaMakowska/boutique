@@ -60,8 +60,8 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   }
 
   const updateProduct = () => {
-    const product = productPattern.productOfSizeAndColor(selectedSizeFromURL, selectedColorFromURL)
-    setProduct(product)
+    const product = productPattern.getProductByDefinitiveCriteria(selectedColorFromURL, selectedSizeFromURL)
+    product ? setProduct(product) : setProduct(false)
   } 
 
   useEffect(() => {
@@ -73,8 +73,7 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
     if (!productPattern || !defined) setProduct(null)
     if (selectedColorFromURL) productPattern.setSizeOptsByColor(selectedColorFromURL as string)
 
-    const product = productPattern.productOfSizeAndColor(selectedSizeFromURL, selectedColorFromURL)
-    setProduct(product)
+    updateProduct()
   }, [defined, selectedColorFromURL, selectedSizeFromURL])
 
   return (
