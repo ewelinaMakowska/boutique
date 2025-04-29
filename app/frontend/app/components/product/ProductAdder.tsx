@@ -34,6 +34,7 @@ const ProductAdder = ({
     const newQuantity = quantity + 1
     console.log('increaseQuantity', isQuantityOk(newQuantity))
     if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
+    console.log('increased', quantity)
   }
 
   const decreaseQuantity = () => {
@@ -42,17 +43,8 @@ const ProductAdder = ({
   }
 
   const setNewQuantity = (newQuantity : number) => {
+    console.log('setNewQuantity, new quantity', newQuantity)
     if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
-  }
-
-  const handleUpArrow = (event: any) => {
-    console.log('upArrow', event)
-    increaseQuantity()
-  }
-
-  const handleDownArrow = (event: any) => {
-    console.log('downArrow', event)
-    decreaseQuantity()
   }
 
   const changeQuantity = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -86,16 +78,15 @@ const ProductAdder = ({
       <TextField
         type="number"
         label="Ilość"
+        className={styles['quantity-select']}
         value={quantity}
         onChange={changeQuantity}
-        onKeyUp={handleUpArrow}
-        onKeyDown={handleDownArrow}
         disabled={disabled}
         slotProps={{
           input: {},
           htmlInput: {
             min: 1,
-            max: product?.stock || 0,
+            max: product?.stock || 1,
           },
         }}
       />
