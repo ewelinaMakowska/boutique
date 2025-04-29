@@ -75,7 +75,10 @@ const ProductView = ({
             <Divider />
 
             {productPattern.description && 
-            <div dangerouslySetInnerHTML={{ __html: productPattern.description }}>
+            <div 
+              dangerouslySetInnerHTML={{ __html: productPattern.description }}
+              style={{ marginTop: '30px' }}
+            >
             </div>}
           </Grid>
         </Grid>
