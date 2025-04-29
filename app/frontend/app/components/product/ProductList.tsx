@@ -1,8 +1,9 @@
 import Grid from '@mui/material/Grid2'
 import ProductThumb from './ProductThumb'
+import { ProductPatternInterface } from '../../models/ProductPattern'
 
 interface ProductListProps {
-  products:  Array<Record<string, any>>
+  products: Array<ProductPatternInterface>
 }
 
 const ProductList = ({

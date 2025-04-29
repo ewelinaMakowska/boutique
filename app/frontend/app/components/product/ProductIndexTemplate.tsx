@@ -7,10 +7,11 @@ import SortSelect from '../SortSelect'
 import FiltersContainer from '../filters/FiltersContainer'
 import Filters from '../../models/Filters'
 import ProductList from './ProductList'
+import { ProductPatternInterface } from '../../models/ProductPattern'
 
 interface ProductIndexTemplateProps {
   title: string,
-  products:  Array<Record<string, any>>
+  products:  Array<ProductPatternInterface>
   totalPages: number | string
   loaded: boolean
   noProducts: boolean
@@ -44,7 +45,11 @@ const ProductIndexTemplate = ({
           <FiltersContainer filters={filters} loadingError={!filters} />
 
           <div>
-            <SortSelect currentSort={currentSort} defaultValue={''} sortOptions={sortOptions} />
+            <SortSelect 
+              currentSort={currentSort} 
+              defaultValue={''} 
+              sortOptions={sortOptions} 
+            />
           </div>
         </div>
       </Grid>
