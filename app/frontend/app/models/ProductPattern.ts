@@ -79,6 +79,22 @@ export default class ProductPattern implements ProductPatternInterface {
     return this.sizeOpts.length > 1
   }
 
+  get isMultiSizedAndMultiColor () : boolean {
+    return this.hasMultipleSizeOpts && this.hasMultipleColorOpts
+  }
+
+  get isMultiSizedAndMonoColor () : boolean {
+    return this.hasMultipleSizeOpts && !this.hasMultipleColorOpts
+  }
+
+  get isMonoSizedAndMultiColor () : boolean {
+    return !this.hasMultipleSizeOpts && this.hasMultipleColorOpts
+  }
+
+  get isMonoSizedAndMonoColor () : boolean {
+    return !this.hasMultipleSizeOpts && !this.hasMultipleColorOpts
+  }
+
   get isAvailable () : boolean {
     if (!this.products.length) return false
     return !!this.products.filter(product => product.stock > 0)
