@@ -102,9 +102,9 @@ export default class ProductPattern implements ProductPatternInterface {
 
   get definingAttrs () {
     if (this.categoryId === '1') {
-      if (this.hasMultipleColorOpts && this.hasMultipleSizeOpts) return ['color', 'size']
-      if (!this.hasMultipleColorOpts && this.hasMultipleSizeOpts) return ['size']
-      if (this.hasMultipleColorOpts && !this.hasMultipleSizeOpts) return ['color']
+      if (this.isMultiSizedAndMultiColor) return ['color', 'size']
+      if (this.isMultiSizedAndMonoColor) return ['size']
+      if (this.isMonoSizedAndMultiColor) return ['color']
       return []
     }
   }
