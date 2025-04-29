@@ -17,11 +17,39 @@ const ProductAdder = ({
   addToCart
 }: ProductAdderProps) => {
   const [quantity, setQuantity] = useState(1)
+  const [availableAmount, setAvailableAmount] = useState(product?.stock || 0) 
   const disabled = !product || product?.stock === 0
 
-  const changeQuantity = (event) => {
+  const validateInput = (inputValue: string) : number | null => {
+    return parseInt(inputValue)
+  }
+
+  const handleUpArrow = (event: any) => {
+    console.log('up', event)
+  }
+
+  const handleDownArrow = (event: any) => {
+    console.log('down', event)
+
+  }
+
+  const changeQuantity = (event: React.ChangeEvent<HTMLInputElement>) => {
     console.log('changeQuantity', event, typeof event)
-    setQuantity(quantity + 1)
+    if (!product?.stock) return
+
+    const inputValue: number | null = validateInput(event.target.value)
+    if (!inputValue === null) return
+
+    const up = (inputValue - quantity) === 1
+    const down = (inputValue - quantity) === -1
+
+    if (up) {
+      setQuantity(quantity + 1)
+    } else if (down) {
+      setQuantity(quantity - 1)
+    } else {
+      setQuantity(inputValue)
+    }
   }
 
   return (  
@@ -31,8 +59,16 @@ const ProductAdder = ({
         label="Ilość"
         value={quantity}
         onChange={changeQuantity}
+        onKeyUp={handleUpArrow}
+        onKeyDown={handleDownArrow}
         disabled={disabled}
-        inputProps={{ min: 1, max: 10 }}
+        slotProps={{
+          input: {},
+          htmlInput: {
+            min: 1,
+            max: product?.stock || 0,
+          },
+        }}
       />
 
       <Button
