@@ -78,6 +78,7 @@ const ProductView = ({
                 sizeOpts={productPattern.sizeOpts}
                 handleSizeChoice={handleSizeChoice}
                 selectedSizeFromURL={selectedSizeFromURL}
+                color={selectedColorFromURL}
               />
             )}  
 

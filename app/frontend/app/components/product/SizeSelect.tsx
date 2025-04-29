@@ -4,18 +4,27 @@ import { useLang } from '../../contexts/LangContext'
 import { OptionInterface } from "../../models/ProductPattern"
 import styles from './OptionSelect.module.scss'
 
-interface ColorSelectProps {
+interface SizeSelectProps {
   sizeOpts: Array<OptionInterface>
   handleSizeChoice: (event: SelectChangeEvent<unknown>) => void
   selectedSizeFromURL: string,
+  color?: string | null
 }
 
 const SizeSelect = ({
   sizeOpts,
   handleSizeChoice,
   selectedSizeFromURL,
-}: ColorSelectProps) => {
+  color
+}: SizeSelectProps) => {
   const lang = useLang()
+  const getAvailabilityMessage = (availabilityOfOption : boolean, additionalCriterion: string | null) : string => {
+    if (additionalCriterion === null) {
+      return availabilityOfOption ? 'dostępny' : 'niedostępny'
+    } else {
+      return availabilityOfOption ? `dostępny dla koloru ${lang.t(color)}` : `niedostępny dla koloru ${lang.t(color)}`
+    }
+  }
 
   return (     
     <div style={{marginTop: '30px'}}>
@@ -43,7 +52,7 @@ const SizeSelect = ({
                   </p> 
                   <div className={styles['option__description-wrapper']}>
                     <p className={styles['option__description']}>
-                      {opt.available ? 'dostępny' : 'niedostępny'}
+                     { getAvailabilityMessage(opt.available, color) }
                     </p>
                   </div>
                 </div>
