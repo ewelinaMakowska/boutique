@@ -3,6 +3,7 @@ import ProductIllustration from "./ProductIllustration"
 import MoneyDisplay from "../MoneyDisplay"
 import ColorSelect from "./ColorSelect"
 import SizeSelect from './SizeSelect'
+import ProductAdder from './ProductAdder'
 import { Divider, Button, TextField } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
@@ -74,23 +75,11 @@ const ProductView = ({
 
             <Divider />
 
-            <div>
-
-              <TextField
-                type="number"
-                label="Ilość"
-                value={3}
-                onChange={(e) => console.log(e)}
-                inputProps={{ min: 1, max: 10 }}
-              />
-
-              <Button
-                variant="outlined"
-                size="large"
-              >
-                Dodaj do koszyka
-              </Button>
-            </div>
+            <ProductAdder 
+              product={product}
+              productPattern={productPattern}
+              addToCart={null}
+            />
 
             <Divider />
 
