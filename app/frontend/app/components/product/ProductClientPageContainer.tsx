@@ -59,7 +59,13 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
     return !lackOfImportantAttr
   }
 
+  const updateProduct = () => {
+    const product = productPattern.productOfSizeAndColor(selectedSizeFromURL, selectedColorFromURL)
+    setProduct(product)
+  } 
+
   useEffect(() => {
+    if (!productPattern || !defined) setProduct(null)
     setDefined(areDefiningAttrsDefined())
   }, [productPattern.definingAttrs])
 

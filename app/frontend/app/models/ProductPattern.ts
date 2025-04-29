@@ -180,6 +180,28 @@ export default class ProductPattern implements ProductPatternInterface {
     })
   }
 
+  getProductByDefinitiveCriteria (color: string | null, size: string | null) : ProductInterface | null {
+    if (!this.products.length) return null
+    if (this.isMonoSizedAndMonoColor) return this.products[0]
+
+    if (this.isMultiSizedAndMonoColor) {
+      if (!size) return null
+      return this.products.find(product => product.size === size)
+    }
+
+    if (this.isMonoSizedAndMultiColor) {
+      if (!color) return null
+      return this.products.find(product => product.color === color)
+    }
+
+    if (this.isMultiSizedAndMultiColor) {
+      if (!color || !size) return null
+      return this.products.find(product => (product.color === color) && (product.size === size))
+    }
+
+    return null
+  }
+
   static get letterSizes () : Array<string> {
     return ['xxs', 'xs', 's', 'sm', 'm', 'md', 'l', 'lg', 'xl', 'xxl', 'xxl', 'xxxl', 'xxxl']
   }
