@@ -65,10 +65,11 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
 
   useEffect(() => {
     if (!productPattern || !defined) setProduct(null)
+    if (selectedColorFromURL) productPattern.setSizeOptsByColor(selectedColorFromURL as string)
+
     const product = productPattern.productOfSizeAndColor(selectedSizeFromURL, selectedColorFromURL)
     setProduct(product)
   }, [defined, selectedColorFromURL, selectedSizeFromURL])
-  
 
   return (
     <ProductView
