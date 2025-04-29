@@ -14,29 +14,35 @@ const ProductIllustration = ({
 }: ProductIllustrationProps) => {
 
   return (
-    <div style={{position: 'relative', width: '500px'}}>
-      {novelty && <CustomChip text='Nowość' />}
-      {!available && <CustomChip text='Brak na stanie' />}
+    <div 
+      style={{
+        position: 'relative', 
+        width: '500px',
+        display: 'block',
+        marginLeft: 'auto',
+        marginRight: 'auto'    
+      }}>
+        {!available && <CustomChip text='Brak na stanie' color="#bcc2e3" />}
+        {available && novelty && <CustomChip text='Nowość' />}
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        {imageUrl ? (
-          <img 
-            src={imageUrl} 
-            alt="Product Photo" 
-            width="500" 
-          />
-        ) : (
-          <ImagePlaceholder />
-        )}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {imageUrl ? (
+            <img 
+              src={imageUrl} 
+              alt="Product Photo" 
+              width="500" 
+            />
+          ) : (
+            <ImagePlaceholder />
+          )}
+        </div>
       </div>
-    </div>
-
   )
 }
 
