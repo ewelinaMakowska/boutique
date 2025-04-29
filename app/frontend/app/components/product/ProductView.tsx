@@ -71,6 +71,12 @@ const ProductView = ({
             {product !== null && <ProductStock
               stock={product.stock || 0}
             />}   
+
+            <Divider />
+
+            {productPattern.description && 
+            <div dangerouslySetInnerHTML={{ __html: productPattern.description }}>
+            </div>}
           </Grid>
         </Grid>
       </Grid>)
