@@ -1,9 +1,8 @@
 import { Button, TextField } from "@mui/material"
 import styles from './ProductAdder.module.scss'
 import ProductPattern from "../../models/ProductPattern"
-import { ProductPatternInterface } from "../../models/ProductPattern"
 import { ProductInterface } from "../../models/Product"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 interface ProductAdderProps {
   product: ProductInterface | null,
@@ -17,20 +16,43 @@ const ProductAdder = ({
   addToCart
 }: ProductAdderProps) => {
   const [quantity, setQuantity] = useState(1)
-  const [availableAmount, setAvailableAmount] = useState(product?.stock || 0) 
+  const [availableAmount, setAvailableAmount] = useState(product?.stock) 
   const disabled = !product || product?.stock === 0
 
   const validateInput = (inputValue: string) : number | null => {
     return parseInt(inputValue)
   }
 
+  const isQuantityOk = (quantity: number) : boolean => {
+    const greaterThanZero = quantity >= 0
+    const available = quantity <= availableAmount
+    console.log('availableAmount', availableAmount)
+    return greaterThanZero && available
+  }
+
+  const increaseQuantity = () => {
+    const newQuantity = quantity + 1
+    console.log('increaseQuantity', isQuantityOk(newQuantity))
+    if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
+  }
+
+  const decreaseQuantity = () => {
+    const newQuantity = quantity - 1
+    if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
+  }
+
+  const setNewQuantity = (newQuantity : number) => {
+    if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
+  }
+
   const handleUpArrow = (event: any) => {
-    console.log('up', event)
+    console.log('upArrow', event)
+    increaseQuantity()
   }
 
   const handleDownArrow = (event: any) => {
-    console.log('down', event)
-
+    console.log('downArrow', event)
+    decreaseQuantity()
   }
 
   const changeQuantity = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -44,13 +66,20 @@ const ProductAdder = ({
     const down = (inputValue - quantity) === -1
 
     if (up) {
-      setQuantity(quantity + 1)
+      console.log('up')
+      increaseQuantity()
     } else if (down) {
-      setQuantity(quantity - 1)
+      console.log('down')
+      decreaseQuantity()
     } else {
-      setQuantity(inputValue)
+      console.log('else')
+      setNewQuantity(inputValue)
     }
   }
+
+  useEffect(() => {
+    product?.stock ? setAvailableAmount(product.stock) : setAvailableAmount(0)
+  }, [product])
 
   return (  
     <div className={styles['main-wrapper']}>
