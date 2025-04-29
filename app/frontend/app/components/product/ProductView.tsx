@@ -1,4 +1,5 @@
 import ProductStock from "./ProductStock"
+import ProductIllustration from "./ProductIllustration"
 import ImagePlaceholder from "../ImagePlaceholder"
 import MoneyDisplay from "../MoneyDisplay"
 import ColorSelect from "./ColorSelect"
@@ -40,23 +41,11 @@ const ProductView = ({
 
         <Grid container spacing={2} size={12}>
           <Grid size={6}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              {productPattern.image ? (
-                <img 
-                  src={productPattern.image} 
-                  alt="Product Photo" 
-                  width="500" 
-                />
-              ) : (
-                <ImagePlaceholder />
-              )}
-            </div>
+            <ProductIllustration 
+              imageUrl={productPattern.image}
+              available={productPattern.isAvailable}
+              new={productPattern.novelty}
+            />
           </Grid>
           <Grid size={6}>
             <div className={styles['price-wrapper']}>
