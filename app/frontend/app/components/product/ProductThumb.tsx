@@ -9,15 +9,18 @@ interface ProductThumbProps {
   image: string
   price: number
   novelty: boolean
-  emptyStocks: any
+  emptyStocks: string
 }
 
 const ProductThumb = ({ name, image, price, id, novelty, emptyStocks }: ProductThumbProps) => {
+  const isOutOfStock = parseInt(emptyStocks) === 1
+
   return (
     <Link href={`${id}`} className="thumb">
       <div>
         <div style={{position: 'relative'}}>
-          {novelty && <CustomChip text='Nowość' />}
+          {novelty && !isOutOfStock && <CustomChip text='Nowość' />}
+          {isOutOfStock && <CustomChip text='Produkt wyprzedany' color="#bcc2e3"/>}
 
           {image ? (
             <img
@@ -33,7 +36,7 @@ const ProductThumb = ({ name, image, price, id, novelty, emptyStocks }: ProductT
         </div>
         <p className="thumb__name">{name}</p>
         <p className="thumb__price">
-          <MoneyDisplay amount={price} /> stocks {emptyStocks}
+          <MoneyDisplay amount={price} />
         </p>
       </div>
     </Link>
