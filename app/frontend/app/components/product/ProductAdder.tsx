@@ -15,58 +15,42 @@ const ProductAdder = ({
   productPattern,
   addToCart
 }: ProductAdderProps) => {
-  const [quantity, setQuantity] = useState(1)
+  const [inputValue, setInputValue] = useState('1')
+  const [quantity, setQuantity] = useState(0)
   const [availableAmount, setAvailableAmount] = useState(product?.stock) 
   const disabled = !product || product?.stock === 0
 
-  const validateInput = (inputValue: string) : number | null => {
-    return parseInt(inputValue)
-  }
-
   const isQuantityOk = (quantity: number) : boolean => {
-    const greaterThanZero = quantity >= 0
+    const greaterThanZero = quantity > 0
     const available = quantity <= availableAmount
     console.log('availableAmount', availableAmount)
     return greaterThanZero && available
   }
 
-  const increaseQuantity = () => {
-    const newQuantity = quantity + 1
-    console.log('increaseQuantity', isQuantityOk(newQuantity))
-    if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
-    console.log('increased', quantity)
+  const validateInput = (inputValue: string) => {
+    const parsed = parseInt(inputValue)
+    const isNumber = isNaN(parsed)
+    if (isNumber) return null
+
+    return isQuantityOk(parsed) ? parsed : null
   }
 
-  const decreaseQuantity = () => {
-    const newQuantity = quantity - 1
-    if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
+  const changeInputValue = (event: React.ChangeEvent<HTMLInputElement>) => {
+    console.log('changeInputValue', event, typeof event)
+    setInputValue(event.target.value)
   }
 
-  const setNewQuantity = (newQuantity : number) => {
-    console.log('setNewQuantity, new quantity', newQuantity)
-    if (isQuantityOk(newQuantity)) setQuantity(newQuantity)
-  }
-
-  const changeQuantity = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const changeQuantity = (event: any) => {
     console.log('changeQuantity', event, typeof event)
-    if (!product?.stock) return
-
-    const inputValue: number | null = validateInput(event.target.value)
-    if (!inputValue === null) return
-
-    const up = (inputValue - quantity) === 1
-    const down = (inputValue - quantity) === -1
-
-    if (up) {
-      console.log('up')
-      increaseQuantity()
-    } else if (down) {
-      console.log('down')
-      decreaseQuantity()
-    } else {
-      console.log('else')
-      setNewQuantity(inputValue)
-    }
+    const result = validateInput(event.target.validateInput)
+    if (result === null) {
+      setInputValue('1')
+      setQuantity(0)
+      return
+    } 
+   
+    setQuantity(result)
+    setInputValue(result.toString())
   }
 
   useEffect(() => {
@@ -79,8 +63,9 @@ const ProductAdder = ({
         type="number"
         label="Ilość"
         className={styles['quantity-select']}
-        value={quantity}
-        onChange={changeQuantity}
+        value={inputValue}
+        onChange={changeInputValue}
+        onBlur={changeQuantity}
         disabled={disabled}
         slotProps={{
           input: {},
