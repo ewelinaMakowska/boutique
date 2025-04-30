@@ -1,3 +1,15 @@
+@use '../../../styles/variables' as vars;
+
+.page-container {
+  padding-left: vars.$padding-side;
+  padding-right: vars.$padding-side;
+  padding-bottom: 50px;
+}
+
+.right-col-wrapper {
+  max-width: 785px;
+}
+
 .price-wrapper {
   font-weight: 700;
   text-align: center;

@@ -4,7 +4,7 @@ import MoneyDisplay from "../MoneyDisplay"
 import ColorSelect from "./ColorSelect"
 import SizeSelect from './SizeSelect'
 import ProductAdder from './ProductAdder'
-import { Divider, Button, TextField } from "@mui/material"
+import { Divider } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
 import { SelectChangeEvent } from '@mui/material'
@@ -32,7 +32,7 @@ const ProductView = ({
   return (
     <div>
       { productPattern ?
-      (<Grid container spacing={2} className="page-container">
+      (<Grid container spacing={2} className={styles['page-container']}>
         <Grid size={12}>
           <h1>{productPattern.name}</h1>
         </Grid>
@@ -47,47 +47,50 @@ const ProductView = ({
           </Grid>
 
           <Grid size={{ xs: 12, lg: 6 }}>
-            <div className={styles['price-wrapper']}>
-              <MoneyDisplay amount={productPattern.price} />
+            <div className={styles['right-col-wrapper']}>
+              <div className={styles['price-wrapper']}>
+                <MoneyDisplay amount={productPattern.price} />
+              </div>
+
+              <Divider />
+
+              {(productPattern.hasMultipleColorOpts) && (
+                <ColorSelect 
+                  colorOpts={productPattern.colorOpts}
+                  handleColorChoice={handleColorChoice}
+                  selectedColorFromURL={selectedColorFromURL}
+                />
+              )}
+
+              {(productPattern.hasMultipleSizeOpts) && (
+                <SizeSelect 
+                  sizeOpts={productPattern.sizeOpts}
+                  handleSizeChoice={handleSizeChoice}
+                  selectedSizeFromURL={selectedSizeFromURL}
+                  color={selectedColorFromURL}
+                />
+              )}  
+
+              {product !== null && <ProductStock
+                stock={product.stock || 0}
+              />}   
+
+              <Divider />
+
+              <ProductAdder 
+                product={product}
+              />
+
+              <Divider />
+
+              {productPattern.description && 
+              <div 
+                dangerouslySetInnerHTML={{ __html: productPattern.description }}
+                style={{ marginTop: '30px' }}
+              >
+              </div>}
             </div>
-
-            <Divider />
-
-            {(productPattern.hasMultipleColorOpts) && (
-              <ColorSelect 
-                colorOpts={productPattern.colorOpts}
-                handleColorChoice={handleColorChoice}
-                selectedColorFromURL={selectedColorFromURL}
-              />
-            )}
-
-            {(productPattern.hasMultipleSizeOpts) && (
-              <SizeSelect 
-                sizeOpts={productPattern.sizeOpts}
-                handleSizeChoice={handleSizeChoice}
-                selectedSizeFromURL={selectedSizeFromURL}
-                color={selectedColorFromURL}
-              />
-            )}  
-
-            {product !== null && <ProductStock
-              stock={product.stock || 0}
-            />}   
-
-            <Divider />
-
-            <ProductAdder 
-              product={product}
-            />
-
-            <Divider />
-
-            {productPattern.description && 
-            <div 
-              dangerouslySetInnerHTML={{ __html: productPattern.description }}
-              style={{ marginTop: '30px' }}
-            >
-            </div>}
+            
           </Grid>
         </Grid>
       </Grid>)
