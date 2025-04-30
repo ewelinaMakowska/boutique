@@ -21,8 +21,6 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   const [product, setProduct] = useState(null)
   const [defined, setDefined] = useState(false)
 
-  console.log('productPattern iss', productPattern)
-
   const selectedSizeFromURL = searchParams.get('size')
   const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
     const selectedSize : string = event.target.value as string
