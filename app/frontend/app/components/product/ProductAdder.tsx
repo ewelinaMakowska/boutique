@@ -42,7 +42,7 @@ const ProductAdder = ({
 
   const changeQuantity = (event: any) => {
     console.log('changeQuantity', event, typeof event)
-    const result = validateInput(event.target.validateInput)
+    const result = validateInput(event.target.value)
     if (result === null) {
       setInputValue('1')
       setQuantity(0)
