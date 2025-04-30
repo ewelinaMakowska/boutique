@@ -38,14 +38,15 @@ const ProductView = ({
         </Grid>
 
         <Grid container spacing={2} size={12}>
-          <Grid size={6}>
+          <Grid size={{ xs: 12, lg: 6 }}>
             <ProductIllustration 
               imageUrl={productPattern.image}
               available={productPattern.isAvailable}
               novelty={productPattern.isNovelty}
             />
           </Grid>
-          <Grid size={6}>
+
+          <Grid size={{ xs: 12, lg: 6 }}>
             <div className={styles['price-wrapper']}>
               <MoneyDisplay amount={productPattern.price} />
             </div>
