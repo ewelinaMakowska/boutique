@@ -52,7 +52,7 @@ const ProductView = ({
                 <MoneyDisplay amount={productPattern.price} />
               </div>
 
-              <Divider />
+              {productPattern.isAvailable && !productPattern.isMonoSizedAndMonoColor && <Divider />}
 
               {(productPattern.hasMultipleColorOpts) && (
                 <ColorSelect 
