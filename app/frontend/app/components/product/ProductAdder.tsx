@@ -16,14 +16,13 @@ const ProductAdder = ({
   addToCart
 }: ProductAdderProps) => {
   const [inputValue, setInputValue] = useState('1')
-  const [quantity, setQuantity] = useState(0)
-  const [availableAmount, setAvailableAmount] = useState(product?.stock) 
+  const [quantity, setQuantity] = useState(1)
+  const [availableAmount, setAvailableAmount] = useState(product?.stock || 0) 
   const disabled = !product || product?.stock === 0
 
   const isQuantityOk = (quantity: number) : boolean => {
     const greaterThanZero = quantity > 0
     const available = quantity <= availableAmount
-    console.log('availableAmount', availableAmount)
     return greaterThanZero && available
   }
 
@@ -35,17 +34,14 @@ const ProductAdder = ({
     return isQuantityOk(parsed) ? parsed : null
   }
 
-  const changeInputValue = (event: React.ChangeEvent<HTMLInputElement>) => {
-    console.log('changeInputValue', event, typeof event)
-    setInputValue(event.target.value)
-  }
+  const changeInputValue = (event: React.ChangeEvent<HTMLInputElement>) => setInputValue(event.target.value)
 
-  const changeQuantity = (event: any) => {
-    console.log('changeQuantity', event, typeof event)
+  const changeQuantity = (event: React.FocusEvent<HTMLInputElement>
+  ) => {
     const result = validateInput(event.target.value)
     if (result === null) {
       setInputValue('1')
-      setQuantity(0)
+      setQuantity(1)
       return
     } 
    
