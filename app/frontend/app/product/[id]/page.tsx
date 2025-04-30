@@ -3,8 +3,14 @@ import ReqSender from '../../api/reqSender'
 import { validateAllParams } from '../../utils/validations'
 import { redirect } from 'next/navigation'
 import { ProductPatternInterface } from '../../models/ProductPattern'
+import { ProductInterface } from '../../models/Product'
 
-const getProductPatternInfo = async (id: string): Promise<ProductPatternInterface | null> => {
+interface ResultInterface {
+  productPattern: ProductPatternInterface,
+  products: Array<ProductInterface>
+}
+
+const getProductPatternInfo = async (id: string): Promise<ResultInterface | null> => {
   try {
     const res = await ReqSender.sendGet(`products/${id}/pattern`)
     return res.data

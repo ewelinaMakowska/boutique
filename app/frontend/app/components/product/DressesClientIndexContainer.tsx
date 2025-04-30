@@ -6,6 +6,8 @@ import { useSearchParams } from 'next/navigation'
 import Filters from '../../models/Filters'
 import ProductIndexTemplate from './ProductIndexTemplate'
 
+import { usePathname } from 'next/navigation'
+
 interface DressesClientIndexProps {
   initialResponse: Record<string, any>
   initialFiltersData: Record<string, any>
@@ -15,6 +17,9 @@ const DressesClientIndexContainer = ({
   initialResponse,
   initialFiltersData,
 }: DressesClientIndexProps) => {
+  const pathname = usePathname()
+  console.log('pathname', pathname)
+  
   const title = 'Sukienki'
   const [intDresses, setIntDresses] = useState(initialResponse?.data)
   const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination.totalPages)

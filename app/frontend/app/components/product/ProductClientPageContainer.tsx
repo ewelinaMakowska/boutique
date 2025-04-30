@@ -14,6 +14,8 @@ interface ProductClientPageContainerProps {
 }
 
 const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageContainerProps) => {
+  const pathname = usePathname()
+  console.log('pathname', pathname)
   const router = useRouter()
   const searchParams = useSearchParams()
 
