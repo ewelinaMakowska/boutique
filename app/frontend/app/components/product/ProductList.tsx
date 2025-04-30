@@ -10,18 +10,18 @@ const ProductList = ({
   products,
 }: ProductListProps) => {
   return (
-    <Grid size={12}>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '2rem',
-          justifyContent: 'space-between',
-        }}
-      >
-        {products.map((p) => (
+    <Grid container spacing={4}>
+      {products.map((p) => (
+        <Grid 
+          key={p.id} 
+          size={{
+            xs: 12, 
+            sm: 6, 
+            md: 4, 
+            lg: 3,
+          }}
+        >
           <ProductThumb 
-            key={p.id} 
             id={p.id} 
             name={p.name} 
             image={p.image} 
@@ -29,9 +29,9 @@ const ProductList = ({
             novelty={p.novelty}
             emptyStocks={p.emptyStocks}
           />
-        ))}
-      </div>
-    </Grid>
+      </Grid>
+    ))}
+  </Grid>
   )
 }
 

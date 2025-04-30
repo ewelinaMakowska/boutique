@@ -25,12 +25,12 @@ const ProductThumb = ({ name, image, price, id, novelty, emptyStocks }: ProductT
           {image ? (
             <img
               style={{
-                width: '300px',
+                width: '350px',
             }}
               src={image}
             />) :
             <ImagePlaceholder 
-              width={'300px'} 
+              width={'350px'} 
               height={'450px'}
             />}
         </div>
