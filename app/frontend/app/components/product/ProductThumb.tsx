@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import MoneyDisplay from '../MoneyDisplay'
 import CustomChip from '../CustomChip'
+import ImagePlaceholder from '../ImagePlaceholder'
 
 interface ProductThumbProps {
   id: string
@@ -11,18 +12,23 @@ interface ProductThumbProps {
 }
 
 const ProductThumb = ({ name, image, price, id, novelty }: ProductThumbProps) => {
-  const src = image ? image : 'https://i.imgur.com/eXhgvfT.png'
   return (
     <Link href={`${id}`} className="thumb">
       <div>
         <div style={{position: 'relative'}}>
           {novelty && <CustomChip text='Nowość' />}
-          <img
-            style={{
-              width: '300px',
+
+          {image ? (
+            <img
+              style={{
+                width: '300px',
             }}
-            src={src}
-          />
+              src={image}
+            />) :
+            <ImagePlaceholder 
+              width={'300px'} 
+              height={'450px'}
+            />}
         </div>
         <p className="thumb__name">{name}</p>
         <p className="thumb__price">
