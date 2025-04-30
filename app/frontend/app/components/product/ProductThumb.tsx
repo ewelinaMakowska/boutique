@@ -2,6 +2,7 @@ import Link from 'next/link'
 import MoneyDisplay from '../MoneyDisplay'
 import CustomChip from '../CustomChip'
 import ImagePlaceholder from '../ImagePlaceholder'
+import styles from './ProductThumb.module.scss'
 
 interface ProductThumbProps {
   id: string
@@ -16,11 +17,15 @@ const ProductThumb = ({ name, image, price, id, novelty, emptyStocks }: ProductT
   const isOutOfStock = parseInt(emptyStocks) === 1
 
   return (
-    <Link href={`${id}`} className="thumb">
+    <Link href={`${id}`} className={styles['thumb']}>
       <div>
         <div style={{position: 'relative'}}>
           {novelty && !isOutOfStock && <CustomChip text='Nowość' />}
           {isOutOfStock && <CustomChip text='Produkt wyprzedany' color="#bcc2e3"/>}
+
+          <div>
+
+          </div>
 
           {image ? (
             <img
@@ -34,8 +39,8 @@ const ProductThumb = ({ name, image, price, id, novelty, emptyStocks }: ProductT
               height={'450px'}
             />}
         </div>
-        <p className="thumb__name">{name}</p>
-        <p className="thumb__price">
+        <p className={styles['thumb__name']}>{name}</p>
+        <p className={styles['thumb__price']}>
           <MoneyDisplay amount={price} />
         </p>
       </div>
