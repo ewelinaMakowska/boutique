@@ -27,6 +27,7 @@ const ProductList = ({
             image={p.image} 
             price={p.price} 
             novelty={p.novelty}
+            emptyStocks={p.emptyStocks}
           />
         ))}
       </div>

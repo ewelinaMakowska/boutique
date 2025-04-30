@@ -13,7 +13,7 @@ export interface ProductPatternInterface {
   colors: Array<string> | null
   defaultSize: string | number | null
   defaultColor: string | null
-  emptyStocks: null | Array<string | number>
+  emptyStocks: number | null
   novelty: boolean | null
 }
 
@@ -40,7 +40,7 @@ export default class ProductPattern implements ProductPatternInterface {
   colors: Array<string> | null
   defaultSize: string | number | null
   defaultColor: string | null
-  emptyStocks: null | Array<string | number>
+  emptyStocks: number | null
   novelty: boolean | null
 
   products: Array<ProductInterface>

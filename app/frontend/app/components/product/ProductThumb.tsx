@@ -9,9 +9,10 @@ interface ProductThumbProps {
   image: string
   price: number
   novelty: boolean
+  emptyStocks: any
 }
 
-const ProductThumb = ({ name, image, price, id, novelty }: ProductThumbProps) => {
+const ProductThumb = ({ name, image, price, id, novelty, emptyStocks }: ProductThumbProps) => {
   return (
     <Link href={`${id}`} className="thumb">
       <div>
@@ -32,7 +33,7 @@ const ProductThumb = ({ name, image, price, id, novelty }: ProductThumbProps) =>
         </div>
         <p className="thumb__name">{name}</p>
         <p className="thumb__price">
-          <MoneyDisplay amount={price} />
+          <MoneyDisplay amount={price} /> stocks {emptyStocks}
         </p>
       </div>
     </Link>
