@@ -61,7 +61,7 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
 
   const updateProduct = () => {
     const product = productPattern.getProductByDefinitiveCriteria(selectedColorFromURL, selectedSizeFromURL)
-    product ? setProduct(product) : setProduct(false)
+    product ? setProduct(product) : setProduct(null)
   } 
 
   useEffect(() => {
