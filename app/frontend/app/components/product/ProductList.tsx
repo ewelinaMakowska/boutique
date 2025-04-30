@@ -13,7 +13,10 @@ const ProductList = ({
     <Grid 
       container 
       spacing={4}
-      style={{ marginTop: '20px' }}
+      style={{ 
+          width: '100%',
+          marginTop: '20px' 
+        }}
     >
       {products.map((p) => (
         <Grid 
