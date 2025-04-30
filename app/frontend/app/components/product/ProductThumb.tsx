@@ -17,30 +17,29 @@ const ProductThumb = ({ name, image, price, id, novelty, emptyStocks }: ProductT
   const isOutOfStock = parseInt(emptyStocks) === 1
 
   return (
-    <Link href={`${id}`} className={styles['thumb']}>
+    <Link 
+      href={`${id}`} 
+      className={styles['thumb']}
+    >
       <div>
-        <div style={{position: 'relative'}}>
+        <div 
+          className={styles['image-wrapper']}
+        >
           {novelty && !isOutOfStock && <CustomChip text='Nowość' />}
           {isOutOfStock && <CustomChip text='Produkt wyprzedany' color="#bcc2e3"/>}
 
-          <div>
-
-          </div>
-
           {image ? (
             <img
-              style={{
-                width: '350px',
-            }}
+              className={styles['image']}
               src={image}
             />) :
             <ImagePlaceholder 
               width={'350px'} 
               height={'450px'}
             />}
-        </div>
-        <p className={styles['thumb__name']}>{name}</p>
-        <p className={styles['thumb__price']}>
+          </div>
+          <p className={styles['thumb__name']}>{name}</p>
+          <p className={styles['thumb__price']}>
           <MoneyDisplay amount={price} />
         </p>
       </div>

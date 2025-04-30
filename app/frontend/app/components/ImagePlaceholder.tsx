@@ -20,7 +20,8 @@ const ImagePlaceholder = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#ffffff'
+        color: '#ffffff',
+        maxWidth: '100%'
       }}
     >
       <p style={{ fontSize }}>{text}</p>

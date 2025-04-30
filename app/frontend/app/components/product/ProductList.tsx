@@ -10,7 +10,11 @@ const ProductList = ({
   products,
 }: ProductListProps) => {
   return (
-    <Grid container spacing={4}>
+    <Grid 
+      container 
+      spacing={4}
+      style={{ marginTop: '20px' }}
+    >
       {products.map((p) => (
         <Grid 
           key={p.id} 
