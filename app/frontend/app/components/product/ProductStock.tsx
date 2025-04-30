@@ -9,7 +9,7 @@ const ProductStock = ({ stock }: ProductStockProps) => {
     <div 
       style={
         { marginTop: '10px',
-          marginBottom: '10px'
+          marginBottom: 0
         }}
       >
       <h3 style={{ display: 'inline-block' }}>Dostępność:</h3>

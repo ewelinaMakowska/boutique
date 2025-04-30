@@ -75,7 +75,7 @@ const ProductView = ({
                 stock={product.stock || 0}
               />}   
 
-              <Divider />
+              <Divider className={styles['margin-top']} />
 
               <ProductAdder 
                 product={product}
