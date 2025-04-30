@@ -77,8 +77,6 @@ const ProductView = ({
 
             <ProductAdder 
               product={product}
-              productPattern={productPattern}
-              addToCart={null}
             />
 
             <Divider />
