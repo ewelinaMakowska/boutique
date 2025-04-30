@@ -59,9 +59,7 @@ export default async function DressesPage({
     const urlParams = new URLSearchParams(initialQueryParams)
 
     const filters = {}
-    for (const el of filtersNames) {
-      filters[el] = urlParams.getAll(el)
-    }
+    for (const el of filtersNames) filters[el] = urlParams.getAll(el)
 
     return filters
   }

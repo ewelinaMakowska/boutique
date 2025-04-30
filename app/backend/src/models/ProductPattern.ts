@@ -129,7 +129,7 @@ export class ProductPattern extends BaseModel {
 
   static async indexWithFiltersAndPagination (query: Record<string, any>) {
     const {
-      categoryId,
+      category_id,
       sort,
       page,
       limit,
@@ -140,9 +140,7 @@ export class ProductPattern extends BaseModel {
 
     const filters: any = []
 
-    if (categoryId) {
-      filters.push({ categoryId })
-    }
+    if (category_id) filters.push({ category_id })
 
     const colorCondition = getMultipleFilterCondition('colors', color)
     if (colorCondition) filters.push(colorCondition)
