@@ -3,6 +3,7 @@
 import { Box, Typography, Link, IconButton, Divider } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import { Facebook, Twitter, Instagram } from '@mui/icons-material'
+import CustomLink from './CustomLink'
 
 const Footer = () => {
   return (
@@ -13,12 +14,13 @@ const Footer = () => {
             Sklep
           </Typography>
           <Box sx={{ display: 'flex', flexDirection: 'column', mt: 1 }}>
-            {['Regulamin', 'FAQ'].map((text, index) => (
-              <Link
-                key={index}
-                href={`/${text.toLowerCase()}`}
-                color="inherit"
-                sx={{
+            {['Regulamin', 'FAQ'].map((text) => (
+              <CustomLink 
+                key={text}
+                url={`/${text.toLowerCase()}`}
+                text={text}
+                disabled
+                styles={{
                   opacity: 0.8,
                   textDecoration: 'none',
                   '&:hover': {
@@ -26,9 +28,7 @@ const Footer = () => {
                     textDecoration: 'none',
                   },
                 }}
-              >
-                {text}
-              </Link>
+              />
             ))}
           </Box>
         </Grid>
