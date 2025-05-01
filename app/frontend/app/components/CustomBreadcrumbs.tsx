@@ -5,21 +5,28 @@ import { usePathname } from 'next/navigation'
 import { Breadcrumbs, Link } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 
-const cleanPath = (path: string) : string => {
+const abstractPath = (path: string) : string => {
   const segments = path.split('/').filter(Boolean)
-
   const cleanedSegments = segments.map(segment =>
     /^\d+$/.test(segment) ? ':id' : segment
   )
-
   return '/' + cleanedSegments.join('/');
+} 
+
+const isOriginalPathDynamic = (abstractPath : string) : boolean => {
+  const segments = abstractPath.split('/').filter(Boolean)
+  return segments.includes(':id')
+}
+
+const deabstractPath = (path : string, id : string) : string => {
+
 } 
 
 const CustomBreadcrumbs = () => {
   const pathname = usePathname()
   if (!pathname) return null
 
-  const routeInfo = routesMap[cleanPath(pathname)]
+  const routeInfo = routesMap[abstractPath(pathname)]
   if (!routeInfo) return null
 
   if (routeInfo?.showBreadcrumbs) {
