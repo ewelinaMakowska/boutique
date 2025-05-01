@@ -18,9 +18,11 @@ const isOriginalPathDynamic = (abstractPath : string) : boolean => {
   return segments.includes(':id')
 }
 
-const deabstractPath = (path : string, id : string) : string => {
-
-} 
+const doesPathMatchPathname = (path : string, currentPathname : string, routeInfo: any) : boolean => {
+  if (currentPathname === path) return true
+  if (isOriginalPathDynamic(path)) return abstractPath(currentPathname) === routeInfo.url
+  return false
+}
 
 const CustomBreadcrumbs = () => {
   const pathname = usePathname()
@@ -42,7 +44,7 @@ const CustomBreadcrumbs = () => {
               <Link
                 underline="hover"
                 color="inherit"
-                href={routeInfo.url}
+                href={doesPathMatchPathname(segment, pathname, routeInfo) ? pathname : segment}
                 key={i}
                 className="breadcrumbs__link"
               >
