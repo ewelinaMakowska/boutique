@@ -40,7 +40,7 @@ export const productAttributes: ModelAttributes = {
   updatedAt: {
     type: DataTypes.DATE,
     allowNull: false,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
   }
 }
 

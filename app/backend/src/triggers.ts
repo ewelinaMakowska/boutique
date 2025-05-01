@@ -11,7 +11,7 @@ async function setProductPatternEmptyStocks (productPattern, value) {
 
 async function handleZeroStock (productPattern) {
   const products = await Product.findAll({ where: { productPatternId : productPattern.id }})
-  const stocks = products.map(p => p.stock)
+  const stocks = products.map(p => (p as any).stock)
   const available = stocks.filter(el => parseInt(el) > 0).length
 
   const newValue = available ? '0' : '1'
