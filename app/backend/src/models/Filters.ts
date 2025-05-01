@@ -28,7 +28,7 @@ export const filtersAttributes: ModelAttributes = {
   },
   updatedAt: {
     type: DataTypes.DATE,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
   }
 }
 
