@@ -30,6 +30,7 @@ const ProductList = ({
         >
           <ProductThumb 
             id={p.id} 
+            categoryId={p.categoryId}
             name={p.name} 
             image={p.image} 
             price={p.price} 
