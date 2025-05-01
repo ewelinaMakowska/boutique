@@ -1,12 +1,6 @@
-const express = require('express')
-const cors = require('cors')
-
-require('./models/modelsRegistration') 
-
-const productRoutes = require('./routes/productRoutes')
-const filterRoutes = require('./routes/filterRoutes')
-const langRoutes = require('./routes/langRoutes')
-
+import * as express from 'express'
+import * as cors from 'cors'
+import './models/modelsRegistration'
 import { convertQueryToSnakeCase } from './middleware/convertQueryToSnakeCase'
 
 const app = express()
@@ -14,14 +8,12 @@ app.use(cors())
 app.use(express.json())
 app.use(convertQueryToSnakeCase)
 
+const productRoutes = require('./routes/productRoutes')
+const filterRoutes = require('./routes/filterRoutes')
+const langRoutes = require('./routes/langRoutes')
+
 app.use('/api/products', productRoutes)
-/* app.use('/api/products/:id', productRoutes)
-app.use('/api/products/stock/:product_pattern_id/:size', productRoutes)
-app.use('/api/products/options', productRoutes) */
-
 app.use('/api/filters', filterRoutes)
-
 app.use('/api/lang', langRoutes)
-
 
 app.listen(5000, () => console.log('Backend działa na http://localhost:5000'))
