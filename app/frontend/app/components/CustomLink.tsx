@@ -1,6 +1,7 @@
 'use client'
 
 import { Link } from '@mui/material'
+import modStyles from './CustomLink.module.scss'
 
 interface LinkProps {
   text: string,
@@ -11,6 +12,7 @@ interface LinkProps {
 
 const CustomLink = ({text, url, disabled, styles}: LinkProps) => {
   const intDisabled = [undefined, true].includes(disabled) || (url === null)
+  const classNames = intDisabled ? modStyles['disabled-link'] : null
 
   const handleClick = event => {
     if (intDisabled) {
@@ -25,6 +27,7 @@ const CustomLink = ({text, url, disabled, styles}: LinkProps) => {
       onClick={handleClick}
       color="inherit"
       sx={{ ...styles }}
+      className={classNames}
     >
       {text}
     </Link>)          

@@ -1,0 +1,8 @@
+.disabled-link {
+  color: #a9a9a9;
+
+  &:hover {
+    cursor: default !important;
+    color: #a9a9a9;
+  }
+}
