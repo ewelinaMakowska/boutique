@@ -10,10 +10,6 @@ interface RoutesMap {
   [routeName: string]: Route
 }
 
-// product/dresses -> Strona główna / Sukienki
-// product/dresses/id -> Strona główna / Strona produktu / Nazwa produktu
-// product/id -> Strona główna / Strona produktu / Nazwa produktu
-
 export const routesMap: RoutesMap = {
   '/': {
     title: 'Strona główna',
@@ -34,6 +30,13 @@ export const routesMap: RoutesMap = {
     name: 'productView',
     url: '/product/:id',
     urlArray: ['/product/:id'],
+    showBreadcrumbs: true,
+  },
+  '/product/dresses/:id': {
+    title: 'Strona produktu',
+    name: 'productView',
+    url: '/product/dresses/:id',
+    urlArray: ['/product/dresses', '/product/dresses/:id'],
     showBreadcrumbs: true,
   },
 }

@@ -4,13 +4,15 @@ import { routesMap } from '../config/routes'
 import { usePathname } from 'next/navigation'
 import { Breadcrumbs, Link } from '@mui/material'
 import Grid from '@mui/material/Grid2'
-import { parseInteger } from '../utils/common'
 
 const cleanPath = (path: string) : string => {
   const segments = path.split('/').filter(Boolean)
-  const lastPart = segments[segments.length-1]
 
-  return parseInteger(lastPart) ? '/' + segments.slice(0, -1)+'/:id' : path
+  const cleanedSegments = segments.map(segment =>
+    /^\d+$/.test(segment) ? ':id' : segment
+  )
+
+  return '/' + cleanedSegments.join('/');
 } 
 
 const CustomBreadcrumbs = () => {
