@@ -8,11 +8,18 @@ interface LinkProps {
   url: string | null
   disabled?: boolean
   styles?: Record<string, unknown>
+  className?: string
 }
 
-const CustomLink = ({text, url, disabled, styles}: LinkProps) => {
+const CustomLink = ({text, url, disabled, styles, className}: LinkProps) => {
   const intDisabled = [undefined, true].includes(disabled) || (url === null)
-  const classNames = intDisabled ? modStyles['disabled-link'] : null
+
+  const getClassNames = (disabled: boolean, classesFromParent: string | null) : string => {
+    const classesArray = []
+    if (disabled) classesArray.push(modStyles['disabled-link'])
+    if (className) classesArray.push(className)
+    return classesArray.join(' ')
+  }
 
   const handleClick = event => {
     if (intDisabled) {
@@ -20,6 +27,8 @@ const CustomLink = ({text, url, disabled, styles}: LinkProps) => {
       console.log('disabled link clicked')
     }
   }
+
+  const classNames = getClassNames(intDisabled, className)
 
   return (
     <Link

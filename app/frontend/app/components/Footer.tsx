@@ -4,6 +4,7 @@ import { Box, Typography, Link, IconButton, Divider } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import { Facebook, Twitter, Instagram } from '@mui/icons-material'
 import CustomLink from './CustomLink'
+import styles from './Footer.module.scss'
 
 const Footer = () => {
   return (
@@ -20,14 +21,7 @@ const Footer = () => {
                 url={`/${text.toLowerCase()}`}
                 text={text}
                 disabled
-                styles={{
-                  opacity: 0.8,
-                  textDecoration: 'none',
-                  '&:hover': {
-                    opacity: 1,
-                    textDecoration: 'none',
-                  },
-                }}
+                className={styles['footer__link']}
               />
             ))}
           </Box>
