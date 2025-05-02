@@ -1,3 +1,16 @@
+@use '../../styles/variables' as vars;
+
+.navbar {
+  top: 0;
+  z-index: 9;
+  height: 80px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  padding-left: vars.$padding-side;
+  padding-right: vars.$padding-side;
+  transition: all 0.3s 'ease-in-out';
+}
+
 .transparent-navbar {
   color: #ffffff;
   background-color: transparent;

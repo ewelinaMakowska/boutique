@@ -11,19 +11,29 @@ import styles from './Navbar.module.scss'
 export default function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    const handleScroll = (): void => setScrolled(window.scrollY > 50)
+  const handleScroll = (): void => setScrolled(window.scrollY > 50)
 
+  useEffect(() => {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   })
 
   const isHomePageAndTop = pathname === '/' && !scrolled
 
+  const getNavbarClasses = () : string => {
+    const navbarClassesArr = [styles['navbar']]
+    isHomePageAndTop 
+      ? navbarClassesArr.push(styles['transparent-navbar']) 
+      : navbarClassesArr.push(styles['opaque-navbar'])
+    return navbarClassesArr.join(' ')
+  }
+
+  const navbarClasses = getNavbarClasses()
+
   return (
     <AppBar
       position="fixed"
-      className={ isHomePageAndTop ? styles['transparent-navbar'] : styles['opaque-navbar']}
+      className={navbarClasses}
     >
       <Toolbar 
         className="no-side-padding"
