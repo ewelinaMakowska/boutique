@@ -1,6 +1,6 @@
 import Grid from '@mui/material/Grid2'
 
-import CustomPagination from '../CustomPagination'
+import CustomPagination from '../CustomPagination/CustomPagination'
 import FetchFailedErrorInfo from './FetchFailedErrorInfo'
 import NoProducts from './NoProducts'
 import SortSelect from '../SortSelect'

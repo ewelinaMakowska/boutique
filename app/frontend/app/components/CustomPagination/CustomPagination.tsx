@@ -3,6 +3,7 @@
 import Pagination from '@mui/material/Pagination'
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import styles from './CustomPagination.module.scss'
 
 interface CustomPaginationProps {
   currentPage: number | string
@@ -32,7 +33,7 @@ const CustomPagination = ({ currentPage, totalPages }: CustomPaginationProps) =>
       page={intPage}
       shape="rounded"
       onChange={changePage}
-      className="pagination"
+      className={styles['pagination']}
     />
   )
 }
