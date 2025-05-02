@@ -25,7 +25,7 @@ interface ProductPatternsQuery {
 
 type FullQuery = ProductPatternsQuery & Pagination & FiltersInterface
 
-const availableCategories = [1]
+const availableCategories = [1, 2, 3]
 const availableSortOpts = ['price_asc', 'price_desc', 'old_first', 'new_first', '']
 const availableLimits = 'integers'
 const availablePages = 'integers'
