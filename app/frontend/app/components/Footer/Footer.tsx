@@ -3,7 +3,7 @@
 import { Box, Typography, IconButton, Divider } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import { Facebook, Twitter, Instagram } from '@mui/icons-material'
-import CustomLink from './CustomLink'
+import CustomLink from '../CustomLink/CustomLink'
 import styles from './Footer.module.scss'
 
 const Footer = () => {

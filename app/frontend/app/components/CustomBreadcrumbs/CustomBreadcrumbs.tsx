@@ -1,6 +1,6 @@
 'use client'
 
-import { routesMap } from '../config/routes'
+import { routesMap } from '../../config/routes'
 import { usePathname } from 'next/navigation'
 import { Breadcrumbs, Link } from '@mui/material'
 import Grid from '@mui/material/Grid2'
