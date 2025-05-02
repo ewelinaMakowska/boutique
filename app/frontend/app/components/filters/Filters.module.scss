@@ -1,0 +1,21 @@
+@use '../../../styles/variables' as vars;
+
+//class filters-drawer in globals
+
+.filters-btn {
+  color: vars.$dark;
+  border-color: vars.$light-grey;
+  padding: 14px 16.5px;
+  font-weight: 400;
+  width: 197px;
+
+  &__icon {
+    color: vars.$grey;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background-color: transparent;
+    border-color: vars.$dark;
+  }
+}

@@ -6,6 +6,7 @@ import FiltersCheckboxes from './FilterCheckboxes'
 import FiltersSwitch from './FiltersSwitch'
 import { Filter } from '../../types/FiltersTypes'
 import { useLang } from '../../contexts/LangContext'
+import styles from './Filters.module.scss'
 
 interface FiltersViewProps {
   filtersConfig: Filter | null
@@ -40,13 +41,17 @@ const FiltersView = ({
         onClick={() => toggleDrawer()}
         variant="outlined"
         size="large"
-        startIcon={<FilterAlt className="filters-btn__icon" />}
-        className="filters-btn"
+        startIcon={<FilterAlt className={styles['filters-btn__icon']} />}
+        className={styles['filters-btn']}
       >
         Filtry
       </Button>
 
-      <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
+      <Drawer 
+        open={open} 
+        onClose={() => toggleDrawer(false)} 
+        className="filters-drawer"
+      >
         <IconButton
           aria-label="close"
           onClick={() => toggleDrawer(false)}
@@ -79,7 +84,7 @@ const FiltersView = ({
           ) : (
             filtersConfig &&
             Object.entries(filtersConfig).map(([configKey, configValue], i) => (
-              <div key={i} className="filters-drawer__section">
+              <div key={i} className={styles['filters-drawer__section']}>
                 <h4 style={{ marginBottom: '10px' }}>
                   {lang.t(configKey, true)}
                 </h4>
