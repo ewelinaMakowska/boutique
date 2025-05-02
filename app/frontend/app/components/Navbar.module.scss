@@ -49,3 +49,16 @@
   transform: scale(0.7);
   margin-left: -47px;
 }
+
+.nav-link {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  text-decoration: none;
+  padding: 7px 10px;
+  color: inherit !important;
+
+  &__icon {
+    font-size: 1.25rem;
+    margin-top: 7px;
+  }
+}

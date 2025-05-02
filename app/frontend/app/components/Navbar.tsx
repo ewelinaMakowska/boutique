@@ -52,13 +52,13 @@ export default function Navbar() {
             className={styles['right-inner-navbar']}
           >
             <Box>
-              <Link href="" className="nav-link" color="inherit">
+              <Link href="" className={styles['nav-link']} color="inherit">
                 Nowości
               </Link>
-              <Link href="/product/dresses" className="nav-link" color="inherit">
+              <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
                 Sukienki
               </Link>
-              <Link href="" className="nav-link" color="inherit">
+              <Link href="" className={styles['nav-link']} color="inherit">
                 Więcej
               </Link>
             </Box>
@@ -67,8 +67,8 @@ export default function Navbar() {
            {/*    <Link href="/profile" className="nav-link" color="inherit">
                 <AccountCircle className="nav-link__icon" />
               </Link> */}
-              <Link href="/cart" className="nav-link" color="inherit">
-                <ShoppingCart className="nav-link__icon" />
+              <Link href="/cart" className={styles['nav-link']} color="inherit">
+                <ShoppingCart className={styles['nav-link__icon']} />
               </Link>
             </Box>
           </Box>
