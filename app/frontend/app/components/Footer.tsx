@@ -8,8 +8,14 @@ import styles from './Footer.module.scss'
 
 const Footer = () => {
   return (
-    <Box component="footer">
-      <Grid container spacing={2}>
+    <Box 
+      component="footer" 
+      className={styles['footer']}
+    >
+      <Grid 
+        container 
+        spacing={2}
+      >
         <Grid size={{ xs: 12, md: 4 }}>
           <Typography variant="h6" fontWeight="bold">
             Sklep
@@ -45,7 +51,10 @@ const Footer = () => {
         </Grid>
 
         <Grid size={{ xs: 12, md: 4 }}>
-          <Typography variant="h6" fontWeight="bold">
+          <Typography 
+            variant="h6" 
+            fontWeight="bold"
+          >
             Znajdź nas
           </Typography>
           <Box

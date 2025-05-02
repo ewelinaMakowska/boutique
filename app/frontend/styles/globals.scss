@@ -14,22 +14,6 @@ body {
   flex-direction: column;
 }
 
-footer {
-  margin-top: auto;
-  width: 100vw;
-  background-color: vars.$violet;
-  color: #ffffff;
-  padding-top: 32px;
-  padding-bottom: 32px;
-  padding-left: vars.$padding-side;
-  padding-right: vars.$padding-side;
-
-  div,
-  h6 {
-    color: inherit;
-  }
-}
-
 button {
   text-transform: none !important;
   letter-spacing: normal !important;
