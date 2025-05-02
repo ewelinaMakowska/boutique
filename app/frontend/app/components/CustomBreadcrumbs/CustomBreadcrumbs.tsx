@@ -4,6 +4,7 @@ import { routesMap } from '../../config/routes'
 import { usePathname } from 'next/navigation'
 import { Breadcrumbs, Link } from '@mui/material'
 import Grid from '@mui/material/Grid2'
+import styles from './CustomBreadcrumbs.module.scss'
 
 const abstractPath = (path: string) : string => {
   const segments = path.split('/').filter(Boolean)
@@ -34,8 +35,8 @@ const CustomBreadcrumbs = () => {
   if (routeInfo?.showBreadcrumbs) {
     return (
       <Grid size={12}>
-        <Breadcrumbs aria-label="breadcrumb" className="breadcrumbs" separator="›">
-          <Link underline="hover" color="inherit" href="/" className="breadcrumbs__link">
+        <Breadcrumbs aria-label="breadcrumb" className={styles['breadcrumbs']} separator="›">
+          <Link underline="hover" color="inherit" href="/" className={styles['breadcrumbs__link']}>
             Strona główna
           </Link>
 
@@ -46,7 +47,7 @@ const CustomBreadcrumbs = () => {
                 color="inherit"
                 href={doesPathMatchPathname(segment, pathname, routeInfo) ? pathname : segment}
                 key={i}
-                className="breadcrumbs__link"
+                className={styles['breadcrumbs__link']}
               >
                 {routesMap[segment].title}
               </Link>

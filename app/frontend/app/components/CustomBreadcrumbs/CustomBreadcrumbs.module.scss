@@ -1,0 +1,13 @@
+@use '../../../styles/variables' as vars;
+
+.breadcrumbs {
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 0;
+  padding-right: vars.$padding-side;
+  padding-left: vars.$padding-side;
+
+  &__link {
+    font-size: 1.1rem;
+  }
+}
