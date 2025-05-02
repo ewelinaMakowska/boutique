@@ -1,9 +1,35 @@
-.footer__link {
+@use '../../styles/variables' as vars;
+
+.links-section {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
   opacity: 0.8;
   text-decoration: none;
 
   &:hover {
     opacity: 1;
     text-decoration: none;
+  }
+}
+
+.icons-wrapper {
+  margin-top: 12px;
+  display: flex;
+  gap: 1rem;
+  max-width: 100px;
+  justify-content: space-between;
+}
+
+.icon-btn {
+  color: vars.$disabled-grey !important;
+  opacity: 0.8;
+  padding: 0;
+
+  &:hover {
+    opacity: 1;
   }
 }

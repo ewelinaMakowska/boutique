@@ -1,6 +1,6 @@
 'use client'
 
-import { Box, Typography, Link, IconButton, Divider } from '@mui/material'
+import { Box, Typography, IconButton, Divider } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import { Facebook, Twitter, Instagram } from '@mui/icons-material'
 import CustomLink from './CustomLink'
@@ -14,14 +14,14 @@ const Footer = () => {
           <Typography variant="h6" fontWeight="bold">
             Sklep
           </Typography>
-          <Box sx={{ display: 'flex', flexDirection: 'column', mt: 1 }}>
+          <Box className={styles['links-section']}>
             {['Regulamin', 'FAQ'].map((text) => (
               <CustomLink 
                 key={text}
                 url={`/${text.toLowerCase()}`}
                 text={text}
                 disabled
-                className={styles['footer__link']}
+                className={styles['link']}
               />
             ))}
           </Box>
@@ -31,23 +31,15 @@ const Footer = () => {
           <Typography variant="h6" fontWeight="bold">
             Więcej
           </Typography>
-          <Box sx={{ display: 'flex', flexDirection: 'column', mt: 1 }}>
-            {['Kontakt', 'Praca'].map((text, index) => (
-              <Link
-                key={index}
-                href={`/${text.toLowerCase()}`}
-                color="inherit"
-                sx={{
-                  opacity: 0.8,
-                  textDecoration: 'none',
-                  '&:hover': {
-                    opacity: 1,
-                    textDecoration: 'none',
-                  },
-                }}
-              >
-                {text}
-              </Link>
+          <Box className={styles['links-section']}>
+            {['Kontakt', 'Praca'].map((text) => (
+               <CustomLink 
+                key={text}
+                url={`/${text.toLowerCase()}`}
+                text={text}
+                disabled
+                className={styles['link']}
+              />
             ))}
           </Box>
         </Grid>
@@ -57,29 +49,19 @@ const Footer = () => {
             Znajdź nas
           </Typography>
           <Box
-            sx={{
-              mt: 1,
-              display: 'flex',
-              gap: 1,
-              maxWidth: '100px',
-              justifyContent: 'space-between',
-            }}
+           className={styles['icons-wrapper']}
           >
             {[
               { icon: <Facebook />, link: 'https://facebook.com' },
               { icon: <Twitter />, link: 'https://twitter.com' },
               { icon: <Instagram />, link: 'https://instagram.com' },
-            ].map(({ icon, link }, index) => (
+            ].map(({ icon, link }) => (
               <IconButton
-                key={index}
+                key={link}
                 href={link}
                 target="_blank"
-                sx={{
-                  color: 'white',
-                  opacity: 0.8,
-                  padding: 0,
-                  '&:hover': { opacity: 1 },
-                }}
+                className={styles['icon-btn']}
+                disabled
               >
                 {icon}
               </IconButton>
@@ -93,12 +75,12 @@ const Footer = () => {
       <Box textAlign="right">
         <Typography variant="body2" sx={{ opacity: 0.6 }}>
           © {new Date().getFullYear()}
-{' '}
-Belle & Co. Wszelkie prawa zastrzeżone.
-</Typography>
+        {' '}
+        Belle & Co. Wszelkie prawa zastrzeżone.
+        </Typography>
+        </Box>
       </Box>
-    </Box>
-  )
-}
+      )
+    }
 
 export default Footer

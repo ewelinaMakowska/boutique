@@ -1,8 +1,10 @@
+@use '../../styles/variables' as vars;
+
 .disabled-link {
-  color: #a9a9a9;
+  color: vars.$disabled-grey;
 
   &:hover {
     cursor: default !important;
-    color: #a9a9a9;
+    color: vars.$disabled-grey;
   }
 }
