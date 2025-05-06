@@ -1,7 +1,7 @@
 'use client'
 
-import { Button, Menu, MenuItem } from '@mui/material'
-import { useState, useEffect } from 'react'
+import { Button, Popover } from '@mui/material'
+import { useState } from 'react'
 import Link from 'next/link'
 import styles from './Navbar.module.scss'
 
@@ -15,49 +15,56 @@ export default function NavbarMenu() {
   const handleMouseLeave = () => {
     setTimeout(() => {
       setAnchorEl(null)
-    }, 200) // delay to prevent disappearing too quickly
+    }, 200)
   }
 
   const open = Boolean(anchorEl)
 
   return (
-    <div 
-      className={styles['navbar-menu']}
-    >
-      <Button 
+    <div className={styles['navbar-menu']}>
+      <Button
         onMouseEnter={handleMouseEnter}
-        className={[styles['nav-link'], styles['more-btn']].join(' ')} 
+        className={[styles['nav-link'], styles['more-btn']].join(' ')}
         color="inherit"
       >
         Więcej
       </Button>
 
-      <Menu
-        anchorEl={anchorEl}
+      <Popover
         open={open}
+        anchorEl={anchorEl}
         onClose={() => setAnchorEl(null)}
-        MenuListProps={{
-          onMouseEnter: () => {}, //pretends closing when hovering over menu
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left',
+        }}
+        PaperProps={{
+          onMouseEnter: () => {},
           onMouseLeave: handleMouseLeave,
+          className: styles['popover-menu'],
         }}
       >
-        <MenuItem onClick={() => setAnchorEl(null)}>
-          <Link 
+        <div className={styles['popover-content']}>
+          <Link
             href="/product/shoes"
             className={styles['menu-link']}
+            onClick={() => setAnchorEl(null)}
           >
             Buty
           </Link>
-        </MenuItem>
-        <MenuItem onClick={() => setAnchorEl(null)}>
-          <Link 
+          <Link
             href="/product/accessories"
             className={styles['menu-link']}
+            onClick={() => setAnchorEl(null)}
           >
             Akcesoria
           </Link>
-        </MenuItem>
-      </Menu>
+        </div>
+      </Popover>
     </div>
   )
 }

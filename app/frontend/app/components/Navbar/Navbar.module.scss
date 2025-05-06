@@ -79,4 +79,30 @@
 .menu-link {
   text-decoration: none;
   color: inherit;
+
+  padding: 5px 20px;
+  transition: all 0.3s;
+
+  &:first-of-type {
+    padding-top: 10px;
+  }
+
+  &:last-of-type {
+    padding-bottom: 10px;
+  }
+
+  &:hover {
+    color: #7947b9;
+    cursor: pointer;
+  }
+}
+
+.popover-menu {
+
+}
+
+.popover-content {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
 }
