@@ -33,7 +33,6 @@ export default function NavbarMenu() {
       </Button>
 
       <Menu
-        id="hover-menu"
         anchorEl={anchorEl}
         open={open}
         onClose={() => setAnchorEl(null)}
@@ -42,8 +41,22 @@ export default function NavbarMenu() {
           onMouseLeave: handleMouseLeave,
         }}
       >
-        <MenuItem onClick={() => setAnchorEl(null)}>Buty</MenuItem>
-        <MenuItem onClick={() => setAnchorEl(null)}>Akcesoria</MenuItem>
+        <MenuItem onClick={() => setAnchorEl(null)}>
+          <Link 
+            href="/product/shoes"
+            className={styles['menu-link']}
+          >
+            Buty
+          </Link>
+        </MenuItem>
+        <MenuItem onClick={() => setAnchorEl(null)}>
+          <Link 
+            href="/product/accessories"
+            className={styles['menu-link']}
+          >
+            Akcesoria
+          </Link>
+        </MenuItem>
       </Menu>
     </div>
   )
