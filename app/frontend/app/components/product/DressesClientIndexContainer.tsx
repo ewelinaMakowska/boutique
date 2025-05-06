@@ -2,26 +2,20 @@
 
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
-
 import Filters from '../../models/Filters'
 import ProductIndexTemplate from './ProductIndexTemplate'
 
-import { usePathname } from 'next/navigation'
-
-interface DressesClientIndexProps {
+interface ProductClientIndexProps {
   initialResponse: Record<string, any>
   initialFiltersData: Record<string, any>
 }
 
-const DressesClientIndexContainer = ({
+const ProductClientIndexContainer = ({
   initialResponse,
   initialFiltersData,
-}: DressesClientIndexProps) => {
-  const pathname = usePathname()
-  console.log('pathname', pathname)
-  
+}: ProductClientIndexProps) => {  
   const title = 'Sukienki'
-  const [intDresses, setIntDresses] = useState(initialResponse?.data)
+  const [intProducts, setintProducts] = useState(initialResponse?.data)
   const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination.totalPages)
 
   const loaded = Array.isArray(initialResponse?.data)
@@ -42,14 +36,14 @@ const DressesClientIndexContainer = ({
   ]
 
   useEffect(() => {
-    setIntDresses(initialResponse?.data)
+    setintProducts(initialResponse?.data)
     setIntTotalPages(initialResponse?.pagination.totalPages)
   }, [initialResponse])
 
   return (
     <ProductIndexTemplate
       title={title}
-      products={intDresses}
+      products={intProducts}
       totalPages={intTotalPages}
       loaded={loaded}
       noProducts={noProducts}
@@ -61,4 +55,4 @@ const DressesClientIndexContainer = ({
   )
 }
 
-export default DressesClientIndexContainer
+export default ProductClientIndexContainer
