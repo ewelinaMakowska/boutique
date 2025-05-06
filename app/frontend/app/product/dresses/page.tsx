@@ -1,86 +1,12 @@
-import ProductClientIndexContainer from '../../components/product/ProductClientIndexContainer'
-import { redirect } from 'next/navigation'
-import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
-import { createFilters } from '../../factories/ProductFiltersFactory'
-import ReqSender from '../../api/reqSender'
+import ProductIndexServerPage from '../../components/product/ProductIndexServerPage'
 import sortOptions from '../../config/sortOptions'
 
-interface QueryParams {
-  [paramName: string]: string | null
-}
-
-const getDresses = async (params) => {
-  try {
-    const res = await ReqSender.sendGet('products', params)
-    return res
-  } catch (error) {
-    console.error('Błąd pobierania sukienek:', error, error.details)
-    return null
-  }
-}
-
-export default async function DressesPage({
-  searchParams,
-} : {
-  searchParams: Promise<QueryParams>
-}) {
-  const initialQueryParams: QueryParams = await searchParams
-
-  const { filters, initialFiltersData } = await createFilters('1')
-
-  const filtersNames: string[] = filters ? filters.allFiltersNames : []
-  const filtersConfig = filters?.filtersUiBase
-
-  const paramsConfig: { [paramName: string]: { default: string; available?: string[] } } = {
-    page: {
-      default: '1',
-    },
-    sort: {
-      default: '',
-      available: ['', 'price_asc', 'price_desc', 'old_first', 'new_first'],
-    },
-    ...filtersConfig,
-  }
-  const availableQueryParams = ['page', 'sort', ...filtersNames]
-
-  // validate params
-  const { result, params }: { result: boolean; params: QueryParams } = validateAllParams(
-    initialQueryParams,
-    availableQueryParams,
-    paramsConfig
-  )
-
-  if (!result) {
-    //if result is empty it means that some params didn't pass validation
-    const paramsString = makeParamsUsableInUrl(params) //corrected params
-    redirect(`?${paramsString.toString()}`)
-  }
-
-  const createFilterParamsFromUrl = () => {
-    const urlParams = new URLSearchParams(initialQueryParams)
-
-    const filters = {}
-    for (const el of filtersNames) filters[el] = urlParams.getAll(el)
-
-    return filters
-  }
-  
-  const filterParams = createFilterParamsFromUrl()
-  const queryParams = {
-    categoryId: 1,
-    sort: initialQueryParams.sort ? initialQueryParams.sort : '',
-    page: initialQueryParams.page ? initialQueryParams.page : '1',
-    limit: '12',
-    ...filterParams
-  }
-
-  const initialResponse = await getDresses(queryParams)
-
+export default async function DressesPage(props) {
   return (
-    <ProductClientIndexContainer
-      initialResponse={initialResponse}
-      initialFiltersData={initialFiltersData}
+    <ProductIndexServerPage
+      {...props}
       pageTitle='Sukienki'
+      categoryId='1'
       sortOptions={sortOptions}
     />
   )

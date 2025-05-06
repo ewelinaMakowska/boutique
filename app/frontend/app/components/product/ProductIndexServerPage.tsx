@@ -9,7 +9,8 @@ interface QueryParams {
 }
 
 interface ProductIndexServerPageProps {
-  searchParams: Promise<Record<string, string>>
+  params: Promise<Record<string, string>>,
+  searchParams: Promise<Record<string, string>>,
   pageTitle: string,
   categoryId?: string,
   sortOptions: { value: string; text: string }[]
@@ -20,12 +21,13 @@ const getProducts = async (params) => {
     const res = await ReqSender.sendGet('products', params)
     return res
   } catch (error) {
-    console.error('Błąd pobierania sukienek:', error, error.details)
+    console.error('Błąd pobierania produktów:', error, error.details)
     return null
   }
 }
 
-export default async function ProductServerIndex({ searchParams, pageTitle, categoryId, sortOptions} : ProductIndexServerPageProps) {
+export default async function ProductServerIndex({ params, searchParams, pageTitle, categoryId, sortOptions} : ProductIndexServerPageProps) {
+  const initialParams = await params
   const initialQueryParams: QueryParams = await searchParams
 
   const { filters, initialFiltersData } = await createFilters(categoryId)
@@ -46,13 +48,13 @@ export default async function ProductServerIndex({ searchParams, pageTitle, cate
   const availableQueryParams = ['page', 'sort', ...filtersNames]
 
   // validate params
-  const { result, params }: { result: boolean; params: QueryParams } = validateAllParams(
+  const validationResult: { result: boolean; params: QueryParams } = validateAllParams(
     initialQueryParams,
     availableQueryParams,
     paramsConfig
   )
 
-  if (!result) {
+  if (!validationResult.result) {
     //if result is empty it means that some params didn't pass validation
     const paramsString = makeParamsUsableInUrl(params) //corrected params
     redirect(`?${paramsString.toString()}`)
