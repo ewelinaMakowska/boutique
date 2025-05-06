@@ -40,7 +40,6 @@ export const getProductPatterns = async (
 ) => {
   console.log('📍 Endpoint: /products (product patterns)')
   const requiredParams = { 
-    category_id: availableCategories,
     sort: availableSortOpts,
     page: availablePages,
     limit: availableLimits,
@@ -48,6 +47,7 @@ export const getProductPatterns = async (
 
   const permittedParams = {
     ...requiredParams,
+    category_id: availableCategories,
     color: availableColors,
     length: availableLengths,
     novelty: availableNovelties,
