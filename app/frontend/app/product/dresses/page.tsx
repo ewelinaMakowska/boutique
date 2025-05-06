@@ -1,8 +1,9 @@
-import DressesClientIndexContainer from '../../components/product/DressesClientIndexContainer'
+import ProductClientIndexContainer from '../../components/product/ProductClientIndexContainer'
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/ProductFiltersFactory'
 import ReqSender from '../../api/reqSender'
+import sortOptions from '../../config/sortOptions'
 
 interface QueryParams {
   [paramName: string]: string | null
@@ -76,9 +77,11 @@ export default async function DressesPage({
   const initialResponse = await getDresses(queryParams)
 
   return (
-    <DressesClientIndexContainer
+    <ProductClientIndexContainer
       initialResponse={initialResponse}
       initialFiltersData={initialFiltersData}
+      pageTitle='Sukienki'
+      sortOptions={sortOptions}
     />
   )
 }

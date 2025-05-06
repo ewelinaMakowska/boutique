@@ -8,13 +8,16 @@ import ProductIndexTemplate from './ProductIndexTemplate'
 interface ProductClientIndexProps {
   initialResponse: Record<string, any>
   initialFiltersData: Record<string, any>
+  pageTitle: string
+  sortOptions: { value: string; text: string }[]
 }
 
 const ProductClientIndexContainer = ({
   initialResponse,
   initialFiltersData,
+  pageTitle,
+  sortOptions
 }: ProductClientIndexProps) => {  
-  const title = 'Sukienki'
   const [intProducts, setintProducts] = useState(initialResponse?.data)
   const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination.totalPages)
 
@@ -27,14 +30,6 @@ const ProductClientIndexContainer = ({
 
   const filters: Filters | null = initialFiltersData ? new Filters(initialFiltersData.data) : null
 
-  const sortOptions = [
-    { value: '', text: 'Domyślne sortowanie' },
-    { value: 'price_asc', text: 'Cena - od najniższej' },
-    { value: 'price_desc', text: 'Cena - od najwyższej' },
-    { value: 'new_first', text: 'Od najnowszych' },
-    { value: 'old_first', text: 'Od najstarszych' },
-  ]
-
   useEffect(() => {
     setintProducts(initialResponse?.data)
     setIntTotalPages(initialResponse?.pagination.totalPages)
@@ -42,7 +37,7 @@ const ProductClientIndexContainer = ({
 
   return (
     <ProductIndexTemplate
-      title={title}
+      title={pageTitle}
       products={intProducts}
       totalPages={intTotalPages}
       loaded={loaded}
