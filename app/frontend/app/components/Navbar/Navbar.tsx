@@ -31,6 +31,14 @@ export default function Navbar() {
 
   const navbarClasses = getNavbarClasses()
 
+  const moreMenuConfig = {
+    btnText: 'Więcej',
+    elements: [
+      {type: 'link', text: 'Buty', href: '/product/shoes'},
+      {type: 'link', text: 'Akcesoria', href: '/product/accessories'}
+    ]
+  }
+
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const handleMouseEnter = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -73,7 +81,8 @@ export default function Navbar() {
               <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
                 Sukienki
               </Link>
-              <NavbarMenu />
+
+              <NavbarMenu menuConfig={moreMenuConfig} />
             </Box>
 
             <Box>

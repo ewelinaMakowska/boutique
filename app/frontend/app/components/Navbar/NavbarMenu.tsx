@@ -5,7 +5,22 @@ import { useState } from 'react'
 import Link from 'next/link'
 import styles from './Navbar.module.scss'
 
-export default function NavbarMenu() {
+interface MenuConfigElement {
+  type: string,
+  text: string,
+  href: string
+}
+
+interface MenuConfig {
+  btnText: string,
+  elements: Array<MenuConfigElement>
+}
+
+interface NavbarMenuProps {
+  menuConfig: MenuConfig
+}
+
+export default function NavbarMenu({ menuConfig } : NavbarMenuProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
 
   const handleMouseEnter = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -27,7 +42,7 @@ export default function NavbarMenu() {
         className={[styles['nav-link'], styles['more-btn']].join(' ')}
         color="inherit"
       >
-        Więcej
+        {menuConfig.btnText}
       </Button>
 
       <Popover
@@ -49,20 +64,18 @@ export default function NavbarMenu() {
         }}
       >
         <div className={styles['popover-content']}>
-          <Link
-            href="/product/shoes"
-            className={styles['menu-link']}
-            onClick={() => setAnchorEl(null)}
-          >
-            Buty
-          </Link>
-          <Link
-            href="/product/accessories"
-            className={styles['menu-link']}
-            onClick={() => setAnchorEl(null)}
-          >
-            Akcesoria
-          </Link>
+          {menuConfig.elements.map(el => {
+            return (
+              <Link
+                key={el.text}
+                href={el.href}
+                className={styles['menu-link']}
+                onClick={() => setAnchorEl(null)}
+              >
+                {el.text}
+              </Link>
+            )
+          })}
         </div>
       </Popover>
     </div>
