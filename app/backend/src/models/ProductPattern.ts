@@ -148,7 +148,10 @@ export class ProductPattern extends BaseModel {
     const lengthCondition = getMultipleFilterCondition('length', length)
     if (lengthCondition) filters.push(lengthCondition)
 
-    if (novelty === 'true') filters.push({ novelty: true })
+    if (novelty === 'true') {
+      filters.push({ novelty: true })
+      filters.push({ emptyStocks: 0 })
+    }
 
     const where: any = filters.length ? { [Op.and]: filters } : {}
 
