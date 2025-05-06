@@ -1,6 +1,6 @@
 'use client'
 
-import { AppBar, Toolbar, Box } from '@mui/material'
+import { AppBar, Toolbar, Box, Button, Menu, MenuItem } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
@@ -30,6 +30,20 @@ export default function Navbar() {
 
   const navbarClasses = getNavbarClasses()
 
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
+  const handleMouseEnter = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMouseLeave = () => {
+    setTimeout(() => {
+      setAnchorEl(null);
+    }, 200); // opóźnienie, żeby nie znikało zbyt szybko
+  };
+
+  const open = Boolean(anchorEl);
+
   return (
     <AppBar
       position="fixed"
@@ -58,9 +72,29 @@ export default function Navbar() {
               <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
                 Sukienki
               </Link>
-              <Link href="" className={styles['nav-link']} color="inherit">
-                Więcej
-              </Link>
+              <div>
+                <Button 
+                  onMouseEnter={handleMouseEnter}
+                  className={[styles['nav-link'], styles['more-btn']].join(' ')} 
+                  color="inherit"
+                >
+                  Więcej
+                </Button>
+
+                <Menu
+                  id="hover-menu"
+                  anchorEl={anchorEl}
+                  open={open}
+                  onClose={() => setAnchorEl(null)}
+                  MenuListProps={{
+                    onMouseEnter: () => {}, // zapobiega zamknięciu przy wjechaniu w menu
+                    onMouseLeave: handleMouseLeave,
+                  }}
+                >
+                  <MenuItem onClick={() => setAnchorEl(null)}>Buty</MenuItem>
+                  <MenuItem onClick={() => setAnchorEl(null)}>Akcesoria</MenuItem>
+                </Menu>
+              </div>
             </Box>
 
             <Box>
