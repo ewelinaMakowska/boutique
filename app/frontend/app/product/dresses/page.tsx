@@ -1,7 +1,7 @@
 import DressesClientIndexContainer from '../../components/product/DressesClientIndexContainer'
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
-import { createFilters } from '../../factories/DressesFiltersFactory'
+import { createFilters } from '../../factories/ProductFiltersFactory'
 import ReqSender from '../../api/reqSender'
 
 interface QueryParams {
@@ -25,7 +25,7 @@ export default async function DressesPage({
 }) {
   const initialQueryParams: QueryParams = await searchParams
 
-  const { filters, initialFiltersData } = await createFilters()
+  const { filters, initialFiltersData } = await createFilters('1')
 
   const filtersNames: string[] = filters ? filters.allFiltersNames : []
   const filtersConfig = filters?.filtersUiBase
