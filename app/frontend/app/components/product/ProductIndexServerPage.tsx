@@ -9,7 +9,6 @@ interface QueryParams {
 }
 
 interface ProductIndexServerPageProps {
-  params: Promise<Record<string, string>>,
   searchParams: Promise<Record<string, string>>,
   pageTitle: string,
   categoryId?: string,
@@ -26,8 +25,7 @@ const getProducts = async (params) => {
   }
 }
 
-export default async function ProductServerIndex({ params, searchParams, pageTitle, categoryId, sortOptions} : ProductIndexServerPageProps) {
-  const initialParams = await params
+export default async function ProductServerIndex({ searchParams, pageTitle, categoryId, sortOptions} : ProductIndexServerPageProps) {
   const initialQueryParams: QueryParams = await searchParams
 
   const { filters, initialFiltersData } = await createFilters(categoryId)
@@ -56,7 +54,7 @@ export default async function ProductServerIndex({ params, searchParams, pageTit
 
   if (!validationResult.result) {
     //if result is empty it means that some params didn't pass validation
-    const paramsString = makeParamsUsableInUrl(params) //corrected params
+    const paramsString = makeParamsUsableInUrl(validationResult.params) //corrected params
     redirect(`?${paramsString.toString()}`)
   }
 
