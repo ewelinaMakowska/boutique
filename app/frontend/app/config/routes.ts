@@ -53,4 +53,18 @@ export const routesMap: RoutesMap = {
     urlArray: ['/product/accessories', '/product/accessories/:id'],
     showBreadcrumbs: true,
   },
+  '/product/shoes': {
+    title: 'Buty',
+    name: 'shoes',
+    url: '/product/shoes',
+    urlArray: ['/product/shoes'],
+    showBreadcrumbs: true,
+  },
+  '/product/shoes/:id': {
+    title: 'Strona produktu',
+    name: 'productView',
+    url: '/product/shoes/:id',
+    urlArray: ['/product/shoes', '/product/shoes/:id'],
+    showBreadcrumbs: true,
+  },
 }
