@@ -26,14 +26,10 @@ const getProducts = async (params) => {
   }
 }
 
-export default async function ProductServerIndex({
-  searchParams,
-} : {
-  searchParams: Promise<QueryParams>
-}) {
+export default async function ProductServerIndex({ searchParams, pageTitle, categoryId, sortOptions} : ProductIndexServerPageProps) {
   const initialQueryParams: QueryParams = await searchParams
 
-  const { filters, initialFiltersData } = await createFilters('1')
+  const { filters, initialFiltersData } = await createFilters(categoryId)
 
   const filtersNames: string[] = filters ? filters.allFiltersNames : []
   const filtersConfig = filters?.filtersUiBase
@@ -74,7 +70,7 @@ export default async function ProductServerIndex({
   
   const filterParams = createFilterParamsFromUrl()
   const queryParams = {
-    categoryId: 1,
+    categoryId: parseInt(categoryId),
     sort: initialQueryParams.sort ? initialQueryParams.sort : '',
     page: initialQueryParams.page ? initialQueryParams.page : '1',
     limit: '12',
@@ -87,7 +83,7 @@ export default async function ProductServerIndex({
     <ProductClientIndexContainer
       initialResponse={initialResponse}
       initialFiltersData={initialFiltersData}
-      pageTitle='Sukienki'
+      pageTitle={pageTitle}
       sortOptions={sortOptions}
     />
   )
