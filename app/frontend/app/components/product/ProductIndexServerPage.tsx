@@ -75,7 +75,7 @@ export default async function ProductServerIndex({ searchParams, pageTitle, cate
     ...filterParams
   }
 
-  if (categoryId) queryParams.categoryId = parseInt(categoryId)
+  if (categoryId && categoryId !== '999') queryParams.categoryId = parseInt(categoryId) //999 is a special category_id meaning all products, might as well not pass any in that case
 
   const initialResponse = await getProducts(queryParams)
 
