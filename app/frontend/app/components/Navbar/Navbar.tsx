@@ -4,7 +4,7 @@ import { AppBar, Toolbar, Box } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import Logo from '../../assets/logo.svg'
+import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
 import styles from './Navbar.module.scss'
 
