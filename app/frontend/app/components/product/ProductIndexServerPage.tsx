@@ -3,7 +3,6 @@ import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/ProductFiltersFactory'
 import ReqSender from '../../api/reqSender'
-import sortOptions from '../../config/sortOptions'
 
 interface QueryParams {
   [paramName: string]: string | null
