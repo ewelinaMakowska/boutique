@@ -70,6 +70,10 @@
   line-height: 1.5;
   padding-top: 0;
   padding-bottom: 4px;
+
+  &:hover {
+    cursor: pointer;
+  }
 }
 
 .navbar-menu {

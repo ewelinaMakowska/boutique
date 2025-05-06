@@ -1,6 +1,6 @@
 'use client'
 
-import { AppBar, Toolbar, Box, Button, Menu, MenuItem } from '@mui/material'
+import { AppBar, Toolbar, Box } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
@@ -39,20 +39,6 @@ export default function Navbar() {
     ]
   }
 
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-
-  const handleMouseEnter = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMouseLeave = () => {
-    setTimeout(() => {
-      setAnchorEl(null);
-    }, 200); // opóźnienie, żeby nie znikało zbyt szybko
-  };
-
-  const open = Boolean(anchorEl);
-
   return (
     <AppBar
       position="fixed"
@@ -75,7 +61,7 @@ export default function Navbar() {
             className={styles['right-inner-navbar']}
           >
             <Box>
-              <Link href="" className={styles['nav-link']} color="inherit">
+              <Link href="/product/all" className={styles['nav-link']} color="inherit">
                 Nowości
               </Link>
               <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
