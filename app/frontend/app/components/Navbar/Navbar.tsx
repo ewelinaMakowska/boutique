@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
+import NavbarMenu from './NavbarMenu'
 import styles from './Navbar.module.scss'
 
 export default function Navbar() {
@@ -72,29 +73,7 @@ export default function Navbar() {
               <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
                 Sukienki
               </Link>
-              <div>
-                <Button 
-                  onMouseEnter={handleMouseEnter}
-                  className={[styles['nav-link'], styles['more-btn']].join(' ')} 
-                  color="inherit"
-                >
-                  Więcej
-                </Button>
-
-                <Menu
-                  id="hover-menu"
-                  anchorEl={anchorEl}
-                  open={open}
-                  onClose={() => setAnchorEl(null)}
-                  MenuListProps={{
-                    onMouseEnter: () => {}, // zapobiega zamknięciu przy wjechaniu w menu
-                    onMouseLeave: handleMouseLeave,
-                  }}
-                >
-                  <MenuItem onClick={() => setAnchorEl(null)}>Buty</MenuItem>
-                  <MenuItem onClick={() => setAnchorEl(null)}>Akcesoria</MenuItem>
-                </Menu>
-              </div>
+              <NavbarMenu />
             </Box>
 
             <Box>
