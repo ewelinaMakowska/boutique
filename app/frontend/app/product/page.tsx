@@ -1,45 +1,18 @@
-import { notFound } from 'next/navigation'
+import ProductNotFoundView from '../components/product/ProductNotFound'
+import { redirect } from 'next/navigation'
 
-interface Product {
-  id: string
-  name: string
-  price: number
+interface ProductProps {
+  searchParams: Promise<Record<string, string>>
 }
 
-const getProducts = async (): Promise<Product[] | null> => {
-  try {
-    const res = await fetch('http://localhost:5000/api/products', {
-      next: { revalidate: 60 },
-      //cache: "no-store",
-    })
+const ProductNotFound = async ({ searchParams }: ProductProps) => {
+  const initialQueryParams = await searchParams
 
-    if (!res.ok) return null
-    return res.json()
-  } catch (error) {
-    console.error('Błąd pobierania produktów:', error)
-    return null
-  }
-}
-
-const ProductsIndex = async () => {
-  const products = await getProducts()
-
-  if (!products || products.length === 0) {
-    return notFound()
-  }
+  if (searchParams?.id) {redirect(`/product/${searchParams.id}`)}
 
   return (
-    <div>
-      <h1>Index produktów</h1>
-      <ul>
-        {products.map((product) => (
-          <li key={product.id}>
-            <strong>{product.name}</strong> -{product.price} zł
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ProductNotFoundView />
   )
 }
 
-export default ProductsIndex
+export default ProductNotFound
