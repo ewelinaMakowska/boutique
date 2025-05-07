@@ -1,4 +1,4 @@
-import ProductClientIndexContainer from '../../components/product/ProductClientIndexContainer'
+import ProductClientIndexContainer from './ProductClientIndexContainer'
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/ProductFiltersFactory'

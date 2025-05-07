@@ -1,4 +1,4 @@
-import ProductServerPage from '../../../components/product/ProductServerPage'
+import ProductServerPage from '../../../components/Product/ProductServerPage'
 
 export default function Page(props) {
   return (

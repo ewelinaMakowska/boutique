@@ -1,4 +1,4 @@
-import ProductIndexServerPage from '../../components/product/ProductIndexServerPage'
+import ProductIndexServerPage from '../../components/Product/ProductIndexServerPage'
 import sortOptions from '../../config/sortOptions'
 
 export default async function ProductsPage(props) {
