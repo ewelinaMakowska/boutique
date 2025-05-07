@@ -1,6 +1,6 @@
 'use client'
 
-import { AppBar, Toolbar, Box } from '@mui/material'
+import { AppBar, Toolbar, Box, useMediaQuery, useTheme } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
@@ -12,6 +12,8 @@ import styles from './Navbar.module.scss'
 
 export default function Navbar() {
   const pathname = usePathname()
+  const theme = useTheme()
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
   const [scrolled, setScrolled] = useState(false)
   const handleScroll = (): void => setScrolled(window.scrollY > 50)
 
@@ -68,7 +70,7 @@ export default function Navbar() {
           <Box
             className={styles['right-inner-navbar']}
           >
-            <Box>
+            {!isSmallScreen && <Box>
               <Link href="/product/all?novelty=true" className={styles['nav-link']} color="inherit">
                 Nowości
               </Link>
@@ -77,12 +79,9 @@ export default function Navbar() {
               </Link>
 
               <NavbarMenu menuConfig={moreMenuConfig} />
-            </Box>
+            </Box>}
 
-            <Box>
-              <HamburgerMenu menuConfig={hamburgerMenuConfig} />
-            </Box>
-
+              {isSmallScreen && <HamburgerMenu menuConfig={hamburgerMenuConfig} />}
             <Box>
            {/*    <Link href="/profile" className="nav-link" color="inherit">
                 <AccountCircle className="nav-link__icon" />
