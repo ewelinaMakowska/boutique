@@ -18,17 +18,7 @@ interface HamburgerMenuProps {
 
 export default function HamburgerMenu({ menuConfig } : HamburgerMenuProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
-
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(event.currentTarget)
-  }
-
-  const handleMouseLeave = () => {
-    setTimeout(() => {
-      setAnchorEl(null)
-    }, 200)
-  }
-
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => setAnchorEl(event.currentTarget)
   const open = Boolean(anchorEl)
 
   return (
@@ -52,11 +42,6 @@ export default function HamburgerMenu({ menuConfig } : HamburgerMenuProps) {
         transformOrigin={{
           vertical: 'top',
           horizontal: 'left',
-        }}
-        PaperProps={{
-          onMouseEnter: () => {},
-          onMouseLeave: handleMouseLeave,
-          className: styles['popover-menu'],
         }}
       >
         <div className={styles['popover-content']}>
