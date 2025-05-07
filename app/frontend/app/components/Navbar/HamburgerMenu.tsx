@@ -1,6 +1,7 @@
 'use client'
 
-import { Button, Popover } from '@mui/material'
+import { Popover, IconButton } from '@mui/material'
+import { Menu } from '@mui/icons-material'
 import { useState } from 'react'
 import Link from 'next/link'
 import styles from './Navbar.module.scss'
@@ -18,7 +19,7 @@ interface HamburgerMenuProps {
 export default function HamburgerMenu({ menuConfig } : HamburgerMenuProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
 
-  const handleMouseEnter = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget)
   }
 
@@ -32,13 +33,13 @@ export default function HamburgerMenu({ menuConfig } : HamburgerMenuProps) {
 
   return (
     <div className={styles['navbar-menu']}>
-      <Button
-        onMouseEnter={handleMouseEnter}
+      <IconButton
+        onClick={handleClick}
         className={[styles['nav-link'], styles['more-btn']].join(' ')}
         color="inherit"
       >
-        hamburger
-      </Button>
+        <Menu />
+      </IconButton>
 
       <Popover
         open={open}
