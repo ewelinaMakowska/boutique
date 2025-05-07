@@ -84,25 +84,26 @@
   text-decoration: none;
   color: inherit;
 
-  padding: 5px 20px;
+  padding: 10px 20px;
   transition: all 0.3s;
 
   &:first-of-type {
-    padding-top: 10px;
+    padding-top: 20px;
   }
 
   &:last-of-type {
-    padding-bottom: 10px;
+    padding-bottom: 20px;
   }
 
   &:hover {
-    color: #7947b9;
+    color: #ffffff;
+    background-color: vars.$medium-violet;
     cursor: pointer;
   }
 }
 
 .popover-content {
-  width: 300px;
+  width: 370px;
   display: flex;
   flex-direction: column;
 }
@@ -143,7 +144,7 @@
   
     &:hover {
       color: #ffffff;
-      background-color: #7947b9;
+      background-color: vars.$medium-violet;
       cursor: pointer;
     }
   }
