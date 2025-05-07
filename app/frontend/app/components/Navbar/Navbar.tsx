@@ -61,7 +61,7 @@ export default function Navbar() {
             className={styles['right-inner-navbar']}
           >
             <Box>
-              <Link href="/product/all" className={styles['nav-link']} color="inherit">
+              <Link href="/product/all?novelty=true" className={styles['nav-link']} color="inherit">
                 Nowości
               </Link>
               <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
