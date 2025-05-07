@@ -71,6 +71,12 @@
   padding-top: 0;
   padding-bottom: 4px;
 
+  svg {
+    margin-top: 2px;
+    margin-left: 3px;
+    color: vars.$medium-violet;
+  }
+
   &:hover {
     cursor: pointer;
   }

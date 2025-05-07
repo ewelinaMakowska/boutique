@@ -1,6 +1,7 @@
 'use client'
 
 import { Button, Popover } from '@mui/material'
+import { ExpandMore } from '@mui/icons-material'
 import { useState } from 'react'
 import Link from 'next/link'
 import styles from './Navbar.module.scss'
@@ -43,6 +44,7 @@ export default function NavbarMenu({ menuConfig } : NavbarMenuProps) {
         color="inherit"
       >
         {menuConfig.btnText}
+        <ExpandMore />
       </Button>
 
       <Popover
