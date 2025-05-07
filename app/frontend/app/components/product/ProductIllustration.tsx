@@ -22,7 +22,7 @@ const ProductIllustration = ({
         marginLeft: 'auto',
         marginRight: 'auto'    
       }}>
-        {!available && <CustomChip text='Produkt wyprzedany' color="#bcc2e3" />}
+        {!available && <CustomChip text='Produkt wyprzedany' color='default' />}
         {available && novelty && <CustomChip text='Nowość' />}
 
         <div

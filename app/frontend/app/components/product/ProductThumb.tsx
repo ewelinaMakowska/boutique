@@ -38,7 +38,7 @@ const ProductThumb = ({ name, categoryId, image, price, id, novelty, emptyStocks
           className={styles['image-wrapper']}
         >
           {novelty && !isOutOfStock && <CustomChip text='Nowość' />}
-          {isOutOfStock && <CustomChip text='Produkt wyprzedany' color="#bcc2e3"/>}
+          {isOutOfStock && <CustomChip text='Produkt wyprzedany' color='default' />}
 
           {image ? (
             <img
