@@ -41,10 +41,13 @@ const ProductThumb = ({ name, categoryId, image, price, id, novelty, emptyStocks
           {isOutOfStock && <CustomChip text='Produkt wyprzedany' color='default' />}
 
           {image ? (
-            <img
-              className={styles['image']}
-              src={image}
-            />) :
+            <div className={styles['image-wrapper']}>
+              <img
+                className={styles['image']}
+                src={image}
+              />
+            </div>
+            ) :
             <ImagePlaceholder 
               width={'350px'} 
               height={'450px'}
