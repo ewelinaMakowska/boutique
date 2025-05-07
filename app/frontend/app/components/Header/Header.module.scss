@@ -42,10 +42,23 @@
     text-align: left,
   }
 
+  &__cta-wrapper {
+    text-align: left;
+  }
+
   &__cta {
-    display: block;
-    box-shadow: none;
-    background-color: #190034,
+    display: inline-block;
+    background-color: #190034;
+    text-decoration: none;
+    color: #ffffff;
+    transition: all 0.3s;
+    padding: 12px 40px;
+    border-radius: 5px;
+
+    &:hover {
+      cursor: pointer;
+      background-color: #36026e;
+    }
   }
 }
 
