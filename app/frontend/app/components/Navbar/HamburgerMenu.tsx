@@ -27,7 +27,7 @@ export default function HamburgerMenu({ menuConfig }: HamburgerMenuProps) {
     <div className={styles['navbar-menu']}>
       <IconButton
         onClick={toggleDrawer(true)}
-        className={[styles['nav-link'], styles['more-btn']].join(' ')}
+        className={[styles['nav-link'], styles['hamburger-btn']].join(' ')}
         color="inherit"
       >
         <Menu />

@@ -107,6 +107,12 @@
   flex-direction: column;
 }
 
+.hamburger-btn {
+  &:hover {
+    cursor: pointer;
+  }
+}
+
 .hamburger-menu-content {
   width: 100vw;
   display: flex;
