@@ -27,7 +27,7 @@ export default function HamburgerMenu({ menuConfig }: HamburgerMenuProps) {
     <div className={styles['navbar-menu']}>
       <IconButton
         onClick={toggleDrawer(true)}
-        className={[styles['nav-link'], styles['hamburger-btn']].join(' ')}
+        className={[styles['nav-link'], styles['hamburger-menu__btn']].join(' ')}
         color="inherit"
       >
         <Menu />
@@ -37,6 +37,7 @@ export default function HamburgerMenu({ menuConfig }: HamburgerMenuProps) {
         anchor="left"
         open={open}
         onClose={toggleDrawer(false)}
+        className={styles['hamburger-menu__drawer']}
         PaperProps={{
           sx: {
             width: '100vw',
@@ -45,11 +46,7 @@ export default function HamburgerMenu({ menuConfig }: HamburgerMenuProps) {
         }}
       >
         <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            p: 2,
-          }}
+          className={styles['hamburger-menu__close-btn-wrapper']}
         >
           <IconButton onClick={toggleDrawer(false)}>
             <Close />
@@ -57,20 +54,13 @@ export default function HamburgerMenu({ menuConfig }: HamburgerMenuProps) {
         </Box>
 
         <Box
-          className={styles['hamburger-menu-content']}
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 2,
-            px: 3,
-          }}
+          className={styles['hamburger-menu__content']}
         >
           {menuConfig.map((el) => (
             <Link
               key={el.text}
               href={el.href}
-              className={styles['menu-link']}
+              className={styles['hamburger-menu__link']}
               onClick={toggleDrawer(false)}
             >
               {el.text}
