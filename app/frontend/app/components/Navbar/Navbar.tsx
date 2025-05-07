@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
 import NavbarMenu from './NavbarMenu'
+import HamburgerMenu from './HamburgerMenu'
 import styles from './Navbar.module.scss'
 
 export default function Navbar() {
@@ -39,6 +40,13 @@ export default function Navbar() {
     ]
   }
 
+  const hamburgerMenuConfig = [
+    { text: 'Nowości', type: 'link', href: '/product/all?novelties=true'},
+    { text: 'Sukienki', type: 'link', href: '/product/dresses'},
+    { text: 'Buty', type: 'link', href: '/product/shoes'},
+    { text: 'Akcesoria', type: 'link', href: '/product/accessories'},
+  ]
+
   return (
     <AppBar
       position="fixed"
@@ -69,6 +77,10 @@ export default function Navbar() {
               </Link>
 
               <NavbarMenu menuConfig={moreMenuConfig} />
+            </Box>
+
+            <Box>
+              <HamburgerMenu menuConfig={hamburgerMenuConfig} />
             </Box>
 
             <Box>
