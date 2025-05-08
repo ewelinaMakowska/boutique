@@ -6,6 +6,7 @@ import NoProducts from './NoProducts'
 import SortSelect from '../SortSelect'
 import FiltersContainer from '../Filters/FiltersContainer'
 import Filters from '../../models/Filters'
+import AppliedFiltersDisplay from '../Filters/AppliedFiltersDisplay'
 import ProductList from './ProductList'
 import { ProductPatternInterface } from '../../models/ProductPattern'
 
@@ -52,6 +53,10 @@ const ProductIndexTemplate = ({
             />
           </div>
         </div>
+      </Grid>
+
+      <Grid size={12}>
+       <AppliedFiltersDisplay filters={filters}/>
       </Grid>
 
       {(loaded && !noProducts) && (
