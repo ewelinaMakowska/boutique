@@ -23,7 +23,11 @@ export const useLang = () => {
 
 interface LangProviderProps {
   children: React.ReactNode
-  langData: LangItem[]
+  langData: LangDataSource
+}
+
+interface LangDataSource {
+  data: Array<LangItem>
 }
 
 export const LangProvider = ({ children, langData }: LangProviderProps) => {
