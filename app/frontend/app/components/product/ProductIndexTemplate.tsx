@@ -35,10 +35,14 @@ const ProductIndexTemplate = ({
   sortOptions,
 }: ProductIndexTemplateProps) => {
   const theme = useTheme()
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'))
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
   const filtersAndSortWrapperClasses = isSmallScreen 
     ? [styles['filters-and-sort-wrapper'], styles['filters-and-sort-wrapper-mobile']].join(' ')
     : [styles['filters-and-sort-wrapper']].join(' ')
+
+  const width100OnMobile = isSmallScreen
+    ? [styles['w-100']].join(' ')
+    : [].join(' ')
 
   return (
     <Grid 
@@ -67,7 +71,9 @@ const ProductIndexTemplate = ({
           <AppliedFiltersDisplay 
             filters={filters}
           />
-          <div>
+          <div
+            className={width100OnMobile}
+          >
             <SortSelect 
               currentSort={currentSort} 
               defaultValue={''} 

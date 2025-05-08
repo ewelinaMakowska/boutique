@@ -18,6 +18,15 @@
     background-color: transparent;
     border-color: vars.$dark;
   }
+
+  &__wrapper-mobile {
+    width: 100%;
+  }
+}
+
+.filters-btn--mobile {  
+  width: 100%;
+  margin-top: -30px;
 }
 
 .filter-chip {

@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, IconButton, Drawer, Divider } from '@mui/material'
+import { Button, IconButton, Drawer, Divider, useMediaQuery, useTheme } from '@mui/material'
 import { FilterAlt, Close } from '@mui/icons-material'
 import FiltersCheckboxes from './FilterCheckboxes'
 import FiltersSwitch from './FiltersSwitch'
@@ -11,7 +11,6 @@ import styles from './Filters.module.scss'
 interface FiltersViewProps {
   filtersConfig: Filter | null
   loadingError: boolean
-
   open: boolean
   toggleDrawer: (value?: boolean) => void
   currentFilters: Record<string, string[]>
@@ -24,7 +23,6 @@ interface FiltersViewProps {
 const FiltersView = ({
   filtersConfig,
   loadingError,
-
   open,
   toggleDrawer,
   currentFilters,
@@ -34,15 +32,25 @@ const FiltersView = ({
   anyFiltersOn,
 }: FiltersViewProps) => {
   const lang = useLang()
+  const theme = useTheme()
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
+
+  const btnClasses = isSmallScreen 
+    ? [styles['filters-btn'], styles['filters-btn--mobile']].join(' ')
+    : [styles['filters-btn']].join(' ')
+    
+  const btnWrapperClasses = isSmallScreen 
+  ? [styles['filters-btn__wrapper-mobile']].join(' ')
+  : [].join(' ')
 
   return (
-    <div>
+    <div className={btnWrapperClasses}>
       <Button
         onClick={() => toggleDrawer()}
         variant="outlined"
         size="large"
         startIcon={<FilterAlt className={styles['filters-btn__icon']} />}
-        className={styles['filters-btn']}
+        className={btnClasses}
       >
         Filtry
       </Button>
@@ -61,7 +69,9 @@ const FiltersView = ({
         </IconButton>
 
         <Divider />
-        <h3 className="text-lg font-semibold p-4">Filtry</h3>
+        <h3 className="text-lg font-semibold p-4">
+          Filtry
+        </h3>
         <Divider />
 
         <Button
