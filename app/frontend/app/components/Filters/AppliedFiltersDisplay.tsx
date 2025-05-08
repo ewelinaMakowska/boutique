@@ -1,6 +1,7 @@
 'use client'
 
 import { Chip } from '@mui/material'
+import { Close } from '@mui/icons-material'
 import { useLang } from '../../contexts/LangContext'
 import { useSearchParams, useRouter } from 'next/navigation'
 import styles from './Filters.module.scss'
@@ -65,6 +66,8 @@ const AppliedFiltersDisplay = ({
             key={i}
             variant='outlined'
             onDelete={() => deleteFilter(filter[0], filter[1])}
+            className={styles['filter-chip']}
+            deleteIcon={<Close sx={{ fontSize: '14px !important' }} />}
           />
         )
       })}

@@ -20,11 +20,16 @@
   }
 }
 
+.filter-chip {
+  border-radius: 3px;
+}
+
 .applied-filters-wrapper {
   display: flex;
   gap: 10px;
   width: 100%;
-  align-items: center;
+  align-items: baseline;
   margin-left: 16px;
   margin-right: 16px;
+  flex-wrap: wrap;
 }
