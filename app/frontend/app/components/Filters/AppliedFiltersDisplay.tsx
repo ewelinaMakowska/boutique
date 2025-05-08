@@ -12,61 +12,47 @@ interface AppliedFiltersDisplayProps {
   filters: Filters
 }
 
-const AppliedFiltersDisplay = ({
-  filters,
-}: AppliedFiltersDisplayProps) => {
+type FilterEntry = [string, string]
+
+const AppliedFiltersDisplay = ({ filters }: AppliedFiltersDisplayProps) => {
   const searchParams = useSearchParams()
   const router = useRouter()
   const lang = useLang()
 
   const isValueTruthy = (value: string): boolean => !['false', ''].includes(value)
 
-  const handleFilterValuesArray = (values: Array<string>, filter, appliedFilters) => {
-    for (const val of values) {
-      if (isValueTruthy(val)) appliedFilters.push([filter, val])
-    }
-  }
-
-  const readFiltersFromUrl = () => {
-    const appliedFilters = []
-    const availableFilters = filters.availableFilters
-
-    for (const el of availableFilters)  {
-      const values = searchParams.getAll(el)
-      if (values.length) handleFilterValuesArray(values, el, appliedFilters)
-    }
-    return appliedFilters
+  const getAppliedFilters = (): FilterEntry[] => {
+    return filters.availableFilters.flatMap((filter) => {
+      const values = searchParams.getAll(filter)
+      return values.filter(isValueTruthy).map(value => [filter, value] as FilterEntry)
+    })
   }
 
   const deleteFilter = (filterName: string, filterValue: string) => {
     const params = new URLSearchParams(searchParams.toString())
-    const paramsOfName = params.getAll(filterName)
-  
+    const updatedValues = params.getAll(filterName).filter(val => val !== filterValue)
+
     params.delete(filterName)
-  
-    paramsOfName
-      .filter(p => p !== filterValue)
-      .forEach(p => params.append(filterName, p))
-  
+    updatedValues.forEach(val => params.append(filterName, val))
+
     router.push(`?${params.toString()}`)
   }
 
-  const appliedFilters = readFiltersFromUrl()
+  const appliedFilters = getAppliedFilters()
 
   return (
     <div className={styles['applied-filters-wrapper']}>
-      {appliedFilters.map((filter, i) => {
-        const filterName = withCapitalLetter(lang.t(filter[0]))
-        const filterValue = lang.t(filter[1])
-        const displayFilterValue = filterValue === 'true' ? '' : `: ${filterValue}`
-        const label = `${filterName}${displayFilterValue}`
+      {appliedFilters.map(([filterKey, rawValue], index) => {
+        const filterName = withCapitalLetter(lang.t(filterKey))
+        const filterValue = lang.t(rawValue)
+        const label = filterValue === 'true' ? filterName : `${filterName}: ${filterValue}`
 
         return (
-          <Chip 
+          <Chip
+            key={index}
             label={label}
-            key={i}
-            variant='outlined'
-            onDelete={() => deleteFilter(filter[0], filter[1])}
+            variant="outlined"
+            onDelete={() => deleteFilter(filterKey, rawValue)}
             className={styles['filter-chip']}
             deleteIcon={<Close sx={{ fontSize: '14px !important' }} />}
           />
