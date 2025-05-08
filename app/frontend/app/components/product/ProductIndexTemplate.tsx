@@ -1,5 +1,5 @@
 import Grid from '@mui/material/Grid2'
-
+import { useMediaQuery, useTheme } from '@mui/material'
 import CustomPagination from '../CustomPagination/CustomPagination'
 import FetchFailedErrorInfo from './FetchFailedErrorInfo'
 import NoProducts from './NoProducts'
@@ -9,6 +9,7 @@ import Filters from '../../models/Filters'
 import AppliedFiltersDisplay from '../Filters/AppliedFiltersDisplay'
 import ProductList from './ProductList'
 import { ProductPatternInterface } from '../../models/ProductPattern'
+import styles from './ProductIndex.module.scss'
 
 interface ProductIndexTemplateProps {
   title: string,
@@ -33,18 +34,39 @@ const ProductIndexTemplate = ({
   filters,
   sortOptions,
 }: ProductIndexTemplateProps) => {
+  const theme = useTheme()
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'))
+  const filtersAndSortWrapperClasses = isSmallScreen 
+    ? [styles['filters-and-sort-wrapper'], styles['filters-and-sort-wrapper-mobile']].join(' ')
+    : [styles['filters-and-sort-wrapper']].join(' ')
+
   return (
-    <Grid container spacing={2} className="page-container">
-      <Grid size={12}>
+    <Grid 
+      container 
+      spacing={2} 
+      className="page-container"
+    >
+      <Grid 
+        size={12}
+      >
         <h1>
           {title}
         </h1>
       </Grid>
 
-      <Grid size={12}>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <FiltersContainer filters={filters} loadingError={!filters} />
-          <AppliedFiltersDisplay filters={filters}/>
+      <Grid 
+        size={12}
+      >
+        <div 
+          className={filtersAndSortWrapperClasses}
+        >
+          <FiltersContainer 
+            filters={filters} 
+            loadingError={!filters} 
+          />
+          <AppliedFiltersDisplay 
+            filters={filters}
+          />
           <div>
             <SortSelect 
               currentSort={currentSort} 
