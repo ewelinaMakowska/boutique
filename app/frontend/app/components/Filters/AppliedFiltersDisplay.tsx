@@ -1,13 +1,8 @@
 'use client'
 
-import { Button, IconButton, Drawer, Divider } from '@mui/material'
-import { FilterAlt, Close } from '@mui/icons-material'
-import FiltersCheckboxes from './FilterCheckboxes'
-import FiltersSwitch from './FiltersSwitch'
-import { Filter } from '../../types/FiltersTypes'
+import { Chip } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
 import { useSearchParams } from 'next/navigation'
-
 import styles from './Filters.module.scss'
 
 interface AppliedFiltersDisplayProps {
@@ -18,9 +13,7 @@ const AppliedFiltersDisplay = ({
   filters,
 }: AppliedFiltersDisplayProps) => {
   const searchParams = useSearchParams()
-
   const lang = useLang()
-  console.log('filters', filters, searchParams.toString())
 
   const readFiltersFromUrl = () => {
     const appliedFilters = []
@@ -35,10 +28,19 @@ const AppliedFiltersDisplay = ({
     return appliedFilters
   }
 
-  readFiltersFromUrl()
+  const appliedFilters = readFiltersFromUrl()
+
   return (
-    <div>
-      nałożone filtry
+    <div className={styles['applied-filters-wrapper']}>
+      {appliedFilters.map((filter, i) => {
+        return (
+          <Chip 
+            label={`${filter[0]}: ${filter[1]}`}
+            key={i}
+            variant='outlined'
+          />
+        )
+      })}
     </div>
   )
 }

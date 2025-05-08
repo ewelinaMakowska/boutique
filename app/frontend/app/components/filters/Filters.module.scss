@@ -19,3 +19,8 @@
     border-color: vars.$dark;
   }
 }
+
+.applied-filters-wrapper {
+  display: flex;
+  gap: 10px;
+}
