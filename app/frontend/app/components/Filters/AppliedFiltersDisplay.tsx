@@ -2,7 +2,7 @@
 
 import { Chip } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, useRouter } from 'next/navigation'
 import styles from './Filters.module.scss'
 import { withCapitalLetter } from '../../utils/common'
 
@@ -14,6 +14,7 @@ const AppliedFiltersDisplay = ({
   filters,
 }: AppliedFiltersDisplayProps) => {
   const searchParams = useSearchParams()
+  const router = useRouter()
   const lang = useLang()
 
   const isValueTruthy = (value: string): boolean => !['false', ''].includes(value)
@@ -35,6 +36,19 @@ const AppliedFiltersDisplay = ({
     return appliedFilters
   }
 
+  const deleteFilter = (filterName: string, filterValue: string) => {
+    console.log(filterName, filterValue)
+    const params = new URLSearchParams(searchParams.toString())
+    const paramsOfName = params.getAll(filterName)
+
+    params.delete(filterName)
+    paramsOfName
+      .filter(p => p !== filterValue)
+      .forEach(p => params.append(filterName, filterValue))
+
+    router.push(`?${params.toString()}`)
+  }
+
   const appliedFilters = readFiltersFromUrl()
 
   return (
@@ -50,6 +64,7 @@ const AppliedFiltersDisplay = ({
             label={label}
             key={i}
             variant='outlined'
+            onDelete={() => deleteFilter(filter[0], filter[1])}
           />
         )
       })}
