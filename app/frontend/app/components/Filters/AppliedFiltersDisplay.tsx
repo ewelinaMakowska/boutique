@@ -6,9 +6,10 @@ import { useLang } from '../../contexts/LangContext'
 import { useSearchParams, useRouter } from 'next/navigation'
 import styles from './Filters.module.scss'
 import { withCapitalLetter } from '../../utils/common'
+import Filters from '../../models/Filters'
 
 interface AppliedFiltersDisplayProps {
-  filters: any
+  filters: Filters
 }
 
 const AppliedFiltersDisplay = ({
