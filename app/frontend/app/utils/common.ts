@@ -40,3 +40,7 @@ export function parseInteger(value: unknown): number | false {
 
   return false
 }
+
+export function withCapitalLetter (value: string): string {
+  return `${value[0].toUpperCase()}${value.slice(1)}`
+}

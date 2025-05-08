@@ -4,6 +4,7 @@ import { Chip } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'
 import { useSearchParams } from 'next/navigation'
 import styles from './Filters.module.scss'
+import { withCapitalLetter } from '../../utils/common'
 
 interface AppliedFiltersDisplayProps {
   filters: any
@@ -33,9 +34,14 @@ const AppliedFiltersDisplay = ({
   return (
     <div className={styles['applied-filters-wrapper']}>
       {appliedFilters.map((filter, i) => {
+        const filterName = withCapitalLetter(lang.t(filter[0]))
+        const filterValue = lang.t(filter[1])
+        const displayFilterValue = filterValue === 'true' ? '' : `: ${filterValue}`
+        const label = `${filterName}${displayFilterValue}`
+
         return (
           <Chip 
-            label={`${filter[0]}: ${filter[1]}`}
+            label={label}
             key={i}
             variant='outlined'
           />
