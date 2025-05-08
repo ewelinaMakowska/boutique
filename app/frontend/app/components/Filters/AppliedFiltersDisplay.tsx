@@ -38,15 +38,15 @@ const AppliedFiltersDisplay = ({
   }
 
   const deleteFilter = (filterName: string, filterValue: string) => {
-    console.log(filterName, filterValue)
     const params = new URLSearchParams(searchParams.toString())
     const paramsOfName = params.getAll(filterName)
-
+  
     params.delete(filterName)
+  
     paramsOfName
       .filter(p => p !== filterValue)
-      .forEach(p => params.append(filterName, filterValue))
-
+      .forEach(p => params.append(filterName, p))
+  
     router.push(`?${params.toString()}`)
   }
 
