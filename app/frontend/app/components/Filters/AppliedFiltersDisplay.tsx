@@ -16,8 +16,12 @@ const AppliedFiltersDisplay = ({
   const searchParams = useSearchParams()
   const lang = useLang()
 
-  const isValueTruthy = (value: string): boolean => {
-    return !['false', ''].includes(value)
+  const isValueTruthy = (value: string): boolean => !['false', ''].includes(value)
+
+  const handleFilterValuesArray = (values: Array<string>, filter, appliedFilters) => {
+    for (const val of values) {
+      if (isValueTruthy(val)) appliedFilters.push([filter, val])
+    }
   }
 
   const readFiltersFromUrl = () => {
@@ -26,11 +30,7 @@ const AppliedFiltersDisplay = ({
 
     for (const el of availableFilters)  {
       const values = searchParams.getAll(el)
-      if (values.length) {
-        for (const val of values) {
-          if (isValueTruthy(val)) appliedFilters.push([el, val])
-        }
-      }
+      if (values.length) handleFilterValuesArray(values, el, appliedFilters)
     }
     return appliedFilters
   }
