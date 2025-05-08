@@ -44,7 +44,7 @@ const ProductIndexTemplate = ({
       <Grid size={12}>
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
           <FiltersContainer filters={filters} loadingError={!filters} />
-
+          <AppliedFiltersDisplay filters={filters}/>
           <div>
             <SortSelect 
               currentSort={currentSort} 
@@ -53,10 +53,6 @@ const ProductIndexTemplate = ({
             />
           </div>
         </div>
-      </Grid>
-
-      <Grid size={12}>
-       <AppliedFiltersDisplay filters={filters}/>
       </Grid>
 
       {(loaded && !noProducts) && (
