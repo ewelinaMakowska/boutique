@@ -18,7 +18,7 @@ const ProductIllustration = ({
     <div 
       className={styles['illst-wrapper']}
       >
-        {!available && <CustomChip text='Produkt wyprzedany' color='default' />}
+        {!available && <CustomChip text='Produkt wyprzedany' color='default'/>}
         {available && novelty && <CustomChip text='Nowość' />}
 
         <div

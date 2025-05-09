@@ -11,10 +11,12 @@ const CustomChip = ({ text, color = 'primary' }: CustomChipProps) => {
       label={text}
       color={color}
       sx={{
+        zIndex: 9,
         position: 'absolute',
         top: '5px',
         left: '5px',
-        padding: '0 10px'
+        padding: '0 10px',
+        opacity: 1
       }}
     />
   )
