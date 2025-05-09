@@ -32,13 +32,23 @@ const ProductView = ({
   return (
     <div>
       { productPattern ?
-      (<Grid container spacing={2} className={styles['page-container']}>
+      (<Grid 
+        container 
+        spacing={2} 
+        className={styles['page-container']}
+      >
         <Grid size={12}>
-          <h1>{productPattern.name}</h1>
+          <h1 className={styles['h1']}>{productPattern.name}</h1>
         </Grid>
 
-        <Grid container spacing={2} size={12}>
-          <Grid size={{ xs: 12, lg: 6 }}>
+        <Grid 
+          container 
+          spacing={2} 
+          size={12}
+        >
+          <Grid 
+            size={{ xs: 12, lg: 6 }}
+          >
             <ProductIllustration 
               imageUrl={productPattern.image}
               available={productPattern.isAvailable}
