@@ -1,5 +1,6 @@
 import ImagePlaceholder from "../ImagePlaceholder"
 import CustomChip from "../CustomChip"
+import styles from './ProductIllustration.module.scss'
 
 interface ProductIllustrationProps {
   imageUrl: string | null,
@@ -15,22 +16,13 @@ const ProductIllustration = ({
 
   return (
     <div 
-      style={{
-        position: 'relative', 
-        width: '500px',
-        display: 'block',
-        marginLeft: 'auto',
-        marginRight: 'auto'    
-      }}>
+      className={styles['illst-wrapper']}
+      >
         {!available && <CustomChip text='Produkt wyprzedany' color='default' />}
         {available && novelty && <CustomChip text='Nowość' />}
 
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+          className={styles['illst-inner-wrapper']}
         >
           {imageUrl ? (
             <img 
@@ -38,9 +30,7 @@ const ProductIllustration = ({
               alt="Product Photo" 
               width="500" 
             />
-          ) : (
-            <ImagePlaceholder />
-          )}
+          ) : (<ImagePlaceholder />)}
         </div>
       </div>
   )
