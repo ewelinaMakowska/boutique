@@ -6,8 +6,7 @@ interface ImagePlaceholderProps {
 }
 
 const ImagePlaceholder = ({
-  width = '500px',
-  height = '750px',
+  width = '100%',
   text = 'Zdjęcie wkrótce',
   fontSize = '26px'
 }: ImagePlaceholderProps) => {
@@ -15,7 +14,8 @@ const ImagePlaceholder = ({
     <div 
       style={{
         width,
-        height,
+        height: 'auto',
+        aspectRatio: '2 / 3',
         backgroundColor: '#a9a6ad',
         display: 'flex',
         alignItems: 'center',
@@ -24,7 +24,7 @@ const ImagePlaceholder = ({
         maxWidth: '100%'
       }}
     >
-      <p style={{ fontSize }}>{text}</p>
+      <p style={{ fontSize, textAlign: 'center' }}>{text}</p>
     </div>
   )
 }
