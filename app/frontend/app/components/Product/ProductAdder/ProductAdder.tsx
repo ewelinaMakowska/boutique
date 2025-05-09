@@ -1,6 +1,6 @@
 import { Button, TextField } from "@mui/material"
 import styles from './ProductAdder.module.scss'
-import { ProductInterface } from "../../models/Product"
+import { ProductInterface } from "../../../models/Product"
 import { useState, useEffect } from "react"
 
 interface ProductAdderProps {
