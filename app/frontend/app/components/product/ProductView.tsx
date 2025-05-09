@@ -38,7 +38,7 @@ const ProductView = ({
         className={styles['page-container']}
       >
         <Grid size={12}>
-          <h1 className={styles['h1']}>{productPattern.name}</h1>
+          <h1>{productPattern.name}</h1>
         </Grid>
 
         <Grid 
