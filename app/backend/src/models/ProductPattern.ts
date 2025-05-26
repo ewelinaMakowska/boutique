@@ -3,6 +3,7 @@ import { BaseModel, type BaseModelOptions} from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
 import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes, extractSendableAttributesFromObject, parseJson } from '../helpers/misc'
+import { Product } from '../models/Product'
 
 export const productPatternAttributes: ModelAttributes = {
   id: {
@@ -196,10 +197,21 @@ export class ProductPattern extends BaseModel {
             }
           }
         })
-        const sendableRows = makeRowsSendableWithSelectedAttributes(result, this.sendableAttributes)
+
+      const details = await Product.multipleByProductPatternsIdArray({ids})
+      
+      const sendableRows = makeRowsSendableWithSelectedAttributes(result, this.sendableAttributes)
+      const sendableDetails = makeRowsSendableWithSelectedAttributes(details as any, Product.sendableAttributes)
+
+      const ret = sendableRows.map(productPattern => {
+        return {
+          productPattern: productPattern,
+          products: sendableDetails.filter(product => product.productPatternId === productPattern.id)
+        }
+      })
 
         return {
-          rows: sendableRows,
+          rows: ret,
         }
       } catch (error) {
         console.error("❌ Błąd przy pobieraniu szczegółów produktów z bazy:", error)

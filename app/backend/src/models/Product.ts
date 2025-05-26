@@ -1,4 +1,4 @@
-import { DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
+import { Op, DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
 import { updateEmptyStocks } from '../triggers'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { parseJson } from '../helpers/misc'
@@ -54,6 +54,11 @@ export const productOptions: BaseModelOptions = {
   }
 }
 
+interface Result {
+  count: number,
+  rows: Product[]
+}
+
 export class Product extends BaseModel {
   static sendableAttributes = ['id', 'productPatternId', 'image', 'color', 'stock', 'size']
 
@@ -69,7 +74,31 @@ export class Product extends BaseModel {
 
       return data ? parseJson(data as unknown as string) : null 
     } catch (error) {
-      console.error("❌ Błąd przy pobieraniu produktów z bazy:", error)
+      console.error("❌ Błąd przy pobieraniu produktów po id modelu z bazy:", error)
+      throw error
+    }
+  }
+
+   static async multipleByProductPatternsIdArray (query: Record<string, any>) {
+      const {
+        ids
+      } = query
+
+      console.log('ids', ids)
+      const idsArray = Array.isArray(ids) ? ids : [ids]
+
+      try {
+        const data = await Product.findAll({
+          where: {
+            productPatternId: {
+              [Op.in]: idsArray
+            }
+         }
+        })
+
+      return data ? parseJson(data as unknown as string) : null 
+    } catch (error) {
+      console.error("❌ Błąd przy pobieraniu produktów po id modeli z bazy:", error)
       throw error
     }
   }
