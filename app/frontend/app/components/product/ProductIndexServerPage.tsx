@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/ProductFiltersFactory'
 import ReqSender from '../../api/reqSender'
+import ClientProviders from '../ClientProviders'
 
 interface QueryParams {
   [paramName: string]: string | null
@@ -80,11 +81,13 @@ export default async function ProductServerIndex({ searchParams, pageTitle, cate
   const initialResponse = await getProducts(queryParams)
 
   return (
-    <ProductClientIndexContainer
-      initialResponse={initialResponse}
-      initialFiltersData={initialFiltersData}
-      pageTitle={pageTitle}
-      sortOptions={sortOptions}
-    />
+    <ClientProviders>
+      <ProductClientIndexContainer
+        initialResponse={initialResponse}
+        initialFiltersData={initialFiltersData}
+        pageTitle={pageTitle}
+        sortOptions={sortOptions}
+      />
+    </ClientProviders>
   )
 }

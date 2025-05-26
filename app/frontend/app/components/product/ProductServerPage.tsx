@@ -4,6 +4,7 @@ import ProductClientPageContainer from './ProductClientPageContainer'
 import { getFiltersInfo, handleFiltersInfo, getProductPatternInfo, buildParamsConfig } from '../../utils/productPageUtils'
 import { validateAllParams } from '../../utils/validations'
 import { redirect } from 'next/navigation'
+import ClientProviders from '../ClientProviders'
 
 interface ProductServerPageProps {
   params: Promise<Record<string, string>>
@@ -48,7 +49,11 @@ const ProductServerPage = async ({
     if (redirectOnMismatch) redirect(`/product/${initialParams.id}`)
   }
 
-  return <ProductClientPageContainer productPatternInfo={productPatternInfo} />
+  return (
+    <ClientProviders>
+      <ProductClientPageContainer productPatternInfo={productPatternInfo} />
+    </ClientProviders>
+  )
 }
 
 export default ProductServerPage

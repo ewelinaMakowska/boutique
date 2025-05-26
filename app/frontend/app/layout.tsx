@@ -7,7 +7,6 @@ import '../styles/globals.scss'
 import { Croissant_One, Lato } from 'next/font/google'
 import { LangProvider } from './contexts/LangContext'
 import ReqSender from './api/reqSender'
-import InnerLayout from './InnerLayout'
 
 const croissantOne = Croissant_One({
   variable: '--font-croissant-one',
@@ -42,19 +41,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pl">
       <body className={`${croissantOne.variable} ${lato.variable} antialiased`}>
-        <ClientProviders>
-          <LangProvider langData={langOpts}>
-            <Navbar />
+          <LangProvider 
+            langData={langOpts}
+          >      
+            <ClientProviders>
+              <Navbar />
+            </ClientProviders>
+
             <div className="main-wrapper">
               <main>
-                <CustomBreadcrumbs />
-                <InnerLayout children={children}/>
+                <ClientProviders>
+                  <CustomBreadcrumbs />
+                </ClientProviders>
+                { children }
               </main>
             </div>
             <Footer />
-          </LangProvider>
-        </ClientProviders>
-      </body>
-    </html>
-  )
+          </LangProvider>      
+        </body>
+      </html>
+   )
 }

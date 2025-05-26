@@ -4,6 +4,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
 import { Provider } from "react-redux"
 import { store } from "../store/store"
+import InnerClientLayout from '../InnerClientLayout'
 
 const theme = createTheme({
   palette: {
@@ -16,8 +17,10 @@ export default function ClientProviders({ children }: { children: React.ReactNod
   return (
     <Provider store={store}>
       <ThemeProvider theme={theme}>
-        <CssBaseline />
-        {children}
+        <>
+          <CssBaseline />
+          <InnerClientLayout children={children}/>
+        </>
       </ThemeProvider>
     </Provider>
   )
