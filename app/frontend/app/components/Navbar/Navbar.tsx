@@ -8,6 +8,7 @@ import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
 import NavbarMenu from './NavbarMenu'
 import HamburgerMenu from './HamburgerMenu'
+import CartPopover from '../Cart/CartPopover'
 import styles from './Navbar.module.scss'
 
 export default function Navbar() {
@@ -49,6 +50,11 @@ export default function Navbar() {
     { text: 'Akcesoria', type: 'link', href: '/product/accessories'},
   ]
 
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+    const handlePopoverOpen = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget)
+    const handlePopoverClose = () => setAnchorEl(null)
+    const open = Boolean(anchorEl)
+
   return (
     <AppBar
       position="fixed"
@@ -83,12 +89,34 @@ export default function Navbar() {
 
               {isSmallScreen && <HamburgerMenu menuConfig={hamburgerMenuConfig} />}
             <Box>
-           {/*    <Link href="/profile" className="nav-link" color="inherit">
+              {/* <Link href="/profile" className="nav-link" color="inherit">
                 <AccountCircle className="nav-link__icon" />
               </Link> */}
-              <Link href="/cart" className={styles['nav-link']} color="inherit">
-                <ShoppingCart className={styles['nav-link__icon']} />
-              </Link>
+
+              <div
+                onMouseEnter={handlePopoverOpen}
+                onMouseLeave={handlePopoverClose}
+                aria-owns={open ? 'cart-popover' : undefined}
+                aria-haspopup="true"
+              >
+                <Link 
+                  href="/cart" 
+                  className={styles['nav-link']} 
+                  color="inherit"
+            
+                >
+                  <ShoppingCart 
+                    className={styles['nav-link__icon']}    
+                  />
+
+                  <CartPopover 
+                    open={open}
+                    onOpen={handlePopoverOpen}
+                    onClose={handlePopoverClose}
+                    anchorEl={anchorEl}
+                  />
+                </Link>
+              </div>
             </Box>
           </Box>
         </Box>
