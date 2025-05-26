@@ -110,8 +110,6 @@ export default function Navbar() {
                   />
 
                   <CartPopover 
-                    open={open}
-                    onOpen={handlePopoverOpen}
                     onClose={handlePopoverClose}
                     anchorEl={anchorEl}
                   />

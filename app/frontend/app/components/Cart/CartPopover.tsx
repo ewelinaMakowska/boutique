@@ -6,14 +6,12 @@ import { useSelector } from 'react-redux'
 import type { RootState } from '../../store/store'
 
 interface CartPopoverProps {
-  open: boolean
   onClose: (event: React.MouseEvent<HTMLElement>) => void
-  onOpen: (event: React.MouseEvent<HTMLElement>) => void,
   anchorEl: HTMLElement | null
 }
 
-const CartPopover = ({ open, onOpen, onClose, anchorEl } : CartPopoverProps) => {
-  const cartItems = []
+const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
+  const cartItems = useSelector((state: RootState) => state.cart.items)
 
   return (
     <Popover
@@ -28,11 +26,6 @@ const CartPopover = ({ open, onOpen, onClose, anchorEl } : CartPopoverProps) => 
       transformOrigin={{
         vertical: 'top',
         horizontal: 'left',
-      }}
-      PaperProps={{
-        onMouseEnter: onOpen,
-        onMouseLeave: onClose,
-        style: { minWidth: 300 }
       }}
       disableRestoreFocus
     >
