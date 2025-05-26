@@ -12,7 +12,7 @@ interface ProductAdderProps {
 const ProductAdder = ({
   product,
 }: ProductAdderProps) => {
-    const dispatch = useDispatch()
+  const dispatch = useDispatch()
 
   const [inputValue, setInputValue] = useState('1')
   const [quantity, setQuantity] = useState(1)
