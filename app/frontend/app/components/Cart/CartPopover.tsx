@@ -40,7 +40,7 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
           cartItems.map(item => (
             <ListItem key={item.productId} divider>
               <Typography>
-                Produkt: {item.productId}, Ilość: {item.quantity}
+                Produkt: {item.productId}, Model: {item.productPatternId}, Ilość: {item.quantity}
               </Typography>
             </ListItem>
           ))

@@ -50,7 +50,10 @@ const ProductAdder = ({
 
   const handleAddToCart = (event) => {
     console.log('add to cart', event, typeof event)
-    dispatch(addToCart({ productId: product.id, quantity }))
+    dispatch(addToCart({ 
+      productId: product.id,
+      productPatternId: product.productPatternId ,
+      quantity }))
     setInputValue('1')
     setQuantity(1)
   }
