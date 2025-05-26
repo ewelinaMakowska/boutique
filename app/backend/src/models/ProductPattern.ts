@@ -180,4 +180,30 @@ export class ProductPattern extends BaseModel {
       throw error
     }
   }
+
+  static async productsDetails (query: Record<string, any>) {
+      const {
+        ids
+      } = query
+
+      const idsArray = Array.isArray(ids) ? ids : [ids]
+
+       try {
+        const result = await ProductPattern.findAll({
+          where: {
+            id: {
+              [Op.in]: idsArray
+            }
+          }
+        })
+        const sendableRows = makeRowsSendableWithSelectedAttributes(result, this.sendableAttributes)
+
+        return {
+          rows: sendableRows,
+        }
+      } catch (error) {
+        console.error("❌ Błąd przy pobieraniu szczegółów produktów z bazy:", error)
+        throw error
+    }
+  }
 }

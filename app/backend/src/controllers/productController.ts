@@ -77,6 +77,37 @@ export const getProductPatterns = async (
   }
 }
 
+export const getProductsDetails = async (
+  req: Request<{}, {}, {}, FullQuery>,
+  res: Response
+) => {
+  console.log('📍 Endpoint: /products/details (product patterns)')
+  const requiredParams = { 
+    ids: 'integers',
+   }
+
+  const permittedParams = {
+    ...requiredParams,
+  }
+
+  const { result, details } = validateParams(req.query as unknown as Record<string, unknown>, requiredParams, permittedParams)
+
+  if (!result) {
+    return res.status(400).json({ error: 'Validation failed', details })
+  }
+
+  try {
+    const { rows } = await ProductPattern.productsDetails(req.query)
+
+    return res.status(200).json({
+      data: rows
+    })
+  } catch (error: any) {
+    console.error("❌ Błąd pobierania szczegółów produktów:", error.message)
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania szczegółów produktów.' })
+  }
+}
+
 export const getProductPattern = async (req: Request<{ id: string }>, res: Response) => {
   console.log('📍 Endpoint: /products/:id')
 
