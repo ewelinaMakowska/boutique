@@ -2,6 +2,8 @@ import { Button, TextField } from "@mui/material"
 import styles from './ProductAdder.module.scss'
 import { ProductInterface } from "../../../models/Product"
 import { useState, useEffect } from "react"
+import { useDispatch } from 'react-redux'
+import { addToCart } from '../../../store/cartSlice'
 
 interface ProductAdderProps {
   product: ProductInterface | null,
@@ -10,6 +12,8 @@ interface ProductAdderProps {
 const ProductAdder = ({
   product,
 }: ProductAdderProps) => {
+    const dispatch = useDispatch()
+
   const [inputValue, setInputValue] = useState('1')
   const [quantity, setQuantity] = useState(1)
   const [availableAmount, setAvailableAmount] = useState(product?.stock || 0) 
@@ -44,10 +48,9 @@ const ProductAdder = ({
     setInputValue(result.toString())
   }
 
-  const addToCart = (event) => {
+  const handleAddToCart = (event) => {
     console.log('add to cart', event, typeof event)
-    const whatToAdd = { id: product.id, quantity }
-    console.log('whatToAdd', whatToAdd)
+    dispatch(addToCart({ productId: product.id, quantity }))
     setInputValue('1')
     setQuantity(1)
   }
@@ -78,7 +81,7 @@ const ProductAdder = ({
       <Button
         size="large"
         variant="contained"
-        onClick={addToCart}
+        onClick={handleAddToCart}
         disableElevation
         className={styles['add-button']}
         disabled={disabled}
