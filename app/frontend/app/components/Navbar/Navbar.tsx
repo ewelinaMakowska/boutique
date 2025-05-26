@@ -103,17 +103,15 @@ export default function Navbar() {
                   href="/cart" 
                   className={styles['nav-link']} 
                   color="inherit"
-            
                 >
                   <ShoppingCart 
                     className={styles['nav-link__icon']}    
                   />
-
-                  <CartPopover 
-                    onClose={handlePopoverClose}
-                    anchorEl={anchorEl}
-                  />
                 </Link>
+                <CartPopover 
+                  onClose={handlePopoverClose}
+                  anchorEl={anchorEl}
+                />
               </div>
             </Box>
           </Box>
