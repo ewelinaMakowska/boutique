@@ -19,13 +19,27 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
   useEffect(() => {
     const fetchProductsDetails = async () => {
       const query = {
-        ids: cart.items.map(item => item.productPatternId)
+        ids: Array.from(new Set(cart.items.map(item => item.productPatternId)))
       }
 
       try {
         const res = await ReqSender.sendGetClient('products/details', query)
-        if (res) setProducts(res.data) 
-        console.log('products', products)
+        if (res) {
+          const productPatterns = res.data 
+          const allProducts = productPatterns.flatMap(obj => obj.products)
+          const productsIds = cart.items.map(item => item.productId)
+          const newProducts = allProducts
+            .filter(p => productsIds.includes(p.id))
+            .map(product => {
+              const pattern = productPatterns.find(pp => pp.productPattern.id === product.productPatternId)
+              return product = {
+                product,
+                productPattern: pattern.productPattern
+              }
+            })
+
+          setProducts(newProducts)
+        }
       } catch (error) {
         console.error('Błąd pobierania szczegółów produktów w koszyku:', error, error.details)
         return null
@@ -33,7 +47,7 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
     }
 
     fetchProductsDetails()
-  }, [cart])
+  }, [cart.items])
 
   return (
     <Popover
