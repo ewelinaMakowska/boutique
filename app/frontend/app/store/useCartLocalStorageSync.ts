@@ -4,7 +4,7 @@ import { setCart } from './cartSlice'
 import { loadCartFromStorage, saveCartToStorage } from './localStorageHelpers'
 import type { RootState } from './store'
 
-export function useCartLocalStorageSync() {
+export default function useCartLocalStorageSync() {
   const dispatch = useDispatch()
   const cart = useSelector((state: RootState) => state.cart)
 

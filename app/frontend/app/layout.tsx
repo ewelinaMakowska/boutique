@@ -7,6 +7,7 @@ import '../styles/globals.scss'
 import { Croissant_One, Lato } from 'next/font/google'
 import { LangProvider } from './contexts/LangContext'
 import ReqSender from './api/reqSender'
+import InnerLayout from './InnerLayout'
 
 const croissantOne = Croissant_One({
   variable: '--font-croissant-one',
@@ -47,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="main-wrapper">
               <main>
                 <CustomBreadcrumbs />
-                {children}
+                <InnerLayout children={children}/>
               </main>
             </div>
             <Footer />
