@@ -15,6 +15,10 @@ export const productAttributes: ModelAttributes = {
     allowNull: true,
     field: 'product_pattern_id'
   },
+   price: {
+    type: DataTypes.DECIMAL(10, 2),
+    allowNull: true
+  },
   image: {
     type: DataTypes.STRING,
     allowNull: true,
