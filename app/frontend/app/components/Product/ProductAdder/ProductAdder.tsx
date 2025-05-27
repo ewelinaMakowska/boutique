@@ -2,8 +2,9 @@ import { Button, TextField } from "@mui/material"
 import styles from './ProductAdder.module.scss'
 import { ProductInterface } from "../../../models/Product"
 import { useState, useEffect } from "react"
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { addToCart } from '../../../store/cartSlice'
+import CircularProgress from '@mui/material/CircularProgress'
 
 interface ProductAdderProps {
   product: ProductInterface | null,
@@ -14,10 +15,12 @@ const ProductAdder = ({
 }: ProductAdderProps) => {
   const dispatch = useDispatch()
 
+  const cartLoading = useSelector((state) => state.cart.itemsDetailsLoading)
+  
   const [inputValue, setInputValue] = useState('1')
   const [quantity, setQuantity] = useState(1)
   const [availableAmount, setAvailableAmount] = useState(product?.stock || 0) 
-  const disabled = !product || product?.stock === 0
+  const disabled = cartLoading || !product || product?.stock === 0
 
   const isQuantityOk = (quantity: number) : boolean => {
     const greaterThanZero = quantity > 0
@@ -88,8 +91,9 @@ const ProductAdder = ({
         disableElevation
         className={styles['add-button']}
         disabled={disabled}
+        startIcon={cartLoading ? <CircularProgress size={20} color="inherit" /> : null}
       >
-        Dodaj do koszyka
+        { cartLoading ? '' : 'Dodaj do koszyka'}
       </Button>
     </div>
   )
