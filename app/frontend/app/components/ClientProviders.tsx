@@ -3,7 +3,7 @@
 import { ThemeProvider, createTheme } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
 import { Provider } from "react-redux"
-import { store } from "../store/store"
+import store from "../store/store"
 import InnerClientLayout from '../InnerClientLayout'
 
 const theme = createTheme({
