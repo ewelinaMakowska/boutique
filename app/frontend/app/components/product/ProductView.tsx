@@ -31,11 +31,7 @@ const ProductView = ({
 
   const neededAndKnownVariant: boolean = productPattern.priceDependentOnVariant() && (product !== null) && !!product.id
   const showPrice: boolean = !productPattern.priceDependentOnVariant() || neededAndKnownVariant
-
-  console.log('dependent', productPattern.priceDependentOnVariant())
-  console.log('neededAndKnownVariant', neededAndKnownVariant)
-  console.log('product', product)
-
+  
   return (
     <div>
       { productPattern ?
