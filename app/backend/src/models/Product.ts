@@ -64,7 +64,7 @@ interface Result {
 }
 
 export class Product extends BaseModel {
-  static sendableAttributes = ['id', 'productPatternId', 'image', 'color', 'stock', 'size']
+  static sendableAttributes = ['id', 'productPatternId', 'image', 'color', 'stock', 'size', 'price']
 
   static async indexByProductPatternId (params: Record<string, any>) {
     const where: Record<string, unknown> = {

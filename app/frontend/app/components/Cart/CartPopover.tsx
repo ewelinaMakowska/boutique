@@ -35,7 +35,7 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
               const pattern = productPatterns.find(pp => pp.productPattern.id === product.productPatternId)
               return product = new ProductDetails (
                 product,
-                pattern.productPattern.products,
+                allProducts,
                 pattern.productPattern,
                 cart.items.find(item => item.productId === product.id).quantity
               )

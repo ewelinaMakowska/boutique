@@ -52,6 +52,13 @@ export default class ProductPattern implements ProductPatternInterface {
     if (sourceObj) {
       Object.assign(this, sourceObj.productPattern)
 
+        if (typeof this.sizes === "string") {
+          try { this.sizes = JSON.parse(this.sizes) } catch {}
+        }
+        if (typeof this.colors === "string") {
+          try { this.colors = JSON.parse(this.colors) } catch {}
+        }
+
       this.products = sourceObj.products || []
       
       this.sizeOpts = this.setSizeOpts(this.sizes)
@@ -116,7 +123,7 @@ export default class ProductPattern implements ProductPatternInterface {
   }
 
   variantPrice(variantId: string | null = null) {
-    if (!this.priceDependentOnVariant() || !this.isMonoSizedAndMonoColor) return this.price
+    if (!this.priceDependentOnVariant() || this.isMonoSizedAndMonoColor) return this.price
 
     if (!variantId) return null
 
