@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react'
 import type { RootState } from '../../store/store'
 import ReqSender from '../../api/reqSender'
 import ProductDetails from '../../models/ProductDetails'
+import { ProductPatternInterface } from '../../models/ProductPattern'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -16,6 +17,23 @@ interface CartPopoverProps {
 const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
   const cart = useSelector((state: RootState) => state.cart)
   const [products, setProducts] = useState([])
+
+  const extractProductsDetailsFromServer = (productPatterns: Array<ProductPatternInterface>): Array<ProductDetails> => {
+    const allProducts = productPatterns.flatMap(obj => obj.products)
+      const productsIds = cart.items.map(item => item.productId)
+      const newProducts = allProducts
+        .filter(p => productsIds.includes(p.id))
+        .map(product => {
+          const pattern = productPatterns.find(pp => pp.productPattern.id === product.productPatternId)
+          return product = new ProductDetails (
+            product,
+            allProducts,
+            pattern.productPattern,
+            cart.items.find(item => item.productId === product.id).quantity
+          )
+        })
+    return newProducts
+  } 
 
   useEffect(() => {
     const fetchProductsDetails = async () => {
@@ -27,20 +45,7 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
         const res = await ReqSender.sendGetClient('products/details', query)
         if (res) {
           const productPatterns = res.data 
-          const allProducts = productPatterns.flatMap(obj => obj.products)
-          const productsIds = cart.items.map(item => item.productId)
-          const newProducts = allProducts
-            .filter(p => productsIds.includes(p.id))
-            .map(product => {
-              const pattern = productPatterns.find(pp => pp.productPattern.id === product.productPatternId)
-              return product = new ProductDetails (
-                product,
-                allProducts,
-                pattern.productPattern,
-                cart.items.find(item => item.productId === product.id).quantity
-              )
-            })
-
+          const newProducts = extractProductsDetailsFromServer(productPatterns)
           setProducts(newProducts)
         }
       } catch (error) {
