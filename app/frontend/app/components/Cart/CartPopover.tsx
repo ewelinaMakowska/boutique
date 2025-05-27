@@ -85,7 +85,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   return (
     <Popover
       id="cart-popover"
-      open={true}
+      open={!!anchorEl}
       anchorEl={anchorEl}
       onClose={onClose}
       className={styles['wrapper']}
