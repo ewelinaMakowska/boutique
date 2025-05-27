@@ -111,6 +111,19 @@ export default class ProductPattern implements ProductPatternInterface {
     return []
   }
 
+  priceDependentOnVariant(): boolean {
+    return this.products.some(p => p.price !== null)
+  }
+
+  variantPrice(variantId: string | null = null) {
+    if (!this.priceDependentOnVariant() || !this.isMonoSizedAndMonoColor) return this.price
+
+    if (!variantId) return null
+
+    const found = this.products.find(p => p.id === variantId)
+    return found ? found.price : null
+  }
+
   productsOfSize (size: string | null) : Array<ProductInterface> | null {
     if (!size) return null
     if (!this.products.length) return []

@@ -29,6 +29,13 @@ const ProductView = ({
   selectedColorFromURL,
 }: ProductViewProps) => {
 
+  const neededAndKnownVariant = productPattern.priceDependentOnVariant() && (product !== null) && product.id
+  const showPrice = !productPattern.priceDependentOnVariant() || neededAndKnownVariant
+
+  console.log('dependent', productPattern.priceDependentOnVariant())
+  console.log('neededAndKnownVariant', neededAndKnownVariant)
+  console.log('product', product)
+
   return (
     <div>
       { productPattern ?
@@ -59,7 +66,16 @@ const ProductView = ({
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className={styles['right-col-wrapper']}>
               <div className={styles['price-wrapper']}>
-                <MoneyDisplay amount={productPattern.price} />
+                { showPrice 
+                  ? (
+                      <MoneyDisplay amount={productPattern.variantPrice(product?.id)} />
+                  )
+                  : (
+                    <p>
+                      Cena tego produktu może różnić się w zależności od konkretnego wariantu. Wybierz wariant produktu, aby zobaczyć cenę.
+                    </p>
+                  )
+                }
               </div>
 
               {productPattern.isAvailable && !productPattern.isMonoSizedAndMonoColor && <Divider />}
