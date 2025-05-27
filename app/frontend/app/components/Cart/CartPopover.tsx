@@ -9,6 +9,7 @@ import ReqSender from '../../api/reqSender'
 import ProductDetails from '../../models/ProductDetails'
 import { ProductPatternInterface } from '../../models/ProductPattern'
 import styles from './Cart.module.scss'
+import qs from 'qs'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -17,13 +18,16 @@ interface CartPopoverProps {
 
 const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart = useSelector((state: RootState) => state.cart)
+
   const [products, setProducts] = useState<ProductDetails[]>([])
   const [productsLoading, setProductsLoading] = useState(false)
+  const [productsLoadingError, setProductsLoadingError] = useState(false)
 
-  const showEmptyCartInfo = !productsLoading && products.length === 0
-  const showProducts = !productsLoading && products.length > 0
+  const dataInconsistency = cart.items.length !== products.length
+  const showErrorInfo = (dataInconsistency || productsLoadingError) && !productsLoading
+  const showEmptyCartInfo = !showErrorInfo && !productsLoading && products.length === 0
+  const showProducts = !showErrorInfo && !productsLoading && products.length > 0
 
-  // Uwaga: tutaj podaję typy, poprawiam mapowanie produktów do ProductDetails
   const extractProductsDetailsFromServer = (productPatterns: Array<ProductPatternInterface>): Array<ProductDetails> => {
     const allProducts = productPatterns.flatMap(obj => obj.products)
     const productsIds = cart.items.map(item => item.productId)
@@ -34,7 +38,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
         return new ProductDetails(
           product,
           allProducts,
-          pattern?.productPattern, // użyj optional chaining dla bezpieczeństwa
+          pattern?.productPattern, 
           cart.items.find(item => item.productId === product.id)?.quantity ?? 1
         )
       })
@@ -42,12 +46,18 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
 
   useEffect(() => {
     const fetchProductsDetails = async () => {
+      console.log('fetchProductsDetails')
       setProductsLoading(true)
+      setProductsLoadingError(false)
       try {
         const query = {
           ids: Array.from(new Set(cart.items.map(item => item.productPatternId)))
         }
-        const res = await ReqSender.sendGetClient('products/details', query)
+
+        const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
+
+        console.log('ids type', Array.isArray(query.ids))
+        const res = await ReqSender.sendGetClient('products/details', queryString)
         if (res && res.data) {
           const productPatterns = res.data
           const newProducts = extractProductsDetailsFromServer(productPatterns)
@@ -55,11 +65,11 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
         }
       } catch (error: any) {
         console.error('Błąd pobierania szczegółów produktów w koszyku:', error, error?.details)
+        setProductsLoadingError(true)
       } finally {
         setProductsLoading(false)
       }
     }
-
     fetchProductsDetails()
   }, [cart.items])
 
@@ -89,6 +99,12 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
       }
     >
       <div>
+        {showErrorInfo && (
+          <div>
+            <p>Nie udało się załadować koszyka. Spróbuj odświeżyć stronę.</p>
+          </div>
+        )}
+
         {productsLoading && (
           <div>
             <p>Ładowanie koszyka...</p>
