@@ -7,11 +7,13 @@ export interface CartItem {
 }
 
 export interface CartState {
-  items: CartItem[]
+  items: CartItem[],
+  itemsDetailsLoading: boolean
 }
 
 const initialState: CartState = {
-  items: []
+  items: [],
+  itemsDetailsLoading: false
 }
 
 const cartSlice = createSlice({
@@ -36,6 +38,12 @@ const cartSlice = createSlice({
         item.quantity = action.payload.quantity
       }
     },
+    setItemsDetailsLoading(state, action: PayloadAction<boolean>) {
+      return {
+        ...state,
+        itemsDetailsLoading: action.payload
+      }
+    },
     clearCart(state) {
       state.items = []
     },
@@ -45,5 +53,5 @@ const cartSlice = createSlice({
   },
 })
 
-export const { addToCart, removeFromCart, changeQuantity, clearCart, setCart } = cartSlice.actions
+export const { addToCart, removeFromCart, changeQuantity, clearCart, setCart, setItemsDetailsLoading } = cartSlice.actions
 export default cartSlice.reducer

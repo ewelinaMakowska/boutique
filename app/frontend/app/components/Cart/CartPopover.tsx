@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
+import { setItemsDetailsLoading } from '../../store/cartSlice'
 import Popover from '@mui/material/Popover'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
@@ -18,6 +19,8 @@ interface CartPopoverProps {
 
 const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart = useSelector((state: RootState) => state.cart)
+ 
+  const dispatch = useDispatch()
 
   const [products, setProducts] = useState<ProductDetails[]>([])
   const [productsLoading, setProductsLoading] = useState(false)
@@ -72,6 +75,10 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
     }
     fetchProductsDetails()
   }, [cart.items])
+
+  useEffect(() => {
+    dispatch(setItemsDetailsLoading(productsLoading))
+  }, [productsLoading])
 
   return (
     <Popover
