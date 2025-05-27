@@ -66,17 +66,20 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
       disableRestoreFocus
     >
       <List>
-        {cart.items.length === 0 ? (
+        {products.length === 0 ? (
           <ListItem>
             <Typography color="textSecondary">
               Koszyk jest pusty
             </Typography>
           </ListItem>
         ) : (
-          cart.items.map(item => (
-            <ListItem key={item.productId} divider>
+          products.map(p => (
+            <ListItem 
+              key={p.product.id} 
+              divider
+            >
               <Typography>
-                Produkt: {item.productId}, Model: {item.productPatternId}, Ilość: {item.quantity}
+                { p.productPattern.name } { p.productPattern.price } 
               </Typography>
             </ListItem>
           ))
