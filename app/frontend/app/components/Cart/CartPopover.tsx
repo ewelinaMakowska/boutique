@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux'
 import { useState, useEffect } from 'react'
 import type { RootState } from '../../store/store'
 import ReqSender from '../../api/reqSender'
+import ProductDetails from '../../models/ProductDetails'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -32,11 +33,12 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
             .filter(p => productsIds.includes(p.id))
             .map(product => {
               const pattern = productPatterns.find(pp => pp.productPattern.id === product.productPatternId)
-              return product = {
+              return product = new ProductDetails (
                 product,
-                productPattern: pattern.productPattern,
-                quantity: cart.items.find(item => item.productId === product.id).quantity
-              }
+                pattern.productPattern.products,
+                pattern.productPattern,
+                cart.items.find(item => item.productId === product.id).quantity
+              )
             })
 
           setProducts(newProducts)
@@ -80,7 +82,7 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
               divider
             >
               <Typography>
-                { p.productPattern.name } { p.productPattern.price } { p.quantity } 
+                {p.product.id} { p.productPattern.name } { p.productPattern.variant } { p.quantity } { p.price }
               </Typography>
             </ListItem>
           ))

@@ -29,8 +29,8 @@ const ProductView = ({
   selectedColorFromURL,
 }: ProductViewProps) => {
 
-  const neededAndKnownVariant = productPattern.priceDependentOnVariant() && (product !== null) && product.id
-  const showPrice = !productPattern.priceDependentOnVariant() || neededAndKnownVariant
+  const neededAndKnownVariant: boolean = productPattern.priceDependentOnVariant() && (product !== null) && !!product.id
+  const showPrice: boolean = !productPattern.priceDependentOnVariant() || neededAndKnownVariant
 
   console.log('dependent', productPattern.priceDependentOnVariant())
   console.log('neededAndKnownVariant', neededAndKnownVariant)
@@ -68,7 +68,7 @@ const ProductView = ({
               <div className={styles['price-wrapper']}>
                 { showPrice 
                   ? (
-                      <MoneyDisplay amount={productPattern.variantPrice(product?.id)} />
+                    <MoneyDisplay amount={productPattern.variantPrice(product?.id)} />
                   )
                   : (
                     <p>
