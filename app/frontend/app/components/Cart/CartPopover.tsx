@@ -34,7 +34,8 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
               const pattern = productPatterns.find(pp => pp.productPattern.id === product.productPatternId)
               return product = {
                 product,
-                productPattern: pattern.productPattern
+                productPattern: pattern.productPattern,
+                quantity: cart.items.find(item => item.productId === product.id).quantity
               }
             })
 
@@ -79,7 +80,7 @@ const CartPopover = ({ onClose, anchorEl } : CartPopoverProps) => {
               divider
             >
               <Typography>
-                { p.productPattern.name } { p.productPattern.price } 
+                { p.productPattern.name } { p.productPattern.price } { p.quantity } 
               </Typography>
             </ListItem>
           ))
