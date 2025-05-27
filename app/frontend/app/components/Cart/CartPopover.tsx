@@ -101,8 +101,8 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
       PaperProps={
         {
           sx: {
-            width: '440px',
-            maxWidth: '440px',
+            width: '420px',
+            maxWidth: '420px',
             padding: '20px'
           }
         }

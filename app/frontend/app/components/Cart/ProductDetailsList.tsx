@@ -25,18 +25,18 @@ const ProductDetailsList = ({ products }: ProductDetailsListProps) => {
           <div>
             <ProductIllustration 
               imageUrl={p.productPattern.image}
-              width={'150px'}
+              width={'110px'}
               hideBadges={true}
               placeholderFontSize='18px'
             />
           </div>
 
           <div className={styles['details__data']}>
-            <p>{p.productPattern.name}</p>
-            <p>Rozmiar: {p.product.size}</p>
-            <p>Kolor: {p.product.color}</p>
-            <p>Ilość: {p.quantity}</p>
-            <p>Cena:{p.price}</p>
+            <p className={styles['name']}>{p.productPattern.name}</p>
+            <p>Rozmiar:&nbsp;{p.product.size}</p>
+            <p>Kolor:&nbsp;{p.product.color}</p>
+            <p>Ilość:&nbsp;{p.quantity}</p>
+            <p className={styles['price']}>Cena:&nbsp;{p.price}</p>
         </div>
       </div>
       ))}
