@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setItemsDetailsLoading } from '../../store/cartSlice'
+import Link from 'next/link'
 import Popover from '@mui/material/Popover'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import Typography from '@mui/material/Typography'
+import ProductDetailsList from './ProductDetailsList'
 import type { RootState } from '../../store/store'
 import ReqSender from '../../api/reqSender'
 import ProductDetails from '../../models/ProductDetails'
@@ -83,7 +85,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   return (
     <Popover
       id="cart-popover"
-      open={!!anchorEl}
+      open={true}
       anchorEl={anchorEl}
       onClose={onClose}
       className={styles['wrapper']}
@@ -99,13 +101,15 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
       PaperProps={
         {
           sx: {
-            width: '300px',
-            maxWidth: '800px'
+            width: '440px',
+            maxWidth: '440px',
+            padding: '20px'
           }
         }
       }
     >
       <div>
+        <h2>Koszyk</h2>
         {showErrorInfo && (
           <div>
             <p>Nie udało się załadować koszyka. Spróbuj odświeżyć stronę.</p>
@@ -125,15 +129,23 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
         )}
 
         {showProducts && (
-          <List>
-            {products.map(p => (
-              <ListItem key={p.product.id} divider>
-                <Typography>
-                  {p.product.id} {p.productPattern?.name} {p.productPattern?.variant} {p.quantity} {p.price}
-                </Typography>
-              </ListItem>
-            ))}
-          </List>
+          <div>
+            <ProductDetailsList products={products} />
+            <div className={[styles['cart-btns-wrapper']].join(' ')}>
+              <Link 
+                href="/cart" 
+                className={[styles['cart-btn']].join(' ')}
+              >
+                Zobacz koszyk
+              </Link>
+              <Link 
+                href="/checkout" 
+                className={[styles['cart-btn'], styles['cart-btn--go-to-checkout']].join(' ')}
+              >
+                Przejdź do podsumowania
+              </Link>
+            </div>
+          </div>
         )}
       </div>
     </Popover>

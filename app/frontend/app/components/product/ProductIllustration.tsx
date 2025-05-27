@@ -6,31 +6,43 @@ interface ProductIllustrationProps {
   imageUrl: string | null,
   available: boolean,
   novelty: boolean
+  width: string | null
+  hideBadges: boolean | null
+  placeholderFontSize: string | null
 }
 
 const ProductIllustration = ({
   imageUrl,
   available,
-  novelty
+  novelty,
+  width,
+  hideBadges,
+  placeholderFontSize
 }: ProductIllustrationProps) => {
+  const innerWrapperStyles = width ? { width } : {}
 
+    
   return (
     <div 
       className={styles['illst-wrapper']}
       >
-        {!available && <CustomChip text='Produkt wyprzedany' color='default'/>}
-        {available && novelty && <CustomChip text='Nowość' />}
+        {(!hideBadges && !available) && <CustomChip text='Produkt wyprzedany' color='default'/>}
+        {(!hideBadges && (available && novelty)) && <CustomChip text='Nowość' />}
 
         <div
           className={styles['illst-inner-wrapper']}
+          style={innerWrapperStyles}
         >
           {imageUrl ? (
             <img 
               src={imageUrl} 
               alt="Product Photo" 
-              width="500" 
+              width={width || '500'} 
             />
-          ) : (<ImagePlaceholder />)}
+          ) : (
+          <ImagePlaceholder 
+            fontSize={placeholderFontSize}
+          />)}
         </div>
       </div>
   )

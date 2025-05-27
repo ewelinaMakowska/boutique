@@ -1,7 +1,58 @@
+@use '../../../styles/variables' as vars;
+
 .wrapper {
   div {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.details {
+  display: flex;
+
+  &__wrapper {
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+  }
+
+  &__data {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.cart-btns-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-btn {
+  display: block;
+  font-family: Lato, "Lato Fallback", Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1px solid vars.$medium-violet;
+  color: vars.$violet;
+  background-color: transparent;
+  border-radius: 7px;
+  width: 100%;
+  text-align: center;
+
+  &:hover {
+    cursor: pointer;
+    color: #ffffff;
+    background-color: vars.$violet;
+  }
+
+  &--go-to-checkout {
+    background-color: vars.$medium-violet;
+    color: #ffffff;
   }
 }
