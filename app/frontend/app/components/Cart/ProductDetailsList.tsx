@@ -8,11 +8,13 @@ import MoneyDisplay from '../MoneyDisplay'
 
 const ProductDetailsList = () => {
   const lang = useLang()
-  const rawProds = useSelector((state: RootState) => state.cart.itemsDetails)
-  const products = rawProds.map(rp => new ProductDetails(rp.product, rp.products, rp.pattern, rp.quantity))
+
+  const cart =  useSelector((state: RootState) => state.cart)
+  const products = cart.itemsDetails.map(itdet => {
+    const quantity = cart.items.find(item => item.productId === itdet.product.id).quantity
+    return new ProductDetails(itdet.product, itdet.products, itdet.pattern, quantity)
+  })
   
-  console.log('rawprods', rawProds)
-  console.log('prods', products)
   return (
     <div
       className={styles['details__wrapper']}
