@@ -11,6 +11,6 @@ export function loadCartFromStorage(): CartState | null {
 
 export function saveCartToStorage(cartState: CartState) {
   try {
-    localStorage.setItem('cart', JSON.stringify(cartState))
+    localStorage.setItem('cart', JSON.stringify(cartState.items))
   } catch {}
 }

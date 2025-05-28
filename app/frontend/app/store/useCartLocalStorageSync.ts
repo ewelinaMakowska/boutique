@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { setCart } from './cartSlice'
+import { setCartItems } from './cartSlice'
 import { loadCartFromStorage, saveCartToStorage } from './localStorageHelpers'
 import type { RootState } from './store'
 
@@ -11,7 +11,8 @@ export default function useCartLocalStorageSync() {
   useEffect(() => {
     const loaded = loadCartFromStorage()
     if (loaded) {
-      dispatch(setCart(loaded))
+      const items = loaded.items
+      dispatch(setCartItems(items || []))
     }
     // eslint-disable-next-line
   }, [])

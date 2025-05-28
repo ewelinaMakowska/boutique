@@ -14,7 +14,7 @@ interface CartBadgeProps {
 const CartBadge = ({ InsideIconComponent, insideIconComponentClass = '' } : CartBadgeProps) => {  
   const items = useSelector((state: RootState) => state.cart.items)
   const [mounted, setMounted] = useState(false)
-  const numberOfPieces = items.reduce((sum, item) => sum + item.quantity, 0)
+  const numberOfPieces = items?.reduce((sum, item) => sum + item.quantity, 0)
 
   useEffect(() => {
     setMounted(true)
