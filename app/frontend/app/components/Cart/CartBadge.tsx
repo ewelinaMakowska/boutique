@@ -12,9 +12,9 @@ interface CartBadgeProps {
 }
 
 const CartBadge = ({ InsideIconComponent, insideIconComponentClass = '' } : CartBadgeProps) => {  
-  const length = useSelector((state: RootState) => state.cart.items.length)
+  const items = useSelector((state: RootState) => state.cart.items)
   const [mounted, setMounted] = useState(false)
-  const display = length.toString()
+  const numberOfPieces = items.reduce((sum, item) => sum + item.quantity, 0)
 
   useEffect(() => {
     setMounted(true)
@@ -23,8 +23,8 @@ const CartBadge = ({ InsideIconComponent, insideIconComponentClass = '' } : Cart
   return mounted 
     ? (
     <Badge 
-      badgeContent={display}
-      aria-label={`Number of items in cart: ${display}`}
+      badgeContent={numberOfPieces}
+      aria-label={`Number of products in cart: ${numberOfPieces}`}
       color='primary'
       overlap="circular"
       anchorOrigin={{
