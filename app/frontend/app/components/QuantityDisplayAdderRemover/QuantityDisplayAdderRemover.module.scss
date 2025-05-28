@@ -1,0 +1,32 @@
+@use '../../../styles/variables' as vars;
+
+.add-remove-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid vars.$dark;
+  background: transparent;
+  border-radius: 30px;
+  width: fit-content;
+  padding: 5px 15px;
+}
+
+.circle-btn {
+  border-radius: 30px;
+  transition: all 0.3s;
+  
+  svg {
+    font-size: 19px;
+    fill: vars.$primary;
+  }
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &[disabled] {
+     svg {
+      fill: grey;
+    }
+  }
+}

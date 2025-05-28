@@ -1,4 +1,6 @@
-import { Button, TextField } from "@mui/material"
+import { Button, TextField, IconButton } from "@mui/material"
+import CircularProgress from '@mui/material/CircularProgress'
+import { Add, Remove, Delete } from '@mui/icons-material'
 import styles from './QuantityDisplayAdderRemover.module.scss'
 import { ProductInterface } from "../../models/Product"
 import { ProductPatternInterface } from "../../models/ProductPattern"
@@ -7,7 +9,6 @@ import { useState, useEffect } from "react"
 import { useDispatch, useSelector } from 'react-redux'
 import { addToCart, removeFromCart } from "../../store/cartSlice"
 import { type RootState } from "../../store/store"
-import CircularProgress from '@mui/material/CircularProgress'
 
 interface QuantityDisplayAdderRemoverProps {
   product: ProductDetails,
@@ -49,35 +50,38 @@ const QuantityDisplayAdderRemover = ({
   }
 
   return (  
-    <div className={styles['main-wrapper']}>
+    <div className={styles['add-remove-control']}>
       { showDeleteBtn 
-      ? ('delete btn')
-      : (
-      <Button
+      ? (
+      <IconButton
         size="small"
-        variant="outlined"
         onClick={decreaseQuantity}
-        disableElevation
-        className={styles['add-button']}
+        className={styles['circle-btn']}
         disabled={cartLoading || !isRemovingAllowed}
-        startIcon={cartLoading ? <CircularProgress size={20} color="inherit" /> : null}
       >
-        { cartLoading ? '' : '-'}
-      </Button>
+        <Delete />
+      </IconButton>
+      )
+      : (
+      <IconButton
+        size="small"
+        onClick={decreaseQuantity}
+        className={styles['circle-btn']}
+        disabled={cartLoading || !isRemovingAllowed}
+      >
+        <Remove />
+      </IconButton>
       ) 
      }
       {product.quantity}
-      <Button
+      <IconButton
         size="small"
-        variant="outlined"
         onClick={increaseQuantity}
-        disableElevation
-        className={styles['add-button']}
-        disabled={cartLoading || !isAddingAllowed}
-        startIcon={cartLoading ? <CircularProgress size={20} color="inherit" /> : null}
+        className={styles['circle-btn']}
+        disabled={cartLoading || !isRemovingAllowed}
       >
-        { cartLoading ? '' : '+'}
-      </Button>
+        <Add />
+      </IconButton>
     </div>
   )
 }

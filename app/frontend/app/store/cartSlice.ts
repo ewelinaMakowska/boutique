@@ -14,7 +14,7 @@ export interface CartItem {
 
 export interface CartState {
   items: CartItem[],
-  itemsDetails: Array<any>,
+  itemsDetails: Array<DetailsObjFromDb>,
   itemsDetailsLoading: boolean,
   itemsDetailsLoadingError: boolean,
   showCartPopover: boolean,
@@ -41,19 +41,45 @@ const cartSlice = createSlice({
     addToCart(state, action: PayloadAction<CartItem>) {
       const item = action.payload
       const existing = state.items.find(i => i.productId === item.productId)
+
       if (existing) {
-        existing.quantity += item.quantity
-      } else {
-        state.items.push(item)
-      }
+        return {
+          ...state,
+          items: state.items.map(i =>
+            i.productId === item.productId
+              ? { ...i, quantity: i.quantity + item.quantity }
+              : i
+          ),
+          }
+        } else {
+          return {
+            ...state,
+            items: [...state.items, item],
+          }
+        }
     },
     removeFromCart(state, action: PayloadAction<CartItem>) {
       const item = action.payload
       const existing = state.items.find(i => i.productId === item.productId)
-      if (existing) {
-        existing.quantity -= item.quantity
+      if (!existing) return state
+
+      const newQuantity = existing.quantity - 1;
+      if (newQuantity < 0) return state;
+
+      if (newQuantity === 0) {
+        return {
+          ...state,
+          items: state.items.filter(el => el.productId !== item.productId)
+        };
       } else {
-        state.items = state.items.filter(el => el.productId !== item.productId)
+        return {
+          ...state,
+          items: state.items.map(el =>
+            el.productId === item.productId
+              ? { ...el, quantity: newQuantity }
+              : el
+          )
+        };
       }
     },
     changeQuantity(state, action: PayloadAction<{ productId: string, quantity: number }>) {
@@ -111,7 +137,7 @@ const cartSlice = createSlice({
 })
 
 export const fetchProductsDetails = createAsyncThunk<
-  ProductDetails[], //type of teturn value
+  ProductDetails[], //type of return value
   void, //type of arguments            
   { state: RootState }
 >(

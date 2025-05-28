@@ -12,7 +12,7 @@ const FullProductDetailsList = () => {
 
   const cart =  useSelector((state: RootState) => state.cart)
   const products = cart.itemsDetails.map(itdet => {
-    const quantity = cart.items.find(item => item.productId === itdet.product.id).quantity
+    const quantity = cart.items.find(item => item.productId === itdet.product.id)?.quantity
     return new ProductDetails(itdet.product, itdet.products, itdet.pattern, quantity)
   })
   
