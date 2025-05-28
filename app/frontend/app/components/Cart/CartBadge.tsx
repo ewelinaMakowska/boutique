@@ -1,13 +1,13 @@
 'use client'
 
-import styles from './Cart.module.scss'
+import React from 'react'
 import { type RootState } from '../../store/store'
 import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import Badge from '@mui/material/Badge'
 
 interface CartBadgeProps {
-  InsideIconComponent: any,
+  InsideIconComponent: React.ComponentType<React.SVGProps<SVGSVGElement>>,
   insideIconComponentClass?: string
 }
 

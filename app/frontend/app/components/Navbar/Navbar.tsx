@@ -3,9 +3,8 @@
 import { AppBar, Toolbar, Box, useMediaQuery, useTheme } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect, useRef } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { setShowCartPopover } from '../../store/cartSlice'
-import { type RootState } from '../../store/store'
 import { usePathname } from 'next/navigation'
 import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
@@ -23,7 +22,6 @@ export default function Navbar() {
   const handleScroll = (): void => setScrolled(window.scrollY > 50)
 
   const cartPopoverAnchorRef = useRef<HTMLDivElement>(null)
-  const cart = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch()
 
   useEffect(() => {
