@@ -1,16 +1,18 @@
 import ProductDetails from '../../models/ProductDetails'
+import { useSelector } from 'react-redux'
+import { type RootState } from '../../store/store'
 import { useLang } from '../../contexts/LangContext'
 import styles from './Cart.module.scss'
 import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
 
-interface ProductDetailsListProps {
-  products: Array<ProductDetails>
-}
-
-const ProductDetailsList = ({ products }: ProductDetailsListProps) => {
+const ProductDetailsList = () => {
   const lang = useLang()
+  const rawProds = useSelector((state: RootState) => state.cart.itemsDetails)
+  const products = rawProds.map(rp => new ProductDetails(rp.product, rp.products, rp.pattern, rp.quantity))
   
+  console.log('rawprods', rawProds)
+  console.log('prods', products)
   return (
     <div
       className={styles['details__wrapper']}

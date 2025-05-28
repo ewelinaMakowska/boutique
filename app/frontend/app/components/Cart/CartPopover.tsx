@@ -1,16 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { setItemsDetailsLoading } from '../../store/cartSlice'
-import type { RootState } from '../../store/store'
+import type { RootState, AppDispatch } from '../../store/store'
 import Link from 'next/link'
-import qs from 'qs'
-import { ProductInterface } from '../../models/Product'
-import ProductDetails from '../../models/ProductDetails'
-import { ProductPatternInterface } from '../../models/ProductPattern'
-import ReqSender from '../../api/reqSender'
 import ProductDetailsList from './ProductDetailsList'
 import styles from './Cart.module.scss'
 import Popover from '@mui/material/Popover'
+import { fetchProductsDetails, CartState } from '../../store/cartSlice'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -19,71 +14,17 @@ interface CartPopoverProps {
 }
 
 const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
-  const cart = useSelector((state: RootState) => state.cart)
- 
-  const dispatch = useDispatch()
+  const cart: CartState = useSelector((state: RootState) => state.cart)
+  const dispatch = useDispatch<AppDispatch>()
 
-  const [products, setProducts] = useState<ProductDetails[]>([])
-  const [productsLoading, setProductsLoading] = useState(false)
-  const [productsLoadingError, setProductsLoadingError] = useState(false)
-
-  const dataInconsistency = cart.items.length !== products.length
-  const showErrorInfo = (dataInconsistency || productsLoadingError) && !productsLoading
-  const showEmptyCartInfo = !showErrorInfo && !productsLoading && products.length === 0
-  const showProducts = !showErrorInfo && !productsLoading && products.length > 0
-
-  interface DetailsObjFromDb {
-    productPattern: ProductPatternInterface,
-    products: Array<ProductInterface>
-  }
-
-  const extractProductsDetailsFromServer = (productPatterns: Array<DetailsObjFromDb>): Array<ProductDetails> => {
-    const allProducts = productPatterns.flatMap(obj => obj.products)
-    const productsIds = cart.items.map(item => item.productId)
-    return allProducts
-      .filter(p => productsIds.includes(p.id))
-      .map(product => {
-        const pattern = productPatterns.find(pp => pp.productPattern.id === product.productPatternId)
-        return new ProductDetails(
-          product,
-          allProducts,
-          pattern?.productPattern, 
-          cart.items.find(item => item.productId === product.id)?.quantity ?? 1
-        )
-      })
-  }
+  const dataInconsistency = (cart.items?.length ?? 0) !== (cart.itemsDetails?.length ?? 0)
+  const showErrorInfo = (dataInconsistency || cart.itemsDetailsLoadingError) && !cart.itemsDetailsLoading
+  const showEmptyCartInfo = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) === 0
+  const showProducts = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) > 0
 
   useEffect(() => {
-    const fetchProductsDetails = async () => {
-      console.log('fetchProductsDetails')
-      setProductsLoading(true)
-      setProductsLoadingError(false)
-      try {
-        const query = {
-          ids: Array.from(new Set(cart.items.map(item => item.productPatternId)))
-        }
-
-        const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
-
-        const res = await ReqSender.sendGetClient('products/details', queryString)
-        if (res && res.data) {
-          const productPatterns = res.data
-          const newProducts = extractProductsDetailsFromServer(productPatterns)
-          setProducts(newProducts)
-        }
-      } catch (error: any) {
-        console.error('Błąd pobierania szczegółów produktów w koszyku:', error, error?.details)
-        setProductsLoadingError(true)
-      } finally {
-        setProductsLoading(false)
-      }
-    }
-    if (cart.items.length) fetchProductsDetails()
-  }, [cart.items])
-
-  useEffect(() => {
-    dispatch(setItemsDetailsLoading(productsLoading))
-  }, [productsLoading])
+    if (cart.items.length) dispatch(fetchProductsDetails())
+  }, [cart.items], dispatch)
 
   return (
     <Popover
@@ -119,7 +60,7 @@ const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
           </div>
         )}
 
-        {productsLoading && (
+        {cart.itemsDetailsLoading && (
           <div className={styles['info-div']}>
             <p>Ładowanie koszyka...</p>
           </div>
@@ -133,7 +74,7 @@ const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
 
         {showProducts && (
           <div>
-            <ProductDetailsList products={products} />
+            <ProductDetailsList />
             <div className={[styles['cart-btns-wrapper']].join(' ')}>
               <Link 
                 href="/cart" 
