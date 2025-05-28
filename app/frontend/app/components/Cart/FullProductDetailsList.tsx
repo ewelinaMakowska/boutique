@@ -6,6 +6,8 @@ import styles from './Cart.module.scss'
 import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
 import QuantityDisplayAdderRemover from '../QuantityDisplayAdderRemover/QuantityDisplayAdderRemover'
+import { Divider } from "@mui/material"
+import Link from 'next/link'
 
 const FullProductDetailsList = () => {
   const lang = useLang()
@@ -21,30 +23,47 @@ const FullProductDetailsList = () => {
       className={styles['details__wrapper']}
     >
       {products.map(p => (
-        <div 
+        <div
           key={p.product.id}
-          className={styles['details']}
+          className={styles['details__item-wrapper']}
         >
-          <div>
-            <ProductIllustration 
-              imageUrl={p.productPattern.image}
-              width={'200px'}
-              hideBadges={true}
-              placeholderFontSize='20px'
-            />
-          </div>
+          <div 
+            className={[styles['details'], styles['details--large']].join(' ')}
+          >
+            <div>
+              <ProductIllustration 
+                imageUrl={p.productPattern.image}
+                width={'150px'}
+                hideBadges={true}
+                placeholderFontSize='20px'
+              />
+            </div>
 
-          <div className={styles['details__data']}>
-            <p className={styles['name']}>{p.productPattern.name}</p>
-            {p.productPattern.hasMultipleSizeOpts && <p>Rozmiar:&nbsp;{p.displaySize}</p>}
-            {p.productPattern.hasMultipleColorOpts && <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>}
-            <p>Ilość:&nbsp;{p.quantity}</p>
-            <p className={styles['price']}>Cena:&nbsp;<span><MoneyDisplay amount={p.price} /></span></p>
-            <QuantityDisplayAdderRemover 
-              product={p} 
-            />
+            <div className={styles['details__data']}>
+              <div className={styles['data-info-wrapper']}>
+                <Link 
+                  href={`product/${p.product.productPatternId}`}
+                  className={styles['name']}
+                >
+                  {p.productPattern.name}
+                </Link>
+
+                {p.productPattern.hasMultipleSizeOpts && <p>Rozmiar:&nbsp;{p.displaySize}</p>}
+                {p.productPattern.hasMultipleColorOpts && <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>}
+                <QuantityDisplayAdderRemover 
+                  product={p} 
+                />  
+                </div>
+         
+              <div className={styles['data-price-wrapper']}>
+              <p className={styles['price']}>
+                <MoneyDisplay amount={p.price} />
+              </p>
+              </div>
+            </div>
+          </div>
+          <Divider />
         </div>
-      </div>
       ))}
     </div>
   )

@@ -1,6 +1,5 @@
 'use client'
 
-import { Divider } from "@mui/material"
 import Grid from '@mui/material/Grid2'
 import styles from './Cart.module.scss'
 import { useSelector, useDispatch } from 'react-redux'

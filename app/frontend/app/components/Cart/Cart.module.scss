@@ -20,6 +20,7 @@
 .details {
   display: flex;
   align-items: center;
+  margin-bottom: 15px;
 
   &__wrapper {
     display: flex;
@@ -52,6 +53,31 @@
 
       span {
         font-weight: bold;
+      }
+    }
+  }
+
+  &--large {
+    .details__data {
+      flex-direction: row;
+      justify-content: space-between;
+
+      .data-info-wrapper {
+        .name {
+          text-decoration: none;
+          font-size: 20px;
+        }
+      }
+
+      .data-price-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        .price {
+          font-size: 20px;
+        }
       }
     }
   }

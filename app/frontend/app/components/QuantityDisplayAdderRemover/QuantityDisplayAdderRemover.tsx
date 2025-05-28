@@ -1,11 +1,7 @@
-import { Button, TextField, IconButton } from "@mui/material"
-import CircularProgress from '@mui/material/CircularProgress'
+import { IconButton } from "@mui/material"
 import { Add, Remove, Delete } from '@mui/icons-material'
 import styles from './QuantityDisplayAdderRemover.module.scss'
-import { ProductInterface } from "../../models/Product"
-import { ProductPatternInterface } from "../../models/ProductPattern"
 import ProductDetails from '../../models/ProductDetails'
-import { useState, useEffect } from "react"
 import { useDispatch, useSelector } from 'react-redux'
 import { addToCart, removeFromCart } from "../../store/cartSlice"
 import { type RootState } from "../../store/store"

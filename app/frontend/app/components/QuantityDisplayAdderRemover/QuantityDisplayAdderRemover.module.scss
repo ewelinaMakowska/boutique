@@ -9,6 +9,7 @@
   border-radius: 30px;
   width: fit-content;
   padding: 5px 15px;
+  margin-top: 20px;
 }
 
 .circle-btn {
@@ -16,7 +17,7 @@
   transition: all 0.3s;
   
   svg {
-    font-size: 19px;
+    font-size: 16px;
     fill: vars.$primary;
   }
 
