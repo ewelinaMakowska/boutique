@@ -64,21 +64,21 @@
   padding: 10px 20px;
   text-decoration: none;
   transition: all 0.3s;
-  border: 1px solid vars.$medium-violet;
+  border: 1px solid vars.$primary;
   color: vars.$violet;
   background-color: transparent;
-  border-radius: 7px;
+  border-radius: 5px;
   width: 100%;
   text-align: center;
 
   &:hover {
     cursor: pointer;
     color: #ffffff;
-    background-color: vars.$violet;
+    background-color: vars.$primary-darkend;
   }
 
   &--go-to-checkout {
-    background-color: vars.$medium-violet;
+    background-color: vars.$primary;
     color: #ffffff;
   }
 }
