@@ -30,8 +30,8 @@ const ProductDetailsList = ({ products }: ProductDetailsListProps) => {
 
           <div className={styles['details__data']}>
             <p className={styles['name']}>{p.productPattern.name}</p>
-            <p>Rozmiar:&nbsp;{p.displaySize}</p>
-            <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>
+            {p.productPattern.hasMultipleSizeOpts && <p>Rozmiar:&nbsp;{p.displaySize}</p>}
+            {p.productPattern.hasMultipleColorOpts && <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>}
             <p>Ilość:&nbsp;{p.quantity}</p>
             <p className={styles['price']}>Cena:&nbsp;{p.price}</p>
         </div>
