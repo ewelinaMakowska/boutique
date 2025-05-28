@@ -78,7 +78,7 @@ const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
         setProductsLoading(false)
       }
     }
-    fetchProductsDetails()
+    if (cart.items.length) fetchProductsDetails()
   }, [cart.items])
 
   useEffect(() => {
