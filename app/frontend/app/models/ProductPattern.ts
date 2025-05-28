@@ -15,6 +15,7 @@ export interface ProductPatternInterface {
   defaultColor: string | null
   emptyStocks: string | null
   novelty: boolean | null
+  products?: Array<ProductInterface>
 }
 
 export interface SourceObjInterface {
@@ -122,13 +123,15 @@ export default class ProductPattern implements ProductPatternInterface {
     return this.products.some(p => p.price !== null)
   }
 
-  variantPrice(variantId: string | null = null) {
+  variantPrice(variantId: string | null = null) : number | null {
     if (!this.priceDependentOnVariant() || this.isMonoSizedAndMonoColor) return this.price
 
     if (!variantId) return null
 
     const found = this.products.find(p => p.id === variantId)
-    return found ? found.price : null
+    if (!found) return null
+    if (found.price === null) return this.price
+    return parseFloat(found.price)
   }
 
   productsOfSize (size: string | null) : Array<ProductInterface> | null {

@@ -1,15 +1,15 @@
-import ProductPattern, { SourceObjInterface } from "./ProductPattern"
-import Product from './Product'
+import ProductPattern, { ProductPatternInterface } from "./ProductPattern"
+import { ProductInterface } from './Product'
 
 export default class ProductDetails {
   price: number
-  product: Product
+  product: ProductInterface
   productPattern: ProductPattern
   quantity: number
  
-  constructor (product: Product, products: Array<Product>, productPattern: SourceObjInterface, quantity: number | null = null) {
+  constructor (product: ProductInterface, products: Array<ProductInterface>, productPattern: ProductPatternInterface, quantity: number | null = null) {
     this.product = product
-    this.productPattern = new ProductPattern({productPattern, products})
+    this.productPattern = new ProductPattern({ productPattern, products })
     this.quantity = quantity || 1
     this.price = this.productPattern.variantPrice(this.product.id)
   }

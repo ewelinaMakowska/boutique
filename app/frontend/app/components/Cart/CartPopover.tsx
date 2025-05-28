@@ -3,9 +3,6 @@ import { useSelector, useDispatch } from 'react-redux'
 import { setItemsDetailsLoading } from '../../store/cartSlice'
 import Link from 'next/link'
 import Popover from '@mui/material/Popover'
-import List from '@mui/material/List'
-import ListItem from '@mui/material/ListItem'
-import Typography from '@mui/material/Typography'
 import ProductDetailsList from './ProductDetailsList'
 import type { RootState } from '../../store/store'
 import ReqSender from '../../api/reqSender'
@@ -13,6 +10,7 @@ import ProductDetails from '../../models/ProductDetails'
 import { ProductPatternInterface } from '../../models/ProductPattern'
 import styles from './Cart.module.scss'
 import qs from 'qs'
+import { ProductInterface } from '../../models/Product'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -33,7 +31,12 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const showEmptyCartInfo = !showErrorInfo && !productsLoading && products.length === 0
   const showProducts = !showErrorInfo && !productsLoading && products.length > 0
 
-  const extractProductsDetailsFromServer = (productPatterns: Array<ProductPatternInterface>): Array<ProductDetails> => {
+  interface DetailsObjFromDb {
+    productPattern: ProductPatternInterface,
+    products: Array<ProductInterface>
+  }
+
+  const extractProductsDetailsFromServer = (productPatterns: Array<DetailsObjFromDb>): Array<ProductDetails> => {
     const allProducts = productPatterns.flatMap(obj => obj.products)
     const productsIds = cart.items.map(item => item.productId)
     return allProducts
@@ -76,6 +79,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
       }
     }
     fetchProductsDetails()
+    //open popover
   }, [cart.items])
 
   useEffect(() => {
