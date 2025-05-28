@@ -1,16 +1,17 @@
 import type { CartState } from './cartSlice'
 
-export function loadCartFromStorage(): CartState | null {
+export function loadCartItemsFromStorage(): Array<any> | null {
   try {
-    const data = localStorage.getItem('cart')
-    return data ? JSON.parse(data) : null
+    const data = localStorage.getItem('cartItems')
+    return data ? JSON.parse(data) : []
   } catch {
     return null
   }
 }
 
-export function saveCartToStorage(cartState: CartState) {
+export function saveCartItemsToStorage(cartState: CartState) {
   try {
-    localStorage.setItem('cart', JSON.stringify(cartState.items))
+    const items = JSON.stringify(cartState.items) || '[]'
+    localStorage.setItem('cartItems', items)
   } catch {}
 }

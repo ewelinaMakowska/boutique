@@ -1,8 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 import cartReducer, { CartState } from './cartSlice'
-import { loadCartFromStorage } from './localStorageHelpers'
+import { loadCartItemsFromStorage } from './localStorageHelpers'
 
-const preloadedCart: CartState = loadCartFromStorage() ?? { items: [] }
+const preloadedCart: CartState = {
+  items: loadCartItemsFromStorage(),
+  itemsDetails: [],
+  itemsDetailsLoading: false,
+  itemsDetailsLoadingError: false,
+  showCartPopover: false,
+}
 
 const store = configureStore({
   reducer: {
