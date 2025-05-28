@@ -13,4 +13,8 @@ export default class ProductDetails {
     this.quantity = quantity || 1
     this.price = this.productPattern.variantPrice(this.product.id)
   }
+
+  get displaySize () {
+    return ProductPattern.mapLetterSize(this.product.size)
+  }
 }

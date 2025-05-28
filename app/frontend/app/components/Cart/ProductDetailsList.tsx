@@ -30,7 +30,7 @@ const ProductDetailsList = ({ products }: ProductDetailsListProps) => {
 
           <div className={styles['details__data']}>
             <p className={styles['name']}>{p.productPattern.name}</p>
-            <p>Rozmiar:&nbsp;{p.product.size}</p>
+            <p>Rozmiar:&nbsp;{p.displaySize}</p>
             <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>
             <p>Ilość:&nbsp;{p.quantity}</p>
             <p className={styles['price']}>Cena:&nbsp;{p.price}</p>

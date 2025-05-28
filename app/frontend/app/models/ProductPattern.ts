@@ -184,7 +184,9 @@ export default class ProductPattern implements ProductPatternInterface {
   }
 
   setSizeOpts (sizesFromDb : Array<string> | string) : Array<OptionInterface> {
-    const valuesArray = Array.isArray(sizesFromDb) ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) : [sizesFromDb]
+    const valuesArray = Array.isArray(sizesFromDb) 
+      ? sizesFromDb.map(opt => ProductPattern.mapLetterSize(opt)) 
+      : [sizesFromDb]
 
     return valuesArray.map(val => {
       return {
