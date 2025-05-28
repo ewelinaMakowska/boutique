@@ -19,7 +19,6 @@ const QuantityDisplayAdderRemover = ({
   const dispatch = useDispatch()
   const cart = useSelector((state: RootState) => state.cart)
   const cartLoading = cart.itemsDetailsLoading
-  const disabled = cartLoading
 
   const isQuantityOk = (quantity: number) : boolean => {
     const nonNegative = quantity >= 0
@@ -27,41 +26,46 @@ const QuantityDisplayAdderRemover = ({
     return nonNegative && available
   }
 
+  const isAddingAllowed = isQuantityOk(product.quantity + 1)
+  const isRemovingAllowed = isQuantityOk(product.quantity - 1)
+  const showDeleteBtn = (product.quantity - 1) <= 0
+
   const increaseQuantity = () => {
-    const newQuantity =  product.quantity + 1
-    if (isQuantityOk(newQuantity)) {
-      dispatch(addToCart({ 
-        productId: product.product.id,
-        productPatternId: product.product.productPatternId,
-        quantity: 1 
-      }))
-    }
+    if (!isAddingAllowed) return
+    dispatch(addToCart({ 
+      productId: product.product.id,
+      productPatternId: product.product.productPatternId,
+      quantity: 1 
+    }))
   }
 
   const decreaseQuantity = () => {
-    const newQuantity =  product.quantity - 1
-    if (isQuantityOk(newQuantity)) {
-      dispatch(removeFromCart({ 
-        productId: product.product.id,
-        productPatternId: product.product.productPatternId,
-        quantity: 1 
-      }))
-    }
+    if (!isRemovingAllowed) return
+    dispatch(removeFromCart({ 
+      productId: product.product.id,
+      productPatternId: product.product.productPatternId,
+      quantity: 1 
+    }))
   }
 
   return (  
     <div className={styles['main-wrapper']}>
+      { showDeleteBtn 
+      ? ('delete btn')
+      : (
       <Button
         size="small"
         variant="outlined"
         onClick={decreaseQuantity}
         disableElevation
         className={styles['add-button']}
-        disabled={disabled}
+        disabled={cartLoading || !isRemovingAllowed}
         startIcon={cartLoading ? <CircularProgress size={20} color="inherit" /> : null}
       >
         { cartLoading ? '' : '-'}
       </Button>
+      ) 
+     }
       {product.quantity}
       <Button
         size="small"
@@ -69,7 +73,7 @@ const QuantityDisplayAdderRemover = ({
         onClick={increaseQuantity}
         disableElevation
         className={styles['add-button']}
-        disabled={disabled}
+        disabled={cartLoading || !isAddingAllowed}
         startIcon={cartLoading ? <CircularProgress size={20} color="inherit" /> : null}
       >
         { cartLoading ? '' : '+'}
