@@ -3,6 +3,8 @@
 import { AppBar, Toolbar, Box, useMediaQuery, useTheme } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect, useRef } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { setShowCartPopover } from '../../store/cartSlice'
 import { usePathname } from 'next/navigation'
 import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
@@ -19,6 +21,8 @@ export default function Navbar() {
   const handleScroll = (): void => setScrolled(window.scrollY > 50)
 
   const cartPopoverAnchorRef = useRef<HTMLDivElement>(null)
+  const cart = useSelector((state) => state.cart)
+  const dispatch = useDispatch()
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll)
@@ -54,9 +58,13 @@ export default function Navbar() {
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
     const handlePopoverOpen = () => {
+      dispatch(setShowCartPopover(true))
       setAnchorEl(cartPopoverAnchorRef.current)
     }
-    const handlePopoverClose = () => setAnchorEl(null)
+    const handlePopoverClose = () => {
+      dispatch(setShowCartPopover(false))
+      setAnchorEl(null)
+    }
     const open = Boolean(anchorEl)
 
   return (

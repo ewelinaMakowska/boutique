@@ -8,12 +8,18 @@ export interface CartItem {
 
 export interface CartState {
   items: CartItem[],
-  itemsDetailsLoading: boolean
+  itemsDetailsLoading: boolean,
+  showCartPopover: boolean,
+  userInteractedWithPopover: boolean,
+  timeSinceUserInteractedWithPopover: number
 }
 
 const initialState: CartState = {
   items: [],
-  itemsDetailsLoading: false
+  itemsDetailsLoading: false,
+  showCartPopover: false,
+  userInteractedWithPopover: false,
+  timeSinceUserInteractedWithPopover: 0
 }
 
 const cartSlice = createSlice({
@@ -49,9 +55,21 @@ const cartSlice = createSlice({
     },
     setCart(state, action: PayloadAction<CartState>) {
       return action.payload
-    }
+    },
+    setShowCartPopover(state, action: PayloadAction<boolean>) {
+      return {
+        ...state,
+        showCartPopover: action.payload
+      }
+    },
+    setUserInteractedWithPopover(state, action: PayloadAction<boolean>) {
+      return {
+        ...state,
+        userInteractedWithPopover: action.payload
+      }
+    },
   },
 })
 
-export const { addToCart, removeFromCart, changeQuantity, clearCart, setCart, setItemsDetailsLoading } = cartSlice.actions
+export const { addToCart, removeFromCart, changeQuantity, clearCart, setCart, setItemsDetailsLoading, setShowCartPopover, setUserInteractedWithPopover } = cartSlice.actions
 export default cartSlice.reducer
