@@ -40,6 +40,9 @@
     .price {
       color: vars.$dark;
 
+      span {
+        font-weight: bold;
+      }
     }
   }
 }
