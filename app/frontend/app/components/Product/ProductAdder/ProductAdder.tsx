@@ -3,6 +3,7 @@ import styles from './ProductAdder.module.scss'
 import { ProductInterface } from "../../../models/Product"
 import { useState, useEffect } from "react"
 import { useDispatch, useSelector } from 'react-redux'
+import { setShowCartPopover } from "../../../store/cartSlice"
 import { addToCart } from '../../../store/cartSlice'
 import CircularProgress from '@mui/material/CircularProgress'
 
@@ -15,7 +16,8 @@ const ProductAdder = ({
 }: ProductAdderProps) => {
   const dispatch = useDispatch()
 
-  const cartLoading = useSelector((state) => state.cart.itemsDetailsLoading)
+  const cart = useSelector((state) => state.cart)
+  const cartLoading = cart.itemsDetailsLoading
   
   const [inputValue, setInputValue] = useState('1')
   const [quantity, setQuantity] = useState(1)
@@ -57,6 +59,7 @@ const ProductAdder = ({
       productId: product.id,
       productPatternId: product.productPatternId ,
       quantity }))
+    dispatch(setShowCartPopover(true))
     setInputValue('1')
     setQuantity(1)
   }
