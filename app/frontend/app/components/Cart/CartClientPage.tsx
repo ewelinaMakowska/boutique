@@ -22,7 +22,8 @@ const CartClientPage = () => {
         <h1>Koszyk</h1>
       </Grid>
 
-      <Grid 
+      {(cart.items.length > 0) 
+      ? (<Grid 
         container 
         spacing={2} 
         size={12}
@@ -43,7 +44,16 @@ const CartClientPage = () => {
             <h2>Podsumowanie</h2>
           </div>
         </Grid>
-      </Grid>
+      </Grid>)
+      : (
+        <Grid 
+          size={{ xs: 12 }}
+        >
+          <div className={styles['info-wrapper']}>
+            W Twoim koszyku nie ma jeszcze produktów
+          </div>
+        </Grid>
+      )}
     </Grid>
   )
 }
