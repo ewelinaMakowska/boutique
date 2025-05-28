@@ -1,0 +1,45 @@
+'use client'
+
+import { Divider } from "@mui/material"
+import Grid from '@mui/material/Grid2'
+import styles from './Cart.module.scss'
+import { useSelector, useDispatch } from 'react-redux'
+import { type RootState} from '../../store/store'
+import cartSlice from '../../store/cartSlice'
+
+const CartClientPage = () => {
+  const dispatch = useDispatch()
+  const cart = useSelector((state: RootState) => state.cart)
+  
+  return (
+    <Grid 
+      container 
+      spacing={2} 
+      className={styles['page-container']}
+    >
+      <Grid size={12}>
+        <h1>Koszyk</h1>
+      </Grid>
+
+      <Grid 
+        container 
+        spacing={2} 
+        size={12}
+      >
+        <Grid 
+          size={{ xs: 12, lg: 6 }}
+        >
+          koszyk
+        </Grid>
+
+        <Grid 
+          size={{ xs: 12, lg: 6 }}
+        >
+          podsumowanie
+        </Grid>
+      </Grid>
+    </Grid>
+  )
+}
+
+export default CartClientPage

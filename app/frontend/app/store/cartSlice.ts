@@ -61,5 +61,13 @@ const cartSlice = createSlice({
   },
 })
 
-export const { addToCart, removeFromCart, changeQuantity, clearCart, setCart, setItemsDetailsLoading, setShowCartPopover } = cartSlice.actions
+export const { 
+  addToCart, 
+  removeFromCart, 
+  changeQuantity, 
+  clearCart, 
+  setCart, 
+  setItemsDetailsLoading, 
+  setShowCartPopover 
+} = cartSlice.actions
 export default cartSlice.reducer

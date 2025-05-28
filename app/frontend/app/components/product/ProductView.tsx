@@ -124,7 +124,6 @@ const ProductView = ({
       </Grid>)
       }
     </div>
-
   )
 }
 
