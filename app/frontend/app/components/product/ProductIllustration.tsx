@@ -4,8 +4,8 @@ import styles from './ProductIllustration.module.scss'
 
 interface ProductIllustrationProps {
   imageUrl: string | null,
-  available: boolean,
-  novelty: boolean
+  available?: boolean,
+  novelty?: boolean
   width: string | null
   hideBadges: boolean | null
   placeholderFontSize: string | null
