@@ -1,6 +1,6 @@
 import type { CartState } from './cartSlice'
 
-export function loadCartItemsFromStorage(): Array<any> | null {
+export function loadCartItemsFromStorage(): Array<Record<string, unknown>> | null {
   try {
     const data = localStorage.getItem('cartItems')
     return data ? JSON.parse(data) : []
