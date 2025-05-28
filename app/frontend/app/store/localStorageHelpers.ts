@@ -5,7 +5,7 @@ export function loadCartItemsFromStorage(): Array<any> | null {
     const data = localStorage.getItem('cartItems')
     return data ? JSON.parse(data) : []
   } catch {
-    return null
+    return []
   }
 }
 
