@@ -1,7 +1,7 @@
 import ProductDetails from '../../models/ProductDetails'
+import { useLang } from '../../contexts/LangContext'
 import styles from './Cart.module.scss'
 import ProductIllustration from '../Product/ProductIllustration'
-import { useLang } from '../../contexts/LangContext'
 import MoneyDisplay from '../MoneyDisplay'
 
 interface ProductDetailsListProps {

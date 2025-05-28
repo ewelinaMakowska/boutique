@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setItemsDetailsLoading } from '../../store/cartSlice'
-import Link from 'next/link'
-import Popover from '@mui/material/Popover'
-import ProductDetailsList from './ProductDetailsList'
 import type { RootState } from '../../store/store'
-import ReqSender from '../../api/reqSender'
-import ProductDetails from '../../models/ProductDetails'
-import { ProductPatternInterface } from '../../models/ProductPattern'
-import styles from './Cart.module.scss'
+import Link from 'next/link'
 import qs from 'qs'
 import { ProductInterface } from '../../models/Product'
+import ProductDetails from '../../models/ProductDetails'
+import { ProductPatternInterface } from '../../models/ProductPattern'
+import ReqSender from '../../api/reqSender'
+import ProductDetailsList from './ProductDetailsList'
+import styles from './Cart.module.scss'
+import Popover from '@mui/material/Popover'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
