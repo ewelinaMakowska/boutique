@@ -5,12 +5,14 @@ import { AccountCircle, ShoppingCart } from '@mui/icons-material'
 import { useState, useEffect, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setShowCartPopover } from '../../store/cartSlice'
+import { type RootState } from '../../store/store'
 import { usePathname } from 'next/navigation'
 import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
 import NavbarMenu from './NavbarMenu'
 import HamburgerMenu from './HamburgerMenu'
 import CartPopover from '../Cart/CartPopover'
+import CartBadge from '../Cart/CartBadge'
 import styles from './Navbar.module.scss'
 
 export default function Navbar() {
@@ -21,7 +23,7 @@ export default function Navbar() {
   const handleScroll = (): void => setScrolled(window.scrollY > 50)
 
   const cartPopoverAnchorRef = useRef<HTMLDivElement>(null)
-  const cart = useSelector((state) => state.cart)
+  const cart = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch()
 
   useEffect(() => {
@@ -117,8 +119,9 @@ export default function Navbar() {
                   className={styles['nav-link']} 
                   color="inherit"
                 >
-                  <ShoppingCart 
-                    className={styles['nav-link__icon']}    
+                  <CartBadge 
+                    InsideIconComponent={ShoppingCart}
+                    insideIconComponentClass={styles['nav-link__icon']}
                   />
                 </Link>
                 <CartPopover 
