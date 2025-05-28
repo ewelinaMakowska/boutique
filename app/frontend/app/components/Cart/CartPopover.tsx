@@ -14,10 +14,11 @@ import Popover from '@mui/material/Popover'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
+  onOpen: () => void
   anchorEl: HTMLElement | null
 }
 
-const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
+const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
   const cart = useSelector((state: RootState) => state.cart)
  
   const dispatch = useDispatch()
@@ -64,7 +65,6 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
 
         const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
 
-        console.log('ids type', Array.isArray(query.ids))
         const res = await ReqSender.sendGetClient('products/details', queryString)
         if (res && res.data) {
           const productPatterns = res.data
@@ -79,7 +79,6 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
       }
     }
     fetchProductsDetails()
-    //open popover
   }, [cart.items])
 
   useEffect(() => {
@@ -115,20 +114,20 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
       <div>
         <h2>Koszyk</h2>
         {showErrorInfo && (
-          <div>
+          <div className={styles['info-div']}>
             <p>Nie udało się załadować koszyka. Spróbuj odświeżyć stronę.</p>
           </div>
         )}
 
         {productsLoading && (
-          <div>
+          <div className={styles['info-div']}>
             <p>Ładowanie koszyka...</p>
           </div>
         )}
 
         {showEmptyCartInfo && (
-          <div>
-            <p>Koszyk jest pusty</p>
+          <div className={styles['info-div']}>
+            <p>Twój koszyk jest pusty</p>
           </div>
         )}
 

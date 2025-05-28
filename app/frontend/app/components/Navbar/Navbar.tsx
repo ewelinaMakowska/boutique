@@ -2,7 +2,7 @@
 
 import { AppBar, Toolbar, Box, useMediaQuery, useTheme } from '@mui/material'
 import { AccountCircle, ShoppingCart } from '@mui/icons-material'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Logo from '../../../assets/logo.svg'
 import Link from 'next/link'
@@ -17,6 +17,8 @@ export default function Navbar() {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
   const [scrolled, setScrolled] = useState(false)
   const handleScroll = (): void => setScrolled(window.scrollY > 50)
+
+  const cartPopoverAnchorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll)
@@ -51,7 +53,9 @@ export default function Navbar() {
   ]
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
-    const handlePopoverOpen = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget)
+    const handlePopoverOpen = () => {
+      setAnchorEl(cartPopoverAnchorRef.current)
+    }
     const handlePopoverClose = () => setAnchorEl(null)
     const open = Boolean(anchorEl)
 
@@ -98,6 +102,7 @@ export default function Navbar() {
                 onMouseLeave={handlePopoverClose}
                 aria-owns={open ? 'cart-popover' : undefined}
                 aria-haspopup="true"
+                ref={cartPopoverAnchorRef}
               >
                 <Link 
                   href="/cart" 
@@ -109,6 +114,7 @@ export default function Navbar() {
                   />
                 </Link>
                 <CartPopover 
+                  onOpen={handlePopoverOpen}
                   onClose={handlePopoverClose}
                   anchorEl={anchorEl}
                 />
