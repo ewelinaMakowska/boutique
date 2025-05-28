@@ -6,6 +6,7 @@ import styles from './Cart.module.scss'
 import { useSelector, useDispatch } from 'react-redux'
 import { type RootState} from '../../store/store'
 import cartSlice from '../../store/cartSlice'
+import FullProductDetailsList from "./FullProductDetailsList"
 
 const CartClientPage = () => {
   const dispatch = useDispatch()
@@ -29,7 +30,7 @@ const CartClientPage = () => {
         <Grid 
           size={{ xs: 12, lg: 6 }}
         >
-          koszyk
+          <FullProductDetailsList />
         </Grid>
 
         <Grid 
