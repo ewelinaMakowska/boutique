@@ -5,6 +5,7 @@ import { useLang } from '../../contexts/LangContext'
 import styles from './Cart.module.scss'
 import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
+import QuantityDisplayAdderRemover from '../QuantityDisplayAdderRemover/QuantityDisplayAdderRemover'
 
 const FullProductDetailsList = () => {
   const lang = useLang()
@@ -27,9 +28,9 @@ const FullProductDetailsList = () => {
           <div>
             <ProductIllustration 
               imageUrl={p.productPattern.image}
-              width={'110px'}
+              width={'200px'}
               hideBadges={true}
-              placeholderFontSize='18px'
+              placeholderFontSize='20px'
             />
           </div>
 
@@ -39,6 +40,9 @@ const FullProductDetailsList = () => {
             {p.productPattern.hasMultipleColorOpts && <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>}
             <p>Ilość:&nbsp;{p.quantity}</p>
             <p className={styles['price']}>Cena:&nbsp;<span><MoneyDisplay amount={p.price} /></span></p>
+            <QuantityDisplayAdderRemover 
+              product={p} 
+            />
         </div>
       </div>
       ))}

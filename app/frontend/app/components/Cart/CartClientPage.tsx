@@ -16,7 +16,7 @@ const CartClientPage = () => {
     <Grid 
       container 
       spacing={2} 
-      className={styles['page-container']}
+      className='page-container'
     >
       <Grid size={12}>
         <h1>Koszyk</h1>
@@ -30,13 +30,18 @@ const CartClientPage = () => {
         <Grid 
           size={{ xs: 12, lg: 6 }}
         >
-          <FullProductDetailsList />
+          <div className="col-inner-wrapper">
+            <h2>Produkty</h2>
+            <FullProductDetailsList />
+          </div>
         </Grid>
 
         <Grid 
           size={{ xs: 12, lg: 6 }}
         >
-          podsumowanie
+          <div className="col-inner-wrapper">
+            <h2>Podsumowanie</h2>
+          </div>
         </Grid>
       </Grid>
     </Grid>

@@ -47,8 +47,14 @@ const cartSlice = createSlice({
         state.items.push(item)
       }
     },
-    removeFromCart(state, action: PayloadAction<string>) {
-      state.items = state.items.filter(i => i.productId !== action.payload)
+    removeFromCart(state, action: PayloadAction<CartItem>) {
+      const item = action.payload
+      const existing = state.items.find(i => i.productId === item.productId)
+      if (existing) {
+        existing.quantity -= item.quantity
+      } else {
+        state.items = state.items.filter(el => el.productId !== item.productId)
+      }
     },
     changeQuantity(state, action: PayloadAction<{ productId: string, quantity: number }>) {
       const item = state.items.find(i => i.productId === action.payload.productId)
