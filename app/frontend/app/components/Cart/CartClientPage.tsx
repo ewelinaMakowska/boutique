@@ -10,7 +10,6 @@ import FullProductDetailsList from "./FullProductDetailsList"
 const CartClientPage = () => {
   const dispatch = useDispatch()
   const cart = useSelector((state: RootState) => state.cart)
-  
   return (
     <Grid 
       container 

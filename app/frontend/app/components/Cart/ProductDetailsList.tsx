@@ -38,7 +38,7 @@ const ProductDetailsList = () => {
             {p.productPattern.hasMultipleSizeOpts && <p>Rozmiar:&nbsp;{p.displaySize}</p>}
             {p.productPattern.hasMultipleColorOpts && <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>}
             <p>Ilość:&nbsp;{p.quantity}</p>
-            <p className={styles['price']}>Cena:&nbsp;<span><MoneyDisplay amount={p.price} /></span></p>
+            <p className={styles['price']}>Cena:&nbsp;<span><MoneyDisplay amount={p.totalPrice} /></span></p>
         </div>
       </div>
       ))}

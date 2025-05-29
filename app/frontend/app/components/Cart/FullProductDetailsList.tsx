@@ -57,7 +57,7 @@ const FullProductDetailsList = () => {
          
               <div className={styles['data-price-wrapper']}>
               <p className={styles['price']}>
-                <MoneyDisplay amount={p.price} />
+                <MoneyDisplay amount={p.totalPrice} />
               </p>
               </div>
             </div>

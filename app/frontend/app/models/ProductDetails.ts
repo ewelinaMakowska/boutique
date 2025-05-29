@@ -1,5 +1,6 @@
 import ProductPattern, { ProductPatternInterface } from "./ProductPattern"
 import { ProductInterface } from './Product'
+import Money from './Money'
 
 export default class ProductDetails {
   price: number
@@ -16,5 +17,10 @@ export default class ProductDetails {
 
   get displaySize () {
     return ProductPattern.mapLetterSize(this.product.size)
+  }
+
+  get totalPrice (): number {
+    const price = new Money(this.price)
+    return price.multiply(this.quantity).toFloat()
   }
 }
