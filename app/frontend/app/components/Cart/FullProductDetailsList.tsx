@@ -35,7 +35,7 @@ const FullProductDetailsList = () => {
                 imageUrl={p.productPattern.image}
                 width={'150px'}
                 hideBadges={true}
-                placeholderFontSize='20px'
+                placeholderFontSize='18px'
               />
             </div>
 
