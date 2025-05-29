@@ -30,7 +30,7 @@ const FullProductDetailsList = () => {
           <div 
             className={[styles['details'], styles['details--large']].join(' ')}
           >
-            <div>
+            <div className={styles['illustration']}>
               <ProductIllustration 
                 imageUrl={p.productPattern.image}
                 width={'150px'}

@@ -58,9 +58,18 @@
   }
 
   &--large {
+    .illustration {
+      margin-right: 40px;
+    }
+
+    .details {
+      gap: 2rem;
+    }
+
     .details__data {
       flex-direction: row;
       justify-content: space-between;
+      gap: 6rem;
 
       .data-info-wrapper {
         .name {
