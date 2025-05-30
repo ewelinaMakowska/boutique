@@ -5,6 +5,8 @@ import type { RootState } from './store'
 import { DetailsObjFromDb } from '../types/CartTypes'
 import ProductDetails from '../models/ProductDetails'
 import { extractProductsDetailsFromServer } from '../services/cartServiceHelpers'
+import { ProductInterface } from '../models/Product'
+import { ProductPatternInterface } from '../models/ProductPattern'
 
 export interface CartItem {
   productId: string
@@ -14,7 +16,7 @@ export interface CartItem {
 
 export interface CartState {
   items: CartItem[],
-  itemsDetails: Array<DetailsObjFromDb>,
+  itemsDetails: Array<RawProductDetails>,
   itemsDetailsLoading: boolean,
   itemsDetailsLoadingError: boolean,
   showCartPopover: boolean,
@@ -26,6 +28,13 @@ const initialState: CartState = {
   itemsDetailsLoading: false,
   itemsDetailsLoadingError: false,
   showCartPopover: false,
+}
+
+export interface RawProductDetails {
+  product: ProductInterface,
+  products: Array<ProductInterface>,
+  pattern: ProductPatternInterface, 
+  quantiy: number
 }
 
 const cartSlice = createSlice({
