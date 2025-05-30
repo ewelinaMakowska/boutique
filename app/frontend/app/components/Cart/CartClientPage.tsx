@@ -2,7 +2,7 @@
 
 import Grid from '@mui/material/Grid2'
 import styles from './Cart.module.scss'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
 import { fetchProductsDetails, CartState, setItemsDetails } from '../../store/cartSlice'
@@ -16,7 +16,6 @@ const CartClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch<AppDispatch>()
   const [cart, setCart] = useState(new Cart(cartState))
-  const prevPatternsIdsRef = useRef<string[]>([])
 
   const cartLoading = cartState.itemsDetailsLoading
   const displayError = !cartLoading && (cartState.itemsDetailsLoadingError || cart.dataInconsistency)
@@ -24,26 +23,10 @@ const CartClientPage = () => {
   const displayNoProducts = !displayError && !cartLoading && (cart.productsRaw.length === 0)
 
   useEffect(() => {
-    if (cartState.items?.length === 0) dispatch(setItemsDetails([]))
-
-    const currentPatternsIds = Array.from(new Set(cartState.items.map(item => item.productPatternId))).sort()
-    const prevPatternsIds = prevPatternsIdsRef.current
-
-    const patternsIdsChanged = 
-      currentPatternsIds.length !== prevPatternsIds.length ||
-      currentPatternsIds.some((id, idx) => id !== prevPatternsIds[idx])
-
-    console.log('prevPatternsIds', prevPatternsIds)
-    console.log('currentPatternsIds', currentPatternsIds)
-
-    if (patternsIdsChanged && currentPatternsIds.length > 0) {
-      console.log('patterns ids changed, fetching...')
-      dispatch(fetchProductsDetails())
-    }
-
-    prevPatternsIdsRef.current = [...currentPatternsIds]
+    cartState.items?.length 
+      ? dispatch(fetchProductsDetails()) 
+      : dispatch(setItemsDetails([]))
   }, [cartState.items])
-
 
   useEffect(() => {
     setCart(new Cart(cartState))
