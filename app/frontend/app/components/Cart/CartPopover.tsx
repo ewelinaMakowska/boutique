@@ -9,11 +9,10 @@ import { fetchProductsDetails, CartState } from '../../store/cartSlice'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
-  onOpen: () => void
   anchorEl: HTMLElement | null
 }
 
-const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
+const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart: CartState = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch<AppDispatch>()
 
@@ -68,7 +67,7 @@ const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
 
         {showEmptyCartInfo && (
           <div className={styles['info-div']}>
-            <p>Twój koszyk jest pusty</p>
+            <p style={{ marginBottom: '45px' }}>Twój koszyk jest pusty.</p>
           </div>
         )}
 
