@@ -33,8 +33,8 @@ const CartSummaryTable = ({ estimatedCostOfDelivery, partialSum, totalSum } : Ca
           </TableBody>
           <TableFooter>
             <TableRow>
-              <TableCell><b>Suma</b></TableCell>
-              <TableCell align="right">
+              <TableCell className={styles['table-summary']}><b>Suma</b></TableCell>
+              <TableCell align="right" className={styles['table-summary']}>
                 <b>
                   <MoneyDisplay amount={totalSum} />
                 </b>
