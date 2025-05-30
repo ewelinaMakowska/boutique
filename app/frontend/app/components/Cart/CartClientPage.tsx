@@ -66,7 +66,7 @@ const CartClientPage = () => {
             size={{ xs: 12, lg: 6 }}
           >
             <div className="col-inner-wrapper">
-              <h2>Produkty</h2>
+              <h2 style={{ marginBottom: '50px' }}>Produkty</h2>
               <FullProductDetailsList 
                 products={cart.productsDetails}
               />
@@ -77,7 +77,7 @@ const CartClientPage = () => {
             size={{ xs: 12, lg: 6 }}
           >
             <div className="col-inner-wrapper">
-              <h2>Podsumowanie</h2>
+              <h2 style={{ marginBottom: '50px' }}>Podsumowanie</h2>
               <CartSummaryTable 
                 estimatedCostOfDelivery={cart.estimatedCostOfDelivery}
                 partialSum={cart.partialSum}
