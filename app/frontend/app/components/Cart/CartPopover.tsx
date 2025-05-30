@@ -80,13 +80,13 @@ const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
                 href="/cart" 
                 className={[styles['cart-btn']].join(' ')}
               >
-                Zobacz koszyk
+                Przejdź do koszyka
               </Link>
               <Link 
                 href="/checkout" 
                 className={[styles['cart-btn'], styles['cart-btn--go-to-checkout']].join(' ')}
               >
-                Przejdź do podsumowania
+                Przejdź do kasy
               </Link>
             </div>
           </div>
