@@ -5,7 +5,7 @@ import styles from './Cart.module.scss'
 import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
-import { fetchProductsDetails, CartState } from '../../store/cartSlice'
+import { fetchProductsDetails, CartState, setItemsDetails } from '../../store/cartSlice'
 import FullProductDetailsList from "./FullProductDetailsList"
 import Cart from '../../models/Cart'
 import CartSummaryTable from './CartSummaryTable'
@@ -15,7 +15,6 @@ import Link from 'next/link'
 const CartClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch<AppDispatch>()
-
   const [cart, setCart] = useState(new Cart(cartState))
 
   const cartLoading = cartState.itemsDetailsLoading
@@ -24,9 +23,14 @@ const CartClientPage = () => {
   const displayNoProducts = !displayError && !cartLoading && (cart.productsRaw.length === 0)
 
   useEffect(() => {
-    if (cartState.items?.length) dispatch(fetchProductsDetails())
-    setCart(new Cart(cartState))
+    cartState.items?.length 
+      ? dispatch(fetchProductsDetails()) 
+      : dispatch(setItemsDetails([]))
   }, [cartState.items])
+
+  useEffect(() => {
+    setCart(new Cart(cartState))
+  }, [cartState])
 
   return (
     <Grid 

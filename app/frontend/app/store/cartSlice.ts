@@ -41,7 +41,7 @@ const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-     setCartItems(state, action: PayloadAction<Array<CartItem>>) {
+    setCartItems(state, action: PayloadAction<Array<CartItem>>) {
       return {
         ...state,
         items: action.payload
@@ -152,6 +152,7 @@ export const fetchProductsDetails = createAsyncThunk<
 >(
   'cart/fetchProductsDetails',
   async (_, { getState, rejectWithValue }) => {
+    console.log('fetchProductsDetails')
     try {
       const state = getState()
       const cartItems = state.cart.items
