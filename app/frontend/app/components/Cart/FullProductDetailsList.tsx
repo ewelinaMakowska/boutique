@@ -62,7 +62,7 @@ const FullProductDetailsList = () => {
               </div>
             </div>
           </div>
-          <Divider />
+          { (products.indexOf(p) !== products.length - 1) && <Divider />}
         </div>
       ))}
     </div>
