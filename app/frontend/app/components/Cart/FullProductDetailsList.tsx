@@ -1,22 +1,18 @@
 import ProductDetails from '../../models/ProductDetails'
-import { useSelector } from 'react-redux'
-import { type RootState } from '../../store/store'
 import { useLang } from '../../contexts/LangContext'
 import styles from './Cart.module.scss'
+import { Divider } from "@mui/material"
 import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
 import QuantityDisplayAdderRemover from '../QuantityDisplayAdderRemover/QuantityDisplayAdderRemover'
-import { Divider } from "@mui/material"
 import Link from 'next/link'
 
-const FullProductDetailsList = () => {
-  const lang = useLang()
+interface FullProductDetailsListInterface {
+  products: Array<ProductDetails>
+}
 
-  const cart =  useSelector((state: RootState) => state.cart)
-  const products = cart.itemsDetails.map(itdet => {
-    const quantity = cart.items.find(item => item.productId === itdet.product.id)?.quantity
-    return new ProductDetails(itdet.product, itdet.products, itdet.pattern, quantity)
-  })
+const FullProductDetailsList = ({ products } : FullProductDetailsListInterface) => {
+  const lang = useLang()
   
   return (
     <div

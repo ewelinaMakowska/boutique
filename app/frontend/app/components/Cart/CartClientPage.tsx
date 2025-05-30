@@ -20,7 +20,7 @@ const CartClientPage = () => {
   useEffect(() => {
     if (cartState.items?.length) dispatch(fetchProductsDetails())
     setCart(new Cart(cartState))
-  }, [cartState.items], dispatch)
+  }, [cartState.items])
 
 
   return (
@@ -44,7 +44,9 @@ const CartClientPage = () => {
         >
           <div className="col-inner-wrapper">
             <h2>Produkty</h2>
-            <FullProductDetailsList />
+            <FullProductDetailsList 
+              products={cart.productsDetails}
+            />
           </div>
         </Grid>
 
