@@ -31,6 +31,12 @@ const CartBadge = ({ InsideIconComponent, insideIconComponentClass = '' } : Cart
         vertical: 'top',
         horizontal: 'right',
       }}
+      sx={{
+      '& .MuiBadge-badge': {
+        right: '0px',
+        top: '-5px',
+        }
+      }}
     >
       <InsideIconComponent className={insideIconComponentClass} />
     </Badge>)
