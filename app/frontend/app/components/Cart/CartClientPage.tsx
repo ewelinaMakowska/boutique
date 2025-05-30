@@ -33,7 +33,13 @@ const CartClientPage = () => {
       currentPatternsIds.length !== prevPatternsIds.length ||
       currentPatternsIds.some((id, idx) => id !== prevPatternsIds[idx])
 
-    if (patternsIdsChanged && currentPatternsIds.length > 0) dispatch(fetchProductsDetails())
+    console.log('prevPatternsIds', prevPatternsIds)
+    console.log('currentPatternsIds', currentPatternsIds)
+
+    if (patternsIdsChanged && currentPatternsIds.length > 0) {
+      console.log('patterns ids changed, fetching...')
+      dispatch(fetchProductsDetails())
+    }
 
     prevPatternsIdsRef.current = [...currentPatternsIds]
   }, [cartState.items])

@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
-import { fetchProductsDetails, CartState, setItemsDetails } from '../../store/cartSlice'
 import Link from 'next/link'
 import ProductDetailsList from './ProductDetailsList'
 import styles from './Cart.module.scss'
 import Popover from '@mui/material/Popover'
+import { fetchProductsDetails, CartState } from '../../store/cartSlice'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -17,26 +17,14 @@ const CartPopover = ({ onClose, onOpen, anchorEl }: CartPopoverProps) => {
   const cart: CartState = useSelector((state: RootState) => state.cart)
   const dispatch = useDispatch<AppDispatch>()
 
-  const prevPatternsIdsRef = useRef<string[]>([])
-
   const dataInconsistency = (cart.items?.length ?? 0) !== (cart.itemsDetails?.length ?? 0)
   const showErrorInfo = (dataInconsistency || cart.itemsDetailsLoadingError) && !cart.itemsDetailsLoading
   const showEmptyCartInfo = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) === 0
   const showProducts = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) > 0
 
   useEffect(() => {
-    if (cart.items?.length === 0) dispatch(setItemsDetails([]))
-    
-    const currentPatternsIds = Array.from(new Set(cart.items.map(item => item.productPatternId))).sort()
-    const prevPatternsIds = prevPatternsIdsRef.current
-
-    const patternsIdsChanged = 
-      currentPatternsIds.length !== prevPatternsIds.length ||
-      currentPatternsIds.some((id, idx) => id !== prevPatternsIds[idx])
-
-    if (patternsIdsChanged && currentPatternsIds.length > 0) dispatch(fetchProductsDetails())
-
-    prevPatternsIdsRef.current = [...currentPatternsIds]
+    console.log('popover uuse effect')
+    if (cart.items?.length) dispatch(fetchProductsDetails())
   }, [cart.items])
 
   return (
