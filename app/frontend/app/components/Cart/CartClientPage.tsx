@@ -9,6 +9,7 @@ import { fetchProductsDetails, CartState } from '../../store/cartSlice'
 import FullProductDetailsList from "./FullProductDetailsList"
 import Cart from '../../models/Cart'
 import CartSummaryTable from './CartSummaryTable'
+import Link from 'next/link'
 
 const CartClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
@@ -59,6 +60,13 @@ const CartClientPage = () => {
               partialSum={cart.partialSum}
               totalSum={cart.totalSum}
             />
+
+            <Link 
+              href='/checkout'
+              className={styles['go-to-checkout-btn']}
+            >
+              Przejdź do kasy
+            </Link>
           </div>
         </Grid>
       </Grid>)

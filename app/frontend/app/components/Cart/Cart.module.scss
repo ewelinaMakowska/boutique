@@ -132,5 +132,31 @@
   max-width: 500px;
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 30px;
+  margin-bottom: 50px;
+}
+
+.go-to-checkout-btn {
+  display: block;
+  font-family: Lato, "Lato Fallback", Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1px solid vars.$primary;
+  color: #ffffff;
+  background-color: vars.$primary;
+  border-radius: 5px;
+  width: 100%;
+  text-align: center;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+
+  &:hover {
+    cursor: pointer;
+    color: #ffffff;
+    background-color: vars.$primary-darkend;
+  }
 }
