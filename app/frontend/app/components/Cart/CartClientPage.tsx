@@ -5,11 +5,9 @@ import styles from './Cart.module.scss'
 import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
-import cartSlice from '../../store/cartSlice'
 import { fetchProductsDetails, CartState } from '../../store/cartSlice'
 import FullProductDetailsList from "./FullProductDetailsList"
 import Cart from '../../models/Cart'
-import MoneyDisplay from '../MoneyDisplay'
 import CartSummaryTable from './CartSummaryTable'
 
 const CartClientPage = () => {
