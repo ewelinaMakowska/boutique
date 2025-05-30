@@ -34,4 +34,8 @@ export default class Cart {
     const moneyCostOfDelivery = new Money(this.estimatedCostOfDelivery)
     return moneyPartialSum.add(moneyCostOfDelivery).toFloat()
   }
+
+  get dataInconsistency () : boolean {
+    return this.productsDetails.length !== this.productsRaw.length
+  }
 }

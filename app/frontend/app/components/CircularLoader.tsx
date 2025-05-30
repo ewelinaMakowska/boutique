@@ -1,6 +1,11 @@
 import { CircularProgress } from '@mui/material'
 
-const CircularLoader = () => {
+interface CircularLoaderPropsInterface {
+  message?: string
+}
+
+const CircularLoader = ({ message } : CircularLoaderPropsInterface) => {
+  const displayMessage = message || 'Ładowanie produktów...'
   return (
     <div
       style={{
@@ -26,7 +31,7 @@ const CircularLoader = () => {
             textAlign: 'center',
           }}
         >
-          Ładowanie produktów...
+          { displayMessage }
         </p>
       </div>
     </div>
