@@ -10,6 +10,7 @@ import { fetchProductsDetails, CartState } from '../../store/cartSlice'
 import FullProductDetailsList from "./FullProductDetailsList"
 import Cart from '../../models/Cart'
 import MoneyDisplay from '../MoneyDisplay'
+import CartSummaryTable from './CartSummaryTable'
 
 const CartClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
@@ -55,11 +56,11 @@ const CartClientPage = () => {
         >
           <div className="col-inner-wrapper">
             <h2>Podsumowanie</h2>
-            <div>
-              <p>Suma częściowa: <span><MoneyDisplay amount={cart.partialSum}/></span></p>
-              <p>Szacowany koszt wysyłki: <span><MoneyDisplay amount={cart.estimatedCostOfDelivery}/></span></p>
-              <p>Suma: <span><MoneyDisplay amount={cart.totalSum}/></span></p>
-            </div>
+            <CartSummaryTable 
+              estimatedCostOfDelivery={cart.estimatedCostOfDelivery}
+              partialSum={cart.partialSum}
+              totalSum={cart.totalSum}
+            />
           </div>
         </Grid>
       </Grid>)
