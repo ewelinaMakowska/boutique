@@ -21,13 +21,12 @@ const CartClientPage = () => {
   const cartLoading = cartState.itemsDetailsLoading
   const displayError = !cartLoading && (cartState.itemsDetailsLoadingError || cart.dataInconsistency)
   const displayPage = !cartLoading && (cart.productsRaw.length > 0)
-  const displayNoProducts = !cartLoading && (cart.productsRaw.length === 0)
+  const displayNoProducts = !displayError && !cartLoading && (cart.productsRaw.length === 0)
 
   useEffect(() => {
     if (cartState.items?.length) dispatch(fetchProductsDetails())
     setCart(new Cart(cartState))
   }, [cartState.items])
-
 
   return (
     <Grid 
@@ -39,12 +38,23 @@ const CartClientPage = () => {
         <h1>Koszyk</h1>
       </Grid>
 
-      {cartLoading && <CircularLoader message='Ładowanie koszyka...' />}
-
-      {displayError && (
-        <div>
-          Nie udało się załadować koszyka. Spróbuj odświeżyć stronę.
-        </div>
+      { cartLoading && 
+        <Grid 
+          size={{ xs: 12 }}
+        >
+          <div className={styles['info-wrapper']}>
+            <CircularLoader message='Ładowanie koszyka...' />
+          </div>
+        </Grid>
+        }
+    { displayError && (
+        <Grid 
+          size={{ xs: 12 }}
+        >
+          <div className={styles['info-wrapper']}>
+            Nie udało się załadować koszyka. Spróbuj odświezyć stronę.
+          </div>
+        </Grid>
       )}
 
       {displayPage && <Grid 
@@ -84,13 +94,15 @@ const CartClientPage = () => {
           </Grid>
       </Grid>}
       
-        {displayNoProducts && <Grid 
-          size={{ xs: 12 }}
-        >
-          <div className={styles['info-wrapper']}>
-            W Twoim koszyku nie ma jeszcze produktów
-          </div>
-        </Grid>}
+        {displayNoProducts && 
+          <Grid 
+            size={{ xs: 12 }}
+          >
+            <div className={styles['info-wrapper']}>
+              W Twoim koszyku nie ma jeszcze produktów
+            </div>
+          </Grid>
+        }
       </Grid>
     )
   }
