@@ -1,25 +1,27 @@
-import ProductDetails from '../../models/ProductDetails'
 import { useSelector } from 'react-redux'
 import { type RootState } from '../../store/store'
 import { useLang } from '../../contexts/LangContext'
 import styles from './Cart.module.scss'
 import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
+import Cart from '../../models/Cart'
+import { useState, useEffect } from 'react'
 
 const ProductDetailsList = () => {
   const lang = useLang()
 
-  const cart =  useSelector((state: RootState) => state.cart)
-  const products = cart.itemsDetails.map(itdet => {
-    const quantity = cart.items.find(item => item.productId === itdet.product.id).quantity
-    return new ProductDetails(itdet.product, itdet.products, itdet.pattern, quantity)
-  })
+  const cartState = useSelector((state: RootState) => state.cart)
+  const [cart, setCart] = useState(new Cart(cartState))
+
+  useEffect(() => {
+    setCart(new Cart(cartState))
+  }, [cartState.items])
   
   return (
     <div
       className={styles['details__wrapper']}
     >
-      {products.map(p => (
+      {cart.productsDetails.map(p => (
         <div 
           key={p.product.id}
           className={styles['details']}
