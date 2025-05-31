@@ -5,7 +5,8 @@ import styles from './Cart.module.scss'
 import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
-import { fetchProductsDetails, CartState, setItemsDetails } from '../../store/cartSlice'
+import { fetchProductsDetails, setItemsDetails } from '../../store/cartSlice'
+import { CartState } from '../../types/CartTypes'
 import FullProductDetailsList from "./FullProductDetailsList"
 import Cart from '../../models/Cart'
 import CartSummaryTable from './CartSummaryTable'
@@ -33,7 +34,7 @@ const CartClientPage = () => {
   }, [cartState])
 
   console.log('details', cartState.itemsDetails)
-  
+
   return (
     <Grid 
       container 

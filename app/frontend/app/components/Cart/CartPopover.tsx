@@ -5,7 +5,8 @@ import Link from 'next/link'
 import ProductDetailsList from './ProductDetailsList'
 import styles from './Cart.module.scss'
 import Popover from '@mui/material/Popover'
-import { fetchProductsDetails, CartState } from '../../store/cartSlice'
+import { fetchProductsDetails } from '../../store/cartSlice'
+import { CartState } from '../../types/CartTypes'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void

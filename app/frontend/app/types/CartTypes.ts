@@ -10,7 +10,7 @@ export interface RawProductDetails {
   product: ProductInterface,
   products: Array<ProductInterface>,
   pattern: ProductPatternInterface, 
-  quantiy: number
+  quantity: number
 }
 
 export interface CartItem {
