@@ -23,6 +23,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const showProducts = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) > 0
 
   useEffect(() => {
+    console.log('popover use effect')
     if (cart.items?.length) dispatch(fetchProductsDetails())
   }, [cart.items])
 
