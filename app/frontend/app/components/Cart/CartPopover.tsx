@@ -22,9 +22,6 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
 
   useSyncCartProductDetails(cart)
 
-  console.log('items', cart.items)
-  console.log('details', cart.itemsDetails)
-
   return (
     <Popover
       id="cart-popover"
