@@ -2,25 +2,9 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
 import ReqSender from '../api/reqSender'
 import qs from 'qs'
 import type { RootState } from './store'
-import { DetailsObjFromDb } from '../types/CartTypes'
+import { CartItem, CartState } from '../types/CartTypes'
 import ProductDetails from '../models/ProductDetails'
 import { extractProductsDetailsFromServer } from '../services/cartServiceHelpers'
-import { ProductInterface } from '../models/Product'
-import { ProductPatternInterface } from '../models/ProductPattern'
-
-export interface CartItem {
-  productId: string
-  productPatternId: string
-  quantity: number
-}
-
-export interface CartState {
-  items: CartItem[],
-  itemsDetails: Array<RawProductDetails>,
-  itemsDetailsLoading: boolean,
-  itemsDetailsLoadingError: boolean,
-  showCartPopover: boolean,
-}
 
 const initialState: CartState = {
   items: [],
@@ -28,13 +12,6 @@ const initialState: CartState = {
   itemsDetailsLoading: false,
   itemsDetailsLoadingError: false,
   showCartPopover: false,
-}
-
-export interface RawProductDetails {
-  product: ProductInterface,
-  products: Array<ProductInterface>,
-  pattern: ProductPatternInterface, 
-  quantiy: number
 }
 
 const cartSlice = createSlice({

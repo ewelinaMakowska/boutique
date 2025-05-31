@@ -1,12 +1,7 @@
 import Money from './Money'
-import { CartItem, CartState } from '../store/cartSlice'
+import { CartItem, CartState } from '../types/CartTypes'
 import ProductDetails from './ProductDetails'
-export interface RawProductDetails {
-  product: Record<string, unknown>,
-  products: Array<Record<string, unknown>>,
-  pattern: Record<string, unknown>, 
-  quantiy: number
-}
+
 export default class Cart {
   productsRaw: Array<CartItem> = []
   productsDetails: Array<ProductDetails> = []

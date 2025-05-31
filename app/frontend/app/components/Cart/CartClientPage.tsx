@@ -32,6 +32,8 @@ const CartClientPage = () => {
     setCart(new Cart(cartState))
   }, [cartState])
 
+  console.log('details', cartState.itemsDetails)
+  
   return (
     <Grid 
       container 
