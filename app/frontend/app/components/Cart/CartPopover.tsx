@@ -1,13 +1,10 @@
-import { useEffect, useRef } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import type { RootState, AppDispatch } from '../../store/store'
-import { setItemsDetails } from '../../store/cartSlice'
-import { transformItemsDetailsToMatchItems } from '../../services/cartServiceHelpers'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
+import { useSyncCartProductDetails } from '../../hooks/useSyncCartProductDetails'
 import Link from 'next/link'
 import ProductDetailsList from './ProductDetailsList'
 import styles from './Cart.module.scss'
 import Popover from '@mui/material/Popover'
-import { fetchProductsDetails } from '../../store/cartSlice'
 import { CartState } from '../../types/CartTypes'
 
 interface CartPopoverProps {
@@ -17,37 +14,17 @@ interface CartPopoverProps {
 
 const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart: CartState = useSelector((state: RootState) => state.cart)
-  const dispatch = useDispatch<AppDispatch>()
-  const prevPatternsIdsRef = useRef<string[]>([])
    
   const dataInconsistency = (cart.items?.length ?? 0) !== (cart.itemsDetails?.length ?? 0)
   const showErrorInfo = (dataInconsistency || cart.itemsDetailsLoadingError) && !cart.itemsDetailsLoading
   const showEmptyCartInfo = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) === 0
   const showProducts = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) > 0
 
-  useEffect(() => {
-    console.log('popover use effect')
-    if (cart.items.length === 0) dispatch(setItemsDetails([]))
-       
-    const currentPatternsIds = Array.from(new Set(cart.items.map(item => item.productPatternId))).sort()
-    const prevPatternsIds = prevPatternsIdsRef.current
-
-    const patternsIdsChanged = 
-      currentPatternsIds.length !== prevPatternsIds.length ||
-      currentPatternsIds.some((id, idx) => id !== prevPatternsIds[idx])
-
-    if (patternsIdsChanged && currentPatternsIds.length > 0) dispatch(fetchProductsDetails())
-
-    prevPatternsIdsRef.current = [...currentPatternsIds]
-
-    if (!patternsIdsChanged && (cart.items.length > 0) && (cart.itemsDetails.length > 0))  {
-      const newDetails = transformItemsDetailsToMatchItems(cart.items, cart.itemsDetails)
-      dispatch(setItemsDetails(newDetails))
-    }
-  }, [cart.items])
+  useSyncCartProductDetails(cart)
 
   console.log('items', cart.items)
   console.log('details', cart.itemsDetails)
+
   return (
     <Popover
       id="cart-popover"

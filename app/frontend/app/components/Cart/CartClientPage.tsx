@@ -2,12 +2,11 @@
 
 import Grid from '@mui/material/Grid2'
 import styles from './Cart.module.scss'
-import { useState, useEffect, useRef } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import type { RootState, AppDispatch } from '../../store/store'
-import { fetchProductsDetails, setItemsDetails } from '../../store/cartSlice'
-import { transformItemsDetailsToMatchItems } from '../../services/cartServiceHelpers'
+import { useState, useEffect } from 'react'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
 import { CartState } from '../../types/CartTypes'
+import { useSyncCartProductDetails } from '../../hooks/useSyncCartProductDetails'
 import FullProductDetailsList from "./FullProductDetailsList"
 import Cart from '../../models/Cart'
 import CartSummaryTable from './CartSummaryTable'
@@ -16,34 +15,14 @@ import Link from 'next/link'
 
 const CartClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
-  const dispatch = useDispatch<AppDispatch>()
   const [cart, setCart] = useState(new Cart(cartState))
-  const prevPatternsIdsRef = useRef<string[]>([])
 
   const cartLoading = cartState.itemsDetailsLoading
   const displayError = !cartLoading && (cartState.itemsDetailsLoadingError || cart.dataInconsistency)
   const displayPage = !cartLoading && (cart.productsRaw.length > 0)
   const displayNoProducts = !displayError && !cartLoading && (cart.productsRaw.length === 0)
 
-  useEffect(() => {
-    if (cartState.items.length === 0) dispatch(setItemsDetails([]))
-    
-    const currentPatternsIds = Array.from(new Set(cartState.items.map(item => item.productPatternId))).sort()
-    const prevPatternsIds = prevPatternsIdsRef.current
-
-    const patternsIdsChanged = 
-      currentPatternsIds.length !== prevPatternsIds.length ||
-      currentPatternsIds.some((id, idx) => id !== prevPatternsIds[idx])
-
-    if (patternsIdsChanged && currentPatternsIds.length > 0) dispatch(fetchProductsDetails())
-
-    prevPatternsIdsRef.current = [...currentPatternsIds]
-
-    if (!patternsIdsChanged && (cartState.items.length > 0) && (cartState.itemsDetails.length > 0))  {
-      const newDetails = transformItemsDetailsToMatchItems(cartState.items, cartState.itemsDetails)
-      dispatch(setItemsDetails(newDetails))
-    }
-  }, [cartState.items])
+  useSyncCartProductDetails(cartState)
 
   useEffect(() => {
     setCart(new Cart(cartState))
