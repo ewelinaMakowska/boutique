@@ -39,8 +39,10 @@ const CartClientPage = () => {
 
     prevPatternsIdsRef.current = [...currentPatternsIds]
 
-    const newDetails = transformItemsDetailsToMatchItems(cartState.items, cartState.itemsDetails)
-    dispatch(setItemsDetails(newDetails))
+    if (!patternsIdsChanged && (cartState.items.length > 0) && (cartState.itemsDetails.length > 0))  {
+      const newDetails = transformItemsDetailsToMatchItems(cartState.items, cartState.itemsDetails)
+      dispatch(setItemsDetails(newDetails))
+    }
   }, [cartState.items])
 
   useEffect(() => {
