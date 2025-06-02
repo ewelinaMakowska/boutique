@@ -37,7 +37,7 @@ export const deepSnakeCase = (input: unknown): unknown => {
   }
 
   if (isPlainObject(input)) {
-    const snakeCased = mapKeys(input, (_, key) => snakeCase(key))
+    const snakeCased = mapKeys((input as object), (_, key) => snakeCase(key))
     return mapValues(snakeCased, deepSnakeCase)
   }
 
