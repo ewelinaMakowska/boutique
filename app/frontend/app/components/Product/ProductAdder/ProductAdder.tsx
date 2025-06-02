@@ -3,8 +3,9 @@ import styles from './ProductAdder.module.scss'
 import { ProductInterface } from "../../../models/Product"
 import { useState, useEffect } from "react"
 import { useDispatch, useSelector } from 'react-redux'
-import { setShowCartPopover } from "../../../store/cartSlice"
-import { addToCart } from '../../../store/cartSlice'
+import type { RootState } from "../../../store/store"
+import { setShowCartPopover, addToCart } from "../../../store/cartSlice"
+import { CartState } from "../../../types/CartTypes"
 import CircularProgress from '@mui/material/CircularProgress'
 
 interface ProductAdderProps {
@@ -16,7 +17,7 @@ const ProductAdder = ({
 }: ProductAdderProps) => {
   const dispatch = useDispatch()
 
-  const cart = useSelector((state) => state.cart)
+  const cart: CartState = useSelector((state: RootState) => state.cart)
   const cartLoading = cart.itemsDetailsLoading
   
   const [inputValue, setInputValue] = useState('1')
