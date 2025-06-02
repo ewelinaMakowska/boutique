@@ -37,7 +37,7 @@ export default class LangHelper {
     }
   }
 
-  t(key: string, capitalize: boolean = false): string {
+  t(key: string, capitalize = false): string {
     const ret = this.data[key]?.textPl
 
     if (ret) {

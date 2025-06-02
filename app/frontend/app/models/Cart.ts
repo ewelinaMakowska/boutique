@@ -5,7 +5,7 @@ import ProductDetails from './ProductDetails'
 export default class Cart {
   productsRaw: Array<CartItem> = []
   productsDetails: Array<ProductDetails> = []
-  estimatedCostOfDelivery: number = 0
+  estimatedCostOfDelivery = 0
 
   constructor(cart: CartState) {
     this.productsRaw = [...cart.items]
