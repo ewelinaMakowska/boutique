@@ -38,6 +38,7 @@ const FullProductDetailsList = ({ products }: FullProductDetailsListInterface) =
                 {p.productPattern.hasMultipleColorOpts && (
                   <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>
                 )}
+                 <p>Cena za sztukę:&nbsp;<MoneyDisplay amount={p.price} /></p>
                 <QuantityDisplayAdderRemover product={p} />
               </div>
 
