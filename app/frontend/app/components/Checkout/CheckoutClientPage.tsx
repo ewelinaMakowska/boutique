@@ -1,17 +1,77 @@
 'use client'
 
 import styles from './Checkout.module.scss'
+import Grid from '@mui/material/Grid2'
+import { useState, useEffect } from 'react'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
+import { CartState } from '../../types/CartTypes'
+import { useSyncCartProductDetails } from '../../hooks/useSyncCartProductDetails'
+import Cart from '../../models/Cart'
+import CircularLoader from '../CircularLoader'
+import Link from 'next/link'
 
 interface CheckoutClientPageProps {
 }
 
 const CheckoutClientPage = ({
 }: CheckoutClientPageProps) => {
+const displayPage = true
 
   return (
-   <div>
-    test
-   </div>
+    <Grid container spacing={2} className="page-container">
+      <Grid size={12}>
+        <h1>Finalizacja zamówienia</h1>
+      </Grid>
+
+   {/*    {cartLoading && (
+        <Grid size={{ xs: 12 }}>
+          <div className={styles['info-wrapper']}>
+            <CircularLoader message="Ładowanie koszyka..." />
+          </div>
+        </Grid>
+      )}
+
+      {displayError && (
+        <Grid size={{ xs: 12 }}>
+          <div className={styles['info-wrapper']}>
+            Nie udało się załadować koszyka. Spróbuj odświezyć stronę.
+          </div>
+        </Grid>
+      )} */}
+
+      {displayPage && (
+        <Grid container spacing={2} size={12}>
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <div className="col-inner-wrapper">
+              <div className={styles['client-data']}>
+                <h2 style={{ marginBottom: '50px' }}>Dane</h2>
+                formularz
+              </div>
+
+              <div className={styles['client-data']}>
+                <h2 style={{ marginBottom: '50px' }}>Sposób dostawy</h2>
+                do wyboru
+              </div>
+
+              <div className={styles['client-data']}>
+                <h2 style={{ marginBottom: '50px' }}>Forma płatności</h2>
+                stripe
+              </div>
+          
+            </div>
+          </Grid>
+
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <div className="col-inner-wrapper">
+              <h2 style={{ marginBottom: '50px' }}>Podsumowanie zamówienia</h2>
+              lista produktów bez edycji z podumowaniem
+              przycisk
+            </div>
+          </Grid>
+        </Grid>
+      )}
+    </Grid>
   )
 }
 
