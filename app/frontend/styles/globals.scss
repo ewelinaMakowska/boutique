@@ -73,3 +73,25 @@ h3 {
     }
   }
 }
+
+.centered-things-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.btn {
+  background-color: vars.$primary;
+  color: #ffffff;
+  border-radius: 5px;
+  transition: all 0.3s;
+  text-decoration: none;
+  padding: 10px 25px;
+  font-size: 15px;
+
+  &:hover {
+    background-color: vars.$primary-darkend;
+  }
+}
