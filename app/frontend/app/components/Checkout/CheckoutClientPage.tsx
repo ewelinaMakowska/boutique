@@ -12,6 +12,7 @@ import CircularLoader from '../CircularLoader'
 import Link from 'next/link'
 import Order from '../../models/Order'
 import CheckoutProductsList from './CheckoutProductsList'
+import ClientDataForm from './ClientDataForm'
 
 interface CheckoutClientPageProps {
 }
@@ -53,8 +54,8 @@ const displayPage = order !== null
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
               <div className={styles['client-data']}>
-                <h2 style={{ marginBottom: '50px' }}>Dane</h2>
-                formularz
+                <h2 style={{ marginBottom: '50px' }}>Dane do wysyłki</h2>
+                <ClientDataForm />
               </div>
 
               <div className={styles['client-data']}>
