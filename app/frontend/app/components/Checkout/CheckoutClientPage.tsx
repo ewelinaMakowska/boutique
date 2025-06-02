@@ -36,7 +36,7 @@ const CheckoutClientPage = ({
           <Grid size={{ xs: 12 }}>
             <div className='centered-things-wrapper'>
               <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
-              <Link href="/products" className="btn">Nasza oferta</Link>
+              <Link href="/product/all" className="btn">Nasza oferta</Link>
             </div>
           </Grid>
         )
