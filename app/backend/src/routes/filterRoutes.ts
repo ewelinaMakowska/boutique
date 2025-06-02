@@ -1,7 +1,5 @@
 const express = require('express')
-const { 
-  getAllFilters, 
-} = require('../controllers/filterController')
+const { getAllFilters } = require('../controllers/filterController')
 
 const router = express.Router()
 

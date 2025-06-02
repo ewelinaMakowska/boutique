@@ -20,55 +20,51 @@ const cartSlice = createSlice({
     setCartItems(state, action: PayloadAction<Array<CartItem>>) {
       return {
         ...state,
-        items: action.payload
+        items: action.payload,
       }
     },
     addToCart(state, action: PayloadAction<CartItem>) {
       const item = action.payload
-      const existing = state.items.find(i => i.productId === item.productId)
+      const existing = state.items.find((i) => i.productId === item.productId)
 
       if (existing) {
         return {
           ...state,
-          items: state.items.map(i =>
-            i.productId === item.productId
-              ? { ...i, quantity: i.quantity + item.quantity }
-              : i
+          items: state.items.map((i) =>
+            i.productId === item.productId ? { ...i, quantity: i.quantity + item.quantity } : i
           ),
-          }
-        } else {
-          return {
-            ...state,
-            items: [...state.items, item],
-          }
         }
+      } else {
+        return {
+          ...state,
+          items: [...state.items, item],
+        }
+      }
     },
     removeFromCart(state, action: PayloadAction<CartItem>) {
       const item = action.payload
-      const existing = state.items.find(i => i.productId === item.productId)
+      const existing = state.items.find((i) => i.productId === item.productId)
       if (!existing) return state
 
-      const newQuantity = existing.quantity - 1;
-      if (newQuantity < 0) return state;
+      const newQuantity = existing.quantity - 1
+      if (newQuantity < 0) return state
 
       if (newQuantity === 0) {
         return {
           ...state,
-          items: state.items.filter(el => el.productId !== item.productId)
-        };
+          items: state.items.filter((el) => el.productId !== item.productId),
+        }
       } else {
         return {
           ...state,
-          items: state.items.map(el =>
-            el.productId === item.productId
-              ? { ...el, quantity: newQuantity }
-              : el
-          )
-        };
+          items: state.items.map((el) =>
+            el.productId === item.productId ? { ...el, quantity: newQuantity } : el
+          ),
+        }
       }
     },
-    changeQuantity(state, action: PayloadAction<{ productId: string, quantity: number }>) {
-      const item = state.items.find(i => i.productId === action.payload.productId)
+    changeQuantity(state, action: PayloadAction<{ productId: string; quantity: number }>) {
+      const item = state.items.find((i) => i.productId === action.payload.productId)
       if (item) {
         item.quantity = action.payload.quantity
       }
@@ -76,19 +72,19 @@ const cartSlice = createSlice({
     setItemsDetails(state, action: PayloadAction<Array<any>>) {
       return {
         ...state,
-        itemsDetails: action.payload
+        itemsDetails: action.payload,
       }
     },
     setItemsDetailsLoading(state, action: PayloadAction<boolean>) {
       return {
         ...state,
-        itemsDetailsLoading: action.payload
+        itemsDetailsLoading: action.payload,
       }
     },
     setItemsDetailsLoadingError(state, action: PayloadAction<boolean>) {
       return {
         ...state,
-        itemsDetailsLoadingError: action.payload
+        itemsDetailsLoadingError: action.payload,
       }
     },
     clearCart(state) {
@@ -100,11 +96,11 @@ const cartSlice = createSlice({
     setShowCartPopover(state, action: PayloadAction<boolean>) {
       return {
         ...state,
-        showCartPopover: action.payload
+        showCartPopover: action.payload,
       }
     },
   },
-   extraReducers: (builder) => {
+  extraReducers: (builder) => {
     builder
       .addCase(fetchProductsDetails.pending, (state) => {
         state.itemsDetailsLoading = true
@@ -118,44 +114,41 @@ const cartSlice = createSlice({
         state.itemsDetailsLoading = false
         state.itemsDetailsLoadingError = true
       })
-  }
+  },
 })
 
 export const fetchProductsDetails = createAsyncThunk<
   RawProductDetails[], //type of return value
-  void, //type of arguments            
+  void, //type of arguments
   { state: RootState }
->(
-  'cart/fetchProductsDetails',
-  async (_, { getState, rejectWithValue }) => {
-    console.log('fetchProductsDetails')
-    try {
-      const state = getState()
-      const cartItems = state.cart.items
-      const patternIds = Array.from(new Set(cartItems.map(item => item.productPatternId)))
-      const query = { ids: patternIds }
-      const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
-      const res = await ReqSender.sendGetClient('products/details', queryString)
-      if (res && res.data) {
-        return extractProductsDetailsFromServer(res.data, cartItems)
-      }
-      return []
-    } catch (error: any) {
-      return rejectWithValue(error)
+>('cart/fetchProductsDetails', async (_, { getState, rejectWithValue }) => {
+  console.log('fetchProductsDetails')
+  try {
+    const state = getState()
+    const cartItems = state.cart.items
+    const patternIds = Array.from(new Set(cartItems.map((item) => item.productPatternId)))
+    const query = { ids: patternIds }
+    const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
+    const res = await ReqSender.sendGetClient('products/details', queryString)
+    if (res && res.data) {
+      return extractProductsDetailsFromServer(res.data, cartItems)
     }
+    return []
+  } catch (error: any) {
+    return rejectWithValue(error)
   }
-)
+})
 
-export const { 
+export const {
   setCartItems,
-  addToCart, 
-  removeFromCart, 
-  changeQuantity, 
-  clearCart, 
-  setCart, 
+  addToCart,
+  removeFromCart,
+  changeQuantity,
+  clearCart,
+  setCart,
   setItemsDetails,
-  setItemsDetailsLoading, 
+  setItemsDetailsLoading,
   setItemsDetailsLoadingError,
-  setShowCartPopover 
+  setShowCartPopover,
 } = cartSlice.actions
 export default cartSlice.reducer

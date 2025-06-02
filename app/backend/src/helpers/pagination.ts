@@ -1,9 +1,9 @@
-export const getPaginationBasis = ( page?: string, limit?: string ) => {
+export const getPaginationBasis = (page?: string, limit?: string) => {
   const pageNumber = parseInt(page || '1')
   const pageSize = parseInt(limit || '10')
   return {
     offset: (pageNumber - 1) * pageSize,
     pageNumber,
-    pageSize
+    pageSize,
   }
 }

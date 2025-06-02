@@ -1,8 +1,14 @@
 import { Op, DataTypes, type ModelAttributes } from 'sequelize'
-import { BaseModel, type BaseModelOptions} from './BaseModel'
+import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
-import { getSortOrder, getMultipleFilterCondition, makeRowsSendableWithSelectedAttributes, extractSendableAttributesFromObject, parseJson } from '../helpers/misc'
+import {
+  getSortOrder,
+  getMultipleFilterCondition,
+  makeRowsSendableWithSelectedAttributes,
+  extractSendableAttributesFromObject,
+  parseJson,
+} from '../helpers/misc'
 import { Product } from '../models/Product'
 
 export const productPatternAttributes: ModelAttributes = {
@@ -10,23 +16,23 @@ export const productPatternAttributes: ModelAttributes = {
     type: DataTypes.UUID,
     defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
-    allowNull: false
+    allowNull: false,
   },
   name: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
   },
   price: {
     type: DataTypes.DECIMAL(10, 2),
-    allowNull: false
+    allowNull: false,
   },
   image: {
     type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
   },
   description: {
     type: DataTypes.TEXT,
-    allowNull: true
+    allowNull: true,
   },
   categoryId: {
     type: DataTypes.UUID,
@@ -34,56 +40,56 @@ export const productPatternAttributes: ModelAttributes = {
     field: 'category_id',
     references: {
       model: 'categories',
-      key: 'id'
+      key: 'id',
     },
     onDelete: 'SET NULL',
-    onUpdate: 'CASCADE'
+    onUpdate: 'CASCADE',
   },
   length: {
     type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
   },
   material: {
     type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
   },
   sizes: {
     type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
   },
   colors: {
     type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
   },
   defaultSize: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
   },
   defaultColor: {
     type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
   },
   createdAt: {
     type: DataTypes.DATE,
     allowNull: false,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP'),
   },
   updatedAt: {
     type: DataTypes.DATE,
     allowNull: false,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP'),
   },
   emptyStocks: {
     type: DataTypes.STRING,
     allowNull: true,
     defaultValue: '[]',
-    field: 'empty_stocks'
+    field: 'empty_stocks',
   },
   novelty: {
     type: DataTypes.BOOLEAN,
     allowNull: false,
-    defaultValue: false
-  }
+    defaultValue: false,
+  },
 }
 
 export const productPatternOptions: BaseModelOptions = {
@@ -92,22 +98,36 @@ export const productPatternOptions: BaseModelOptions = {
   timestamps: true,
   underscored: true,
   hooks: {
-    afterUpdate: updateEmptyStocks
+    afterUpdate: updateEmptyStocks,
   },
 }
 
 interface Result {
-  count: number,
+  count: number
   rows: ProductPattern[]
 }
 
 export class ProductPattern extends BaseModel {
   static sendableAttributes = [
-    'id', 'name', 'price', 'image', 'description', 'categoryId', 'length', 'material', 'sizes', 'colors', 'defaultSize', 'defaultColor', 'emptyStocks', 'novelty'
+    'id',
+    'name',
+    'price',
+    'image',
+    'description',
+    'categoryId',
+    'length',
+    'material',
+    'sizes',
+    'colors',
+    'defaultSize',
+    'defaultColor',
+    'emptyStocks',
+    'novelty',
   ]
 
-  static transformPatternObjToSendable (obj) {
-    const sendableObj: Record<string, any> = extractSendableAttributesFromObject(obj, this.sendableAttributes)
+  static transformPatternObjToSendable(obj) {
+    const sendableObj: Record<string, any> =
+      extractSendableAttributesFromObject(obj, this.sendableAttributes)
     const deserializedObj = {
       ...sendableObj,
       sizes: parseJson(sendableObj.sizes),
@@ -117,27 +137,19 @@ export class ProductPattern extends BaseModel {
     return deserializedObj
   }
 
-  static async findByIdNumber (params: Record<string, any>) {
+  static async findByIdNumber(params: Record<string, any>) {
     try {
       const result = await ProductPattern.findByPk(params.id)
       if (result) return this.transformPatternObjToSendable(result)
       return null
     } catch (error) {
-      console.error("❌ Błąd przy pobieraniu modelu produktu z bazy:", error)
+      console.error('❌ Błąd przy pobieraniu modelu produktu z bazy:', error)
       throw error
     }
   }
 
-  static async indexWithFiltersAndPagination (query: Record<string, any>) {
-    const {
-      category_id,
-      sort,
-      page,
-      limit,
-      color,
-      length,
-      novelty
-    } = query
+  static async indexWithFiltersAndPagination(query: Record<string, any>) {
+    const { category_id, sort, page, limit, color, length, novelty } = query
 
     const filters: any = []
 
@@ -163,59 +175,71 @@ export class ProductPattern extends BaseModel {
       where,
       limit: pageSize,
       offset,
-      order
+      order,
     }
 
     try {
       const result: Result = await ProductPattern.findAndCountAll(options)
-      const sendableRows = makeRowsSendableWithSelectedAttributes(result.rows, this.sendableAttributes)
+      const sendableRows = makeRowsSendableWithSelectedAttributes(
+        result.rows,
+        this.sendableAttributes,
+      )
 
       return {
         rows: sendableRows,
         count: result.count,
         page: pageNumber,
-        pageSize
+        pageSize,
       }
     } catch (error) {
-      console.error("❌ Błąd przy pobieraniu produktów z bazy:", error)
+      console.error('❌ Błąd przy pobieraniu produktów z bazy:', error)
       throw error
     }
   }
 
-  static async productsDetails (query: Record<string, any>) {
-      const {
-        ids
-      } = query
+  static async productsDetails(query: Record<string, any>) {
+    const { ids } = query
 
-      const idsArray = Array.isArray(ids) ? ids : [ids]
+    const idsArray = Array.isArray(ids) ? ids : [ids]
 
-       try {
-        const result = await ProductPattern.findAll({
-          where: {
-            id: {
-              [Op.in]: idsArray
-            }
-          }
-        })
+    try {
+      const result = await ProductPattern.findAll({
+        where: {
+          id: {
+            [Op.in]: idsArray,
+          },
+        },
+      })
 
-      const details = await Product.multipleByProductPatternsIdArray({ids})
-      
-      const sendableRows = makeRowsSendableWithSelectedAttributes(result, this.sendableAttributes)
-      const sendableDetails = makeRowsSendableWithSelectedAttributes(details as any, Product.sendableAttributes)
+      const details = await Product.multipleByProductPatternsIdArray({ ids })
 
-      const ret = sendableRows.map(productPattern => {
+      const sendableRows = makeRowsSendableWithSelectedAttributes(
+        result,
+        this.sendableAttributes,
+      )
+      const sendableDetails = makeRowsSendableWithSelectedAttributes(
+        details as any,
+        Product.sendableAttributes,
+      )
+
+      const ret = sendableRows.map((productPattern) => {
         return {
           productPattern: productPattern,
-          products: sendableDetails.filter(product => product.productPatternId === productPattern.id)
+          products: sendableDetails.filter(
+            (product) => product.productPatternId === productPattern.id,
+          ),
         }
       })
 
-        return {
-          rows: ret,
-        }
-      } catch (error) {
-        console.error("❌ Błąd przy pobieraniu szczegółów produktów z bazy:", error)
-        throw error
+      return {
+        rows: ret,
+      }
+    } catch (error) {
+      console.error(
+        '❌ Błąd przy pobieraniu szczegółów produktów z bazy:',
+        error,
+      )
+      throw error
     }
   }
 }

@@ -6,11 +6,11 @@ export const categoryAttributes: ModelAttributes = {
     type: DataTypes.UUID,
     defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
-    allowNull: false
+    allowNull: false,
   },
   name: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
   },
   parentId: {
     type: DataTypes.UUID,
@@ -18,18 +18,18 @@ export const categoryAttributes: ModelAttributes = {
     field: 'parent_id',
     references: {
       model: 'categories',
-      key: 'id'
+      key: 'id',
     },
     onDelete: 'SET NULL',
-    onUpdate: 'CASCADE'
-  }
+    onUpdate: 'CASCADE',
+  },
 }
 
 export const categoryOptions: BaseModelOptions = {
   modelName: 'Category',
   tableName: 'categories',
   underscored: true,
-  timestamps: false
+  timestamps: false,
 }
 
 export class Category extends BaseModel {}

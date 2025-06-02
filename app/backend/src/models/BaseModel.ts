@@ -40,19 +40,18 @@ export abstract class BaseModel extends Model {
   attributes = {}
   options = {}
 
-  static initModel(
-    attributes: ModelAttributes,
-    options: BaseModelOptions
-  ) {
+  static initModel(attributes: ModelAttributes, options: BaseModelOptions) {
     return super.init(attributes, {
       sequelize: this.sequelize,
       modelName: options.modelName,
-      ...options
+      ...options,
     })
   }
 
   toJSON(): Record<string, unknown> {
-    const attributes = { ...this.get({ plain: true }) as Record<string, unknown> }
+    const attributes = {
+      ...(this.get({ plain: true }) as Record<string, unknown>),
+    }
     delete attributes.createdAt
     delete attributes.updatedAt
     return attributes

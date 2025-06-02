@@ -50,7 +50,7 @@ const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
     }
 
     if (areObjectsDifferent(oldFilters, newFilters)) {
-      newQueryParams.set("page", "1")
+      newQueryParams.set('page', '1')
       router.push(`?${newQueryParams.toString()}`, { scroll: false })
     }
   }

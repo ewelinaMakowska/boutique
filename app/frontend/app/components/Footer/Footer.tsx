@@ -8,21 +8,15 @@ import styles from './Footer.module.scss'
 
 const Footer = () => {
   return (
-    <Box 
-      component="footer" 
-      className={styles['footer']}
-    >
-      <Grid 
-        container 
-        spacing={2}
-      >
+    <Box component="footer" className={styles['footer']}>
+      <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>
           <Typography variant="h6" fontWeight="bold">
             Sklep
           </Typography>
           <Box className={styles['links-section']}>
             {['Regulamin', 'FAQ'].map((text) => (
-              <CustomLink 
+              <CustomLink
                 key={text}
                 url={`/${text.toLowerCase()}`}
                 text={text}
@@ -39,7 +33,7 @@ const Footer = () => {
           </Typography>
           <Box className={styles['links-section']}>
             {['Kontakt', 'Praca'].map((text) => (
-               <CustomLink 
+              <CustomLink
                 key={text}
                 url={`/${text.toLowerCase()}`}
                 text={text}
@@ -51,15 +45,10 @@ const Footer = () => {
         </Grid>
 
         <Grid size={{ xs: 12, md: 4 }}>
-          <Typography 
-            variant="h6" 
-            fontWeight="bold"
-          >
+          <Typography variant="h6" fontWeight="bold">
             Znajdź nas
           </Typography>
-          <Box
-           className={styles['icons-wrapper']}
-          >
+          <Box className={styles['icons-wrapper']}>
             {[
               { icon: <Facebook />, link: 'https://facebook.com' },
               { icon: <Twitter />, link: 'https://twitter.com' },
@@ -83,13 +72,11 @@ const Footer = () => {
 
       <Box textAlign="right">
         <Typography variant="body2" sx={{ opacity: 0.6 }}>
-          © {new Date().getFullYear()}
-        {' '}
-        Belle & Co. Wszelkie prawa zastrzeżone.
+          © {new Date().getFullYear()} Belle & Co. Wszelkie prawa zastrzeżone.
         </Typography>
-        </Box>
       </Box>
-      )
-    }
+    </Box>
+  )
+}
 
 export default Footer

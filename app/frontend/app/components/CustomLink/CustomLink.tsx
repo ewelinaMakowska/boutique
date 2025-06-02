@@ -4,24 +4,24 @@ import { Link } from '@mui/material'
 import modStyles from './CustomLink.module.scss'
 
 interface LinkProps {
-  text: string,
+  text: string
   url: string | null
   disabled?: boolean
   styles?: Record<string, unknown>
   className?: string
 }
 
-const CustomLink = ({text, url, disabled, styles, className}: LinkProps) => {
-  const intDisabled = [undefined, true].includes(disabled) || (url === null)
+const CustomLink = ({ text, url, disabled, styles, className }: LinkProps) => {
+  const intDisabled = [undefined, true].includes(disabled) || url === null
 
-  const getClassNames = (disabled: boolean, classesFromParent: string | null) : string => {
+  const getClassNames = (disabled: boolean, classesFromParent: string | null): string => {
     const classesArray = []
     if (disabled) classesArray.push(modStyles['disabled-link'])
     if (className) classesArray.push(className)
     return classesArray.join(' ')
   }
 
-  const handleClick = event => {
+  const handleClick = (event) => {
     if (intDisabled) {
       event.preventDefault()
       console.log('disabled link clicked')
@@ -39,7 +39,8 @@ const CustomLink = ({text, url, disabled, styles, className}: LinkProps) => {
       className={classNames}
     >
       {text}
-    </Link>)          
+    </Link>
+  )
 }
 
 export default CustomLink

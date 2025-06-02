@@ -1,7 +1,5 @@
 const express = require('express')
-const { 
-  getLangMappings, 
-} = require('../controllers/langController')
+const { getLangMappings } = require('../controllers/langController')
 
 const router = express.Router()
 

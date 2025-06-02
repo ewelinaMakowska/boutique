@@ -23,7 +23,7 @@ export default class LangHelper {
 
   constructor(langData: langData) {
     this.data = {}
-    
+
     try {
       for (const el of langData) {
         const key = el.keyEng

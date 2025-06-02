@@ -16,8 +16,8 @@ const ProductClientIndexContainer = ({
   initialResponse,
   initialFiltersData,
   pageTitle,
-  sortOptions
-}: ProductClientIndexProps) => {  
+  sortOptions,
+}: ProductClientIndexProps) => {
   const [intProducts, setintProducts] = useState(initialResponse?.data)
   const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination?.totalPages)
 

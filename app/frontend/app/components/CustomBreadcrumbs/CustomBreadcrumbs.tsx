@@ -6,20 +6,18 @@ import { Breadcrumbs, Link } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import styles from './CustomBreadcrumbs.module.scss'
 
-const abstractPath = (path: string) : string => {
+const abstractPath = (path: string): string => {
   const segments = path.split('/').filter(Boolean)
-  const cleanedSegments = segments.map(segment =>
-    /^\d+$/.test(segment) ? ':id' : segment
-  )
-  return '/' + cleanedSegments.join('/');
-} 
+  const cleanedSegments = segments.map((segment) => (/^\d+$/.test(segment) ? ':id' : segment))
+  return '/' + cleanedSegments.join('/')
+}
 
-const isOriginalPathDynamic = (abstractPath : string) : boolean => {
+const isOriginalPathDynamic = (abstractPath: string): boolean => {
   const segments = abstractPath.split('/').filter(Boolean)
   return segments.includes(':id')
 }
 
-const doesPathMatchPathname = (path : string, currentPathname : string, routeInfo: any) : boolean => {
+const doesPathMatchPathname = (path: string, currentPathname: string, routeInfo: any): boolean => {
   if (currentPathname === path) return true
   if (isOriginalPathDynamic(path)) return abstractPath(currentPathname) === routeInfo.url
   return false

@@ -7,43 +7,45 @@ export const langMappingAttributes: ModelAttributes = {
     type: DataTypes.UUID,
     defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
-    allowNull: false
+    allowNull: false,
   },
   keyEng: {
     type: DataTypes.STRING,
     allowNull: true,
-    field: 'key_eng'
+    field: 'key_eng',
   },
   textPl: {
     type: DataTypes.STRING,
     allowNull: false,
-    field: 'text_pl'
+    field: 'text_pl',
   },
   createdAt: {
     type: DataTypes.DATE,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP'),
   },
   updatedAt: {
     type: DataTypes.DATE,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
-  }
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP'),
+  },
 }
 
 export const langMappingOptions: BaseModelOptions = {
   modelName: 'LangMapping',
   tableName: 'lang_mappings',
   timestamps: true,
-  underscored: true
+  underscored: true,
 }
 
 export class LangMapping extends BaseModel {
-  static sendableAttributes = ['id', 'keyEng', 'textPl'] 
+  static sendableAttributes = ['id', 'keyEng', 'textPl']
 
-  static async index () {
+  static async index() {
     try {
       const result = await LangMapping.findAll()
       if (result) {
-        const sendableArray = result.map(obj => extractSendableAttributesFromObject(obj, this.sendableAttributes))
+        const sendableArray = result.map((obj) =>
+          extractSendableAttributesFromObject(obj, this.sendableAttributes),
+        )
         return sendableArray
       }
 

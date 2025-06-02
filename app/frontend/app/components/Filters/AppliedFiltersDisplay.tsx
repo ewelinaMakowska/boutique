@@ -24,16 +24,16 @@ const AppliedFiltersDisplay = ({ filters }: AppliedFiltersDisplayProps) => {
   const getAppliedFilters = (): FilterEntry[] => {
     return filters?.availableFilters.flatMap((filter) => {
       const values = searchParams.getAll(filter)
-      return values.filter(isValueTruthy).map(value => [filter, value] as FilterEntry)
+      return values.filter(isValueTruthy).map((value) => [filter, value] as FilterEntry)
     })
   }
 
   const deleteFilter = (filterName: string, filterValue: string) => {
     const params = new URLSearchParams(searchParams.toString())
-    const updatedValues = params.getAll(filterName).filter(val => val !== filterValue)
+    const updatedValues = params.getAll(filterName).filter((val) => val !== filterValue)
 
     params.delete(filterName)
-    updatedValues.forEach(val => params.append(filterName, val))
+    updatedValues.forEach((val) => params.append(filterName, val))
 
     router.push(`?${params.toString()}`)
   }

@@ -10,9 +10,9 @@ interface QueryParams {
 }
 
 interface ProductIndexServerPageProps {
-  searchParams: Promise<Record<string, string>>,
-  pageTitle: string,
-  categoryId?: string,
+  searchParams: Promise<Record<string, string>>
+  pageTitle: string
+  categoryId?: string
   sortOptions: { value: string; text: string }[]
 }
 
@@ -26,7 +26,12 @@ const getProducts = async (params) => {
   }
 }
 
-export default async function ProductServerIndex({ searchParams, pageTitle, categoryId, sortOptions} : ProductIndexServerPageProps) {
+export default async function ProductServerIndex({
+  searchParams,
+  pageTitle,
+  categoryId,
+  sortOptions,
+}: ProductIndexServerPageProps) {
   const initialQueryParams: QueryParams = await searchParams
 
   const { filters, initialFiltersData } = await createFilters(categoryId)
@@ -67,13 +72,13 @@ export default async function ProductServerIndex({ searchParams, pageTitle, cate
 
     return filters
   }
-  
+
   const filterParams = createFilterParamsFromUrl()
   const queryParams: any = {
     sort: initialQueryParams.sort ? initialQueryParams.sort : '',
     page: initialQueryParams.page ? initialQueryParams.page : '1',
     limit: '12',
-    ...filterParams
+    ...filterParams,
   }
 
   if (categoryId && categoryId !== '999') queryParams.categoryId = parseInt(categoryId) //999 is a special category_id meaning all products, might as well not pass any in that case

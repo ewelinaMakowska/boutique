@@ -45,17 +45,13 @@ export default function HamburgerMenu({ menuConfig }: HamburgerMenuProps) {
           },
         }}
       >
-        <Box
-          className={styles['hamburger-menu__close-btn-wrapper']}
-        >
+        <Box className={styles['hamburger-menu__close-btn-wrapper']}>
           <IconButton onClick={toggleDrawer(false)}>
             <Close />
           </IconButton>
         </Box>
 
-        <Box
-          className={styles['hamburger-menu__content']}
-        >
+        <Box className={styles['hamburger-menu__content']}>
           {menuConfig.map((el) => (
             <Link
               key={el.text}

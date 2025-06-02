@@ -13,11 +13,11 @@ export const productAttributes: ModelAttributes = {
   productPatternId: {
     type: DataTypes.UUID,
     allowNull: true,
-    field: 'product_pattern_id'
+    field: 'product_pattern_id',
   },
-   price: {
+  price: {
     type: DataTypes.DECIMAL(10, 2),
-    allowNull: true
+    allowNull: true,
   },
   image: {
     type: DataTypes.STRING,
@@ -39,13 +39,13 @@ export const productAttributes: ModelAttributes = {
   createdAt: {
     type: DataTypes.DATE,
     allowNull: false,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP'),
   },
   updatedAt: {
     type: DataTypes.DATE,
     allowNull: false,
-    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP')
-  }
+    defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP'),
+  },
 }
 
 export const productOptions: BaseModelOptions = {
@@ -54,62 +54,74 @@ export const productOptions: BaseModelOptions = {
   timestamps: true,
   underscored: true,
   hooks: {
-    afterUpdate: updateEmptyStocks
-  }
+    afterUpdate: updateEmptyStocks,
+  },
 }
 
 interface Result {
-  count: number,
+  count: number
   rows: Product[]
 }
 
 export class Product extends BaseModel {
-  static sendableAttributes = ['id', 'productPatternId', 'image', 'color', 'stock', 'size', 'price']
+  static sendableAttributes = [
+    'id',
+    'productPatternId',
+    'image',
+    'color',
+    'stock',
+    'size',
+    'price',
+  ]
 
-  static async indexByProductPatternId (params: Record<string, any>) {
+  static async indexByProductPatternId(params: Record<string, any>) {
     const where: Record<string, unknown> = {
-      productPatternId: params.id
+      productPatternId: params.id,
     }
 
     try {
       const data = await Product.findAll({
-        where
+        where,
       })
 
-      return data ? parseJson(data as unknown as string) : null 
+      return data ? parseJson(data as unknown as string) : null
     } catch (error) {
-      console.error("❌ Błąd przy pobieraniu produktów po id modelu z bazy:", error)
+      console.error(
+        '❌ Błąd przy pobieraniu produktów po id modelu z bazy:',
+        error,
+      )
       throw error
     }
   }
 
-   static async multipleByProductPatternsIdArray (query: Record<string, any>) {
-      const {
-        ids
-      } = query
+  static async multipleByProductPatternsIdArray(query: Record<string, any>) {
+    const { ids } = query
 
-      console.log('ids', ids)
-      const idsArray = Array.isArray(ids) ? ids : [ids]
+    console.log('ids', ids)
+    const idsArray = Array.isArray(ids) ? ids : [ids]
 
-      try {
-        const data = await Product.findAll({
-          where: {
-            productPatternId: {
-              [Op.in]: idsArray
-            }
-         }
-        })
+    try {
+      const data = await Product.findAll({
+        where: {
+          productPatternId: {
+            [Op.in]: idsArray,
+          },
+        },
+      })
 
-      return data ? parseJson(data as unknown as string) : null 
+      return data ? parseJson(data as unknown as string) : null
     } catch (error) {
-      console.error("❌ Błąd przy pobieraniu produktów po id modeli z bazy:", error)
+      console.error(
+        '❌ Błąd przy pobieraniu produktów po id modeli z bazy:',
+        error,
+      )
       throw error
     }
   }
 
-  static async findOneByColorAndSize (query: Record<string, any>) {
+  static async findOneByColorAndSize(query: Record<string, any>) {
     const where: Record<string, unknown> = {
-      productPatternId: query.product_pattern_id
+      productPatternId: query.product_pattern_id,
     }
 
     if (query.size) where.size = query.size
@@ -121,9 +133,9 @@ export class Product extends BaseModel {
         attributes: ['stock'],
       })
 
-      return data ? parseJson(data as unknown as string) : null 
+      return data ? parseJson(data as unknown as string) : null
     } catch (error) {
-      console.error("❌ Błąd przy pobieraniu produktu z bazy:", error)
+      console.error('❌ Błąd przy pobieraniu produktu z bazy:', error)
       throw error
     }
   }

@@ -1,4 +1,4 @@
-import { ProductPatternInterface } from "./ProductPattern"
+import { ProductPatternInterface } from './ProductPattern'
 
 type Dresses = Array<ProductPatternInterface>
 

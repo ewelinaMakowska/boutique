@@ -31,10 +31,10 @@ export default function Navbar() {
 
   const isHomePageAndTop = pathname === '/' && !scrolled
 
-  const getNavbarClasses = () : string => {
+  const getNavbarClasses = (): string => {
     const navbarClassesArr = [styles['navbar']]
-    isHomePageAndTop 
-      ? navbarClassesArr.push(styles['transparent-navbar']) 
+    isHomePageAndTop
+      ? navbarClassesArr.push(styles['transparent-navbar'])
       : navbarClassesArr.push(styles['opaque-navbar'])
     return navbarClassesArr.join(' ')
   }
@@ -44,62 +44,56 @@ export default function Navbar() {
   const moreMenuConfig = {
     btnText: 'Więcej',
     elements: [
-      {type: 'link', text: 'Buty', href: '/product/shoes'},
-      {type: 'link', text: 'Akcesoria', href: '/product/accessories'}
-    ]
+      { type: 'link', text: 'Buty', href: '/product/shoes' },
+      { type: 'link', text: 'Akcesoria', href: '/product/accessories' },
+    ],
   }
 
   const hamburgerMenuConfig = [
-    { text: 'Nowości', type: 'link', href: '/product/all?novelties=true'},
-    { text: 'Sukienki', type: 'link', href: '/product/dresses'},
-    { text: 'Buty', type: 'link', href: '/product/shoes'},
-    { text: 'Akcesoria', type: 'link', href: '/product/accessories'},
+    { text: 'Nowości', type: 'link', href: '/product/all?novelties=true' },
+    { text: 'Sukienki', type: 'link', href: '/product/dresses' },
+    { text: 'Buty', type: 'link', href: '/product/shoes' },
+    { text: 'Akcesoria', type: 'link', href: '/product/accessories' },
   ]
 
-    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
-    const handlePopoverOpen = () => {
-      dispatch(setShowCartPopover(true))
-      setAnchorEl(cartPopoverAnchorRef.current)
-    }
-    const handlePopoverClose = () => {
-      dispatch(setShowCartPopover(false))
-      setAnchorEl(null)
-    }
-    const open = Boolean(anchorEl)
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+  const handlePopoverOpen = () => {
+    dispatch(setShowCartPopover(true))
+    setAnchorEl(cartPopoverAnchorRef.current)
+  }
+  const handlePopoverClose = () => {
+    dispatch(setShowCartPopover(false))
+    setAnchorEl(null)
+  }
+  const open = Boolean(anchorEl)
 
   return (
-    <AppBar
-      position="fixed"
-      className={navbarClasses}
-    >
-      <Toolbar 
-        className="no-side-padding"
-      >
-        <Box
-          className={styles['inner-navbar']}
-        >
+    <AppBar position="fixed" className={navbarClasses}>
+      <Toolbar className="no-side-padding">
+        <Box className={styles['inner-navbar']}>
           <Link href="/">
-            <Logo
-              fill={isHomePageAndTop ? '#ffffff' : '#333333'}
-              className={styles['logo']}
-            />
+            <Logo fill={isHomePageAndTop ? '#ffffff' : '#333333'} className={styles['logo']} />
           </Link>
 
-          <Box
-            className={styles['right-inner-navbar']}
-          >
-            {!isSmallScreen && <Box>
-              <Link href="/product/all?novelty=true" className={styles['nav-link']} color="inherit">
-                Nowości
-              </Link>
-              <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
-                Sukienki
-              </Link>
+          <Box className={styles['right-inner-navbar']}>
+            {!isSmallScreen && (
+              <Box>
+                <Link
+                  href="/product/all?novelty=true"
+                  className={styles['nav-link']}
+                  color="inherit"
+                >
+                  Nowości
+                </Link>
+                <Link href="/product/dresses" className={styles['nav-link']} color="inherit">
+                  Sukienki
+                </Link>
 
-              <NavbarMenu menuConfig={moreMenuConfig} />
-            </Box>}
+                <NavbarMenu menuConfig={moreMenuConfig} />
+              </Box>
+            )}
 
-              {isSmallScreen && <HamburgerMenu menuConfig={hamburgerMenuConfig} />}
+            {isSmallScreen && <HamburgerMenu menuConfig={hamburgerMenuConfig} />}
             <Box>
               {/* <Link href="/profile" className="nav-link" color="inherit">
                 <AccountCircle className="nav-link__icon" />
@@ -112,20 +106,13 @@ export default function Navbar() {
                 aria-haspopup="true"
                 ref={cartPopoverAnchorRef}
               >
-                <Link 
-                  href="/cart" 
-                  className={styles['nav-link']} 
-                  color="inherit"
-                >
-                  <CartBadge 
+                <Link href="/cart" className={styles['nav-link']} color="inherit">
+                  <CartBadge
                     InsideIconComponent={ShoppingCart}
                     insideIconComponentClass={styles['nav-link__icon']}
                   />
                 </Link>
-                <CartPopover 
-                  onClose={handlePopoverClose}
-                  anchorEl={anchorEl}
-                />
+                <CartPopover onClose={handlePopoverClose} anchorEl={anchorEl} />
               </div>
             </Box>
           </Box>

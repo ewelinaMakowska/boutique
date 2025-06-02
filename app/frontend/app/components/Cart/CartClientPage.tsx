@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux'
 import type { RootState } from '../../store/store'
 import { CartState } from '../../types/CartTypes'
 import { useSyncCartProductDetails } from '../../hooks/useSyncCartProductDetails'
-import FullProductDetailsList from "./FullProductDetailsList"
+import FullProductDetailsList from './FullProductDetailsList'
 import Cart from '../../models/Cart'
 import CartSummaryTable from './CartSummaryTable'
 import CircularLoader from '../CircularLoader'
@@ -18,9 +18,10 @@ const CartClientPage = () => {
   const [cart, setCart] = useState(new Cart(cartState))
 
   const cartLoading = cartState.itemsDetailsLoading
-  const displayError = !cartLoading && (cartState.itemsDetailsLoadingError || cart.dataInconsistency)
-  const displayPage = !cartLoading && (cart.productsRaw.length > 0)
-  const displayNoProducts = !displayError && !cartLoading && (cart.productsRaw.length === 0)
+  const displayError =
+    !cartLoading && (cartState.itemsDetailsLoadingError || cart.dataInconsistency)
+  const displayPage = !cartLoading && cart.productsRaw.length > 0
+  const displayNoProducts = !displayError && !cartLoading && cart.productsRaw.length === 0
 
   useSyncCartProductDetails(cartState)
 
@@ -29,82 +30,59 @@ const CartClientPage = () => {
   }, [cartState])
 
   return (
-    <Grid 
-      container 
-      spacing={2} 
-      className='page-container'
-    >
+    <Grid container spacing={2} className="page-container">
       <Grid size={12}>
         <h1>Koszyk</h1>
       </Grid>
 
-      { cartLoading && 
-        <Grid 
-          size={{ xs: 12 }}
-        >
+      {cartLoading && (
+        <Grid size={{ xs: 12 }}>
           <div className={styles['info-wrapper']}>
-            <CircularLoader message='Ładowanie koszyka...' />
+            <CircularLoader message="Ładowanie koszyka..." />
           </div>
         </Grid>
-        }
-    { displayError && (
-        <Grid 
-          size={{ xs: 12 }}
-        >
+      )}
+      {displayError && (
+        <Grid size={{ xs: 12 }}>
           <div className={styles['info-wrapper']}>
             Nie udało się załadować koszyka. Spróbuj odświezyć stronę.
           </div>
         </Grid>
       )}
 
-      {displayPage && <Grid 
-        container 
-        spacing={2} 
-        size={12}
-        >
-          <Grid 
-            size={{ xs: 12, lg: 6 }}
-          >
+      {displayPage && (
+        <Grid container spacing={2} size={12}>
+          <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
               <h2 style={{ marginBottom: '50px' }}>Produkty</h2>
-              <FullProductDetailsList 
-                products={cart.productsDetails}
-              />
+              <FullProductDetailsList products={cart.productsDetails} />
             </div>
           </Grid>
 
-          <Grid 
-            size={{ xs: 12, lg: 6 }}
-          >
+          <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
               <h2 style={{ marginBottom: '50px' }}>Podsumowanie</h2>
-              <CartSummaryTable 
+              <CartSummaryTable
                 estimatedCostOfDelivery={cart.estimatedCostOfDelivery}
                 partialSum={cart.partialSum}
                 totalSum={cart.totalSum}
               />
 
-              <Link 
-                href='/checkout'
-                className={styles['go-to-checkout-btn']}
-              >
+              <Link href="/checkout" className={styles['go-to-checkout-btn']}>
                 Przejdź do kasy
               </Link>
             </div>
           </Grid>
-      </Grid>}
-      
-        {displayNoProducts && 
-          <Grid 
-            size={{ xs: 12 }}
-          >
-            <div className={styles['info-wrapper']}>
-              W Twoim koszyku nie ma jeszcze produktów
-            </div>
-          </Grid>
-        }
-      </Grid>
-    )
-  }
+        </Grid>
+      )}
+
+      {displayNoProducts && (
+        <Grid size={{ xs: 12 }}>
+          <div className={styles['info-wrapper']}>W Twoim koszyku nie ma jeszcze produktów</div>
+        </Grid>
+      )}
+    </Grid>
+  )
+}
 
 export default CartClientPage

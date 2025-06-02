@@ -5,7 +5,7 @@ import type { ParsedQs } from 'qs'
 export const convertQueryToSnakeCase = (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   req.query = deepSnakeCase(req.query) as ParsedQs
   next()

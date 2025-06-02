@@ -12,8 +12,8 @@ import { ProductPatternInterface } from '../../models/ProductPattern'
 import styles from './ProductIndex.module.scss'
 
 interface ProductIndexTemplateProps {
-  title: string,
-  products:  Array<ProductPatternInterface>
+  title: string
+  products: Array<ProductPatternInterface>
   totalPages: number | string
   loaded: boolean
   noProducts: boolean
@@ -36,54 +36,29 @@ const ProductIndexTemplate = ({
 }: ProductIndexTemplateProps) => {
   const theme = useTheme()
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
-  const filtersAndSortWrapperClasses = isSmallScreen 
+  const filtersAndSortWrapperClasses = isSmallScreen
     ? [styles['filters-and-sort-wrapper'], styles['filters-and-sort-wrapper-mobile']].join(' ')
     : [styles['filters-and-sort-wrapper']].join(' ')
 
-  const width100OnMobile = isSmallScreen
-    ? [styles['w-100']].join(' ')
-    : [].join(' ')
+  const width100OnMobile = isSmallScreen ? [styles['w-100']].join(' ') : [].join(' ')
 
   return (
-    <Grid 
-      container 
-      spacing={2} 
-      className="page-container"
-    >
-      <Grid 
-        size={12}
-      >
-        <h1>
-          {title}
-        </h1>
+    <Grid container spacing={2} className="page-container">
+      <Grid size={12}>
+        <h1>{title}</h1>
       </Grid>
 
-      <Grid 
-        size={12}
-      >
-        <div 
-          className={filtersAndSortWrapperClasses}
-        >
-          <FiltersContainer 
-            filters={filters} 
-            loadingError={!filters} 
-          />
-          <AppliedFiltersDisplay 
-            filters={filters}
-          />
-          <div
-            className={width100OnMobile}
-          >
-            <SortSelect 
-              currentSort={currentSort} 
-              defaultValue={''} 
-              sortOptions={sortOptions} 
-            />
+      <Grid size={12}>
+        <div className={filtersAndSortWrapperClasses}>
+          <FiltersContainer filters={filters} loadingError={!filters} />
+          <AppliedFiltersDisplay filters={filters} />
+          <div className={width100OnMobile}>
+            <SortSelect currentSort={currentSort} defaultValue={''} sortOptions={sortOptions} />
           </div>
         </div>
       </Grid>
 
-      {(loaded && !noProducts) && (
+      {loaded && !noProducts && (
         <>
           <ProductList products={products} />
           <Grid size={12}>

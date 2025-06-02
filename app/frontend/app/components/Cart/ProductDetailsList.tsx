@@ -16,22 +16,17 @@ const ProductDetailsList = () => {
   useEffect(() => {
     setCart(new Cart(cartState))
   }, [cartState.items])
-  
+
   return (
-    <div
-      className={styles['details__wrapper']}
-    >
-      {cart.productsDetails.map(p => (
-        <div 
-          key={p.product.id}
-          className={styles['details']}
-        >
+    <div className={styles['details__wrapper']}>
+      {cart.productsDetails.map((p) => (
+        <div key={p.product.id} className={styles['details']}>
           <div>
-            <ProductIllustration 
+            <ProductIllustration
               imageUrl={p.productPattern.image}
               width={'110px'}
               hideBadges={true}
-              placeholderFontSize='18px'
+              placeholderFontSize="18px"
             />
           </div>
 
@@ -40,9 +35,14 @@ const ProductDetailsList = () => {
             {p.productPattern.hasMultipleSizeOpts && <p>Rozmiar:&nbsp;{p.displaySize}</p>}
             {p.productPattern.hasMultipleColorOpts && <p>Kolor:&nbsp;{lang.t(p.product.color)}</p>}
             <p>Ilość:&nbsp;{p.quantity}</p>
-            <p className={styles['price']}>Cena:&nbsp;<span><MoneyDisplay amount={p.totalPrice} /></span></p>
+            <p className={styles['price']}>
+              Cena:&nbsp;
+              <span>
+                <MoneyDisplay amount={p.totalPrice} />
+              </span>
+            </p>
+          </div>
         </div>
-      </div>
       ))}
     </div>
   )

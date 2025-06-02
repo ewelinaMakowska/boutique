@@ -12,13 +12,13 @@ const sequelize = new Sequelize(
     port: parseInt(process.env.DB_PORT || '3306', 10),
     dialect: 'mysql',
     logging: true,
-  }
-);
+  },
+)
 
 export async function connectToDB(): Promise<void> {
   try {
-    await sequelize.authenticate();
-    console.log('✅ Połączono z bazą danych!');
+    await sequelize.authenticate()
+    console.log('✅ Połączono z bazą danych!')
   } catch (error) {
     console.error('❌ Błąd połączenia z bazą:', error)
   }

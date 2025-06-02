@@ -2,12 +2,12 @@ import Chip from '@mui/material/Chip'
 
 interface CustomChipProps {
   text: string
-  color?: "primary" | "default" | "secondary" | "error" | "info" | "success" | "warning"
+  color?: 'primary' | 'default' | 'secondary' | 'error' | 'info' | 'success' | 'warning'
 }
 
 const CustomChip = ({ text, color = 'primary' }: CustomChipProps) => {
   return (
-    <Chip 
+    <Chip
       label={text}
       color={color}
       sx={{
@@ -16,7 +16,7 @@ const CustomChip = ({ text, color = 'primary' }: CustomChipProps) => {
         top: '5px',
         left: '5px',
         padding: '0 10px',
-        opacity: 1
+        opacity: 1,
       }}
     />
   )

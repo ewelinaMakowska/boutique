@@ -7,7 +7,7 @@ export function loadCartItemsFromStorage(): Array<CartItem> {
   } catch {
     return []
   }
-} 
+}
 
 export function saveCartItemsToStorage(cartState: CartState) {
   try {

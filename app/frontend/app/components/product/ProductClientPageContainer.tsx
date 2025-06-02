@@ -10,7 +10,10 @@ import { SelectChangeEvent } from '@mui/material'
 import { ProductInterface } from '../../models/Product'
 
 interface ProductClientPageContainerProps {
-  productPatternInfo: {productPattern: ProductPatternInterface, products: Array<ProductInterface>} | null
+  productPatternInfo: {
+    productPattern: ProductPatternInterface
+    products: Array<ProductInterface>
+  } | null
 }
 
 const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageContainerProps) => {
@@ -24,8 +27,8 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
   const [defined, setDefined] = useState(false)
 
   const selectedSizeFromURL = searchParams.get('size')
-  const handleSizeChoice = (event: SelectChangeEvent<unknown>) : void => {
-    const selectedSize : string = event.target.value as string
+  const handleSizeChoice = (event: SelectChangeEvent<unknown>): void => {
+    const selectedSize: string = event.target.value as string
     const params = new URLSearchParams(searchParams.toString())
     params.set('size', selectedSize.toString().toLowerCase())
     router.push(`?${params.toString()}`, { scroll: false })
@@ -33,7 +36,7 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
 
   const selectedColorFromURL = searchParams.get('color')
   console.log('selectedColorFromURL', selectedColorFromURL)
-  const handleColorChoice = (event: SelectChangeEvent<unknown>) : void => {
+  const handleColorChoice = (event: SelectChangeEvent<unknown>): void => {
     const selectedColor = event.target.value
     const params = new URLSearchParams(searchParams.toString())
     params.set('color', selectedColor.toString())
@@ -45,24 +48,30 @@ const ProductClientPageContainer = ({ productPatternInfo }: ProductClientPageCon
 
   const definingAttrsMapping = {
     color: selectedColorFromURL,
-    size: selectedSizeFromURL
+    size: selectedSizeFromURL,
   }
   const areDefiningAttrsDefined = () => {
     if (!productPattern.definingAttrs.length) return true
 
     const definingAttrs = Object.fromEntries(
-      Object.entries(definingAttrsMapping).filter(([key]) => productPattern.definingAttrs.includes(key))
+      Object.entries(definingAttrsMapping).filter(([key]) =>
+        productPattern.definingAttrs.includes(key)
+      )
     )
 
-    const lackOfImportantAttr = Object.values(definingAttrs).includes(null) || Object.values(definingAttrs).includes('')
+    const lackOfImportantAttr =
+      Object.values(definingAttrs).includes(null) || Object.values(definingAttrs).includes('')
 
     return !lackOfImportantAttr
   }
 
   const updateProduct = () => {
-    const product = productPattern.getProductByDefinitiveCriteria(selectedColorFromURL, selectedSizeFromURL)
+    const product = productPattern.getProductByDefinitiveCriteria(
+      selectedColorFromURL,
+      selectedSizeFromURL
+    )
     product ? setProduct(product) : setProduct(null)
-  } 
+  }
 
   useEffect(() => {
     if (!productPattern || !defined) setProduct(null)

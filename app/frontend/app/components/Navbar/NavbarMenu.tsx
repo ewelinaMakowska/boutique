@@ -7,13 +7,13 @@ import Link from 'next/link'
 import styles from './Navbar.module.scss'
 
 interface MenuConfigElement {
-  type: string,
-  text: string,
+  type: string
+  text: string
   href: string
 }
 
 interface MenuConfig {
-  btnText: string,
+  btnText: string
   elements: Array<MenuConfigElement>
 }
 
@@ -21,7 +21,7 @@ interface NavbarMenuProps {
   menuConfig: MenuConfig
 }
 
-export default function NavbarMenu({ menuConfig } : NavbarMenuProps) {
+export default function NavbarMenu({ menuConfig }: NavbarMenuProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
 
   const handleMouseEnter = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -66,7 +66,7 @@ export default function NavbarMenu({ menuConfig } : NavbarMenuProps) {
         }}
       >
         <div className={styles['popover-content']}>
-          {menuConfig.elements.map(el => {
+          {menuConfig.elements.map((el) => {
             return (
               <Link
                 key={el.text}

@@ -24,10 +24,7 @@ export default class ReqSender {
     }
   }
 
-  static async sendGetClient(
-    endpoint: string,
-    params: Record<string, any> = {},
-  ) {
+  static async sendGetClient(endpoint: string, params: Record<string, any> = {}) {
     const query = new URLSearchParams(params).toString()
     const url = `${baseUrlClient}/${endpoint}${query ? `?${query}` : ''}`
 

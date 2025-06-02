@@ -41,24 +41,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pl">
       <body className={`${croissantOne.variable} ${lato.variable} antialiased`}>
-          <LangProvider 
-            langData={langOpts}
-          >      
-            <ClientProviders>
-              <Navbar />
-            </ClientProviders>
+        <LangProvider langData={langOpts}>
+          <ClientProviders>
+            <Navbar />
+          </ClientProviders>
 
-            <div className="main-wrapper">
-              <main>
-                <ClientProviders>
-                  <CustomBreadcrumbs />
-                </ClientProviders>
-                { children }
-              </main>
-            </div>
-            <Footer />
-          </LangProvider>      
-        </body>
-      </html>
-   )
+          <div className="main-wrapper">
+            <main>
+              <ClientProviders>
+                <CustomBreadcrumbs />
+              </ClientProviders>
+              {children}
+            </main>
+          </div>
+          <Footer />
+        </LangProvider>
+      </body>
+    </html>
+  )
 }

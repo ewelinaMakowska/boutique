@@ -1,4 +1,7 @@
-export const areObjectsDifferent = (prev: Record<string, any>, next: Record<string, any>): boolean => {
+export const areObjectsDifferent = (
+  prev: Record<string, any>,
+  next: Record<string, any>
+): boolean => {
   if (prev === next) return false
 
   if (typeof prev !== 'object' || typeof next !== 'object' || prev === null || next === null)
@@ -41,6 +44,6 @@ export function parseInteger(value: unknown): number | false {
   return false
 }
 
-export function withCapitalLetter (value: string): string {
+export function withCapitalLetter(value: string): string {
   return `${value[0].toUpperCase()}${value.slice(1)}`
 }

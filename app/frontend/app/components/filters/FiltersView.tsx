@@ -35,13 +35,13 @@ const FiltersView = ({
   const theme = useTheme()
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
 
-  const btnClasses = isSmallScreen 
+  const btnClasses = isSmallScreen
     ? [styles['filters-btn'], styles['filters-btn--mobile']].join(' ')
     : [styles['filters-btn']].join(' ')
-    
-  const btnWrapperClasses = isSmallScreen 
-  ? [styles['filters-btn__wrapper-mobile']].join(' ')
-  : [].join(' ')
+
+  const btnWrapperClasses = isSmallScreen
+    ? [styles['filters-btn__wrapper-mobile']].join(' ')
+    : [].join(' ')
 
   return (
     <div className={btnWrapperClasses}>
@@ -55,11 +55,7 @@ const FiltersView = ({
         Filtry
       </Button>
 
-      <Drawer 
-        open={open} 
-        onClose={() => toggleDrawer(false)} 
-        className="filters-drawer"
-      >
+      <Drawer open={open} onClose={() => toggleDrawer(false)} className="filters-drawer">
         <IconButton
           aria-label="close"
           onClick={() => toggleDrawer(false)}
@@ -69,9 +65,7 @@ const FiltersView = ({
         </IconButton>
 
         <Divider />
-        <h3 className="text-lg font-semibold p-4">
-          Filtry
-        </h3>
+        <h3 className="text-lg font-semibold p-4">Filtry</h3>
         <Divider />
 
         <Button
@@ -95,9 +89,7 @@ const FiltersView = ({
             filtersConfig &&
             Object.entries(filtersConfig).map(([configKey, configValue], i) => (
               <div key={i} className={styles['filters-drawer__section']}>
-                <h4 style={{ marginBottom: '10px' }}>
-                  {lang.t(configKey, true)}
-                </h4>
+                <h4 style={{ marginBottom: '10px' }}>{lang.t(configKey, true)}</h4>
 
                 {configValue.uiHandler === 'checkboxes' && (
                   <FiltersCheckboxes

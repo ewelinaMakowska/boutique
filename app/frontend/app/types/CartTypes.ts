@@ -1,15 +1,15 @@
-import { ProductPatternInterface } from "../models/ProductPattern"
-import { ProductInterface } from "../models/Product"
+import { ProductPatternInterface } from '../models/ProductPattern'
+import { ProductInterface } from '../models/Product'
 
 export interface DetailsObjFromDb {
-  productPattern: ProductPatternInterface,
+  productPattern: ProductPatternInterface
   products: Array<ProductInterface>
 }
 
 export interface RawProductDetails {
-  product: ProductInterface,
-  products: Array<ProductInterface>,
-  pattern: ProductPatternInterface, 
+  product: ProductInterface
+  products: Array<ProductInterface>
+  pattern: ProductPatternInterface
   quantity: number
 }
 
@@ -20,9 +20,9 @@ export interface CartItem {
 }
 
 export interface CartState {
-  items: CartItem[],
-  itemsDetails: Array<RawProductDetails>,
-  itemsDetailsLoading: boolean,
-  itemsDetailsLoadingError: boolean,
-  showCartPopover: boolean,
+  items: CartItem[]
+  itemsDetails: Array<RawProductDetails>
+  itemsDetailsLoading: boolean
+  itemsDetailsLoadingError: boolean
+  showCartPopover: boolean
 }

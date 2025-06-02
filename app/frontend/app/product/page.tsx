@@ -1,9 +1,7 @@
 import ProductNotFoundView from '../components/Product/ProductNotFound'
 
 const ProductNotFound = () => {
-  return (
-    <ProductNotFoundView />
-  )
+  return <ProductNotFoundView />
 }
 
 export default ProductNotFound

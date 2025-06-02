@@ -1,9 +1,21 @@
-import { ProductPattern, productPatternAttributes, productPatternOptions } from './ProductPattern'
+import {
+  ProductPattern,
+  productPatternAttributes,
+  productPatternOptions,
+} from './ProductPattern'
 import { Product, productAttributes, productOptions } from './Product'
-import { ProductOptions, productOptionsAttributes, productOptionsOptions } from './ProductOptions'
+import {
+  ProductOptions,
+  productOptionsAttributes,
+  productOptionsOptions,
+} from './ProductOptions'
 import { Category, categoryAttributes, categoryOptions } from './Category'
 import { Filters, filtersAttributes, filtersOptions } from './Filters'
-import { LangMapping, langMappingAttributes, langMappingOptions } from './LangMapping'
+import {
+  LangMapping,
+  langMappingAttributes,
+  langMappingOptions,
+} from './LangMapping'
 
 Product.initModel(productAttributes, productOptions)
 ProductPattern.initModel(productPatternAttributes, productPatternOptions)

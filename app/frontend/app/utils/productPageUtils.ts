@@ -26,13 +26,13 @@ export const handleFiltersInfo = (filtersInfo: any) => {
   if (!filtersInfo?.rows?.length) return { size: [], color: [] }
 
   return {
-    color: filtersInfo.rows.find(r => r.name === 'color')?.possibleValues || [],
-    size: filtersInfo.rows.find(r => r.name === 'size')?.possibleValues || []
+    color: filtersInfo.rows.find((r) => r.name === 'color')?.possibleValues || [],
+    size: filtersInfo.rows.find((r) => r.name === 'size')?.possibleValues || [],
   }
 }
 
 export const buildParamsConfig = (filtersOpts: { size?: string[]; color?: string[] }) => ({
   id: { default: '' },
   size: { default: '', available: filtersOpts.size },
-  color: { default: '', available: filtersOpts.color }
+  color: { default: '', available: filtersOpts.color },
 })

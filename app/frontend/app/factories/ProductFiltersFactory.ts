@@ -3,7 +3,7 @@ import ReqSender from '../api/reqSender'
 
 export const getFiltersData = async (categoryId: string) => {
   const params = {
-    categoryId
+    categoryId,
   }
 
   try {

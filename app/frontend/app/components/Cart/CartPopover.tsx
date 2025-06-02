@@ -14,11 +14,14 @@ interface CartPopoverProps {
 
 const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart: CartState = useSelector((state: RootState) => state.cart)
-   
+
   const dataInconsistency = (cart.items?.length ?? 0) !== (cart.itemsDetails?.length ?? 0)
-  const showErrorInfo = (dataInconsistency || cart.itemsDetailsLoadingError) && !cart.itemsDetailsLoading
-  const showEmptyCartInfo = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) === 0
-  const showProducts = !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) > 0
+  const showErrorInfo =
+    (dataInconsistency || cart.itemsDetailsLoadingError) && !cart.itemsDetailsLoading
+  const showEmptyCartInfo =
+    !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) === 0
+  const showProducts =
+    !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) > 0
 
   useSyncCartProductDetails(cart)
 
@@ -38,15 +41,13 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
         horizontal: 'left',
       }}
       disableRestoreFocus
-      PaperProps={
-        {
-          sx: {
-            width: '420px',
-            maxWidth: '420px',
-            padding: '20px'
-          }
-        }
-      }
+      PaperProps={{
+        sx: {
+          width: '420px',
+          maxWidth: '420px',
+          padding: '20px',
+        },
+      }}
     >
       <div>
         <h2>Koszyk</h2>
@@ -72,14 +73,11 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
           <div>
             <ProductDetailsList />
             <div className={[styles['cart-btns-wrapper']].join(' ')}>
-              <Link 
-                href="/cart" 
-                className={[styles['cart-btn']].join(' ')}
-              >
+              <Link href="/cart" className={[styles['cart-btn']].join(' ')}>
                 Przejdź do koszyka
               </Link>
-              <Link 
-                href="/checkout" 
+              <Link
+                href="/checkout"
                 className={[styles['cart-btn'], styles['cart-btn--go-to-checkout']].join(' ')}
               >
                 Przejdź do kasy

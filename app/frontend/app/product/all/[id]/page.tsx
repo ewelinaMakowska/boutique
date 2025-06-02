@@ -1,9 +1,5 @@
 import ProductServerPage from '../../../components/Product/ProductServerPage'
 
 export default function Page(props) {
-  return (
-    <ProductServerPage
-      {...props}
-    />
-  )
+  return <ProductServerPage {...props} />
 }

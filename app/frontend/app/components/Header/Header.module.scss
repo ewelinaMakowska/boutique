@@ -14,7 +14,7 @@
   z-index: 1;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
@@ -39,7 +39,7 @@
 
   &__text--smaller {
     margin-bottom: 32px;
-    text-align: left,
+    text-align: left;
   }
 
   &__text-mobile {
@@ -70,4 +70,3 @@
     }
   }
 }
-

@@ -5,8 +5,8 @@ export default async function AccessoriesPage(props) {
   return (
     <ProductIndexServerPage
       {...props}
-      pageTitle='Akcesoria'
-      categoryId='2'
+      pageTitle="Akcesoria"
+      categoryId="2"
       sortOptions={sortOptions}
     />
   )

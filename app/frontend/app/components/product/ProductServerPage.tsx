@@ -1,7 +1,12 @@
 'use server'
 
 import ProductClientPageContainer from './ProductClientPageContainer'
-import { getFiltersInfo, handleFiltersInfo, getProductPatternInfo, buildParamsConfig } from '../../utils/productPageUtils'
+import {
+  getFiltersInfo,
+  handleFiltersInfo,
+  getProductPatternInfo,
+  buildParamsConfig,
+} from '../../utils/productPageUtils'
 import { validateAllParams } from '../../utils/validations'
 import { redirect } from 'next/navigation'
 import ClientProviders from '../ClientProviders'
@@ -17,14 +22,14 @@ const ProductServerPage = async ({
   params,
   searchParams,
   expectedCategoryId,
-  redirectOnMismatch = true
+  redirectOnMismatch = true,
 }: ProductServerPageProps) => {
   const initialParams = await params
   const initialQueryParams = await searchParams
 
   const allParams = {
     ...initialParams,
-    ...initialQueryParams
+    ...initialQueryParams,
   }
 
   if (!initialParams.id) redirect(`/`)
@@ -42,10 +47,7 @@ const ProductServerPage = async ({
   const productPatternInfo = await getProductPatternInfo(initialParams.id)
   if (!productPatternInfo) redirect(`/`)
 
-  if (
-    expectedCategoryId &&
-    productPatternInfo.productPattern.categoryId !== expectedCategoryId
-  ) {
+  if (expectedCategoryId && productPatternInfo.productPattern.categoryId !== expectedCategoryId) {
     if (redirectOnMismatch) redirect(`/product/${initialParams.id}`)
   }
 

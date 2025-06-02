@@ -9,28 +9,27 @@ export default class Cart {
 
   constructor(cart: CartState) {
     this.productsRaw = [...cart.items]
-    this.productsDetails = cart.itemsDetails.map(id => { 
-        const quantity = cart.items.find(item => item.productId === id.product.id)?.quantity
-        return new ProductDetails(id.product, id.products, id.pattern, quantity )
-      }
-    )
+    this.productsDetails = cart.itemsDetails.map((id) => {
+      const quantity = cart.items.find((item) => item.productId === id.product.id)?.quantity
+      return new ProductDetails(id.product, id.products, id.pattern, quantity)
+    })
   }
 
-  get partialSum (): number {
+  get partialSum(): number {
     const ps = this.productsDetails.reduce((sum: Money, item) => {
-    const moneyTotalPrice = new Money(item.totalPrice)
-    return sum.add(moneyTotalPrice)
+      const moneyTotalPrice = new Money(item.totalPrice)
+      return sum.add(moneyTotalPrice)
     }, new Money(0))
     return ps.toFloat()
   }
 
-  get totalSum () : number {
+  get totalSum(): number {
     const moneyPartialSum = new Money(this.partialSum)
     const moneyCostOfDelivery = new Money(this.estimatedCostOfDelivery)
     return moneyPartialSum.add(moneyCostOfDelivery).toFloat()
   }
 
-  get dataInconsistency () : boolean {
+  get dataInconsistency(): boolean {
     return this.productsDetails.length !== this.productsRaw.length
   }
 }

@@ -4,8 +4,8 @@ import { ThemeProvider, createTheme } from '@mui/material/styles'
 import { CacheProvider } from '@emotion/react'
 import clientSideEmotionCache from '../utils/emotionCache'
 import CssBaseline from '@mui/material/CssBaseline'
-import { Provider } from "react-redux"
-import store from "../store/store"
+import { Provider } from 'react-redux'
+import store from '../store/store'
 import InnerClientLayout from '../InnerClientLayout'
 
 const theme = createTheme({
@@ -22,7 +22,7 @@ export default function ClientProviders({ children }: { children: React.ReactNod
         <ThemeProvider theme={theme}>
           <>
             <CssBaseline />
-            <InnerClientLayout children={children}/>
+            <InnerClientLayout children={children} />
           </>
         </ThemeProvider>
       </CacheProvider>

@@ -21,9 +21,7 @@ const SortSelect = ({ currentSort, defaultValue, sortOptions }: SortSelectProps)
   const searchParams = useSearchParams()
   const theme = useTheme()
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'))
-  const styles = isSmallScreen 
-    ? { textAlign: 'center' }
-    : {}
+  const styles = isSmallScreen ? { textAlign: 'center' } : {}
 
   const changeSort = (event) => {
     const newSortValue = event.target.value as string
@@ -35,21 +33,16 @@ const SortSelect = ({ currentSort, defaultValue, sortOptions }: SortSelectProps)
   }
 
   return (
-    <FormControl 
-      fullWidth
-    >
-      <Select 
-        value={intSortValue} 
-        defaultValue={defaultValue} 
-        onChange={changeSort} 
+    <FormControl fullWidth>
+      <Select
+        value={intSortValue}
+        defaultValue={defaultValue}
+        onChange={changeSort}
         displayEmpty
         sx={styles}
       >
-        {sortOptions.map(opt => (
-          <MenuItem 
-            key={opt.value} 
-            value={opt.value}
-          >
+        {sortOptions.map((opt) => (
+          <MenuItem key={opt.value} value={opt.value}>
             {opt.text}
           </MenuItem>
         ))}

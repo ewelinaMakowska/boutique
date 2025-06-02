@@ -1,11 +1,10 @@
-
 import '../src/models/modelsRegistration'
 import sequelize from '../src/config/database'
 import { Product } from '../src/models/Product'
 import 'dotenv/config'
 
 async function main() {
-  await sequelize.authenticate();
+  await sequelize.authenticate()
   console.log('🔌 Połączono z bazą danych')
 
   const product = await Product.findByPk(11)

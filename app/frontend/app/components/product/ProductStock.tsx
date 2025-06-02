@@ -6,22 +6,17 @@ interface ProductStockProps {
 
 const ProductStock = ({ stock }: ProductStockProps) => {
   return (
-    <div 
-      style={
-        { marginTop: '10px',
-          marginBottom: 0
-        }}
-      >
+    <div style={{ marginTop: '10px', marginBottom: 0 }}>
       <h3 style={{ display: 'inline-block' }}>Dostępność:</h3>
-      <p 
+      <p
         className="text-gray-500"
-        style={{ 
+        style={{
           marginTop: '0px',
           marginLeft: '10px',
-          display: 'inline-block'
+          display: 'inline-block',
         }}
       >
-        { stock === 0 ? 'produkt niedostępny' : `${stock} szt.`}
+        {stock === 0 ? 'produkt niedostępny' : `${stock} szt.`}
       </p>
     </div>
   )

@@ -4,7 +4,7 @@ interface CircularLoaderPropsInterface {
   message?: string
 }
 
-const CircularLoader = ({ message } : CircularLoaderPropsInterface) => {
+const CircularLoader = ({ message }: CircularLoaderPropsInterface) => {
   const displayMessage = message || 'Ładowanie produktów...'
   return (
     <div
@@ -31,7 +31,7 @@ const CircularLoader = ({ message } : CircularLoaderPropsInterface) => {
             textAlign: 'center',
           }}
         >
-          { displayMessage }
+          {displayMessage}
         </p>
       </div>
     </div>

@@ -7,11 +7,11 @@ import { useSelector } from 'react-redux'
 import Badge from '@mui/material/Badge'
 
 interface CartBadgeProps {
-  InsideIconComponent: React.ComponentType<React.SVGProps<SVGSVGElement>>,
+  InsideIconComponent: React.ComponentType<React.SVGProps<SVGSVGElement>>
   insideIconComponentClass?: string
 }
 
-const CartBadge = ({ InsideIconComponent, insideIconComponentClass = '' } : CartBadgeProps) => {  
+const CartBadge = ({ InsideIconComponent, insideIconComponentClass = '' }: CartBadgeProps) => {
   const items = useSelector((state: RootState) => state.cart.items)
   const [mounted, setMounted] = useState(false)
   const numberOfPieces = items?.reduce((sum, item) => sum + item.quantity, 0)
@@ -20,27 +20,26 @@ const CartBadge = ({ InsideIconComponent, insideIconComponentClass = '' } : Cart
     setMounted(true)
   }, [])
 
-  return mounted 
-    ? (
-    <Badge 
+  return mounted ? (
+    <Badge
       badgeContent={numberOfPieces}
       aria-label={`Number of products in cart: ${numberOfPieces}`}
-      color='primary'
+      color="primary"
       overlap="circular"
       anchorOrigin={{
         vertical: 'top',
         horizontal: 'right',
       }}
       sx={{
-      '& .MuiBadge-badge': {
-        right: '0px',
-        top: '-5px',
-        }
+        '& .MuiBadge-badge': {
+          right: '0px',
+          top: '-5px',
+        },
       }}
     >
       <InsideIconComponent className={insideIconComponentClass} />
-    </Badge>)
-    : null
+    </Badge>
+  ) : null
 }
 
 export default CartBadge

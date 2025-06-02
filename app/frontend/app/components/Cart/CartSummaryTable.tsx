@@ -3,16 +3,20 @@ import TableBody from '@mui/material/TableBody'
 import TableCell from '@mui/material/TableCell'
 import TableContainer from '@mui/material/TableContainer'
 import TableRow from '@mui/material/TableRow'
-import TableFooter from '@mui/material/TableFooter';
+import TableFooter from '@mui/material/TableFooter'
 import MoneyDisplay from '../MoneyDisplay'
 import styles from './Cart.module.scss'
 
 interface CartSummaryTableInterface {
   estimatedCostOfDelivery: number
-  partialSum: number,
+  partialSum: number
   totalSum: number
 }
-const CartSummaryTable = ({ estimatedCostOfDelivery, partialSum, totalSum } : CartSummaryTableInterface) => {
+const CartSummaryTable = ({
+  estimatedCostOfDelivery,
+  partialSum,
+  totalSum,
+}: CartSummaryTableInterface) => {
   const rows = [
     { name: 'Suma częściowa', amount: partialSum },
     { name: 'Szacowany koszt wysyłki', amount: estimatedCostOfDelivery },
@@ -33,7 +37,9 @@ const CartSummaryTable = ({ estimatedCostOfDelivery, partialSum, totalSum } : Ca
           </TableBody>
           <TableFooter>
             <TableRow>
-              <TableCell className={styles['table-summary']}><b>Suma</b></TableCell>
+              <TableCell className={styles['table-summary']}>
+                <b>Suma</b>
+              </TableCell>
               <TableCell align="right" className={styles['table-summary']}>
                 <b>
                   <MoneyDisplay amount={totalSum} />
@@ -42,8 +48,8 @@ const CartSummaryTable = ({ estimatedCostOfDelivery, partialSum, totalSum } : Ca
             </TableRow>
           </TableFooter>
         </Table>
-    </TableContainer>
-  </div>
+      </TableContainer>
+    </div>
   )
 }
 
