@@ -65,7 +65,13 @@ const displayPage = true
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
               <h2 style={{ marginBottom: '50px' }}>Podsumowanie zamówienia</h2>
-              lista produktów bez edycji z podumowaniem
+              <div>
+                <h3>W Twoim koszyku:</h3>
+                lista produktów bez edycji 
+              </div>
+              suma częściowa
+              koszt wysyłki
+              suma
               przycisk
             </div>
           </Grid>
