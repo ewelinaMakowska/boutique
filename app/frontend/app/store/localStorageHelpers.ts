@@ -1,4 +1,4 @@
-import type { CartState } from './cartSlice'
+import type { CartState } from '../types/CartTypes'
 
 export function loadCartItemsFromStorage(): Array<Record<string, unknown>> | null {
   try {
