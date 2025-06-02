@@ -10,14 +10,22 @@ import { useSyncCartProductDetails } from '../../hooks/useSyncCartProductDetails
 import Cart from '../../models/Cart'
 import CircularLoader from '../CircularLoader'
 import Link from 'next/link'
+import Order from '../../models/Order'
 
 interface CheckoutClientPageProps {
 }
 
 const CheckoutClientPage = ({
 }: CheckoutClientPageProps) => {
+const cartState: CartState = useSelector((state: RootState) => state.cart)
+const hasProducts = cartState.itemsDetails.length > 0
+const order = hasProducts ? new Order(cartState.itemsDetails) : null
+console.log('items details', cartState.itemsDetails)
+console.log('order', order)
+
 const displayPage = true
 
+//zamrozić produkty z koszyka
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>
