@@ -2,8 +2,7 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
 import ReqSender from '../api/reqSender'
 import qs from 'qs'
 import type { RootState } from './store'
-import { CartItem, CartState } from '../types/CartTypes'
-import ProductDetails from '../models/ProductDetails'
+import { CartItem, CartState, RawProductDetails } from '../types/CartTypes'
 import { extractProductsDetailsFromServer } from '../services/cartServiceHelpers'
 
 const initialState: CartState = {
@@ -123,7 +122,7 @@ const cartSlice = createSlice({
 })
 
 export const fetchProductsDetails = createAsyncThunk<
-  ProductDetails[], //type of return value
+  RawProductDetails[], //type of return value
   void, //type of arguments            
   { state: RootState }
 >(
