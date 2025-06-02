@@ -69,7 +69,7 @@ const CheckoutClientPage = ({
 
               <div className={styles['client-data']}>
                 <h2 style={{ marginBottom: '50px' }}>Sposób dostawy</h2>
-                do wyboru
+                do wyboru paczkomat lub kuriers
               </div>
 
               <div className={styles['client-data']}>
