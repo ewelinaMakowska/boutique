@@ -11,21 +11,21 @@ import Cart from '../../models/Cart'
 import CircularLoader from '../CircularLoader'
 import Link from 'next/link'
 import Order from '../../models/Order'
+import CheckoutProductsList from './CheckoutProductsList'
 
 interface CheckoutClientPageProps {
 }
 
 const CheckoutClientPage = ({
 }: CheckoutClientPageProps) => {
-const cartState: CartState = useSelector((state: RootState) => state.cart)
-const hasProducts = cartState.itemsDetails.length > 0
-const order = hasProducts ? new Order(cartState.itemsDetails) : null
-console.log('items details', cartState.itemsDetails)
-console.log('order', order)
+  const cartState: CartState = useSelector((state: RootState) => state.cart)
+  const hasProducts = cartState.itemsDetails.length > 0
+  const order = hasProducts ? new Order(cartState.itemsDetails) : null
+  console.log('items details', cartState.itemsDetails)
+  console.log('order', order)
 
-const displayPage = true
+const displayPage = order !== null
 
-//zamrozić produkty z koszyka
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>
@@ -75,7 +75,7 @@ const displayPage = true
               <h2 style={{ marginBottom: '50px' }}>Podsumowanie zamówienia</h2>
               <div>
                 <h3>W Twoim koszyku:</h3>
-                lista produktów bez edycji 
+                <CheckoutProductsList products={order.products} />
               </div>
               suma częściowa
               koszt wysyłki

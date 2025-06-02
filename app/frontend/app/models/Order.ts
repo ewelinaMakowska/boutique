@@ -1,20 +1,10 @@
 import { RawProductDetails } from "../types/CartTypes"
+import { OrderProduct, type status } from '../types/OrderTypes'
 import ProductDetails from "./ProductDetails"
-
-interface OrderProduct {
-  productId: string,
-  modelId: string,
-  modelName: string,
-  price: number,
-  totalPrice: number,
-  size: string | null
-  color: string | null
-  quantity: number
-}
 
 export default class Order {
   products: Array<OrderProduct>
-  status: 'new' | 'draft' | 'awaiting_payment' | 'paid' | 'paymentFailed' | 'cancelled' | 'processing' | 'shipped' | 'delivered' | 'refunded'
+  status: status
   paymentMethod: string
   shippingMethod: string
   clientAddress: string
@@ -37,7 +27,8 @@ export default class Order {
         totalPrice: details.totalPrice,
         quantity: details.quantity,
         size: details.product.size,
-        color: details.product.color
+        color: details.product.color,
+        imageUrl: details.productPattern.image
       }
     })
     this.status = 'new'
