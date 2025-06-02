@@ -1,6 +1,8 @@
 services:
   web:
-    build: ./app/frontend
+    build: 
+      context: ./app/frontend
+      dockerfile: Dockerfile.dev
     ports:
       - "3000:3000"
     env_file:
@@ -15,7 +17,7 @@ services:
   backend:
     build:
       context: ./app/backend
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
     ports:
       - "5000:5000"
     env_file:

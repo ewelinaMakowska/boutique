@@ -31,7 +31,7 @@ export const getMultipleFilterCondition = (
   }
 }
 
-export const deepSnakeCase = (input: any): any => {
+export const deepSnakeCase = (input: unknown): unknown => {
   if (Array.isArray(input)) {
     return input.map(deepSnakeCase)
   }
