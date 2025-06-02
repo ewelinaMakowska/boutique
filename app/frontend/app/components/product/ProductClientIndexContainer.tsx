@@ -19,7 +19,7 @@ const ProductClientIndexContainer = ({
   sortOptions
 }: ProductClientIndexProps) => {  
   const [intProducts, setintProducts] = useState(initialResponse?.data)
-  const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination.totalPages)
+  const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination?.totalPages)
 
   const loaded = Array.isArray(initialResponse?.data)
   const noProducts = loaded && !initialResponse?.data.length
@@ -32,7 +32,7 @@ const ProductClientIndexContainer = ({
 
   useEffect(() => {
     setintProducts(initialResponse?.data)
-    setIntTotalPages(initialResponse?.pagination.totalPages)
+    setIntTotalPages(initialResponse?.pagination?.totalPages)
   }, [initialResponse])
 
   return (

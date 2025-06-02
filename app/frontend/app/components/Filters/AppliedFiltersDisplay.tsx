@@ -22,7 +22,7 @@ const AppliedFiltersDisplay = ({ filters }: AppliedFiltersDisplayProps) => {
   const isValueTruthy = (value: string): boolean => !['false', ''].includes(value)
 
   const getAppliedFilters = (): FilterEntry[] => {
-    return filters.availableFilters.flatMap((filter) => {
+    return filters?.availableFilters.flatMap((filter) => {
       const values = searchParams.getAll(filter)
       return values.filter(isValueTruthy).map(value => [filter, value] as FilterEntry)
     })
@@ -42,7 +42,7 @@ const AppliedFiltersDisplay = ({ filters }: AppliedFiltersDisplayProps) => {
 
   return (
     <div className={styles['applied-filters-wrapper']}>
-      {appliedFilters.map(([filterKey, rawValue], index) => {
+      {appliedFilters?.map(([filterKey, rawValue], index) => {
         const filterName = withCapitalLetter(lang.t(filterKey))
         const filterValue = lang.t(rawValue)
         const label = filterValue === 'true' ? filterName : `${filterName}: ${filterValue}`
