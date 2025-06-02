@@ -1,13 +1,13 @@
-import type { CartState } from '../types/CartTypes'
+import type { CartState, CartItem } from '../types/CartTypes'
 
-export function loadCartItemsFromStorage(): Array<Record<string, unknown>> | null {
+export function loadCartItemsFromStorage(): Array<CartItem> {
   try {
     const data = localStorage.getItem('cartItems')
     return data ? JSON.parse(data) : []
   } catch {
     return []
   }
-}
+} 
 
 export function saveCartItemsToStorage(cartState: CartState) {
   try {
