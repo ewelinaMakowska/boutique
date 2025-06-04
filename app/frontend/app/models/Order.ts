@@ -8,8 +8,10 @@ export default class Order {
   paymentMethod: string
   shippingMethod: string
   clientAddress: string
+  clientCountry: string | null
   clientName: string
   clientPhoneNumber: string
+  parcelLocker: string | null
  
   constructor (products: Array<RawProductDetails> ) {
     if (products.length === 0) {
