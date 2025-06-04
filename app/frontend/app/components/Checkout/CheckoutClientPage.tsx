@@ -14,11 +14,9 @@ import Order from '../../models/Order'
 import CheckoutProductsList from './CheckoutProductsList'
 import ClientDataForm from './ClientDataForm'
 
-interface CheckoutClientPageProps {
-}
+interface CheckoutClientPageProps {}
 
-const CheckoutClientPage = ({
-}: CheckoutClientPageProps) => {
+const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const hasProducts = cartState.itemsDetails.length > 0
   const order = hasProducts ? new Order(cartState.itemsDetails) : null
@@ -32,17 +30,18 @@ const CheckoutClientPage = ({
         <h1>Finalizacja zamówienia</h1>
       </Grid>
 
-      { !displayPage && (
-          <Grid size={{ xs: 12 }}>
-            <div className='centered-things-wrapper'>
-              <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
-              <Link href="/product/all" className="btn">Nasza oferta</Link>
-            </div>
-          </Grid>
-        )
-      }
+      {!displayPage && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
+            <Link href="/product/all" className="btn">
+              Nasza oferta
+            </Link>
+          </div>
+        </Grid>
+      )}
 
-   {/*    {cartLoading && (
+      {/*    {cartLoading && (
         <Grid size={{ xs: 12 }}>
           <div className={styles['info-wrapper']}>
             <CircularLoader message="Ładowanie koszyka..." />
@@ -58,7 +57,7 @@ const CheckoutClientPage = ({
         </Grid>
       )} */}
 
-      { displayPage && (
+      {displayPage && (
         <Grid container spacing={2} size={12}>
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
@@ -76,7 +75,6 @@ const CheckoutClientPage = ({
                 <h2 style={{ marginBottom: '50px' }}>Forma płatności</h2>
                 stripe
               </div>
-          
             </div>
           </Grid>
 
@@ -87,10 +85,7 @@ const CheckoutClientPage = ({
                 <h3>W Twoim koszyku:</h3>
                 <CheckoutProductsList products={order.products} />
               </div>
-              suma częściowa
-              koszt wysyłki
-              suma
-              przycisk
+              suma częściowa koszt wysyłki suma przycisk
             </div>
           </Grid>
         </Grid>

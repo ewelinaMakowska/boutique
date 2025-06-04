@@ -8,7 +8,7 @@ interface CheckoutProductsListPropsInterface {
   products: Array<OrderProduct>
 }
 
-const CheckoutProductsList = ({ products } : CheckoutProductsListPropsInterface) => {
+const CheckoutProductsList = ({ products }: CheckoutProductsListPropsInterface) => {
   const lang = useLang()
 
   return (

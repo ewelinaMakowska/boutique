@@ -1,6 +1,6 @@
-import { RawProductDetails } from "../types/CartTypes"
+import { RawProductDetails } from '../types/CartTypes'
 import { OrderProduct, type status } from '../types/OrderTypes'
-import ProductDetails from "./ProductDetails"
+import ProductDetails from './ProductDetails'
 
 export default class Order {
   products: Array<OrderProduct>
@@ -13,14 +13,14 @@ export default class Order {
   clientPhoneNumber: string
   parcelLocker: string | null
   message: string | null
- 
-  constructor (products: Array<RawProductDetails> ) {
+
+  constructor(products: Array<RawProductDetails>) {
     if (products.length === 0) {
       const error = new Error('order must have at least 1 product')
       throw error
     }
 
-    this.products = products.map(p => {
+    this.products = products.map((p) => {
       const details = new ProductDetails(p.product, p.products, p.pattern, p.quantity)
       return {
         productId: details.product.id,
@@ -31,21 +31,21 @@ export default class Order {
         quantity: details.quantity,
         size: details.product.size,
         color: details.product.color,
-        imageUrl: details.productPattern.image
+        imageUrl: details.productPattern.image,
       }
     })
     this.status = 'new'
   }
 
-  get productsCost () {
+  get productsCost() {
     return 1
   }
 
-  get shippingCost () {
+  get shippingCost() {
     return 2
   }
 
-  get totalCost () {
+  get totalCost() {
     return 3
   }
 }
