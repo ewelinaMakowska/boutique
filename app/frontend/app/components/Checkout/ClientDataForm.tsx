@@ -1,41 +1,18 @@
 'use client'
 
 import styles from './Checkout.module.scss'
-import { useForm } from 'react-hook-form'
-import { yupResolver } from '@hookform/resolvers/yup'
-import * as yup from 'yup'
 import { TextField } from '@mui/material'
 import Grid from '@mui/material/Grid2'
+import { Control, UseFormRegister, FieldErrors } from "react-hook-form"
+import { ClientDataFormValues } from '../../types/OrderTypes'
 
-interface ClientDataFormProps {}
+interface ClientDataFormProps {
+  control: Control<ClientDataFormValues>
+  register: UseFormRegister<ClientDataFormValues>
+  errors: FieldErrors<ClientDataFormValues>
+}
 
-const ClientDataForm = ({}: ClientDataFormProps) => {
-  const schema = yup.object({
-    fullName: yup.string().required('Podaj imię i nazwisko'),
-    email: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
-    phone: yup
-      .string()
-      .required('Podaj numer telefonu')
-      .matches(/^[0-9]{9}$/, 'Podaj 9-cyfrowy numer telefonu bez spacji'),
-    street: yup.string().required('Podaj ulicę i numer domu/mieszkania'),
-    postalCode: yup
-      .string()
-      .required('Podaj kod pocztowy')
-      .matches(/^\d{2}-\d{3}$/, 'Format kodu: 12-345'),
-    city: yup.string().required('Podaj miasto'),
-    country: yup.string().required('Podaj kraj'),
-    comments: yup.string(),
-  })
-
-  const {
-    register,
-    formState: { errors },
-    watch,
-  } = useForm({
-    resolver: yupResolver(schema),
-    mode: 'onChange',
-  })
-
+const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
   return (
     <Grid container spacing={2} size={12}>
       <Grid container size={12}>

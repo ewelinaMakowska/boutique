@@ -21,3 +21,14 @@ export type status =
   | 'shipped'
   | 'delivered'
   | 'refunded'
+
+export interface ClientDataFormValues {
+  fullName: string
+  email: string
+  phone: string
+  street: string
+  postalCode: string
+  city: string
+  country: string
+  comments?: string
+}
