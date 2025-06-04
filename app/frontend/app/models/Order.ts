@@ -12,6 +12,7 @@ export default class Order {
   clientName: string
   clientPhoneNumber: string
   parcelLocker: string | null
+  message: string | null
  
   constructor (products: Array<RawProductDetails> ) {
     if (products.length === 0) {
