@@ -32,7 +32,7 @@ const ClientDataForm = ({
   })
 
   return (
-    <Box component="form" sx={{ maxWidth: 500, mx: "auto", mt: 4 }}>
+    <Box component="form" sx={{ mx: "auto", mt: 4 }}>
       <TextField
         label="Imię i nazwisko"
         fullWidth
