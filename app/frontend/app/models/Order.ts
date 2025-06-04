@@ -7,12 +7,15 @@ export default class Order {
   status: status
   paymentMethod: string
   shippingMethod: string
-  clientAddress: string
-  clientCountry: string | null
-  clientName: string
-  clientPhoneNumber: string
   parcelLocker: string | null
-  message: string | null
+  clientFullName: string
+  clientStreetAndNumber: string
+  clientPostalCode: string
+  clientCity: string
+  clientCountry: string | null
+  clientPhoneNumber: string
+  clientEmail: string
+  clientMessage: string | null
 
   constructor(products: Array<RawProductDetails>) {
     if (products.length === 0) {
