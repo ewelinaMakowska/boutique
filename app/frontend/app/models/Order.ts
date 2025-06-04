@@ -15,7 +15,7 @@ export default class Order {
   clientCountry: string | null
   clientPhoneNumber: string
   clientEmail: string
-  clientMessage: string | null
+  clientComments: string | null
 
   constructor(products: Array<RawProductDetails>) {
     if (products.length === 0) {

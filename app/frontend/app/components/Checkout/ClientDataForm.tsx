@@ -21,9 +21,9 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="Imię i nazwisko"
             fullWidth
             margin="normal"
-            {...register('fullName')}
-            error={!!errors.fullName}
-            helperText={errors.fullName?.message}
+            {...register('clientFullName')}
+            error={!!errors.clientFullName}
+            helperText={errors.clientFullName?.message}
           />
         </Grid>
       </Grid>
@@ -34,9 +34,9 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="E-mail"
             fullWidth
             margin="normal"
-            {...register('email')}
-            error={!!errors.email}
-            helperText={errors.email?.message}
+            {...register('clientEmail')}
+            error={!!errors.clientEmail}
+            helperText={errors.clientEmail?.message}
           />
         </Grid>
 
@@ -45,9 +45,9 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="Telefon"
             fullWidth
             margin="normal"
-            {...register('phone')}
-            error={!!errors.phone}
-            helperText={errors.phone?.message}
+            {...register('clientPhone')}
+            error={!!errors.clientPhone}
+            helperText={errors.clientPhone?.message}
             inputProps={{ maxLength: 9 }}
           />
         </Grid>
@@ -59,9 +59,9 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="Ulica i numer domu/mieszkania"
             fullWidth
             margin="normal"
-            {...register('street')}
-            error={!!errors.street}
-            helperText={errors.street?.message}
+            {...register('clientStreetAndNumber')}
+            error={!!errors.clientStreetAndNumber}
+            helperText={errors.clientStreetAndNumber?.message}
           />
         </Grid>
       </Grid>
@@ -72,9 +72,9 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="Kod pocztowy"
             fullWidth
             margin="normal"
-            {...register('postalCode')}
-            error={!!errors.postalCode}
-            helperText={errors.postalCode?.message}
+            {...register('clientPostalCode')}
+            error={!!errors.clientPostalCode}
+            helperText={errors.clientPostalCode?.message}
             inputProps={{ maxLength: 6 }}
           />
         </Grid>
@@ -84,9 +84,9 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="Miasto"
             fullWidth
             margin="normal"
-            {...register('city')}
-            error={!!errors.city}
-            helperText={errors.city?.message}
+            {...register('clientCity')}
+            error={!!errors.clientCity}
+            helperText={errors.clientCity?.message}
           />
         </Grid>
       </Grid>
@@ -97,9 +97,9 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="Kraj"
             fullWidth
             margin="normal"
-            {...register('country')}
-            error={!!errors.country}
-            helperText={errors.country?.message}
+            {...register('clientCountry')}
+            error={!!errors.clientCountry}
+            helperText={errors.clientCountry?.message}
           />
         </Grid>
       </Grid>
@@ -110,7 +110,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
             label="Uwagi do zamówienia (opcjonalnie)"
             fullWidth
             margin="normal"
-            {...register('comments')}
+            {...register('clientComments')}
             multiline
             rows={3}
           />

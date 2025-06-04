@@ -29,20 +29,20 @@ const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
   console.log('order', order)
 
   const schema = yup.object({
-    fullName: yup.string().required('Podaj imię i nazwisko'),
-    email: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
-    phone: yup
+    clientFullName: yup.string().required('Podaj imię i nazwisko'),
+    clientEmail: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
+    clientPhone: yup
       .string()
       .required('Podaj numer telefonu')
       .matches(/^[0-9]{9}$/, 'Podaj 9-cyfrowy numer telefonu bez spacji'),
-    street: yup.string().required('Podaj ulicę i numer domu/mieszkania'),
-    postalCode: yup
+    clientStreetAndNumber: yup.string().required('Podaj ulicę i numer domu/mieszkania'),
+    clientPostalCode: yup
       .string()
       .required('Podaj kod pocztowy')
       .matches(/^\d{2}-\d{3}$/, 'Format kodu: 12-345'),
-    city: yup.string().required('Podaj miasto'),
-    country: yup.string().required('Podaj kraj'),
-    comments: yup.string(),
+    clientCity: yup.string().required('Podaj miasto'),
+    clientCountry: yup.string().required('Podaj kraj'),
+    clientComments: yup.string(),
   })
 
   const {
@@ -54,18 +54,23 @@ const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
     resolver: yupResolver(schema),
     mode: 'onChange',
     defaultValues: {
-      fullName: '',
-      email: '',
-      phone: '',
-      street: '',
-      postalCode: '',
-      city: '',
-      country: '',
-      comments: '',
+      clientFullName: '',
+      clientEmail: '',
+      clientPhone: '',
+      clientStreetAndNumber: '',
+      clientPostalCode: '',
+      clientCity: '',
+      clientCountry: '',
+      clientComments: '',
     },
   })
 
   const formClientData : Partial<ClientDataFormValues> = useWatch({ control })
+  if (order) {
+    for (const k of Object.keys(formClientData)) order[k] = formClientData[k]
+  }
+
+  console.log('Order', order)
 
   return (
     <Grid container spacing={2} className="page-container">

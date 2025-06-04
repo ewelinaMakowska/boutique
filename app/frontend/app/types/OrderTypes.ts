@@ -23,12 +23,12 @@ export type status =
   | 'refunded'
 
 export interface ClientDataFormValues {
-  fullName: string
-  email: string
-  phone: string
-  street: string
-  postalCode: string
-  city: string
-  country: string
-  comments?: string
+  clientFullName: string
+  clientEmail: string
+  clientPhone: string
+  clientStreetAndNumber: string
+  clientPostalCode: string
+  clientCity: string
+  clientCountry: string
+  clientComments?: string
 }
