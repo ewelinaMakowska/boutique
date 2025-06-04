@@ -40,15 +40,19 @@ export default class Order {
     this.status = 'new'
   }
 
-  get productsCost() {
+  get address () : string {
+    return `${this.clientStreetAndNumber}, ${this.clientPostalCode} ${this.clientCity}, ${this.clientCountry}`
+  }
+
+  get productsCost () {
     return 1
   }
 
-  get shippingCost() {
+  get shippingCost () {
     return 2
   }
 
-  get totalCost() {
+  get totalCost () {
     return 3
   }
 }
