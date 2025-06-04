@@ -4,7 +4,7 @@ import styles from './Checkout.module.scss'
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import * as yup from "yup"
-import { TextField, Box, Typography } from "@mui/material"
+import { TextField, Box } from "@mui/material"
 
 interface ClientDataFormProps {
 }
@@ -22,6 +22,7 @@ const ClientDataForm = ({
     .required("Podaj kod pocztowy")
     .matches(/^\d{2}-\d{3}$/, "Format kodu: 12-345"),
   city: yup.string().required("Podaj miasto"),
+  country: yup.string().required("Podaj kraj"),
   comments: yup.string()
 })
 
@@ -83,6 +84,14 @@ const ClientDataForm = ({
         helperText={errors.city?.message}
       />
       <TextField
+        label="Kraj"
+        fullWidth
+        margin="normal"
+        {...register("country")}
+        error={!!errors.country}
+        helperText={errors.country?.message}
+      />
+      <TextField
         label="Uwagi do zamówienia (opcjonalnie)"
         fullWidth
         margin="normal"
@@ -90,7 +99,6 @@ const ClientDataForm = ({
         multiline
         rows={3}
       />
-      kraj
     </Box>
   )
 }
