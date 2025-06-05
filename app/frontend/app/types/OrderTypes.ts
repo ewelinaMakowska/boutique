@@ -59,13 +59,13 @@ export interface RawOrder {
   products: Array<OrderProduct>
   status: status
   paymentMethod: string
-  shippingMethod: ShippingOption['value']
+  shippingMethod: ShippingOption['value'] | ''
   parcelLocker: string | null
   clientFullName: string
   clientStreetAndNumber: string
   clientPostalCode: string
   clientCity: string
-  clientCountry: string | null
+  clientCountry: string
   clientPhoneNumber: string
   clientEmail: string
   clientComments: string | null

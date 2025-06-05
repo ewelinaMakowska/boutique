@@ -1,48 +1,32 @@
+import { ErrorRounded } from '@mui/icons-material'
 import { RawProductDetails } from '../types/CartTypes'
 import { OrderProduct, type status, type ShippingOption, RawOrder } from '../types/OrderTypes'
 import ProductDetails from './ProductDetails'
 
 export default class Order {
-  products: Array<OrderProduct>
+  products: Array<OrderProduct> = []
   status: status
   paymentMethod: string
-  shippingMethod: ShippingOption['value']
+  shippingMethod: ShippingOption['value'] | ''
   parcelLocker: string | null
   clientFullName: string
   clientStreetAndNumber: string
   clientPostalCode: string
   clientCity: string
   clientCountry: string | null
-  clientPhoneNumber: string
+  clientPhoneNumber: string | null
   clientEmail: string
   clientComments: string | null
 
-  constructor(products: Array<RawProductDetails>, rawOrder?: RawOrder) {
-    if (rawOrder) {
-      Object.assign(this, rawOrder)
-      return
+  constructor(products?: Array<RawProductDetails>, rawOrder?: RawOrder) {
+    if (!products) {
+      const error = new Error('muszą być przekazane produkty')
+      throw Error
     }
-
-    if (products.length === 0) {
-      const error = new Error('order must have at least 1 product')
-      throw error
-    }
-
-    this.products = products.map((p) => {
-      const details = new ProductDetails(p.product, p.products, p.pattern, p.quantity)
-      return {
-        productId: details.product.id,
-        modelId: details.productPattern.id,
-        modelName: details.productPattern.name,
-        price: details.price,
-        totalPrice: details.totalPrice,
-        quantity: details.quantity,
-        size: details.product.size,
-        color: details.product.color,
-        imageUrl: details.productPattern.image,
-      }
-    })
+    
+    if (rawOrder) Object.assign(this, rawOrder)
     this.status = 'new'
+    this.deserializeRawProducts(products)
   }
 
   get address () : string {
@@ -59,5 +43,27 @@ export default class Order {
 
   get totalCost () {
     return 3
+  }
+
+  get hasProducts () : boolean {
+    return this.products.length > 0
+  }
+
+  deserializeRawProducts (rawProducts: Array<RawProductDetails>) {
+    console.log('rawProds', rawProducts)
+    this.products = rawProducts.map((p) => {
+      const details = new ProductDetails(p.product, p.products, p.pattern, p.quantity)
+      return {
+        productId: details.product.id,
+        modelId: details.productPattern.id,
+        modelName: details.productPattern.name,
+        price: details.price,
+        totalPrice: details.totalPrice,
+        quantity: details.quantity,
+        size: details.product.size,
+        color: details.product.color,
+        imageUrl: details.productPattern.image,
+      }
+    })
   }
 }

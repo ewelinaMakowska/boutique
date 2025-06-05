@@ -4,7 +4,7 @@ import styles from './Checkout.module.scss'
 import { useState } from 'react'
 import { Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material'
 import Grid from '@mui/material/Grid2'
-import { shippingOptions } from '../../models/Order'
+import { shippingOptions } from '../../types/OrderTypes'
 import ParcelLockerSelector from './ParcelLockerSelector'
 
 interface ShippingMethodFormProps {
