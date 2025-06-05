@@ -32,3 +32,41 @@ export interface ClientDataFormValues {
   clientCountry: string
   clientComments?: string
 }
+
+export const companyAddress = 'ul. Kwiatowa 1, Nibylandia'
+
+export const shippingOptions = [
+  { 
+    text: 'Kurier Inpost',
+    price: 19.99,
+    value: 'inPostDelivery'
+  },
+  { 
+    text: 'Paczkomat Inpost',
+    price: 12.99,
+    value: 'inPostParcelLocker'
+  },
+  { 
+    text: `Odbiór osobisty (pod adresem: ${companyAddress})`,
+    price: 0,
+    value: 'personalCollection'
+  }
+] as const
+
+export type ShippingOption = typeof shippingOptions[number]
+
+export interface RawOrder {
+  products: Array<OrderProduct>
+  status: status
+  paymentMethod: string
+  shippingMethod: ShippingOption['value']
+  parcelLocker: string | null
+  clientFullName: string
+  clientStreetAndNumber: string
+  clientPostalCode: string
+  clientCity: string
+  clientCountry: string | null
+  clientPhoneNumber: string
+  clientEmail: string
+  clientComments: string | null
+}

@@ -24,8 +24,12 @@ interface CheckoutClientPageProps {}
 const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const hasProducts = cartState.itemsDetails.length > 0
-  const order = hasProducts ? new Order(cartState.itemsDetails) : null
+  const [order, setOrder] = useState(hasProducts ? new Order(cartState.itemsDetails) : null)
   const displayPage = order !== null
+
+  useEffect(() => {
+    if (hasProducts) setOrder(new Order(cartState.itemsDetails))
+  }, [hasProducts])
 
   console.log('order', order)
 
@@ -67,9 +71,31 @@ const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
   })
 
   const formClientData : Partial<ClientDataFormValues> = useWatch({ control })
-  if (order) for (const k of Object.keys(formClientData)) order[k] = formClientData[k]
+  if (order) for (const k of Object.keys(formClientData)) {
+    order[k] = formClientData[k]
+  }
 
-  const handleShippingMethodChange = (event) => order.shippingMethod = event.target.value
+  const handleShippingMethodChange = (event) => {
+    setOrder(prev => { 
+      if (!prev) return prev
+      return {
+        ...prev, 
+        shippingMethod: event.target.value
+      }
+    })
+  }
+
+  const handleParcelLockerSelect = (point) => {
+    console.log('point', point, typeof point)
+  }
+  const [showParcelLockerSelector, setShowParcelLockerSelector] = useState(order?.shippingMethod === 'inPostParcelLocker')
+
+  useEffect(() => {
+    console.log('shipping method watcher')
+    order?.shippingMethod === 'inPostParcelLocker' 
+      ? setShowParcelLockerSelector(true)
+      : setShowParcelLockerSelector(false)
+  }, [order, order?.shippingMethod])
 
   console.log('Order', order)
 
@@ -123,6 +149,8 @@ const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
                 <h2 style={{ marginBottom: '50px' }}>Sposób dostawy</h2>
                 <ShippingMethodForm 
                   handleChange={handleShippingMethodChange}
+                  handleParcelLockerSelect={handleParcelLockerSelect}
+                  showParcelLockerSelector={showParcelLockerSelector}
                 />
               </div>
 

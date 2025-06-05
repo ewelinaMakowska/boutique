@@ -1,16 +1,19 @@
 'use client'
 
 import styles from './Checkout.module.scss'
+import { useState } from 'react'
 import { Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import { shippingOptions } from '../../models/Order'
+import ParcelLockerSelector from './ParcelLockerSelector'
 
 interface ShippingMethodFormProps {
   handleChange: (event) => void
+  handleParcelLockerSelect: (any) => void
+  showParcelLockerSelector: boolean
 }
 
-const ShippingMethodForm = ({ handleChange }: ShippingMethodFormProps) => {
-
+const ShippingMethodForm = ({ handleChange, handleParcelLockerSelect, showParcelLockerSelector }: ShippingMethodFormProps) => {
   return (
     <Grid container size={12}>
       <Grid container size={12}>
@@ -31,6 +34,12 @@ const ShippingMethodForm = ({ handleChange }: ShippingMethodFormProps) => {
           </RadioGroup>
         </FormControl>
       </Grid>
+
+       {showParcelLockerSelector && <Grid container size={12}>
+        <ParcelLockerSelector 
+          handleParcelLockerSelect={handleParcelLockerSelect}
+        />
+      </Grid>}
     </Grid>
   )
 }
