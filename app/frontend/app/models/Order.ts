@@ -2,11 +2,33 @@ import { RawProductDetails } from '../types/CartTypes'
 import { OrderProduct, type status } from '../types/OrderTypes'
 import ProductDetails from './ProductDetails'
 
+export const companyAddress = 'ul. Kwiatowa 1, Nibylandia'
+
+export const shippingOptions = [
+  { 
+    text: 'Kurier Inpost',
+    price: 19.99,
+    value: 'inpostDelivery'
+  },
+  { 
+    text: 'Paczkomat Inpost',
+    price: 12.99,
+    value: 'inpostParcelLocker'
+  },
+  { 
+    text: `Odbiór osobisty (pod adresem: ${companyAddress})`,
+    price: 0,
+    value: 'personalCollection'
+  }
+]
+
+const shippingOptionsValues = shippingOptions.map(opt => opt.value)
+
 export default class Order {
   products: Array<OrderProduct>
   status: status
   paymentMethod: string
-  shippingMethod: string
+  shippingMethod: typeof shippingOptionsValues
   parcelLocker: string | null
   clientFullName: string
   clientStreetAndNumber: string

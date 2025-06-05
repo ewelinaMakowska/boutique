@@ -13,6 +13,7 @@ import Link from 'next/link'
 import Order from '../../models/Order'
 import CheckoutProductsList from './CheckoutProductsList'
 import ClientDataForm from './ClientDataForm'
+import ShippingMethodForm from './ShippingMethodForm'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
@@ -66,9 +67,9 @@ const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
   })
 
   const formClientData : Partial<ClientDataFormValues> = useWatch({ control })
-  if (order) {
-    for (const k of Object.keys(formClientData)) order[k] = formClientData[k]
-  }
+  if (order) for (const k of Object.keys(formClientData)) order[k] = formClientData[k]
+
+  const handleShippingMethodChange = (event) => order.shippingMethod = event.target.value
 
   console.log('Order', order)
 
@@ -120,7 +121,9 @@ const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
 
               <div className={styles['client-data']}>
                 <h2 style={{ marginBottom: '50px' }}>Sposób dostawy</h2>
-                do wyboru paczkomat lub kuriers
+                <ShippingMethodForm 
+                  handleChange={handleShippingMethodChange}
+                />
               </div>
 
               <div className={styles['client-data']}>
