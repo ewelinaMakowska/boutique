@@ -106,10 +106,10 @@ const CheckoutClientPage = ({}: CheckoutClientPageProps) => {
       )} */}
 
       {displayPage && (
-        <Grid container spacing={2} size={12}>
+        <Grid container spacing={10} size={12}>
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
-              <div className={styles['client-data']}>
+              <div className={styles['client-data-form']}>
                 <h2 style={{ marginBottom: '50px' }}>Dane do wysyłki</h2>
                 <ClientDataForm 
                   control={null}
