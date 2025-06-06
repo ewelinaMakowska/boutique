@@ -3,6 +3,7 @@ import styles from '../Cart/Cart.module.scss'
 import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
 import { OrderProduct } from '../../types/OrderTypes'
+import ProductPattern from '../../models/ProductPattern'
 
 interface CheckoutProductsListPropsInterface {
   products: Array<OrderProduct>
@@ -26,7 +27,7 @@ const CheckoutProductsList = ({ products }: CheckoutProductsListPropsInterface) 
 
           <div className={styles['details__data']}>
             <p className={styles['name']}>{p.modelName}</p>
-            {p.size && <p>Rozmiar:&nbsp;{p.size}</p>}
+            {p.size && <p>Rozmiar:&nbsp;{ProductPattern.mapLetterSize(p.size)}</p>}
             {p.color && <p>Kolor:&nbsp;{lang.t(p.color)}</p>}
             <p>Ilość:&nbsp;{p.quantity}</p>
             <p>
