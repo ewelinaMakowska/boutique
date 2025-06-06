@@ -1,11 +1,9 @@
 'use client'
 
 import { FormControl, InputLabel, Select, MenuItem } from '@mui/material'
-import { getCountries, getCountryCallingCode } from 'libphonenumber-js'
-import pl from 'i18n-iso-countries/langs/pl.json'
-import countries from 'i18n-iso-countries'
 import styles from './Phone.module.scss'
 import { Controller } from 'react-hook-form'
+import phonePrefixes from '../../utils/phonePrefixes'
 
 interface PhonePrefixSelectProps {
   errors: any
@@ -13,14 +11,6 @@ interface PhonePrefixSelectProps {
 }
 
 const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
-  countries.registerLocale(pl)
-
-  const prefixList = getCountries().map((countryCode) => ({
-    countryCode,
-    countryName: countries.getName(countryCode, 'pl') || countryCode,
-    callingCode: `+${getCountryCallingCode(countryCode)}`,
-  }))
-
   return (
     <FormControl
       className={styles['phone-prefix-wrapper']}
@@ -47,7 +37,7 @@ const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
               },
             }}
           >
-            {prefixList.map((p) => (
+            {phonePrefixes.map((p) => (
               <MenuItem value={p.callingCode} key={p.countryCode}>
                 <span className='shorten-text'>{p.callingCode} - {p.countryName}</span>
               </MenuItem>
