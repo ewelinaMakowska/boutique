@@ -101,17 +101,7 @@ const CheckoutClientPage = () => {
   } = useForm<ClientDataFormValues>({
     resolver: yupResolver(schema),
     mode: 'onChange',
-    defaultValues: {
-      clientFullName: '',
-      clientEmail: '',
-      clientPhoneNumber: '',
-      clientPhonePrefix: '+48',
-      clientStreetAndNumber: '',
-      clientPostalCode: '',
-      clientCity: '',
-      clientCountry: '',
-      clientComments: '',
-    },
+    defaultValues: { clientPhonePrefix: '+48' },
   })
 
   const formClientData = useWatch({ control })
