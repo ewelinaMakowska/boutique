@@ -1,8 +1,9 @@
 import { ErrorRounded } from '@mui/icons-material'
 import { RawProductDetails } from '../types/CartTypes'
-import { OrderProduct, type status, type ShippingOption, RawOrder } from '../types/OrderTypes'
+import { OrderProduct, type status, type ShippingOption, RawOrder, shippingOptions } from '../types/OrderTypes'
 import ProductDetails from './ProductDetails'
 import { getCountryName } from '../utils/countries'
+import Money from './Money'
 
 export default class Order {
   products: Array<OrderProduct> = []
@@ -42,15 +43,21 @@ export default class Order {
   }
 
   get productsCost() {
-    return 1
+    const ps = this.products.reduce((sum: Money, item) => {
+      const moneyTotalPrice = new Money(item.totalPrice)
+      return sum.add(moneyTotalPrice)
+    }, new Money(0))
+    return ps.toFloat()
   }
 
-  get shippingCost() {
-    return 2
+  get shippingCost(): number {
+    return shippingOptions.find(item => item.value === this.shippingMethod)?.price
   }
 
-  get totalCost() {
-    return 3
+  get totalCost(): number {
+    const pcm = new Money(this.productsCost)
+    const scm = new Money(this.shippingCost)
+    return pcm.add(scm).toFloat()
   }
 
   get hasProducts(): boolean {
