@@ -31,7 +31,12 @@ const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
         defaultValue=""
         rules={{ required: 'Wybierz prefix' }}
         render={({ field }) => (
-          <Select labelId="prefix-label" label="Prefix" {...field}>
+          <Select 
+            labelId="prefix-label" 
+            label="Prefix" 
+            {...field}
+            renderValue={(value) => value}
+          >
             {prefixList.map((p) => (
               <MenuItem value={p.callingCode} key={p.countryCode}>
                 {p.callingCode} - {p.countryName}
