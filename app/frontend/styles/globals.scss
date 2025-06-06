@@ -103,3 +103,7 @@ h3 {
   white-space: nowrap;
   vertical-align: bottom;
 }
+
+.menu-item-with-separator {
+  border-bottom: 1px solid vars.$grey;
+}
