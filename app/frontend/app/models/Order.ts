@@ -55,6 +55,12 @@ export default class Order {
     return this.clientPhonePrefix + this.clientPhoneNumber
   }
 
+  get hasInternationalShipping ():boolean {
+    if (this.shippingMethod === 'personalCollection') return false
+    if (this.clientCountry === 'Polska') return false
+    return true
+  }
+
   deserializeRawProducts(rawProducts: Array<RawProductDetails>) {
     console.log('rawProds', rawProducts)
     this.products = rawProducts.map((p) => {

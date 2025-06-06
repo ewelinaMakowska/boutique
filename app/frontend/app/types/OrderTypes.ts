@@ -38,12 +38,12 @@ export const companyAddress = 'ul. Kwiatowa 1, Nibylandia'
 
 export const shippingOptions = [
   {
-    text: 'Kurier Inpost',
+    text: 'Kurier InPost',
     price: 19.99,
     value: 'inPostDelivery',
   },
   {
-    text: 'Paczkomat Inpost',
+    text: 'Paczkomat InPost',
     price: 12.99,
     value: 'inPostParcelLocker',
   },
