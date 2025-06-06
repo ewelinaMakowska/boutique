@@ -42,14 +42,14 @@ const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
             MenuProps={{
               PaperProps: {
                 style: {
-                  width: '330px',
+                  width: '300px',
                 },
               },
             }}
           >
             {prefixList.map((p) => (
               <MenuItem value={p.callingCode} key={p.countryCode}>
-                {p.callingCode} - {p.countryName}
+                <span className='shorten-text'>{p.callingCode} - {p.countryName}</span>
               </MenuItem>
             ))}
           </Select>

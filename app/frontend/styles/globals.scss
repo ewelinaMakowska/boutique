@@ -95,3 +95,11 @@ h3 {
     background-color: vars.$primary-darkend;
   }
 }
+
+.shorten-text {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
