@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
 import { FormControl, InputLabel, Select, MenuItem } from '@mui/material'
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js'
+import countries from 'i18n-iso-countries'
 import styles from './Phone.module.scss'
 
 interface PhonePrefixSelectProps {
@@ -12,6 +12,7 @@ interface PhonePrefixSelectProps {
 const PhonePrefixSelect = ({ handleChange } : PhonePrefixSelectProps) => {
   const prefixList = getCountries().map((countryCode) => ({
     countryCode,
+    countryName: countries.getName(countryCode, 'pl'),
     callingCode: `+${getCountryCallingCode(countryCode)}`,
   }))
 
@@ -27,9 +28,9 @@ const PhonePrefixSelect = ({ handleChange } : PhonePrefixSelectProps) => {
           prefixList.map(p => (
             <MenuItem 
               value={p.callingCode}
-              key={p.callingCode}
+              key={p.countryCode}
             >
-              {p.callingCode} - {p.countryCode}
+              {p.callingCode} - {p.countryName}
             </MenuItem>
           ))
         }
