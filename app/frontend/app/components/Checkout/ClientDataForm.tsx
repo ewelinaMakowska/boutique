@@ -15,7 +15,7 @@ interface ClientDataFormProps {
 
 const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
   return (
-    <Grid container spacing={2} size={12}>
+    <Grid container spacing={3} size={12}>
       <Grid container size={12}>
         <Grid size={12}>
           <TextField
@@ -29,7 +29,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
         </Grid>
       </Grid>
 
-      <Grid container size={12} sx={{ alignItems: 'end' }}>
+      <Grid container size={12}>
         <Grid size={{ xs: 12, lg: 6 }}>
           <TextField
             label="E-mail"

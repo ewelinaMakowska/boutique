@@ -14,7 +14,7 @@ interface PhoneSelectProps {
 
 const PhoneSelect = ({ register, errors, control }: PhoneSelectProps) => {
   return (
-    <div>
+    <div className={styles['phone-wrapper']}>
       <FormLabel component="legend" className={styles['phone-legend']}>
         Numer telefonu
       </FormLabel>
