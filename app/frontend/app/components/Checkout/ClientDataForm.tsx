@@ -20,7 +20,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="Imię i nazwisko"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientFullName')}
             error={!!errors.clientFullName}
             helperText={errors.clientFullName?.message}
@@ -33,7 +33,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="E-mail"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientEmail')}
             error={!!errors.clientEmail}
             helperText={errors.clientEmail?.message}
@@ -44,7 +44,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="Telefon"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientPhone')}
             error={!!errors.clientPhone}
             helperText={errors.clientPhone?.message}
@@ -58,7 +58,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="Ulica i numer domu/mieszkania"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientStreetAndNumber')}
             error={!!errors.clientStreetAndNumber}
             helperText={errors.clientStreetAndNumber?.message}
@@ -71,7 +71,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="Kod pocztowy"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientPostalCode')}
             error={!!errors.clientPostalCode}
             helperText={errors.clientPostalCode?.message}
@@ -83,7 +83,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="Miasto"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientCity')}
             error={!!errors.clientCity}
             helperText={errors.clientCity?.message}
@@ -96,7 +96,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="Kraj"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientCountry')}
             error={!!errors.clientCountry}
             helperText={errors.clientCountry?.message}
@@ -109,7 +109,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
           <TextField
             label="Uwagi do zamówienia (opcjonalnie)"
             fullWidth
-            margin="normal"
+            margin="dense"
             {...register('clientComments')}
             multiline
             rows={3}
