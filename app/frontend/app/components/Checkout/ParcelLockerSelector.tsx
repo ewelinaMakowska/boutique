@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@mui/material'
 
 interface ParcelLockerSelectorProps {
-  handleParcelLockerSelect: (any) => void
+  handleParcelLockerSelect: (point: string) => void
 }
 
 interface Window {

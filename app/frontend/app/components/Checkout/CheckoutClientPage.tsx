@@ -135,7 +135,7 @@ const CheckoutClientPage = () => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')
   }, [order?.shippingMethod])
 
-  const handleParcelLockerSelect = (point: any) => {
+  const handleParcelLockerSelect = (point: string) => {
     if (!rawOrder) return
     setRawOrder((prev) => ({
       ...prev!,
