@@ -17,7 +17,7 @@ const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
 
   const prefixList = getCountries().map((countryCode) => ({
     countryCode,
-    countryName: countries.getName(countryCode, 'pl'),
+    countryName: countries.getName(countryCode, 'pl') || countryCode,
     callingCode: `+${getCountryCallingCode(countryCode)}`,
   }))
 
