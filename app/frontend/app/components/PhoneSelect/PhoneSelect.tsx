@@ -23,8 +23,8 @@ const PhoneSelect = ({ register, errors, control }: PhoneSelectProps) => {
           fullWidth
           margin="dense"
           {...register('clientPhone')}
-          error={!!errors.clientPhone}
-          helperText={errors.clientPhone?.message}
+          error={!!errors.clientPhoneNumber}
+          helperText={errors.clientPhoneNumber?.message}
           inputProps={{ maxLength: 9 }}
         />
       </div>

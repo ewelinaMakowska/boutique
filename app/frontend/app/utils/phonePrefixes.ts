@@ -19,3 +19,5 @@ export default (onStart : string | null) => {
   }
   return codesList
 }
+
+export const prefixes = codesList.map(el => el.callingCode)

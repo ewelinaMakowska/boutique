@@ -26,12 +26,12 @@ export interface ClientDataFormValues {
   clientFullName: string
   clientEmail: string
   clientPhonePrefix: string
-  clientPhone: string
+  clientPhoneNumber: string
   clientStreetAndNumber: string
   clientPostalCode: string
   clientCity: string
   clientCountry: string
-  clientComments?: string
+  clientComments: string
 }
 
 export const companyAddress = 'ul. Kwiatowa 1, Nibylandia'

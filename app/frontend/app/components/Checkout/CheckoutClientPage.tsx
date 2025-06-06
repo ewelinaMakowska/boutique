@@ -11,9 +11,10 @@ import ShippingMethodForm from './ShippingMethodForm'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { ClientDataFormValues, RawOrder, ShippingOption } from '../../types/OrderTypes'
+import { ClientDataFormValues, RawOrder } from '../../types/OrderTypes'
 import Grid from '@mui/material/Grid2'
 import Link from 'next/link'
+import { prefixes } from '../../utils/phonePrefixes'
 
 const CheckoutClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
@@ -60,22 +61,37 @@ const CheckoutClientPage = () => {
   const displayPage = order?.hasProducts ?? false
 
   const schema = yup.object({
-    clientFullName: yup.string().required('Podaj imię i nazwisko'),
-    clientEmail: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
-    clientPhonePrefix: yup.string().required('Podaj prefix telefonu'),
-    //.oneOf(validPrefixes, 'Wybierz poprawny prefix telefonu'),
+    clientFullName: yup
+      .string()
+      .required('Podaj imię i nazwisko'),
+    clientEmail: yup
+      .string()
+      .email('Niepoprawny e-mail')
+      .required('Podaj e-mail'),
+    clientPhonePrefix: yup
+      .string()
+      .required('Podaj prefix telefonu')
+      .oneOf(prefixes, 'Wybierz poprawny prefix telefonu'),
     clientPhoneNumber: yup
       .string()
       .required('Podaj numer telefonu')
       .matches(/^[0-9]{9}$/, 'Podaj 9-cyfrowy numer telefonu bez spacji'),
-    clientStreetAndNumber: yup.string().required('Podaj ulicę i numer domu/mieszkania'),
+    clientStreetAndNumber: yup
+      .string()
+      .required('Podaj ulicę i numer domu/mieszkania'),
     clientPostalCode: yup
       .string()
       .required('Podaj kod pocztowy')
-      .matches(/^\d{2}-\d{3}$/, 'Format kodu: 12-345'),
-    clientCity: yup.string().required('Podaj miasto'),
-    clientCountry: yup.string().required('Podaj kraj'),
-    clientComments: yup.string(),
+      .matches(/^\d{2}-\d{3}$/, 'Format kodu: np. 12-345'),
+    clientCity: yup
+      .string()
+      .required('Podaj miasto'),
+    clientCountry: yup.
+      string()
+      .required('Podaj kraj'),
+    clientComments: yup
+      .string()
+      .notRequired(),
   })
 
   const {
@@ -88,7 +104,7 @@ const CheckoutClientPage = () => {
     defaultValues: {
       clientFullName: '',
       clientEmail: '',
-      clientPhone: '',
+      clientPhoneNumber: '',
       clientPhonePrefix: '+48',
       clientStreetAndNumber: '',
       clientPostalCode: '',
@@ -156,7 +172,11 @@ const CheckoutClientPage = () => {
             <div className="col-inner-wrapper">
               <div className="client-data-form">
                 <h2 style={{ marginBottom: 50 }}>Dane do wysyłki</h2>
-                <ClientDataForm control={control} register={register} errors={errors} />
+                <ClientDataForm 
+                  control={control} 
+                  register={register} 
+                  errors={errors} 
+                />
               </div>
 
               <div className="client-data">
