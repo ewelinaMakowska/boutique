@@ -2,9 +2,7 @@
 
 import styles from './Checkout.module.scss'
 import { useEffect } from 'react'
-import { Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material'
-import Grid from '@mui/material/Grid2'
-import { shippingOptions } from '../../models/Order'
+import { Button } from '@mui/material'
 
 interface ParcelLockerSelectorProps {
   handleParcelLockerSelect: (any) => void
@@ -25,7 +23,16 @@ const ParcelLockerSelector = ({ handleParcelLockerSelect }: ParcelLockerSelector
       },
     })
   }
-  return <button onClick={openWidget}>Wybierz paczkomat</button>
+  return (
+    <Button 
+      onClick={openWidget}
+      variant='contained'
+      disableElevation
+      className={styles['choose-parcel-locker-btn']}
+    >
+      Wybierz paczkomat
+    </Button>
+  )
 }
 
 export default ParcelLockerSelector
