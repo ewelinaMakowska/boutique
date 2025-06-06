@@ -29,15 +29,15 @@ const ParcelLockerSelector = ({ handleParcelLockerSelect }: ParcelLockerSelector
   }, [])
 
   const openWidget = () => {
-   setShowTestPlaceholder(true)
-   handleParcelLockerSelect('PNET0900')
+    setShowTestPlaceholder(true)
+    handleParcelLockerSelect('PNET0900')
   }
 
   return (
-    <div style={{width: '100%'}}>
-      <Button 
+    <div style={{ width: '100%' }}>
+      <Button
         onClick={openWidget}
-        variant='contained'
+        variant="contained"
         disableElevation
         className={styles['choose-parcel-locker-btn']}
         disabled={!scriptLoaded}
@@ -45,9 +45,7 @@ const ParcelLockerSelector = ({ handleParcelLockerSelect }: ParcelLockerSelector
         Wybierz paczkomat
       </Button>
 
-      {showTestPlaceholder && (<div >
-        Wersja testowa - wybrano paczkomat PNET0900
-      </div>)}
+      {showTestPlaceholder && <div>Wersja testowa - wybrano paczkomat PNET0900</div>}
     </div>
   )
 }

@@ -65,10 +65,7 @@ const CheckoutClientPage = () => {
       .string()
       .required('Podaj imię i nazwisko')
       .matches(/^[\p{L}\s'-]+$/u, 'Nieprawidłowa wartość'),
-    clientEmail: yup
-      .string()
-      .email('Niepoprawny e-mail')
-      .required('Podaj e-mail'),
+    clientEmail: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
     clientPhonePrefix: yup
       .string()
       .required('Podaj prefix telefonu')
@@ -89,14 +86,11 @@ const CheckoutClientPage = () => {
       .string()
       .required('Podaj miasto')
       .matches(/^[\p{L}\s-]+$/u, 'Nieprawidłowa wartość'),
-    clientCountry: yup.
-      string()
+    clientCountry: yup
+      .string()
       .required('Podaj kraj')
       .matches(/^[\p{L}\s]+$/u, 'Nieprawidłowa wartość'),
-    clientComments: yup
-      .string()
-      .notRequired()
-      .max(500, 'Za długa wartość')
+    clientComments: yup.string().notRequired().max(500, 'Za długa wartość'),
   })
 
   const {
@@ -167,11 +161,7 @@ const CheckoutClientPage = () => {
             <div className="col-inner-wrapper">
               <div className="client-data-form">
                 <h2 style={{ marginBottom: 50 }}>Dane do wysyłki</h2>
-                <ClientDataForm 
-                  control={control} 
-                  register={register} 
-                  errors={errors} 
-                />
+                <ClientDataForm control={control} register={register} errors={errors} />
               </div>
 
               <div className="client-data">

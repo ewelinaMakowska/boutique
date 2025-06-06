@@ -29,9 +29,9 @@ const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
         defaultValue=""
         rules={{ required: 'Wybierz prefix' }}
         render={({ field }) => (
-          <Select 
-            labelId="prefix-label" 
-            label="Prefix" 
+          <Select
+            labelId="prefix-label"
+            label="Prefix"
             {...field}
             renderValue={(value) => value}
             MenuProps={{
@@ -43,12 +43,14 @@ const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
             }}
           >
             {list.map((p) => (
-              <MenuItem 
-                value={p.callingCode} 
+              <MenuItem
+                value={p.callingCode}
                 key={p.countryCode}
                 className={p.countryCode === onStart ? 'menu-item-with-separator' : ''}
               >
-                <span className='shorten-text'>{p.callingCode} - {p.countryName}</span>
+                <span className="shorten-text">
+                  {p.callingCode} - {p.countryName}
+                </span>
               </MenuItem>
             ))}
           </Select>

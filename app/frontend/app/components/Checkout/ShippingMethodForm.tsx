@@ -29,7 +29,11 @@ const ShippingMethodForm = ({
                 key={opt.value}
                 value={opt.value}
                 control={<Radio />}
-                label={(<span>{opt.text}, cena: <MoneyDisplay amount={opt.price} /></span>)}
+                label={
+                  <span>
+                    {opt.text}, cena: <MoneyDisplay amount={opt.price} />
+                  </span>
+                }
               />
             ))}
           </RadioGroup>
