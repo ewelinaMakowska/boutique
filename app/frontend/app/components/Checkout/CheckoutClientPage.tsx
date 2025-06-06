@@ -14,8 +14,10 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { ClientDataFormValues, RawOrder } from '../../types/OrderTypes'
 import Grid from '@mui/material/Grid2'
+import { Button } from '@mui/material'
 import Link from 'next/link'
 import { prefixes } from '../../utils/phonePrefixes'
+import styles from './Checkout.module.scss'
 
 const CheckoutClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
@@ -129,6 +131,10 @@ const CheckoutClientPage = () => {
 
   const [showParcelLockerSelector, setShowParcelLockerSelector] = useState(false)
 
+  const isOrderReady = (order: Order): boolean => {
+    return true
+  }
+
   useEffect(() => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')
   }, [order?.shippingMethod])
@@ -139,6 +145,12 @@ const CheckoutClientPage = () => {
       ...prev!,
       parcelLocker: point,
     }))
+  }
+
+  const [orderBtnDisabled, setOrderBtnDisabled] = useState(isOrderReady(order)) 
+
+  const sendOrder = () => {
+    console.log('send order')
   }
 
   console.log('Order', order)
@@ -195,6 +207,17 @@ const CheckoutClientPage = () => {
                 <h3>Podsumowanie:</h3>
                 <OrderSummary order={order} />
               </div>
+
+              <Button
+                variant="contained"
+                onClick={sendOrder}
+                disabled={orderBtnDisabled}
+                className={styles['order-btn']}
+                disableElevation
+                size="large"
+              >
+                Złóż zamówienie
+              </Button>
             </div>
           </Grid>
         </Grid>
