@@ -1,9 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import Grid from '@mui/material/Grid2'
-import { FormControl, InputLabel, Select, MenuItem } from '@mui/material';
-import { TextField } from '@mui/material'
+import { FormControl, InputLabel, Select, MenuItem } from '@mui/material'
+import { getCountries, getCountryCallingCode } from 'libphonenumber-js'
 import styles from './Phone.module.scss'
 
 interface PhonePrefixSelectProps {
@@ -11,6 +10,11 @@ interface PhonePrefixSelectProps {
 }
 
 const PhonePrefixSelect = ({ handleChange } : PhonePrefixSelectProps) => {
+  const prefixList = getCountries().map((countryCode) => ({
+    countryCode,
+    callingCode: `+${getCountryCallingCode(countryCode)}`,
+  }))
+
   return (
     <FormControl className={styles['phone-prefix-wrapper']} margin="dense">
       <InputLabel id="prefix-label">Prefix</InputLabel>
@@ -19,11 +23,16 @@ const PhonePrefixSelect = ({ handleChange } : PhonePrefixSelectProps) => {
         label="Prefix"
         onChange={handleChange}
       >
-        <MenuItem value="+48">+48 (Polska)</MenuItem>
-        <MenuItem value="+49">+49 (Niemcy)</MenuItem>
-        <MenuItem value="+44">+44 (Wielka Brytania)</MenuItem>
-        <MenuItem value="+420">+420 (Czechy)</MenuItem>
-        <MenuItem value="+1">+1 (USA / Kanada)</MenuItem>
+        {
+          prefixList.map(p => (
+            <MenuItem 
+              value={p.callingCode}
+              key={p.callingCode}
+            >
+              {p.callingCode} - {p.countryCode}
+            </MenuItem>
+          ))
+        }
       </Select>
     </FormControl>
   )
