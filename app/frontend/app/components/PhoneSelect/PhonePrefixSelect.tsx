@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import Grid from '@mui/material/Grid2'
 import { FormControl, InputLabel, Select, MenuItem } from '@mui/material';
 import { TextField } from '@mui/material'
-
+import styles from './Phone.module.scss'
 
 interface PhonePrefixSelectProps {
   handleChange: any
@@ -12,7 +12,7 @@ interface PhonePrefixSelectProps {
 
 const PhonePrefixSelect = ({ handleChange } : PhonePrefixSelectProps) => {
   return (
-    <FormControl fullWidth margin="dense">
+    <FormControl className={styles['phone-prefix-wrapper']} margin="dense">
       <InputLabel id="prefix-label">Prefix</InputLabel>
       <Select
         labelId="prefix-label"

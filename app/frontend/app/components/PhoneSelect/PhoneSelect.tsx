@@ -1,6 +1,6 @@
 'use client'
 
-import { TextField } from '@mui/material'
+import { TextField, FormLabel } from '@mui/material'
 import PhonePrefixSelect from './PhonePrefixSelect'
 import styles from './Phone.module.scss'
 
@@ -15,17 +15,22 @@ const PhoneSelect = ({ register, errors } : PhoneSelectProps) => {
   }
 
   return (
-    <div className={styles['phone-wrapper']}>
-      <PhonePrefixSelect handleChange={handlePhonePrefixChange}/>
-      <TextField
-        label="Telefon"
-        fullWidth
-        margin="dense"
-        {...register('clientPhone')}
-        error={!!errors.clientPhone}
-        helperText={errors.clientPhone?.message}
-        inputProps={{ maxLength: 9 }}
-      />
+    <div >
+      <FormLabel component="legend" className={styles['phone-legend']}>
+        Numer telefonu
+      </FormLabel>
+      <div className={styles['phone-inner-wrapper']}>
+        <PhonePrefixSelect handleChange={handlePhonePrefixChange}/>
+        <TextField
+          label="Telefon"
+          fullWidth
+          margin="dense"
+          {...register('clientPhone')}
+          error={!!errors.clientPhone}
+          helperText={errors.clientPhone?.message}
+          inputProps={{ maxLength: 9 }}
+        />
+      </div>
     </div>
   )
 }

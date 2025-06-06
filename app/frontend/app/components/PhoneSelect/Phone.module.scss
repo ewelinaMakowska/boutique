@@ -1,4 +1,12 @@
-.phone-wrapper {
+.phone-legend {
+  text-align: center;
+}
+
+.phone-inner-wrapper {
   display: flex;
   gap: 1rem;
+}
+
+.phone-prefix-wrapper {
+  width: 125px;
 }
