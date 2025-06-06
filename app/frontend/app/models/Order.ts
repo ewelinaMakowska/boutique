@@ -42,7 +42,8 @@ export default class Order {
     return `${this.clientStreetAndNumber}, ${this.clientPostalCode} ${this.clientCity}, ${this.clientCountry}`
   }
 
-  get productsCost() {
+  get productsCost(): number {
+    if (!this.hasProducts) return 0
     const ps = this.products.reduce((sum: Money, item) => {
       const moneyTotalPrice = new Money(item.totalPrice)
       return sum.add(moneyTotalPrice)
@@ -51,6 +52,7 @@ export default class Order {
   }
 
   get shippingCost(): number {
+    if (!this.shippingMethod) return 0
     return shippingOptions.find(item => item.value === this.shippingMethod)?.price
   }
 
