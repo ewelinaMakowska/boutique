@@ -3,11 +3,13 @@
 import { TextField, FormLabel } from '@mui/material'
 import PhonePrefixSelect from './PhonePrefixSelect'
 import styles from './Phone.module.scss'
+import { Control, UseFormRegister, FieldErrors } from 'react-hook-form'
+import { ClientDataFormValues } from '../../types/OrderTypes'
 
 interface PhoneSelectProps {
-  register: any
-  errors: any
-  control: any
+  control: Control<ClientDataFormValues>
+  register: UseFormRegister<ClientDataFormValues>
+  errors: FieldErrors<ClientDataFormValues>
 }
 
 const PhoneSelect = ({ register, errors, control }: PhoneSelectProps) => {
@@ -22,7 +24,7 @@ const PhoneSelect = ({ register, errors, control }: PhoneSelectProps) => {
           label="Telefon"
           fullWidth
           margin="dense"
-          {...register('clientPhone')}
+          {...register('clientPhoneNumber')}
           error={!!errors.clientPhoneNumber}
           helperText={errors.clientPhoneNumber?.message}
           inputProps={{ maxLength: 9 }}

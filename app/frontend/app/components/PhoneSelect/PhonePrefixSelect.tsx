@@ -4,10 +4,12 @@ import { FormControl, InputLabel, Select, MenuItem } from '@mui/material'
 import styles from './Phone.module.scss'
 import { Controller } from 'react-hook-form'
 import phonePrefixes from '../../utils/phonePrefixes'
+import { Control, FieldErrors } from 'react-hook-form'
+import { ClientDataFormValues } from '../../types/OrderTypes'
 
 interface PhonePrefixSelectProps {
-  errors: any
-  control: any
+  control: Control<ClientDataFormValues>
+  errors: FieldErrors<ClientDataFormValues>
 }
 
 const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
