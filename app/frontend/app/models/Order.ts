@@ -24,38 +24,38 @@ export default class Order {
       const error = new Error('muszą być przekazane produkty')
       throw Error
     }
-    
+
     if (rawOrder) Object.assign(this, rawOrder)
-    
+
     this.status = 'new'
     this.deserializeRawProducts(products)
-    }
+  }
 
-  get address () : string {
+  get address(): string {
     return `${this.clientStreetAndNumber}, ${this.clientPostalCode} ${this.clientCity}, ${this.clientCountry}`
   }
 
-  get productsCost () {
+  get productsCost() {
     return 1
   }
 
-  get shippingCost () {
+  get shippingCost() {
     return 2
   }
 
-  get totalCost () {
+  get totalCost() {
     return 3
   }
 
-  get hasProducts () : boolean {
+  get hasProducts(): boolean {
     return this.products.length > 0
   }
 
-  get clientFullPhoneNumber () : string {
-    return this.clientPhonePrefix+this.clientPhoneNumber
+  get clientFullPhoneNumber(): string {
+    return this.clientPhonePrefix + this.clientPhoneNumber
   }
 
-  deserializeRawProducts (rawProducts: Array<RawProductDetails>) {
+  deserializeRawProducts(rawProducts: Array<RawProductDetails>) {
     console.log('rawProds', rawProducts)
     this.products = rawProducts.map((p) => {
       const details = new ProductDetails(p.product, p.products, p.pattern, p.quantity)

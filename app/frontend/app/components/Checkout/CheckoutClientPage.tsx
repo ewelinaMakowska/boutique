@@ -41,7 +41,7 @@ const CheckoutClientPage = () => {
         clientPhoneNumber: '',
         clientEmail: '',
         clientComments: '',
-        products: cartState.itemsDetails.map(p => ({
+        products: cartState.itemsDetails.map((p) => ({
           productId: p.product.id,
           modelId: p.pattern.id,
           modelName: p.pattern.name,
@@ -62,9 +62,7 @@ const CheckoutClientPage = () => {
   const schema = yup.object({
     clientFullName: yup.string().required('Podaj imię i nazwisko'),
     clientEmail: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
-    clientPhonePrefix: yup
-      .string()
-      .required('Podaj prefix telefonu'),
+    clientPhonePrefix: yup.string().required('Podaj prefix telefonu'),
     //.oneOf(validPrefixes, 'Wybierz poprawny prefix telefonu'),
     clientPhoneNumber: yup
       .string()
@@ -80,7 +78,11 @@ const CheckoutClientPage = () => {
     clientComments: yup.string(),
   })
 
-  const { register, formState: { errors }, control } = useForm<ClientDataFormValues>({
+  const {
+    register,
+    formState: { errors },
+    control,
+  } = useForm<ClientDataFormValues>({
     resolver: yupResolver(schema),
     mode: 'onChange',
     defaultValues: {
@@ -93,16 +95,16 @@ const CheckoutClientPage = () => {
       clientCity: '',
       clientCountry: '',
       clientComments: '',
-    }
+    },
   })
 
   const formClientData = useWatch({ control })
 
   useEffect(() => {
     if (!rawOrder) return
-    setRawOrder(prev => ({
+    setRawOrder((prev) => ({
       ...prev!,
-      ...formClientData
+      ...formClientData,
     }))
   }, [formClientData])
 
@@ -110,9 +112,9 @@ const CheckoutClientPage = () => {
     if (!rawOrder) return
 
     const val = event.target.value as any
-    setRawOrder(prev => ({
+    setRawOrder((prev) => ({
       ...prev!,
-      shippingMethod: val
+      shippingMethod: val,
     }))
   }
 
@@ -124,9 +126,9 @@ const CheckoutClientPage = () => {
 
   const handleParcelLockerSelect = (point: any) => {
     if (!rawOrder) return
-    setRawOrder(prev => ({
+    setRawOrder((prev) => ({
       ...prev!,
-      parcelLocker: point
+      parcelLocker: point,
     }))
   }
 
@@ -141,7 +143,9 @@ const CheckoutClientPage = () => {
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
             <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
-            <Link href="/product/all" className="btn">Nasza oferta</Link>
+            <Link href="/product/all" className="btn">
+              Nasza oferta
+            </Link>
           </div>
         </Grid>
       )}
@@ -152,11 +156,7 @@ const CheckoutClientPage = () => {
             <div className="col-inner-wrapper">
               <div className="client-data-form">
                 <h2 style={{ marginBottom: 50 }}>Dane do wysyłki</h2>
-                <ClientDataForm
-                  control={control}
-                  register={register}
-                  errors={errors}
-                />
+                <ClientDataForm control={control} register={register} errors={errors} />
               </div>
 
               <div className="client-data">

@@ -3,7 +3,7 @@
 import styles from './Checkout.module.scss'
 import { TextField } from '@mui/material'
 import Grid from '@mui/material/Grid2'
-import { Control, UseFormRegister, FieldErrors } from "react-hook-form"
+import { Control, UseFormRegister, FieldErrors } from 'react-hook-form'
 import { ClientDataFormValues } from '../../types/OrderTypes'
 import PhoneSelect from '../PhoneSelect/PhoneSelect'
 
@@ -42,11 +42,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
         </Grid>
 
         <Grid size={{ xs: 12, lg: 6 }}>
-          <PhoneSelect 
-            control={control}
-            register={register}
-            errors={errors}
-          />
+          <PhoneSelect control={control} register={register} errors={errors} />
         </Grid>
       </Grid>
 

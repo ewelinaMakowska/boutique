@@ -5,22 +5,19 @@ import PhonePrefixSelect from './PhonePrefixSelect'
 import styles from './Phone.module.scss'
 
 interface PhoneSelectProps {
-  register: any,
-  errors: any,
+  register: any
+  errors: any
   control: any
 }
 
-const PhoneSelect = ({ register, errors, control } : PhoneSelectProps) => {
+const PhoneSelect = ({ register, errors, control }: PhoneSelectProps) => {
   return (
-    <div >
+    <div>
       <FormLabel component="legend" className={styles['phone-legend']}>
         Numer telefonu
       </FormLabel>
       <div className={styles['phone-inner-wrapper']}>
-        <PhonePrefixSelect 
-          control={control}
-          errors={errors}
-        />
+        <PhonePrefixSelect control={control} errors={errors} />
         <TextField
           label="Telefon"
           fullWidth

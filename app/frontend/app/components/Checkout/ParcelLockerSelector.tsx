@@ -25,11 +25,7 @@ const ParcelLockerSelector = ({ handleParcelLockerSelect }: ParcelLockerSelector
       },
     })
   }
-  return (
-     <button onClick={openWidget}>
-      Wybierz paczkomat
-    </button>
-  )
+  return <button onClick={openWidget}>Wybierz paczkomat</button>
 }
 
 export default ParcelLockerSelector

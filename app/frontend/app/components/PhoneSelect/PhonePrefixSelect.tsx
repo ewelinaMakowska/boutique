@@ -11,7 +11,7 @@ interface PhonePrefixSelectProps {
   control: any
 }
 
-const PhonePrefixSelect = ({ errors, control } : PhonePrefixSelectProps) => {
+const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
   const prefixList = getCountries().map((countryCode) => ({
     countryCode,
     countryName: countries.getName(countryCode, 'pl'),
@@ -19,36 +19,28 @@ const PhonePrefixSelect = ({ errors, control } : PhonePrefixSelectProps) => {
   }))
 
   return (
-    <FormControl 
-      className={styles['phone-prefix-wrapper']} 
+    <FormControl
+      className={styles['phone-prefix-wrapper']}
       margin="dense"
       error={!!errors.clientPhonePrefix}
     >
       <InputLabel id="prefix-label">Prefix</InputLabel>
-        <Controller
-          name="clientPhonePrefix"
-          control={control}
-          defaultValue=""
-          rules={{ required: 'Wybierz prefix' }}
-          render={({ field }) => (
-            <Select
-              labelId="prefix-label"
-              label="Prefix"
-              { ...field }
-            >
-              {
-                prefixList.map(p => (
-                  <MenuItem 
-                    value={p.callingCode}
-                    key={p.countryCode}
-                  >
-                    {p.callingCode} - {p.countryName}
-                  </MenuItem>
-                ))
-              }
-            </Select>)}
-          />
-      </FormControl>
+      <Controller
+        name="clientPhonePrefix"
+        control={control}
+        defaultValue=""
+        rules={{ required: 'Wybierz prefix' }}
+        render={({ field }) => (
+          <Select labelId="prefix-label" label="Prefix" {...field}>
+            {prefixList.map((p) => (
+              <MenuItem value={p.callingCode} key={p.countryCode}>
+                {p.callingCode} - {p.countryName}
+              </MenuItem>
+            ))}
+          </Select>
+        )}
+      />
+    </FormControl>
   )
 }
 
