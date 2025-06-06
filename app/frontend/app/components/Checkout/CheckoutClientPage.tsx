@@ -63,7 +63,8 @@ const CheckoutClientPage = () => {
   const schema = yup.object({
     clientFullName: yup
       .string()
-      .required('Podaj imię i nazwisko'),
+      .required('Podaj imię i nazwisko')
+      .matches(/^[\p{L}\s'-]+$/u, 'Nieprawidłowa wartość'),
     clientEmail: yup
       .string()
       .email('Niepoprawny e-mail')
@@ -78,20 +79,24 @@ const CheckoutClientPage = () => {
       .matches(/^[0-9]{9}$/, 'Podaj 9-cyfrowy numer telefonu bez spacji'),
     clientStreetAndNumber: yup
       .string()
-      .required('Podaj ulicę i numer domu/mieszkania'),
+      .required('Podaj ulicę i numer domu/mieszkania')
+      .matches(/^[\p{L}0-9\s\/\-,]+$/u, 'Nieprawidłowa wartość'),
     clientPostalCode: yup
       .string()
       .required('Podaj kod pocztowy')
       .matches(/^\d{2}-\d{3}$/, 'Format kodu: np. 12-345'),
     clientCity: yup
       .string()
-      .required('Podaj miasto'),
+      .required('Podaj miasto')
+      .matches(/^[\p{L}\s-]+$/u, 'Nieprawidłowa wartość'),
     clientCountry: yup.
       string()
-      .required('Podaj kraj'),
+      .required('Podaj kraj')
+      .matches(/^[\p{L}\s]+$/u, 'Nieprawidłowa wartość'),
     clientComments: yup
       .string()
-      .notRequired(),
+      .notRequired()
+      .max(500, 'Za długa wartość')
   })
 
   const {
