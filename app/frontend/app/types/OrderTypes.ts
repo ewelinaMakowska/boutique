@@ -25,6 +25,7 @@ export type status =
 export interface ClientDataFormValues {
   clientFullName: string
   clientEmail: string
+  clientPhonePrefix: string
   clientPhone: string
   clientStreetAndNumber: string
   clientPostalCode: string
@@ -66,6 +67,7 @@ export interface RawOrder {
   clientPostalCode: string
   clientCity: string
   clientCountry: string
+  clientPhonePrefix: string
   clientPhoneNumber: string
   clientEmail: string
   clientComments: string | null

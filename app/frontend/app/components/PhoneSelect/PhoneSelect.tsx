@@ -20,7 +20,9 @@ const PhoneSelect = ({ register, errors } : PhoneSelectProps) => {
         Numer telefonu
       </FormLabel>
       <div className={styles['phone-inner-wrapper']}>
-        <PhonePrefixSelect handleChange={handlePhonePrefixChange}/>
+        <PhonePrefixSelect 
+          register={register}
+        />
         <TextField
           label="Telefon"
           fullWidth

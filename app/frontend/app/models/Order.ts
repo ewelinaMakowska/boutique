@@ -14,6 +14,7 @@ export default class Order {
   clientPostalCode: string
   clientCity: string
   clientCountry: string | null
+  clientPhonePrefix: string = '+48'
   clientPhoneNumber: string | null
   clientEmail: string
   clientComments: string | null
@@ -47,6 +48,10 @@ export default class Order {
 
   get hasProducts () : boolean {
     return this.products.length > 0
+  }
+
+  get clientFullPhoneNumber () : string {
+    return this.clientPhonePrefix+this.clientPhoneNumber
   }
 
   deserializeRawProducts (rawProducts: Array<RawProductDetails>) {

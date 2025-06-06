@@ -37,6 +37,7 @@ const CheckoutClientPage = () => {
         clientPostalCode: '',
         clientCity: '',
         clientCountry: '',
+        clientPhonePrefix: '+48',
         clientPhoneNumber: '',
         clientEmail: '',
         clientComments: '',
@@ -61,6 +62,10 @@ const CheckoutClientPage = () => {
   const schema = yup.object({
     clientFullName: yup.string().required('Podaj imię i nazwisko'),
     clientEmail: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
+    clientPhonePrefix: yup
+      .string()
+      .required('Podaj prefix telefonu'),
+    //.oneOf(validPrefixes, 'Wybierz poprawny prefix telefonu'),
     clientPhoneNumber: yup
       .string()
       .required('Podaj numer telefonu')
@@ -82,6 +87,7 @@ const CheckoutClientPage = () => {
       clientFullName: '',
       clientEmail: '',
       clientPhone: '',
+      clientPhonePrefix: '+48',
       clientStreetAndNumber: '',
       clientPostalCode: '',
       clientCity: '',

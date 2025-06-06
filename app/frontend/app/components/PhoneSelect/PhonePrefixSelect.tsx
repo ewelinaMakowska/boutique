@@ -6,10 +6,10 @@ import countries from 'i18n-iso-countries'
 import styles from './Phone.module.scss'
 
 interface PhonePrefixSelectProps {
-  handleChange: any
+  register: any
 }
 
-const PhonePrefixSelect = ({ handleChange } : PhonePrefixSelectProps) => {
+const PhonePrefixSelect = ({ register } : PhonePrefixSelectProps) => {
   const prefixList = getCountries().map((countryCode) => ({
     countryCode,
     countryName: countries.getName(countryCode, 'pl'),
@@ -22,7 +22,7 @@ const PhonePrefixSelect = ({ handleChange } : PhonePrefixSelectProps) => {
       <Select
         labelId="prefix-label"
         label="Prefix"
-        onChange={handleChange}
+        {...register('clientPhonePrefix')}
       >
         {
           prefixList.map(p => (
