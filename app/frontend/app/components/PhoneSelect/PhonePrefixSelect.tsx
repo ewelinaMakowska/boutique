@@ -11,6 +11,7 @@ interface PhonePrefixSelectProps {
 }
 
 const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
+  const list = phonePrefixes('PL')
   return (
     <FormControl
       className={styles['phone-prefix-wrapper']}
@@ -37,7 +38,7 @@ const PhonePrefixSelect = ({ errors, control }: PhonePrefixSelectProps) => {
               },
             }}
           >
-            {phonePrefixes.map((p) => (
+            {list.map((p) => (
               <MenuItem value={p.callingCode} key={p.countryCode}>
                 <span className='shorten-text'>{p.callingCode} - {p.countryName}</span>
               </MenuItem>
