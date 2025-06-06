@@ -43,6 +43,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
 
         <Grid size={{ xs: 12, lg: 6 }}>
           <PhoneSelect 
+            control={control}
             register={register}
             errors={errors}
           />

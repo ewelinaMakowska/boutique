@@ -26,9 +26,10 @@ export default class Order {
     }
     
     if (rawOrder) Object.assign(this, rawOrder)
+    
     this.status = 'new'
     this.deserializeRawProducts(products)
-  }
+    }
 
   get address () : string {
     return `${this.clientStreetAndNumber}, ${this.clientPostalCode} ${this.clientCity}, ${this.clientCountry}`

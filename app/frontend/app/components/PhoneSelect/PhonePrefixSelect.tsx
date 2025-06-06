@@ -4,12 +4,14 @@ import { FormControl, InputLabel, Select, MenuItem } from '@mui/material'
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js'
 import countries from 'i18n-iso-countries'
 import styles from './Phone.module.scss'
+import { Controller } from 'react-hook-form'
 
 interface PhonePrefixSelectProps {
-  register: any
+  errors: any
+  control: any
 }
 
-const PhonePrefixSelect = ({ register } : PhonePrefixSelectProps) => {
+const PhonePrefixSelect = ({ errors, control } : PhonePrefixSelectProps) => {
   const prefixList = getCountries().map((countryCode) => ({
     countryCode,
     countryName: countries.getName(countryCode, 'pl'),
@@ -17,25 +19,36 @@ const PhonePrefixSelect = ({ register } : PhonePrefixSelectProps) => {
   }))
 
   return (
-    <FormControl className={styles['phone-prefix-wrapper']} margin="dense">
+    <FormControl 
+      className={styles['phone-prefix-wrapper']} 
+      margin="dense"
+      error={!!errors.clientPhonePrefix}
+    >
       <InputLabel id="prefix-label">Prefix</InputLabel>
-      <Select
-        labelId="prefix-label"
-        label="Prefix"
-        {...register('clientPhonePrefix')}
-      >
-        {
-          prefixList.map(p => (
-            <MenuItem 
-              value={p.callingCode}
-              key={p.countryCode}
+        <Controller
+          name="clientPhonePrefix"
+          control={control}
+          defaultValue=""
+          rules={{ required: 'Wybierz prefix' }}
+          render={({ field }) => (
+            <Select
+              labelId="prefix-label"
+              label="Prefix"
+              { ...field }
             >
-              {p.callingCode} - {p.countryName}
-            </MenuItem>
-          ))
-        }
-      </Select>
-    </FormControl>
+              {
+                prefixList.map(p => (
+                  <MenuItem 
+                    value={p.callingCode}
+                    key={p.countryCode}
+                  >
+                    {p.callingCode} - {p.countryName}
+                  </MenuItem>
+                ))
+              }
+            </Select>)}
+          />
+      </FormControl>
   )
 }
 

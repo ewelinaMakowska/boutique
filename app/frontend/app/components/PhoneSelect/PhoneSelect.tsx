@@ -6,14 +6,11 @@ import styles from './Phone.module.scss'
 
 interface PhoneSelectProps {
   register: any,
-  errors: any
+  errors: any,
+  control: any
 }
 
-const PhoneSelect = ({ register, errors } : PhoneSelectProps) => {
-  const handlePhonePrefixChange = (event) => {
-    console.log(handlePhonePrefixChange, event)
-  }
-
+const PhoneSelect = ({ register, errors, control } : PhoneSelectProps) => {
   return (
     <div >
       <FormLabel component="legend" className={styles['phone-legend']}>
@@ -21,7 +18,8 @@ const PhoneSelect = ({ register, errors } : PhoneSelectProps) => {
       </FormLabel>
       <div className={styles['phone-inner-wrapper']}>
         <PhonePrefixSelect 
-          register={register}
+          control={control}
+          errors={errors}
         />
         <TextField
           label="Telefon"
