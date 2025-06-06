@@ -2,6 +2,7 @@
 
 import { TextField } from '@mui/material'
 import PhonePrefixSelect from './PhonePrefixSelect'
+import styles from './Phone.module.scss'
 
 interface PhoneSelectProps {
   register: any,
@@ -14,7 +15,7 @@ const PhoneSelect = ({ register, errors } : PhoneSelectProps) => {
   }
 
   return (
-    <div>
+    <div className={styles['phone-wrapper']}>
       <PhonePrefixSelect handleChange={handlePhonePrefixChange}/>
       <TextField
         label="Telefon"
