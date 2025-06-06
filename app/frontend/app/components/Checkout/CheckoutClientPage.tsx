@@ -8,6 +8,7 @@ import Order from '../../models/Order'
 import CheckoutProductsList from './CheckoutProductsList'
 import ClientDataForm from './ClientDataForm'
 import ShippingMethodForm from './ShippingMethodForm'
+import OrderSummary from './OrderSummary'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
@@ -190,7 +191,10 @@ const CheckoutClientPage = () => {
                 <h3>W Twoim koszyku:</h3>
                 <CheckoutProductsList products={order?.products ?? []} />
               </div>
-              {/* suma, koszt wysyłki itd. */}
+              <div>
+                <h3>Podsumowanie:</h3>
+                <OrderSummary order={order} />
+              </div>
             </div>
           </Grid>
         </Grid>
