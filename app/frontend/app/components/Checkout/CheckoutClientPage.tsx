@@ -37,7 +37,7 @@ const CheckoutClientPage = () => {
         clientStreetAndNumber: '',
         clientPostalCode: '',
         clientCity: '',
-        clientCountry: '',
+        clientCountryCode: 'PL',
         clientPhonePrefix: '+48',
         clientPhoneNumber: '',
         clientEmail: '',
@@ -86,7 +86,7 @@ const CheckoutClientPage = () => {
       .string()
       .required('Podaj miasto')
       .matches(/^[\p{L}\s-]+$/u, 'Nieprawidłowa wartość'),
-    clientCountry: yup
+    clientCountryCode: yup
       .string()
       .required('Podaj kraj')
       .matches(/^[\p{L}\s]+$/u, 'Nieprawidłowa wartość'),
@@ -100,7 +100,10 @@ const CheckoutClientPage = () => {
   } = useForm<ClientDataFormValues>({
     resolver: yupResolver(schema),
     mode: 'onChange',
-    defaultValues: { clientPhonePrefix: '+48' },
+    defaultValues: { 
+      clientPhonePrefix: '+48', 
+      clientCountryCode: 'PL'  
+    },
   })
 
   const formClientData = useWatch({ control })

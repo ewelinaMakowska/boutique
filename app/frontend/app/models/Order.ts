@@ -2,6 +2,7 @@ import { ErrorRounded } from '@mui/icons-material'
 import { RawProductDetails } from '../types/CartTypes'
 import { OrderProduct, type status, type ShippingOption, RawOrder } from '../types/OrderTypes'
 import ProductDetails from './ProductDetails'
+import { getCountryName } from '../utils/countries'
 
 export default class Order {
   products: Array<OrderProduct> = []
@@ -13,7 +14,7 @@ export default class Order {
   clientStreetAndNumber: string
   clientPostalCode: string
   clientCity: string
-  clientCountry: string | null
+  clientCountryCode: string = 'PL'
   clientPhonePrefix: string = '+48'
   clientPhoneNumber: string | null
   clientEmail: string
@@ -31,7 +32,12 @@ export default class Order {
     this.deserializeRawProducts(products)
   }
 
-  get address(): string {
+  get clientCountry (): string {
+    return getCountryName(this.clientCountryCode)
+  }
+
+  get clientAddress(): string | null {
+    if (!this.clientStreetAndNumber || !this.clientPostalCode || !this.clientCity || !this.clientCountry) return null
     return `${this.clientStreetAndNumber}, ${this.clientPostalCode} ${this.clientCity}, ${this.clientCountry}`
   }
 
@@ -57,7 +63,7 @@ export default class Order {
 
   get hasInternationalShipping ():boolean {
     if (this.shippingMethod === 'personalCollection') return false
-    if (this.clientCountry === 'Polska') return false
+    if (this.clientCountryCode === 'Polska') return false
     return true
   }
 

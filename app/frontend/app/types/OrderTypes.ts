@@ -30,7 +30,7 @@ export interface ClientDataFormValues {
   clientStreetAndNumber: string
   clientPostalCode: string
   clientCity: string
-  clientCountry: string
+  clientCountryCode: string
   clientComments: string
 }
 
@@ -66,7 +66,7 @@ export interface RawOrder {
   clientStreetAndNumber: string
   clientPostalCode: string
   clientCity: string
-  clientCountry: string
+  clientCountryCode: string
   clientPhonePrefix: string
   clientPhoneNumber: string
   clientEmail: string

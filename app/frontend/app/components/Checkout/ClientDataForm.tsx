@@ -6,6 +6,7 @@ import Grid from '@mui/material/Grid2'
 import { Control, UseFormRegister, FieldErrors } from 'react-hook-form'
 import { ClientDataFormValues } from '../../types/OrderTypes'
 import PhoneSelect from '../PhoneSelect/PhoneSelect'
+import CountrySelect from '../CountrySelect/CountrySelect'
 
 interface ClientDataFormProps {
   control: Control<ClientDataFormValues>
@@ -86,14 +87,7 @@ const ClientDataForm = ({ control, register, errors }: ClientDataFormProps) => {
 
       <Grid container size={12}>
         <Grid size={12}>
-          <TextField
-            label="Kraj"
-            fullWidth
-            margin="dense"
-            {...register('clientCountry')}
-            error={!!errors.clientCountry}
-            helperText={errors.clientCountry?.message}
-          />
+          <CountrySelect control={control} errors={errors} />
         </Grid>
       </Grid>
 
