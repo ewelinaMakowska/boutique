@@ -3,6 +3,6 @@ import * as orderController from '../controllers/orderController'
 
 const router = express.Router()
 
-router.get('/new', orderController.createNewOrder)
+router.post('/new', orderController.createNewOrder)
 
 export = router

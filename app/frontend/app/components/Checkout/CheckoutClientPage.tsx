@@ -20,6 +20,7 @@ import Link from 'next/link'
 import { prefixes } from '../../utils/phonePrefixes'
 import styles from './Checkout.module.scss'
 import { loadStripe } from '@stripe/stripe-js'
+import ReqSender from '../../api/reqSender'
 
 const CheckoutClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
@@ -146,6 +147,7 @@ const CheckoutClientPage = () => {
 
   const sendOrder = () => {
     console.log('send order')
+    
   }
 
   console.log('Order', order)
