@@ -134,7 +134,7 @@ const CheckoutClientPage = () => {
 
   const [showParcelLockerSelector, setShowParcelLockerSelector] = useState(false)
 
-  const isOrderReady = (order: Order): boolean => isFormOk && order.isDeliveryDataOk
+  const isOrderReady = (order: Order): boolean => isFormOk && order?.hasBasicData && order?.isDeliveryDataOk
 
   useEffect(() => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')

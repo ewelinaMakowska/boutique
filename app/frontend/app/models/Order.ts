@@ -135,16 +135,19 @@ export default class Order {
     return this.hasClientAddress && this.hasClientPhoneNumber
   }
 
-  get hasBasicData ():boolean {
+  get hasBasicDeliveryData ():boolean {
     return this.hasShippingMethod
-      && this.hasPaymentMethod
       && this.hasClientName
       && this.hasClientEmail
       && this.hasClientCountry
   }
 
+  get hasBasicData ():boolean {
+    return this.hasBasicDeliveryData && this.hasPaymentMethod
+  }
+
   get isDeliveryDataOk ():boolean {
-    if (!this.hasBasicData) return false
+    if (!this.hasBasicDeliveryData) return false
     if (this.shippingMethod === 'personalCollection') return true
     if (this.shippingMethod === 'inPostParcelLocker') return this.isParcelLockerDeliveryPossible
     if (this.shippingMethod === 'inPostDelivery') return this.isDeliveryByCourierPossible
