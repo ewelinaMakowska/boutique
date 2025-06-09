@@ -183,7 +183,7 @@ export default class Order {
 
   static sendable (data: RawOrder) {
     const sendableObj = {}
-    sendableAttributes.forEach(el => sendableObj[el] = JSON.stringify(data[el]))
+    sendableAttributes.forEach(el => sendableObj[el] = data[el])
     return JSON.stringify(sendableObj)
   }
 }
