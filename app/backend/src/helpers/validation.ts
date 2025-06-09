@@ -28,12 +28,14 @@ export function parseBoolean(value: boolean | string | number): boolean | null {
   return null
 }
 
-export const isObject = (value: any): boolean => {
-  if (typeof value === 'object') return true
+export const isObject = (value: any, allowNull: boolean = false): boolean => {
+  if (allowNull && value === null) return true
+  if ((value !== null) && (typeof value === 'object')) return true
   return false
 }
 
-export const isString = (value: any): boolean => {
+export const isString = (value: any, allowNull: boolean = false): boolean => {
+  if (allowNull && value === null) return true
   if (typeof value === 'string') return true
   return false
 }

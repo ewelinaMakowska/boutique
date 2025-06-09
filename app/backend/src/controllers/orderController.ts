@@ -27,7 +27,7 @@ export const createNewOrder = async (
     clientPostalCode: 'strings',
     clientCity: 'strings',
     clientCountryCode: availableCountryCodes,
-    clientPhonePrefixes: availablePhonePrefixes,
+    clientPhonePrefix: availablePhonePrefixes,
     clientPhoneNumber: 'strings',
     clientEmail: 'strings',
     clientComments: 'strings'
@@ -38,7 +38,7 @@ export const createNewOrder = async (
   }
 
   const { result, details } = validateParams(
-    req.query as unknown as Record<string, unknown>,
+    req.body as unknown as Record<string, unknown>,
     requiredParams,
     permittedParams,
   )
