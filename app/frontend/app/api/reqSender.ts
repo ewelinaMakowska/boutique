@@ -51,7 +51,7 @@ export default class ReqSender {
           'Content-Type': 'application/json',
           ...headers,
         },
-        body: JSON.stringify(bodyData)
+        body: bodyData
       })
       return await res.json()
     } catch (error) {
