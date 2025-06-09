@@ -1,4 +1,5 @@
 import { Request, Response } from 'express'
+import { countryCodesArray, countryPhonePrefixesArray } from '../helpers/countries'
 
 import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
@@ -6,12 +7,30 @@ import { ProductOptions } from '../models/ProductOptions'
 
 import { validateParams } from '../helpers/validation'
 
+const availablePaymentMethods = ['blik', 'card', 'p24']
+const availableShippingMethods = ['inPostDelivery', 'inPostParcelLocker', 'personalCollection']
+const availableCountryCodes = countryCodesArray
+const availablePhonePrefixes = countryPhonePrefixesArray
+
 export const createNewOrder = async (
   req: Request<{}, {}, {}>,
   res: Response,
 ) => {
   console.log('📍 Endpoint: /orders/new')
   const requiredParams = {
+    products: 'objects',
+    paymentMethod: availablePaymentMethods,
+    shippingMethod: availableShippingMethods,
+    parcelLocker: 'strings',
+    clientFullName: 'strings',
+    clientStreetAndNumber: 'strings',
+    clientPostalCode: 'strings',
+    clientCity: 'strings',
+    clientCountryCode: availableCountryCodes,
+    clientPhonePrefixes: availablePhonePrefixes,
+    clientPhoneNumber: 'strings',
+    clientEmail: 'strings',
+    clientComments: 'strings'
   }
 
   const permittedParams = {
