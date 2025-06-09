@@ -5,6 +5,8 @@ import ProductDetails from './ProductDetails'
 import { getCountryName } from '../utils/countries'
 import Money from './Money'
 
+const inPostCountries = ['PL', 'FR', 'ES', 'PT', 'IT', 'BE', 'NL', 'LU']
+
 export default class Order {
   products: Array<OrderProduct> = []
   status: status
@@ -74,6 +76,78 @@ export default class Order {
     if (this.shippingMethod === 'personalCollection') return false
     if (this.clientCountryCode === 'Polska') return false
     return true
+  }
+
+  get hasClientName(): boolean {
+    return !['', null].includes(this.clientFullName)
+  }
+
+  get hasClientEmail(): boolean {
+    return !['', null].includes(this.clientEmail)
+  }
+
+  get hasShippingMethod ():boolean {
+    return ![null, ''].includes(this.shippingMethod)
+  }
+
+  get hasPaymentMethod ():boolean {
+    return ![null, ''].includes(this.paymentMethod)
+  }
+
+  get hasClientCountry ():boolean {
+    return ![null, ''].includes(this.clientCountry)
+  }
+
+  get hasInPostCountry ():boolean {
+    if (!this.hasClientCountry) return false
+    return inPostCountries.includes(this.clientCountryCode)
+  }
+
+  get hasClientPhoneNumber ():boolean {
+    return ![null, ''].includes(this.clientPhoneNumber)
+  }
+
+  get hasParcelLockerSelected ():boolean {
+    return ![null, ''].includes(this.parcelLocker)
+  }
+
+  get isParcelLockerDeliveryPossible ():boolean {
+    return this.hasInPostCountry && this.hasClientPhoneNumber && this.hasParcelLockerSelected
+  }
+
+  get hasClientCity ():boolean {
+    return ![null, ''].includes(this.clientCity)
+  }
+
+  get hasClientPostalCode ():boolean {
+    return ![null, ''].includes(this.clientPostalCode)
+  }
+
+  get hasClientStreetAndNumber ():boolean {
+    return ![null, ''].includes(this.clientStreetAndNumber)
+  }
+
+  get hasClientAddress ():boolean {
+    return this.hasClientCountry && this.hasClientCity && this.hasClientPostalCode && this.hasClientStreetAndNumber
+  }
+
+  get isDeliveryByCourierPossible ():boolean {
+    return this.hasClientAddress && this.hasClientPhoneNumber
+  }
+
+  get hasBasicData ():boolean {
+    return this.hasShippingMethod
+      && this.hasPaymentMethod
+      && this.hasClientName
+      && this.hasClientEmail
+      && this.hasClientCountry
+  }
+
+  get isDeliveryDataOk ():boolean {
+    if (!this.hasBasicData) return false
+    if (this.shippingMethod === 'personalCollection') return true
+    if (this.shippingMethod === 'inPostParcelLocker') return this.isParcelLockerDeliveryPossible
+    if (this.shippingMethod === 'inPostDelivery') return this.isDeliveryByCourierPossible
   }
 
   deserializeRawProducts(rawProducts: Array<RawProductDetails>) {

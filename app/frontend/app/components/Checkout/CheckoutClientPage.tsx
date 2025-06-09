@@ -111,6 +111,9 @@ const CheckoutClientPage = () => {
 
   const formClientData = useWatch({ control })
 
+  console.log('errors', errors)
+  const isFormOk = Object.keys(errors).length === 0
+
   useEffect(() => {
     if (!rawOrder) return
     setRawOrder((prev) => ({
@@ -131,9 +134,7 @@ const CheckoutClientPage = () => {
 
   const [showParcelLockerSelector, setShowParcelLockerSelector] = useState(false)
 
-  const isOrderReady = (order: Order): boolean => {
-    return true
-  }
+  const isOrderReady = (order: Order): boolean => isFormOk && order.isDeliveryDataOk
 
   useEffect(() => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')
@@ -147,7 +148,7 @@ const CheckoutClientPage = () => {
     }))
   }
 
-  const [orderBtnDisabled, setOrderBtnDisabled] = useState(isOrderReady(order)) 
+  const [orderBtnDisabled, setOrderBtnDisabled] = useState(!isOrderReady(order)) 
 
   const sendOrder = () => {
     console.log('send order')
