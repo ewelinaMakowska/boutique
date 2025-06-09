@@ -53,14 +53,29 @@ export const shippingOptions = [
     value: 'personalCollection',
   },
 ] as const
+export type ShippingOption = (typeof shippingOptions)[number]['value']
 
-export type ShippingOption = (typeof shippingOptions)[number]
+export const paymentOptions = [
+  {
+    text: 'BLIK',
+    value: 'blik',
+  },
+  {
+    text: 'Karta płatnicza',
+    value: 'card',
+  },
+  {
+    text: 'Przelew elektroniczny',
+    value: 'p24',
+  },
+] as const
+export type PaymentOption = (typeof paymentOptions)[number]['value']
 
 export interface RawOrder {
   products: Array<OrderProduct>
   status: status
-  paymentMethod: string
-  shippingMethod: ShippingOption['value'] | ''
+  paymentMethod: PaymentOption | ''
+  shippingMethod: ShippingOption | ''
   parcelLocker: string | null
   clientFullName: string
   clientStreetAndNumber: string

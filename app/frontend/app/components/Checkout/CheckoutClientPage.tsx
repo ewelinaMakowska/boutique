@@ -13,7 +13,7 @@ import OrderSummary from './OrderSummary'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { ClientDataFormValues, RawOrder } from '../../types/OrderTypes'
+import { ClientDataFormValues, PaymentOption, RawOrder } from '../../types/OrderTypes'
 import Grid from '@mui/material/Grid2'
 import { Button } from '@mui/material'
 import Link from 'next/link'
@@ -163,11 +163,11 @@ const CheckoutClientPage = () => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')
   }, [order?.shippingMethod])
 
-  const handleParcelLockerSelect = (point: string) => {
+  const handleParcelLockerSelect = (event) => {
     if (!rawOrder) return
     setRawOrder((prev) => ({
       ...prev!,
-      parcelLocker: point,
+      parcelLocker: event.target.value,
     }))
   }
 
@@ -182,9 +182,13 @@ const CheckoutClientPage = () => {
   const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY)
 
   const handlePaymentMethodChange = (event) => {
-    console.log('handlePaymentMethodChange', event.target)
+    console.log('handlePaymentMethodChange', event.target.value)
+    setRawOrder((prev) => ({
+      ...prev!,
+      paymentMethod: event.target.value,
+    }))
   }
-  
+
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>

@@ -4,9 +4,7 @@ import styles from './Checkout.module.scss'
 import { useState } from 'react'
 import { Radio, RadioGroup, FormControlLabel, FormControl } from '@mui/material'
 import Grid from '@mui/material/Grid2'
-import { shippingOptions } from '../../types/OrderTypes'
-import ParcelLockerSelector from './ParcelLockerSelector'
-import MoneyDisplay from '../MoneyDisplay'
+import { paymentOptions } from '../../types/OrderTypes'
 
 interface PaymentMethodSelectorProps {
   handleChange: (event) => void
@@ -18,7 +16,20 @@ const PaymentMethodSelector = ({
   return (
     <Grid container size={12}>
       <Grid container size={12}>
-        wybierz metodę płatności
+        <FormControl>
+          <RadioGroup 
+            onChange={handleChange}
+          >
+            {paymentOptions.map((opt) => (
+              <FormControlLabel
+                key={opt.value}
+                value={opt.value}
+                control={<Radio />}
+                label={opt.text}
+              />
+            ))}
+          </RadioGroup>
+        </FormControl>
       </Grid>
     </Grid>
   )

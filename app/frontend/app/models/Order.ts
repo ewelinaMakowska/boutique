@@ -1,6 +1,6 @@
 import { ErrorRounded } from '@mui/icons-material'
 import { RawProductDetails } from '../types/CartTypes'
-import { OrderProduct, type status, type ShippingOption, RawOrder, shippingOptions } from '../types/OrderTypes'
+import { OrderProduct, type status, type ShippingOption, type PaymentOption, RawOrder, shippingOptions } from '../types/OrderTypes'
 import ProductDetails from './ProductDetails'
 import { getCountryName } from '../utils/countries'
 import Money from './Money'
@@ -10,8 +10,8 @@ const inPostCountries = ['PL', 'FR', 'ES', 'PT', 'IT', 'BE', 'NL', 'LU']
 export default class Order {
   products: Array<OrderProduct> = []
   status: status
-  paymentMethod: string
-  shippingMethod: ShippingOption['value'] | ''
+  paymentMethod: PaymentOption | ''
+  shippingMethod: ShippingOption | ''
   parcelLocker: string | null
   clientFullName: string
   clientStreetAndNumber: string

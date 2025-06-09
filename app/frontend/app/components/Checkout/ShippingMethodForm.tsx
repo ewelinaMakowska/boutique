@@ -9,7 +9,7 @@ import ParcelLockerSelector from './ParcelLockerSelector'
 import MoneyDisplay from '../MoneyDisplay'
 
 interface ShippingMethodFormProps {
-  handleChange: (event) => void
+  handleChange: (point) => void
   handleParcelLockerSelect: (point: string) => void
   showParcelLockerSelector: boolean
 }
