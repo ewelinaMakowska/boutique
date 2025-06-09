@@ -61,7 +61,7 @@ export const orderAttributes: ModelAttributes = {
     type: DataTypes.STRING,
     allowNull: true,
   },
-  items: {
+  products: {
     type: DataTypes.JSON,
     allowNull: false,
   },

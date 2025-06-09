@@ -7,6 +7,8 @@ import Money from './Money'
 
 const inPostCountries = ['PL', 'FR', 'ES', 'PT', 'IT', 'BE', 'NL', 'LU']
 
+const sendableAttributes = ['products', 'paymentMethod', 'shippingMethod', 'parcelLocker', 'clientFullName', 'clientStreetAndNumber', 'clientPostalCode', 'clientCity', 'clientCountryCode', 'clientPhonePrefix', 'clientPhoneNumber', 'clientEmail', 'clientComments']
+
 export default class Order {
   products: Array<OrderProduct> = []
   status: status
@@ -177,5 +179,11 @@ export default class Order {
         imageUrl: details.productPattern.image,
       }
     })
+  }
+
+  static sendable (data: RawOrder) {
+    const sendableObj = {}
+    sendableAttributes.forEach(el => sendableObj[el] = JSON.stringify(data[el]))
+    return JSON.stringify(sendableObj)
   }
 }

@@ -145,9 +145,16 @@ const CheckoutClientPage = () => {
 
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(!isOrderReady(order)) 
 
-  const sendOrder = () => {
+  const sendOrder = async () => {
     console.log('send order')
-    
+    const data = Order.sendable(rawOrder)
+    try {
+      const res = await ReqSender.sendPostClient('orders/new', data)
+      return res
+    } catch (error) {
+      console.error('Błąd składania zamówienia:', error, error.details)
+      return null
+    }
   }
 
   console.log('Order', order)
