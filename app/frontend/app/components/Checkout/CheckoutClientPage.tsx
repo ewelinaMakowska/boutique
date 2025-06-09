@@ -13,7 +13,7 @@ import OrderSummary from './OrderSummary'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { ClientDataFormValues, PaymentOption, RawOrder } from '../../types/OrderTypes'
+import { ClientDataFormValues, RawOrder } from '../../types/OrderTypes'
 import Grid from '@mui/material/Grid2'
 import { Button } from '@mui/material'
 import Link from 'next/link'
@@ -29,38 +29,6 @@ const CheckoutClientPage = () => {
     if (rawOrder) return new Order(cartState.itemsDetails, rawOrder)
     if (cartState.itemsDetails.length > 0) return new Order(cartState.itemsDetails)
     return null
-  }, [rawOrder, cartState.itemsDetails])
-
-  useEffect(() => {
-    if (!rawOrder && cartState.itemsDetails.length > 0) {
-      const initialRawOrder: RawOrder = {
-        status: 'new',
-        paymentMethod: '',
-        shippingMethod: '',
-        parcelLocker: null,
-        clientFullName: '',
-        clientStreetAndNumber: '',
-        clientPostalCode: '',
-        clientCity: '',
-        clientCountryCode: 'PL',
-        clientPhonePrefix: '+48',
-        clientPhoneNumber: '',
-        clientEmail: '',
-        clientComments: '',
-        products: cartState.itemsDetails.map((p) => ({
-          productId: p.product.id,
-          modelId: p.pattern.id,
-          modelName: p.pattern.name,
-          price: 0,
-          totalPrice: 0,
-          quantity: p.quantity,
-          size: p.product.size,
-          color: p.product.color,
-          imageUrl: p.pattern.image,
-        })),
-      }
-      setRawOrder(initialRawOrder)
-    }
   }, [rawOrder, cartState.itemsDetails])
 
   const displayPage = order?.hasProducts ?? false
@@ -157,7 +125,10 @@ const CheckoutClientPage = () => {
 
   const [showParcelLockerSelector, setShowParcelLockerSelector] = useState(false)
 
-  const isOrderReady = (order: Order): boolean => isFormOk && order?.hasBasicData && order?.isDeliveryDataOk
+  const isOrderReady = (order: Order): boolean => {
+    console.log('isOrderReady', isFormOk, order?.hasBasicData, order?.isDeliveryDataOk)
+    return isFormOk && order?.hasBasicData && order?.isDeliveryDataOk
+  }
 
   useEffect(() => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')
@@ -188,6 +159,40 @@ const CheckoutClientPage = () => {
       paymentMethod: event.target.value,
     }))
   }
+
+  useEffect(() => {
+    console.log('lastUseEffect')
+    if (!rawOrder && cartState.itemsDetails.length > 0) {
+      const initialRawOrder: RawOrder = {
+        status: 'new',
+        paymentMethod: '',
+        shippingMethod: '',
+        parcelLocker: null,
+        clientFullName: '',
+        clientStreetAndNumber: '',
+        clientPostalCode: '',
+        clientCity: '',
+        clientCountryCode: 'PL',
+        clientPhonePrefix: '+48',
+        clientPhoneNumber: '',
+        clientEmail: '',
+        clientComments: '',
+        products: cartState.itemsDetails.map((p) => ({
+          productId: p.product.id,
+          modelId: p.pattern.id,
+          modelName: p.pattern.name,
+          price: 0,
+          totalPrice: 0,
+          quantity: p.quantity,
+          size: p.product.size,
+          color: p.product.color,
+          imageUrl: p.pattern.image,
+        })),
+      }
+      setRawOrder(initialRawOrder)
+    }
+    setOrderBtnDisabled(!isOrderReady(order))
+  }, [rawOrder, cartState.itemsDetails, isFormOk])
 
   return (
     <Grid container spacing={2} className="page-container">
