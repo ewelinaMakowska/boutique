@@ -28,6 +28,16 @@ export function parseBoolean(value: boolean | string | number): boolean | null {
   return null
 }
 
+export const isObject = (value: any): boolean => {
+  if (typeof value === 'object') return true
+  return false
+}
+
+export const isString = (value: any): boolean => {
+  if (typeof value === 'string') return true
+  return false
+}
+
 export function extendedArrayIncludes(array: Array<any>, value: any) {
   if (array.includes(value)) return true
 
@@ -96,6 +106,16 @@ export const validateParamValue = (
           result: false,
           details: `Wartość parametru ${paramName} powinna reprezentować true lub false `,
         }
+    } else if (permittedValues === 'objects') {
+      if (!isObject(paramValue)) return {
+        result: false,
+        details: `Wartość parametru ${paramName} powinna być obiektem `,
+      }
+    } else if (permittedValues === 'strings') {
+      if (!isString(paramValue)) return {
+        result: false,
+        details: `Wartość parametru ${paramName} powinna być stringiem `,
+      }
     }
 
   return {
