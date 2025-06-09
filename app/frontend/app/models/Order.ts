@@ -146,11 +146,19 @@ export default class Order {
     return this.hasBasicDeliveryData && this.hasPaymentMethod
   }
 
+  get hasParcelLockerShipping ():boolean {
+    return this.hasShippingMethod && (this.shippingMethod === 'inPostParcelLocker')
+  }
+
+  get hasShippingByCourier ():boolean {
+    return this.hasShippingMethod && (this.shippingMethod === 'inPostDelivery')
+  }
+
   get isDeliveryDataOk ():boolean {
     if (!this.hasBasicDeliveryData) return false
     if (this.shippingMethod === 'personalCollection') return true
-    if (this.shippingMethod === 'inPostParcelLocker') return this.isParcelLockerDeliveryPossible
-    if (this.shippingMethod === 'inPostDelivery') return this.isDeliveryByCourierPossible
+    if (this.hasParcelLockerShipping) return this.isParcelLockerDeliveryPossible
+    if (this.hasShippingByCourier) return this.isDeliveryByCourierPossible
   }
 
   deserializeRawProducts(rawProducts: Array<RawProductDetails>) {

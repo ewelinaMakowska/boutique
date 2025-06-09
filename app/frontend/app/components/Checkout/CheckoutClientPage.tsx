@@ -68,32 +68,53 @@ const CheckoutClientPage = () => {
       .string()
       .required('Podaj imię i nazwisko')
       .matches(/^[\p{L}\s'-]+$/u, 'Nieprawidłowa wartość'),
-    clientEmail: yup.string().email('Niepoprawny e-mail').required('Podaj e-mail'),
+    clientEmail: yup
+      .string()
+      .email('Niepoprawny e-mail')
+      .required('Podaj e-mail'),
     clientPhonePrefix: yup
       .string()
-      .required('Podaj prefix telefonu')
-      .oneOf(prefixes, 'Wybierz poprawny prefix telefonu'),
+      .when([], {
+        is: (_, order) => order?.hasParcelLockerShipping === true,
+        then: (schema) => schema.required('Wymagany prefix kraju').oneOf(prefixes, 'Wybierz poprawny prefix telefonu'),
+        otherwise: (schema) => schema.notRequired(),
+      }),      
     clientPhoneNumber: yup
       .string()
-      .required('Podaj numer telefonu')
-      .matches(/^[0-9]{9}$/, 'Podaj 9-cyfrowy numer telefonu bez spacji'),
+      .when([], {
+        is: (_, order) => order?.hasParcelLockerShipping === true,
+        then: (schema) => schema.required('Podaj numer telefonu').matches(/^[0-9]{9}$/, 'Podaj 9-cyfrowy numer telefonu bez spacji'),
+        otherwise: (schema) => schema.notRequired()
+      }),   
     clientStreetAndNumber: yup
       .string()
-      .required('Podaj ulicę i numer domu/mieszkania')
-      .matches(/^[\p{L}0-9\s\/\-,]+$/u, 'Nieprawidłowa wartość'),
+      .when([], {
+        is: (_, order) => order?.hasShippingByCourier === true,
+        then: (schema) => schema.required('Podaj ulicę i numer domu/mieszkania').matches(/^[\p{L}0-9\s\/\-,]+$/u, 'Nieprawidłowa wartość'),
+        otherwise: (schema) => schema.notRequired()
+      }),  
     clientPostalCode: yup
       .string()
-      .required('Podaj kod pocztowy')
-      .matches(/^\d{2}-\d{3}$/, 'Format kodu: np. 12-345'),
+      .when([], {
+        is: (_, order) => order?.hasShippingByCourier === true,
+        then: (schema) => schema.required('Podaj kod pocztowy').matches(/^\d{2}-\d{3}$/, 'Format kodu: np. 12-345'),
+        otherwise: (schema) => schema.notRequired()
+      }), 
     clientCity: yup
       .string()
-      .required('Podaj miasto')
-      .matches(/^[\p{L}\s-]+$/u, 'Nieprawidłowa wartość'),
+      .when([], {
+        is: (_, order) => order?.hasShippingByCourier === true,
+        then: (schema) => schema.required('Podaj miasto').matches(/^[\p{L}\s-]+$/u, 'Nieprawidłowa wartość'),
+        otherwise: (schema) => schema.notRequired()
+      }),
     clientCountryCode: yup
       .string()
       .required('Podaj kraj')
       .matches(/^[\p{L}\s]+$/u, 'Nieprawidłowa wartość'),
-    clientComments: yup.string().notRequired().max(500, 'Za długa wartość'),
+    clientComments: yup
+      .string()
+      .notRequired()
+      .max(500, 'Za długa wartość'),
   })
 
   const {
