@@ -8,6 +8,31 @@ import {
 } from '../helpers/misc'
 import { Product } from '../models/Product'
 
+const statuses = ['awaiting_payment', 'paid', 'payment_failed', 'cancelled', 'processing', 'shipped', 'delivered', 'closed', 'refunded', 'expired', 'returned', 'complained', 'return_requested', 'waiting_for_return', 'return_received', 'return_rejected', 'annulled']
+
+const statusGroups = {
+  payment: ['awaiting_payment', 'paid', 'payment_failed'],
+  processing: ['processing', 'cancelled', 'expired'],
+  shipping: ['shipped', 'delivered'],
+  returnFlow: ['return_requested', 'waiting_for_return', 'return_received', 'returned', 'return_rejected'],
+  complaint: ['complained'],
+  closure: ['refunded', 'closed', 'annulled'],
+}
+
+const paymentStatuses = [
+  'unpaid',
+  'pending',
+  'authorized',
+  'captured',
+  'failed',
+  'refunded',
+  'partially_refunded',
+  'cancelled',
+  'expired',
+  'chargeback',
+  'disputed',
+]
+
 export const orderAttributes: ModelAttributes = {
   id: {
     type: DataTypes.UUID,
