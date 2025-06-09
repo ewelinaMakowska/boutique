@@ -8,6 +8,7 @@ import Order from '../../models/Order'
 import CheckoutProductsList from './CheckoutProductsList'
 import ClientDataForm from './ClientDataForm'
 import ShippingMethodForm from './ShippingMethodForm'
+import PaymentMethodSelector from './PaymentMethodSelector'
 import OrderSummary from './OrderSummary'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -18,6 +19,7 @@ import { Button } from '@mui/material'
 import Link from 'next/link'
 import { prefixes } from '../../utils/phonePrefixes'
 import styles from './Checkout.module.scss'
+import { loadStripe } from '@stripe/stripe-js'
 
 const CheckoutClientPage = () => {
   const cartState: CartState = useSelector((state: RootState) => state.cart)
@@ -176,6 +178,13 @@ const CheckoutClientPage = () => {
   }
 
   console.log('Order', order)
+
+  const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY)
+
+  const handlePaymentMethodChange = (event) => {
+    console.log('handlePaymentMethodChange', event.target)
+  }
+  
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>
@@ -213,7 +222,9 @@ const CheckoutClientPage = () => {
 
               <div className="client-data">
                 <h2 style={{ marginBottom: 50 }}>Forma płatności</h2>
-                stripe
+                  <PaymentMethodSelector 
+                    handleChange={handlePaymentMethodChange}
+                  />
               </div>
             </div>
           </Grid>
