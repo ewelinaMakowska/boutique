@@ -10,7 +10,7 @@ import { validateParams } from '../helpers/validation'
 const availablePaymentMethods = ['blik', 'card', 'p24']
 const availableShippingMethods = ['inPostDelivery', 'inPostParcelLocker', 'personalCollection']
 const availableCountryCodes = countryCodesArray
-const availablePhonePrefixes = countryPhonePrefixesArray
+const availablePhonePrefixes = countryPhonePrefixesArray.map(el => '+'+el)
 
 export const createNewOrder = async (
   req: Request<{}, {}, {}>,
