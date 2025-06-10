@@ -28,7 +28,9 @@ const CheckoutClientPage = () => {
 
   const order = useMemo(() => {
     if (rawOrder) return new Order(cartState.itemsDetails, rawOrder)
+    console.log('cartState.itemsDetails', cartState.itemsDetails)
     if (cartState.itemsDetails.length > 0) return new Order(cartState.itemsDetails)
+    console.log('new order', new Order(cartState.itemsDetails))
     return null
   }, [rawOrder, cartState.itemsDetails])
 
@@ -141,7 +143,7 @@ const CheckoutClientPage = () => {
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(!isOrderReady(order))
 
   const sendOrder = async () => {
-    console.log('send order')
+    console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder)
     try {
       const res = await ReqSender.sendPostClient('orders/new', data)
@@ -181,17 +183,17 @@ const CheckoutClientPage = () => {
         clientPhoneNumber: '',
         clientEmail: '',
         clientComments: '',
-        products: cartState.itemsDetails.map((p) => ({
-          productId: p.product.id,
-          modelId: p.pattern.id,
-          modelName: p.pattern.name,
-          price: 0,
-          totalPrice: 0,
+        products: order?.products.map((p) => ({
+          productId: p.productId,
+          modelId: p.modelId,
+          modelName: p.modelName,
+          price: p.price,
+          totalPrice: p.totalPrice,
           quantity: p.quantity,
-          size: p.product.size,
-          color: p.product.color,
-          imageUrl: p.pattern.image,
-        })),
+          size: p.size,
+          color: p.color,
+          imageUrl: p.imageUrl,
+        })) ?? [],
       }
       setRawOrder(initialRawOrder)
     }
