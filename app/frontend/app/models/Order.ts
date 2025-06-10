@@ -11,6 +11,7 @@ import {
 import ProductDetails from './ProductDetails'
 import { getCountryName } from '../utils/countries'
 import Money from './Money'
+import snakeCase from 'lodash/snakeCase'
 
 const inPostCountries = ['PL', 'FR', 'ES', 'PT', 'IT', 'BE', 'NL', 'LU']
 
@@ -214,7 +215,10 @@ export default class Order {
 
   static sendable(data: RawOrder) {
     const sendableObj = {}
-    sendableAttributes.forEach((el) => (sendableObj[el] = data[el]))
+    sendableAttributes.forEach((el) => {
+      const key = snakeCase(el)
+      sendableObj[key] = data[el]
+    })
     return JSON.stringify(sendableObj)
   }
 }

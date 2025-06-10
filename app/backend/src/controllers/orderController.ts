@@ -19,25 +19,53 @@ const availableShippingMethods = [
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
 
+interface orderProductCore {
+  productId: string,
+  modelId: string,
+  price: string | number,
+  totalPrice: string | number,
+  quantity: string | number,
+}
+
+interface newOrderReqBodyInterface {
+  products: Array<any>,
+  paymentMethod: string,
+  shippingMethod: string,
+  parcelLocker: string | null,
+  clientFullName: string,
+  clientStreetAndNumber: string | null,
+  clientPostalCode: string | null,
+  clientCity: string | null,
+  clientCountryCode: string,
+  clientPhonePrefix: string,
+  clientPhoneNumber: string,
+  clientEmail: string,
+  clientComments: string | null,
+}
+
+interface newOrderReqInterface {
+  body: newOrderReqBodyInterface
+}
+
 export const createNewOrder = async (
-  req: Request<{}, {}, {}>,
+  req: newOrderReqInterface,
   res: Response,
 ) => {
   console.log('📍 Endpoint: /orders/new')
   const requiredParams = {
     products: { type: 'objects' as ParamType, allowNull: false },
-    paymentMethod: availablePaymentMethods,
-    shippingMethod: availableShippingMethods,
-    parcelLocker: { type: 'strings' as ParamType, allowNull: true },
-    clientFullName: { type: 'strings' as ParamType, allowNull: false },
-    clientStreetAndNumber: { type: 'strings' as ParamType, allowNull: true },
-    clientPostalCode: { type: 'strings' as ParamType, allowNull: true },
-    clientCity: { type: 'strings' as ParamType, allowNull: true },
-    clientCountryCode: availableCountryCodes,
-    clientPhonePrefix: availablePhonePrefixes,
-    clientPhoneNumber: { type: 'strings' as ParamType, allowNull: false },
-    clientEmail: { type: 'strings' as ParamType, allowNull: false },
-    clientComments: { type: 'strings' as ParamType, allowNull: true },
+    payment_method: availablePaymentMethods,
+    shipping_method: availableShippingMethods,
+    parcel_locker: { type: 'strings' as ParamType, allowNull: true },
+    client_full_name: { type: 'strings' as ParamType, allowNull: false },
+    client_street_and_number: { type: 'strings' as ParamType, allowNull: true },
+    client_postal_code: { type: 'strings' as ParamType, allowNull: true },
+    client_city: { type: 'strings' as ParamType, allowNull: true },
+    client_country_code: availableCountryCodes,
+    client_phone_prefix: availablePhonePrefixes,
+    client_phone_number: { type: 'strings' as ParamType, allowNull: false },
+    client_email: { type: 'strings' as ParamType, allowNull: false },
+    client_comments: { type: 'strings' as ParamType, allowNull: true },
   }
 
   const permittedParams = {
@@ -49,6 +77,8 @@ export const createNewOrder = async (
     requiredParams,
     permittedParams,
   )
+
+  console.log('products', req.body.products)
 
   //najpierw trzeba sprawdzić czy ceny i ilości produktów w bazie się zgadzają
   //jeżeli tak to
