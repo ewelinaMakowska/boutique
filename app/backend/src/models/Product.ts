@@ -94,6 +94,30 @@ export class Product extends BaseModel {
     }
   }
 
+   static async multipleByIdsArray(query: Record<string, any>) {
+    const ids = { query }
+    const idsArray = Array.isArray(ids) ? ids : [ids]
+
+
+    try {
+      const data = await Product.findAll({
+        where: {
+          id: {
+            [Op.in]: idsArray
+          }
+        }
+      })
+
+      return data ? parseJson(data as unknown as string) : null
+    } catch (error) {
+      console.error(
+        '❌ Błąd przy pobieraniu produktów po id z bazy:',
+        error,
+      )
+      throw error
+    }
+  }
+
   static async multipleByProductPatternsIdArray(query: Record<string, any>) {
     const { ids } = query
 

@@ -7,6 +7,7 @@ import {
   parseJson,
 } from '../helpers/misc'
 import { Product } from '../models/Product'
+import { orderProductCore, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
 
 const statuses = [
   'awaiting_payment',
@@ -163,4 +164,47 @@ export const orderOptions: BaseModelOptions = {
 
 export class Order extends BaseModel {
   static sendableAttributes = []
+
+  static async verifyProductsValidity (orderProducts: Array<orderProductCore>): Promise<QuantityAndPriceVerificationResult> {
+    const ids = orderProducts.map(p => p.product_id)
+    let dbProducts
+
+    try {
+      dbProducts = await Product.multipleByIdsArray(ids)
+
+      for (const op of orderProducts) {
+        const dbProduct = dbProducts.find(dbP => dbP.id === op.product_id)
+
+        if (!dbProduct) return {
+          result: false,
+          issue: 'product_unavailable'
+        }
+
+        const validPrice = Number(op.price) === Number(dbProduct.price)
+        const validQuantity = op.quantity <= dbProduct.quantity
+
+        if (!validPrice) return {
+          result: false,
+          issue: 'inconsistent_price'
+        }
+
+        if (!validQuantity) return {
+          result: false,
+          issue: 'quantity_unavailable',
+          quantity_available: Number(dbProduct.quantity)
+        }
+      }
+
+      return {
+        result: true,
+        issue: null
+      }
+    } catch (error) {
+      console.log(error)
+      return {
+        result: false,
+        issue: 'internal_error'
+      }
+    }
+  }
 }

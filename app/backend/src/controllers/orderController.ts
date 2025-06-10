@@ -3,6 +3,8 @@ import {
   countryCodesArray,
   countryPhonePrefixesArray,
 } from '../helpers/countries'
+import { orderProductCore, newOrderReqBodyInterface, newOrderReqInterface, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
+import { Order } from '../models/Order'
 
 import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
@@ -18,34 +20,6 @@ const availableShippingMethods = [
 ]
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
-
-interface orderProductCore {
-  product_id: string,
-  model_id: string,
-  price: string | number,
-  total_price: string | number,
-  quantity: string | number,
-}
-
-interface newOrderReqBodyInterface {
-  products: Array<orderProductCore>,
-  paymentMethod: string,
-  shippingMethod: string,
-  parcelLocker: string | null,
-  clientFullName: string,
-  clientStreetAndNumber: string | null,
-  clientPostalCode: string | null,
-  clientCity: string | null,
-  clientCountryCode: string,
-  clientPhonePrefix: string,
-  clientPhoneNumber: string,
-  clientEmail: string,
-  clientComments: string | null,
-}
-
-interface newOrderReqInterface {
-  body: newOrderReqBodyInterface
-}
 
 export const createNewOrder = async (
   req: newOrderReqInterface,
@@ -79,6 +53,12 @@ export const createNewOrder = async (
   )
 
   console.log('products', req.body.products)
+
+  const verificationResult = await Order.verifyProductsValidity(req.body.products)
+
+  if (!verificationResult.result) return {
+
+  }
 
   //najpierw trzeba sprawdzić czy ceny i ilości produktów w bazie się zgadzają
   //jeżeli tak to
