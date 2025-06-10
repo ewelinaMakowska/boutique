@@ -6,7 +6,7 @@ export interface orderProductCore {
   quantity: string | number,
 }
 
-export interface newOrderReqBodyInterface {
+export interface NewOrderReqBodyInterface {
   products: Array<orderProductCore>,
   paymentMethod: string,
   shippingMethod: string,
@@ -22,8 +22,8 @@ export interface newOrderReqBodyInterface {
   clientComments: string | null,
 }
 
-export interface newOrderReqInterface {
-  body: newOrderReqBodyInterface
+export interface NewOrderReqInterface {
+  body: NewOrderReqBodyInterface
 }
 
 export interface QuantityAndPriceVerificationResult {
@@ -35,3 +35,61 @@ export interface QuantityAndPriceVerificationResult {
   expected_price? : number,
   real_price?: number
 }
+
+export const availablePaymentMethods = ['blik', 'card', 'p24'] as const
+export const availableShippingMethods = [
+  'inPostDelivery',
+  'inPostParcelLocker',
+  'personalCollection',
+] as const
+export const orderStatuses = [
+  'awaiting_payment',
+  'paid',
+  'payment_failed',
+  'cancelled',
+  'processing',
+  'shipped',
+  'delivered',
+  'closed',
+  'refunded',
+  'expired',
+  'returned',
+  'complained',
+  'return_requested',
+  'waiting_for_return',
+  'return_received',
+  'return_rejected',
+  'annulled',
+] as const
+export const orderStatusGroups = {
+  payment: ['awaiting_payment', 'paid', 'payment_failed'],
+  processing: ['processing', 'cancelled', 'expired'],
+  shipping: ['shipped', 'delivered'],
+  returnFlow: [
+    'return_requested',
+    'waiting_for_return',
+    'return_received',
+    'returned',
+    'return_rejected',
+  ],
+  complaint: ['complained'],
+  closure: ['refunded', 'closed', 'annulled'],
+}
+
+export const paymentStatuses = [
+  'unpaid',
+  'pending',
+  'authorized',
+  'captured',
+  'failed',
+  'refunded',
+  'partially_refunded',
+  'cancelled',
+  'expired',
+  'chargeback',
+  'disputed',
+] as const
+
+export type ShippingOption = (typeof availableShippingMethods)[number]
+export type PaymentOption = (typeof availablePaymentMethods)[number]
+export type status = (typeof orderStatuses)[number]

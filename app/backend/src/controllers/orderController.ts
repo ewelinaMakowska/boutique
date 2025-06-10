@@ -3,26 +3,21 @@ import {
   countryCodesArray,
   countryPhonePrefixesArray,
 } from '../helpers/countries'
-import { orderProductCore, newOrderReqBodyInterface, newOrderReqInterface, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
+import { orderProductCore, NewOrderReqBodyInterface, NewOrderReqInterface, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
 import { Order } from '../models/Order'
+import OrderWrapper from '../models/OrderWrapper'
 
-import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
 
 import { validateParams, type ParamType } from '../helpers/validation'
+import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
 
-const availablePaymentMethods = ['blik', 'card', 'p24']
-const availableShippingMethods = [
-  'inPostDelivery',
-  'inPostParcelLocker',
-  'personalCollection',
-]
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
 
 export const createNewOrder = async (
-  req: newOrderReqInterface,
+  req: NewOrderReqInterface,
   res: Response,
 ) => {
   console.log('📍 Endpoint: /orders/new')
@@ -61,7 +56,9 @@ export const createNewOrder = async (
   const verificationResult = await Order.verifyProductsValidity(req.body.products)
   if (!verificationResult.result) return res.status(409).json({ error: 'Data inconsistency', details: verificationResult })
 
-  //utworzyć nowe zamówienie ze statusem new
+  const newOrder = new OrderWrapper(req.body)
+  
+  //utworzyć nowe zamówienie ze statusem awaiting_payment
   //rozpocząć nową sesję płatności
   //wysłać odpowiedź 200
 }

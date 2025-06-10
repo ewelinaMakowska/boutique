@@ -200,7 +200,6 @@ export class Order extends BaseModel {
           problematic_product_id: op.product_id,
           expected_price: exprectedPrice,
           real_price: Number(dbProduct.price)
-
         }
 
         if (!validQuantity) return {

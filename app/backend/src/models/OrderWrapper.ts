@@ -1,0 +1,31 @@
+import { type ShippingOption, type PaymentOption, type status, NewOrderReqBodyInterface } from "../types/OrderTypes"
+import { camelCase } from "lodash"
+
+const keysOfOrderFromReq = ['payment_method', 'shipping_method', 'parcel_locker', 'client_full_name', 'client_street_and_number', 'client_postal_code', 'client_city', 'client_country_code', 'client_phone_prefix', 'client_phone_number', 'client_email', 'client_comments']
+
+export default class OrderWrapper {
+  products: Array<any> = []
+  status: status = 'awaiting_payment'
+  paymentMethod: PaymentOption | null = null
+  shippingMethod: ShippingOption | null = null
+  parcelLocker: string | null = null
+  clientId: string | null
+  clientFullName: string = ''
+  clientStreetAndNumber: string | null = null
+  clientPostalCode: string | null = null
+  clientCity: string | null = null
+  clientCountryCode: string = ''
+  clientPhonePrefix: string = ''
+  clientPhoneNumber: string = ''
+  clientEmail: string = ''
+  clientComments: string | null = null
+
+  constructor(orderFromReq: NewOrderReqBodyInterface) {
+    this.clientId = null
+
+    keysOfOrderFromReq.forEach(key => {
+      const camelCaseKey = camelCase(key)
+      this[camelCaseKey] = orderFromReq[key]
+    })
+  }
+}
