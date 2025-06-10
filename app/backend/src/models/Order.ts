@@ -181,8 +181,10 @@ export class Order extends BaseModel {
           problematic_product_id: op.product_id
         }
 
+        console.log('prices', op.price, dbProduct.price)
+
         const validPrice = Number(op.price) === Number(dbProduct.price)
-        const validQuantity = op.quantity <= dbProduct.quantity
+        const validQuantity = op.quantity <= dbProduct.stock
 
         if (!validPrice) return {
           result: false,
