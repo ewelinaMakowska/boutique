@@ -1,13 +1,34 @@
 import { ErrorRounded } from '@mui/icons-material'
 import { RawProductDetails } from '../types/CartTypes'
-import { OrderProduct, type status, type ShippingOption, type PaymentOption, RawOrder, shippingOptions } from '../types/OrderTypes'
+import {
+  OrderProduct,
+  type status,
+  type ShippingOption,
+  type PaymentOption,
+  RawOrder,
+  shippingOptions,
+} from '../types/OrderTypes'
 import ProductDetails from './ProductDetails'
 import { getCountryName } from '../utils/countries'
 import Money from './Money'
 
 const inPostCountries = ['PL', 'FR', 'ES', 'PT', 'IT', 'BE', 'NL', 'LU']
 
-const sendableAttributes = ['products', 'paymentMethod', 'shippingMethod', 'parcelLocker', 'clientFullName', 'clientStreetAndNumber', 'clientPostalCode', 'clientCity', 'clientCountryCode', 'clientPhonePrefix', 'clientPhoneNumber', 'clientEmail', 'clientComments']
+const sendableAttributes = [
+  'products',
+  'paymentMethod',
+  'shippingMethod',
+  'parcelLocker',
+  'clientFullName',
+  'clientStreetAndNumber',
+  'clientPostalCode',
+  'clientCity',
+  'clientCountryCode',
+  'clientPhonePrefix',
+  'clientPhoneNumber',
+  'clientEmail',
+  'clientComments',
+]
 
 export default class Order {
   products: Array<OrderProduct> = []
@@ -37,12 +58,18 @@ export default class Order {
     this.deserializeRawProducts(products)
   }
 
-  get clientCountry (): string {
+  get clientCountry(): string {
     return getCountryName(this.clientCountryCode)
   }
 
   get clientAddress(): string | null {
-    if (!this.clientStreetAndNumber || !this.clientPostalCode || !this.clientCity || !this.clientCountry) return null
+    if (
+      !this.clientStreetAndNumber ||
+      !this.clientPostalCode ||
+      !this.clientCity ||
+      !this.clientCountry
+    )
+      return null
     return `${this.clientStreetAndNumber}, ${this.clientPostalCode} ${this.clientCity}, ${this.clientCountry}`
   }
 
@@ -57,7 +84,7 @@ export default class Order {
 
   get shippingCost(): number {
     if (!this.shippingMethod) return 0
-    return shippingOptions.find(item => item.value === this.shippingMethod)?.price
+    return shippingOptions.find((item) => item.value === this.shippingMethod)?.price
   }
 
   get totalCost(): number {
@@ -74,7 +101,7 @@ export default class Order {
     return this.clientPhonePrefix + this.clientPhoneNumber
   }
 
-  get hasInternationalShipping ():boolean {
+  get hasInternationalShipping(): boolean {
     if (this.shippingMethod === 'personalCollection') return false
     if (this.clientCountryCode === 'Polska') return false
     return true
@@ -88,75 +115,79 @@ export default class Order {
     return !['', null].includes(this.clientEmail)
   }
 
-  get hasShippingMethod ():boolean {
+  get hasShippingMethod(): boolean {
     return ![null, ''].includes(this.shippingMethod)
   }
 
-  get hasPaymentMethod ():boolean {
+  get hasPaymentMethod(): boolean {
     return ![null, ''].includes(this.paymentMethod)
   }
 
-  get hasClientCountry ():boolean {
+  get hasClientCountry(): boolean {
     return ![null, ''].includes(this.clientCountry)
   }
 
-  get hasInPostCountry ():boolean {
+  get hasInPostCountry(): boolean {
     if (!this.hasClientCountry) return false
     return inPostCountries.includes(this.clientCountryCode)
   }
 
-  get hasClientPhoneNumber ():boolean {
+  get hasClientPhoneNumber(): boolean {
     return ![null, ''].includes(this.clientPhoneNumber)
   }
 
-  get hasParcelLockerSelected ():boolean {
+  get hasParcelLockerSelected(): boolean {
     return ![null, ''].includes(this.parcelLocker)
   }
 
-  get isParcelLockerDeliveryPossible ():boolean {
+  get isParcelLockerDeliveryPossible(): boolean {
     return this.hasInPostCountry && this.hasClientPhoneNumber && this.hasParcelLockerSelected
   }
 
-  get hasClientCity ():boolean {
+  get hasClientCity(): boolean {
     return ![null, ''].includes(this.clientCity)
   }
 
-  get hasClientPostalCode ():boolean {
+  get hasClientPostalCode(): boolean {
     return ![null, ''].includes(this.clientPostalCode)
   }
 
-  get hasClientStreetAndNumber ():boolean {
+  get hasClientStreetAndNumber(): boolean {
     return ![null, ''].includes(this.clientStreetAndNumber)
   }
 
-  get hasClientAddress ():boolean {
-    return this.hasClientCountry && this.hasClientCity && this.hasClientPostalCode && this.hasClientStreetAndNumber
+  get hasClientAddress(): boolean {
+    return (
+      this.hasClientCountry &&
+      this.hasClientCity &&
+      this.hasClientPostalCode &&
+      this.hasClientStreetAndNumber
+    )
   }
 
-  get isDeliveryByCourierPossible ():boolean {
+  get isDeliveryByCourierPossible(): boolean {
     return this.hasClientAddress && this.hasClientPhoneNumber
   }
 
-  get hasBasicDeliveryData ():boolean {
-    return this.hasShippingMethod
-      && this.hasClientName
-      && this.hasClientEmail
-      && this.hasClientCountry
+  get hasBasicDeliveryData(): boolean {
+    return (
+      this.hasShippingMethod && this.hasClientName && this.hasClientEmail && this.hasClientCountry
+    )
   }
 
-  get hasBasicData ():boolean {
+  get hasBasicData(): boolean {
     return this.hasBasicDeliveryData && this.hasPaymentMethod
   }
 
-  get hasParcelLockerShipping ():boolean {
-    return this.hasShippingMethod && (this.shippingMethod === 'inPostParcelLocker')
+  get hasParcelLockerShipping(): boolean {
+    return this.hasShippingMethod && this.shippingMethod === 'inPostParcelLocker'
   }
 
-  get hasShippingByCourier ():boolean {
-    return this.hasShippingMethod && (this.shippingMethod === 'inPostDelivery')
+  get hasShippingByCourier(): boolean {
+    return this.hasShippingMethod && this.shippingMethod === 'inPostDelivery'
   }
 
-  get isDeliveryDataOk ():boolean {
+  get isDeliveryDataOk(): boolean {
     if (!this.hasBasicDeliveryData) return false
     if (this.shippingMethod === 'personalCollection') return true
     if (this.hasParcelLockerShipping) return this.isParcelLockerDeliveryPossible
@@ -181,9 +212,9 @@ export default class Order {
     })
   }
 
-  static sendable (data: RawOrder) {
+  static sendable(data: RawOrder) {
     const sendableObj = {}
-    sendableAttributes.forEach(el => sendableObj[el] = data[el])
+    sendableAttributes.forEach((el) => (sendableObj[el] = data[el]))
     return JSON.stringify(sendableObj)
   }
 }

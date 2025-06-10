@@ -56,7 +56,9 @@ export function extendedArrayIncludes(array: Array<any>, value: any): boolean {
   return false
 }
 
-export function parseStringList(input: string | string[] | undefined | null): string[] {
+export function parseStringList(
+  input: string | string[] | undefined | null,
+): string[] {
   if (!input) return []
 
   if (Array.isArray(input)) {
@@ -187,11 +189,19 @@ export const validateParams = (
 
     if (Array.isArray(parsedParamValue)) {
       for (const val of parsedParamValue) {
-        const { result, details } = validateParamValue(paramName, val, permittedParams)
+        const { result, details } = validateParamValue(
+          paramName,
+          val,
+          permittedParams,
+        )
         if (!result) return { result, details }
       }
     } else {
-      const { result, details } = validateParamValue(paramName, parsedParamValue, permittedParams)
+      const { result, details } = validateParamValue(
+        paramName,
+        parsedParamValue,
+        permittedParams,
+      )
       if (!result) return { result, details }
     }
   }

@@ -33,7 +33,6 @@ const CountrySelect = ({ errors, control }: CountrySelectProps) => {
             labelId="country-label"
             label="Kraj"
             {...field}
-
             renderValue={(value) => getCountryName(value)}
           >
             {list.map((p) => (
@@ -42,9 +41,7 @@ const CountrySelect = ({ errors, control }: CountrySelectProps) => {
                 key={p.code}
                 className={p.code === onStart ? 'menu-item-with-separator' : ''}
               >
-                <span className="shorten-text">
-                  {p.name}
-                </span>
+                <span className="shorten-text">{p.name}</span>
               </MenuItem>
             ))}
           </Select>

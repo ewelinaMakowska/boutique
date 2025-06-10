@@ -39,19 +39,22 @@ export default class ReqSender {
     }
   }
 
-  static async sendPostClient(endpoint: string, bodyData: Record<string, any> = {},
-  headers: HeadersInit = {}) {
+  static async sendPostClient(
+    endpoint: string,
+    bodyData: Record<string, any> = {},
+    headers: HeadersInit = {}
+  ) {
     const url = `${baseUrlClient}/${endpoint}`
     console.log('wysyłam post req na url:', url)
 
     try {
       const res = await fetch(url, {
-          method: 'POST',
-          headers: {
+        method: 'POST',
+        headers: {
           'Content-Type': 'application/json',
           ...headers,
         },
-        body: bodyData
+        body: bodyData,
       })
       return await res.json()
     } catch (error) {

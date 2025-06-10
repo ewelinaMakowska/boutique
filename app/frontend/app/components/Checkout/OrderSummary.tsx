@@ -12,24 +12,22 @@ import Order from '../../models/Order'
 interface OrderSummaryInterface {
   order: Order
 }
-const OrderSummary = ({
-  order
-}: OrderSummaryInterface) => {
+const OrderSummary = ({ order }: OrderSummaryInterface) => {
   const rows = [
-    { 
-      name: 'Koszt produktów', 
+    {
+      name: 'Koszt produktów',
       amount: order.productsCost,
-      visible: order.hasProducts
+      visible: order.hasProducts,
     },
-    { 
-      name: 'Koszt wysyłki', 
+    {
+      name: 'Koszt wysyłki',
       amount: order.shippingCost,
-      visible: order.shippingMethod !== ''
+      visible: order.shippingMethod !== '',
     },
-  ].filter(el => el.visible)
+  ].filter((el) => el.visible)
 
   return (
-    <div className={styles['summary-wrapper']} style={{width: '100%', maxWidth: '100%'}}>
+    <div className={styles['summary-wrapper']} style={{ width: '100%', maxWidth: '100%' }}>
       <TableContainer>
         <Table>
           <TableBody>

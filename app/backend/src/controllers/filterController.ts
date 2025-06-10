@@ -25,10 +25,16 @@ interface ProductPatternsQuery {
 
 type FullQuery = ProductPatternsQuery & Pagination & FiltersInterface
 
-type ParamRule = 'objects' | 'strings' | 'booleans' | 'integers' | string[] | {
-  type: 'objects' | 'strings' | 'booleans' | 'integers' | string[]
-  allowNull?: boolean
-}
+type ParamRule =
+  | 'objects'
+  | 'strings'
+  | 'booleans'
+  | 'integers'
+  | string[]
+  | {
+      type: 'objects' | 'strings' | 'booleans' | 'integers' | string[]
+      allowNull?: boolean
+    }
 
 type ParamRules = Record<string, ParamRule>
 
@@ -43,13 +49,37 @@ const availableSortOpts = [
 const availableLimits = 'integers'
 const availablePages = 'integers'
 const availableColors = [
-  'white', 'black', 'grey', 'silver', 'gold', 'beige', 'brown', 'cream', 'pink',
-  'violet', 'purple', 'red', 'orange', 'yellow', 'green', 'blue',
+  'white',
+  'black',
+  'grey',
+  'silver',
+  'gold',
+  'beige',
+  'brown',
+  'cream',
+  'pink',
+  'violet',
+  'purple',
+  'red',
+  'orange',
+  'yellow',
+  'green',
+  'blue',
 ]
 const availableLengths = ['mini', 'midi', 'maxi']
 const availableNovelties = 'booleans'
 const availableSizes = [
-  'xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl', 'xxxl', 'sm', 'lg', 'md',
+  'xxs',
+  'xs',
+  's',
+  'm',
+  'l',
+  'xl',
+  'xxl',
+  'xxxl',
+  'sm',
+  'lg',
+  'md',
 ]
 
 export const getProductPatterns = async (
@@ -96,7 +126,9 @@ export const getProductPatterns = async (
     })
   } catch (error: any) {
     console.error('❌ Błąd pobierania produktów:', error.message)
-    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania produktów.' })
+    return res
+      .status(500)
+      .json({ error: 'Wystąpił błąd podczas pobierania produktów.' })
   }
 }
 
@@ -131,7 +163,9 @@ export const getProductsDetails = async (
     })
   } catch (error: any) {
     console.error('❌ Błąd pobierania szczegółów produktów:', error.message)
-    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania szczegółów produktów.' })
+    return res
+      .status(500)
+      .json({ error: 'Wystąpił błąd podczas pobierania szczegółów produktów.' })
   }
 }
 
@@ -167,7 +201,9 @@ export const getProductPattern = async (
     })
   } catch (error) {
     console.error('❌ Błąd pobierania modelu produktu:', error)
-    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania modelu produktu.' })
+    return res
+      .status(500)
+      .json({ error: 'Wystąpił błąd podczas pobierania modelu produktu.' })
   }
 }
 
@@ -193,7 +229,9 @@ export const getProductOptions = async (
   try {
     const options = await ProductOptions.findOneForCategoryId(req.query)
     if (!options)
-      return res.status(404).json({ error: 'Nie znaleziono opcji dla tej kategorii.' })
+      return res
+        .status(404)
+        .json({ error: 'Nie znaleziono opcji dla tej kategorii.' })
 
     const filtersIdsString: string = options.availableFilters as string
     const filtersIds: number[] = JSON.parse(filtersIdsString)
@@ -208,7 +246,9 @@ export const getProductOptions = async (
     return res.status(200).json({ data: responseData })
   } catch (error: any) {
     console.error('❌ Błąd pobierania opcji produktów:', error.message)
-    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania opcji produktów.' })
+    return res
+      .status(500)
+      .json({ error: 'Wystąpił błąd podczas pobierania opcji produktów.' })
   }
 }
 
@@ -271,7 +311,9 @@ export const getFilterById = async (
     return res.status(200).json({ data: response })
   } catch (error: any) {
     console.error('❌ Błąd pobierania danych o filtrze', error.message)
-    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania danych o filtrze.' })
+    return res
+      .status(500)
+      .json({ error: 'Wystąpił błąd podczas pobierania danych o filtrze.' })
   }
 }
 
@@ -301,6 +343,8 @@ export const getAllFilters = async (
     return res.status(200).json({ data: response })
   } catch (error: any) {
     console.error('❌ Błąd pobierania danych o filtrach', error.message)
-    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania danych o filtrach.' })
+    return res
+      .status(500)
+      .json({ error: 'Wystąpił błąd podczas pobierania danych o filtrach.' })
   }
 }

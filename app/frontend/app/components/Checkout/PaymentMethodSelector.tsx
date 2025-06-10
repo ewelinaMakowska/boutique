@@ -10,16 +10,12 @@ interface PaymentMethodSelectorProps {
   handleChange: (event) => void
 }
 
-const PaymentMethodSelector = ({
-  handleChange,
-}: PaymentMethodSelectorProps) => {
+const PaymentMethodSelector = ({ handleChange }: PaymentMethodSelectorProps) => {
   return (
     <Grid container size={12}>
       <Grid container size={12}>
         <FormControl>
-          <RadioGroup 
-            onChange={handleChange}
-          >
+          <RadioGroup onChange={handleChange}>
             {paymentOptions.map((opt) => (
               <FormControlLabel
                 key={opt.value}
