@@ -7,6 +7,7 @@ import {
   parseJson,
 } from '../helpers/misc'
 import { Product } from '../models/Product'
+import { ProductPattern } from './ProductPattern'
 import { orderProductCore, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
 
 const statuses = [
@@ -167,10 +168,15 @@ export class Order extends BaseModel {
 
   static async verifyProductsValidity (orderProducts: Array<orderProductCore>): Promise<QuantityAndPriceVerificationResult> {
     const ids = orderProducts.map(p => p.product_id)
+    const patternIds = orderProducts.map(p => p.model_id)
     let dbProducts
 
+    console.log('patternIds', patternIds)
     try {
-      dbProducts = await Product.multipleByIdsArray(ids)
+      const dbPatterns = await ProductPattern.multipleByIdsArray(patternIds)
+      dbProducts = ProductPattern.transformPatternsArrayToProductsArray(dbPatterns)
+        
+      console.log('dbProducts', dbProducts)
 
       for (const op of orderProducts) {
         const dbProduct = dbProducts.find(dbP => dbP.id === op.product_id)
@@ -181,16 +187,19 @@ export class Order extends BaseModel {
           problematic_product_id: op.product_id
         }
 
-        console.log('prices', op.price, dbProduct.price)
 
-        const validPrice = Number(op.price) === Number(dbProduct.price)
+        const exprectedPrice = Number(dbProduct.price) || Number(dbProduct.productPattern.price)
+        const validPrice = Number(op.price) === exprectedPrice
+
+        console.log('prices', op.price, exprectedPrice)
+
         const validQuantity = op.quantity <= dbProduct.stock
 
         if (!validPrice) return {
           result: false,
           issue: 'inconsistent_price',
           problematic_product_id: op.product_id,
-          expected_price: Number(op.price),
+          expected_price: exprectedPrice,
           real_price: Number(dbProduct.price)
 
         }

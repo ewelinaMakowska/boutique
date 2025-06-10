@@ -125,6 +125,49 @@ export class ProductPattern extends BaseModel {
     'novelty',
   ]
 
+  static async multipleByIdsArray(ids: Array<string>, withProducts: boolean = true) {
+    try {
+      const data = await ProductPattern.findAll({
+        where: {
+          id: {
+            [Op.in]: ids
+          }
+        }
+      })
+
+      console.log('patterns', data)
+      if (withProducts) {
+        try {
+          const products: Array<Product> = await Product.multipleByProductPatternsIdArray({ids})
+          const productPatternsWithProducts = data.map(pp => {
+            pp['products'] = products.filter(p => (p as any).productPatternId === (pp as any).id)
+            return pp
+          })
+          console.log('productPatternsWithProducts', productPatternsWithProducts)
+          return productPatternsWithProducts
+        } catch (err) {
+          console.log(err)
+        }
+      }
+      return data
+    } catch (error) {
+      console.error(
+        '❌ Błąd przy pobieraniu wzorów produktów po id z bazy:',
+        error,
+      )
+      throw error
+    }
+  }
+
+  static transformPatternsArrayToProductsArray(patternsArray: Array<any>) {
+    const products = Array.from(new Set(patternsArray.flatMap(pp => pp.products)))
+    products.forEach(p => {
+      p.productPattern = patternsArray.find(pp => pp.id === p.productPatternId)
+    })
+    console.log('final products', products)
+    return products
+  } 
+
   static transformPatternObjToSendable(obj) {
     const sendableObj: Record<string, any> =
       extractSendableAttributesFromObject(obj, this.sendableAttributes)

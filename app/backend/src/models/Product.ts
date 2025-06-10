@@ -2,6 +2,7 @@ import { Op, DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
 import { updateEmptyStocks } from '../triggers'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { parseJson } from '../helpers/misc'
+import { ProductPattern } from './ProductPattern'
 
 export const productAttributes: ModelAttributes = {
   id: {
@@ -114,7 +115,7 @@ export class Product extends BaseModel {
     }
   }
 
-  static async multipleByProductPatternsIdArray(query: Record<string, any>) {
+  static async multipleByProductPatternsIdArray(query: Record<string, any>): Promise<Array<Product>> {
     const { ids } = query
 
     console.log('ids', ids)
@@ -129,7 +130,7 @@ export class Product extends BaseModel {
         },
       })
 
-      return data ? parseJson(data as unknown as string) : null
+      return data
     } catch (error) {
       console.error(
         '❌ Błąd przy pobieraniu produktów po id modeli z bazy:',
