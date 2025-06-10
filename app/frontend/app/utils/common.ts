@@ -1,3 +1,5 @@
+import snakeCase from 'lodash/snakeCase'
+
 export const areObjectsDifferent = (
   prev: Record<string, any>,
   next: Record<string, any>
@@ -46,4 +48,37 @@ export function parseInteger(value: unknown): number | false {
 
 export function withCapitalLetter(value: string): string {
   return `${value[0].toUpperCase()}${value.slice(1)}`
+}
+
+export function convertObjToSnakeCase(camelCaseObj: Record<string, unknown>): Record<string, unknown> {
+  const convertedObj = {}
+  const attrs = Object.keys(camelCaseObj)
+  attrs.forEach(attr => {
+    const key = snakeCase(attr)
+    convertedObj[key] = camelCaseObj[attr]
+  })
+  return convertedObj
+}
+
+export function convertObjToSnakeCaseRecursively(camelCaseObj: Record<string, unknown>): Record<string, unknown> {
+  const convertedObj: Record<string, unknown> = {}
+
+  for (const [key, value] of Object.entries(camelCaseObj)) {
+    const newKey = snakeCase(key)
+
+    if (Array.isArray(value)) {
+      convertedObj[newKey] = value.map(item =>
+        typeof item === 'object' && item !== null
+          ? convertObjToSnakeCaseRecursively(item as Record<string, unknown>)
+          : item
+      )
+    } else if (typeof value === 'object' && value !== null) {
+      convertedObj[newKey] = convertObjToSnakeCaseRecursively(value as Record<string, unknown>)
+    } else {
+      convertedObj[newKey] = value
+    }
+  }
+
+  return convertedObj
+
 }

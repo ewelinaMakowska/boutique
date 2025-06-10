@@ -20,15 +20,15 @@ const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
 
 interface orderProductCore {
-  productId: string,
-  modelId: string,
+  product_id: string,
+  model_id: string,
   price: string | number,
-  totalPrice: string | number,
+  total_price: string | number,
   quantity: string | number,
 }
 
 interface newOrderReqBodyInterface {
-  products: Array<any>,
+  products: Array<orderProductCore>,
   paymentMethod: string,
   shippingMethod: string,
   parcelLocker: string | null,
