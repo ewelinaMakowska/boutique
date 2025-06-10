@@ -17,8 +17,6 @@ export const countryPhonePrefixesArray = countryCodesArray.map(code => {
   let c: CountryCallingCode | null = null
   try {
     c = getCountryCallingCode(code as CountryCode)
-  } catch (err) {
-    console.log(err)
-  }
+  } catch (err) {}
   if (c) return c
 })

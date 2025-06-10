@@ -5,7 +5,7 @@ import { Product } from '../models/Product'
 import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
 
-import { validateParams } from '../helpers/validation'
+import { validateParams, type ParamType } from '../helpers/validation'
 
 const availablePaymentMethods = ['blik', 'card', 'p24']
 const availableShippingMethods = ['inPostDelivery', 'inPostParcelLocker', 'personalCollection']
@@ -18,19 +18,19 @@ export const createNewOrder = async (
 ) => {
   console.log('📍 Endpoint: /orders/new')
   const requiredParams = {
-    products: 'objects',
+    products: {type: 'objects' as ParamType, allowNull: false },
     paymentMethod: availablePaymentMethods,
     shippingMethod: availableShippingMethods,
-    parcelLocker: 'strings',
-    clientFullName: 'strings',
-    clientStreetAndNumber: 'strings',
-    clientPostalCode: 'strings',
-    clientCity: 'strings',
+    parcelLocker: { type: 'strings' as ParamType, allowNull: true },
+    clientFullName: {type: 'strings' as ParamType, allowNull: false },
+    clientStreetAndNumber: {type: 'strings' as ParamType, allowNull: true },
+    clientPostalCode: {type: 'strings' as ParamType, allowNull: true },
+    clientCity: {type: 'strings' as ParamType, allowNull: true },
     clientCountryCode: availableCountryCodes,
     clientPhonePrefix: availablePhonePrefixes,
-    clientPhoneNumber: 'strings',
-    clientEmail: 'strings',
-    clientComments: 'strings'
+    clientPhoneNumber: {type: 'strings' as ParamType, allowNull: false },
+    clientEmail: {type: 'strings' as ParamType, allowNull: false },
+    clientComments: {type: 'strings' as ParamType, allowNull: true },
   }
 
   const permittedParams = {

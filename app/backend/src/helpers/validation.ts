@@ -1,3 +1,19 @@
+export type ParamType = 'integers' | 'booleans' | 'objects' | 'strings'
+export type ParamRule =
+  | ParamType
+  | any[]
+  | {
+      type: ParamType | any[]
+      allowNull?: boolean
+    }
+
+export type ParamRules = Record<string, ParamRule>
+
+export interface validationResult {
+  result: boolean
+  details: string | null
+}
+
 export const isNumberish = (value: any): boolean => {
   if (Number.isInteger(value)) return true
   if (typeof value === 'string') {
@@ -8,17 +24,11 @@ export const isNumberish = (value: any): boolean => {
 }
 
 export function parseInteger(value: unknown): number | false {
-  if (Number.isInteger(value)) {
-    return value as number
-  }
-
+  if (Number.isInteger(value)) return value as number
   if (typeof value === 'string') {
     const parsed = Number(value)
-    if (Number.isInteger(parsed)) {
-      return parsed
-    }
+    if (Number.isInteger(parsed)) return parsed
   }
-
   return false
 }
 
@@ -28,33 +38,25 @@ export function parseBoolean(value: boolean | string | number): boolean | null {
   return null
 }
 
-export const isObject = (value: any, allowNull: boolean = false): boolean => {
-  if (allowNull && value === null) return true
-  if ((value !== null) && (typeof value === 'object')) return true
-  return false
+export const isObject = (value: any): boolean => {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-export const isString = (value: any, allowNull: boolean = false): boolean => {
-  if (allowNull && value === null) return true
-  if (typeof value === 'string') return true
-  return false
-}
+export const isString = (value: any): boolean => typeof value === 'string'
 
-export function extendedArrayIncludes(array: Array<any>, value: any) {
+export function extendedArrayIncludes(array: Array<any>, value: any): boolean {
   if (array.includes(value)) return true
 
   const parsedInt = parseInteger(value)
   if (parsedInt !== false && array.includes(parsedInt)) return true
 
   const parsedBool = parseBoolean(value)
-  if (parsedBool !== false && array.includes(parsedBool)) return true
+  if (parsedBool !== null && array.includes(parsedBool)) return true
 
   return false
 }
 
-export function parseStringList(
-  input: string | string[] | undefined | null,
-): string[] {
+export function parseStringList(input: string | string[] | undefined | null): string[] {
   if (!input) return []
 
   if (Array.isArray(input)) {
@@ -70,55 +72,71 @@ export function parseStringList(
     .filter(Boolean)
 }
 
-interface validationResult {
-  result: boolean
-  details: string | null
-}
-
 export const validateParamValue = (
   paramName: string,
   paramValue: any,
-  permittedParams: Record<string, unknown>,
+  permittedParams: ParamRules,
 ): validationResult => {
-  //important: function return false only if unpermitted value is being passed, when empty it returns true
-  const permittedValues = permittedParams[paramName]
+  let permittedValues = permittedParams[paramName]
+  let allowNull = false
 
-  if (paramValue === undefined)
-    return {
-      result: true,
-      details: null,
+  if (typeof permittedValues === 'object' && !Array.isArray(permittedValues)) {
+    if ('type' in permittedValues) {
+      allowNull = permittedValues.allowNull === true
+      permittedValues = permittedValues.type
     }
+  }
 
-  if (paramValue)
-    if (Array.isArray(permittedValues)) {
-      if (!extendedArrayIncludes(permittedValues, paramValue))
-        return {
-          result: false,
-          details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`,
-        }
-    } else if (permittedValues === 'integers') {
-      if (!parseInteger(paramValue))
-        return {
-          result: false,
-          details: `Wartość parametru ${paramName} musi być liczbą całkowitą. `,
-        }
-    } else if (permittedValues === 'booleans') {
-      if (parseBoolean(paramValue as string | boolean) === null)
-        return {
-          result: false,
-          details: `Wartość parametru ${paramName} powinna reprezentować true lub false `,
-        }
-    } else if (permittedValues === 'objects') {
-      if (!isObject(paramValue)) return {
+  if (paramValue === undefined) {
+    return { result: true, details: null }
+  }
+
+  if (paramValue === null) {
+    if (!allowNull) {
+      return {
         result: false,
-        details: `Wartość parametru ${paramName} powinna być obiektem `,
-      }
-    } else if (permittedValues === 'strings') {
-      if (!isString(paramValue)) return {
-        result: false,
-        details: `Wartość parametru ${paramName} powinna być stringiem `,
+        details: `Parametr ${paramName} nie może być null.`,
       }
     }
+    return { result: true, details: null }
+  }
+
+  if (Array.isArray(permittedValues)) {
+    if (!extendedArrayIncludes(permittedValues, paramValue)) {
+      return {
+        result: false,
+        details: `Nieprawidłowa wartość ${paramValue} parametru ${paramName}.`,
+      }
+    }
+  } else if (permittedValues === 'integers') {
+    if (!parseInteger(paramValue)) {
+      return {
+        result: false,
+        details: `Wartość parametru ${paramName} musi być liczbą całkowitą.`,
+      }
+    }
+  } else if (permittedValues === 'booleans') {
+    if (parseBoolean(paramValue) === null) {
+      return {
+        result: false,
+        details: `Wartość parametru ${paramName} powinna reprezentować true lub false.`,
+      }
+    }
+  } else if (permittedValues === 'objects') {
+    if (!isObject(paramValue)) {
+      return {
+        result: false,
+        details: `Wartość parametru ${paramName} powinna być obiektem.`,
+      }
+    }
+  } else if (permittedValues === 'strings') {
+    if (!isString(paramValue)) {
+      return {
+        result: false,
+        details: `Wartość parametru ${paramName} powinna być stringiem.`,
+      }
+    }
+  }
 
   return {
     result: true,
@@ -129,18 +147,17 @@ export const validateParamValue = (
 export const validateParams = (
   incomingParams: Record<string, unknown>,
   requiredParams: Record<string, unknown>,
-  permittedParams: Record<string, unknown>,
+  permittedParams: ParamRules,
 ): validationResult => {
-  //checking if there's no unpermitted param
   const permittedParamsList = Object.keys(permittedParams)
-  if (!permittedParamsList.length && incomingParams.length)
+  const incomingParamsList = Object.keys(incomingParams)
+  const requiredParamsList = Object.keys(requiredParams)
+
+  if (!permittedParamsList.length && incomingParamsList.length)
     return {
       result: false,
       details: `Niedozwolone parametry`,
     }
-
-  const incomingParamsList = Object.keys(incomingParams)
-  const requiredParamsList = Object.keys(requiredParams)
 
   if (!incomingParamsList.length && requiredParamsList.length)
     return {
@@ -164,45 +181,20 @@ export const validateParams = (
       }
   }
 
-  //checking actualValues
-  for (const param of Object.entries(incomingParams)) {
-    const paramName = param[0]
-    const paramValue = param[1]
-
+  for (const [paramName, paramValue] of Object.entries(incomingParams)) {
     const parsedParamValue =
       typeof paramValue === 'string' ? parseStringList(paramValue) : paramValue
 
     if (Array.isArray(parsedParamValue)) {
       for (const val of parsedParamValue) {
-        const { result, details } = validateParamValue(
-          paramName,
-          val,
-          permittedParams,
-        )
-        if (!result) {
-          return {
-            result,
-            details,
-          }
-        }
+        const { result, details } = validateParamValue(paramName, val, permittedParams)
+        if (!result) return { result, details }
       }
     } else {
-      const { result, details } = validateParamValue(
-        paramName,
-        parsedParamValue,
-        permittedParams,
-      )
-      if (!result) {
-        return {
-          result,
-          details,
-        }
-      }
+      const { result, details } = validateParamValue(paramName, parsedParamValue, permittedParams)
+      if (!result) return { result, details }
     }
   }
 
-  return {
-    result: true,
-    details: null,
-  }
+  return { result: true, details: null }
 }

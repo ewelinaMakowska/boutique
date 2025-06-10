@@ -25,7 +25,14 @@ interface ProductPatternsQuery {
 
 type FullQuery = ProductPatternsQuery & Pagination & FiltersInterface
 
-const availableCategories = [1, 2, 3]
+type ParamRule = 'objects' | 'strings' | 'booleans' | 'integers' | string[] | {
+  type: 'objects' | 'strings' | 'booleans' | 'integers' | string[]
+  allowNull?: boolean
+}
+
+type ParamRules = Record<string, ParamRule>
+
+const availableCategories = ['1', '2', '3']
 const availableSortOpts = [
   'price_asc',
   'price_desc',
@@ -36,38 +43,13 @@ const availableSortOpts = [
 const availableLimits = 'integers'
 const availablePages = 'integers'
 const availableColors = [
-  'white',
-  'black',
-  'grey',
-  'silver',
-  'gold',
-  'beige',
-  'brown',
-  'cream',
-  'pink',
-  'violet',
-  'purple',
-  'red',
-  'orange',
-  'yellow',
-  'green',
-  'blue',
+  'white', 'black', 'grey', 'silver', 'gold', 'beige', 'brown', 'cream', 'pink',
+  'violet', 'purple', 'red', 'orange', 'yellow', 'green', 'blue',
 ]
 const availableLengths = ['mini', 'midi', 'maxi']
 const availableNovelties = 'booleans'
 const availableSizes = [
-  'xxs',
-  'xs',
-  's',
-  'l',
-  'm',
-  'l',
-  'xl',
-  'xxl',
-  'xxxl',
-  'sm',
-  'lg',
-  'md',
+  'xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl', 'xxxl', 'sm', 'lg', 'md',
 ]
 
 export const getProductPatterns = async (
@@ -75,13 +57,13 @@ export const getProductPatterns = async (
   res: Response,
 ) => {
   console.log('📍 Endpoint: /products (product patterns)')
-  const requiredParams = {
+  const requiredParams: ParamRules = {
     sort: availableSortOpts,
     page: availablePages,
     limit: availableLimits,
   }
 
-  const permittedParams = {
+  const permittedParams: ParamRules = {
     ...requiredParams,
     category_id: availableCategories,
     color: availableColors,
@@ -114,22 +96,20 @@ export const getProductPatterns = async (
     })
   } catch (error: any) {
     console.error('❌ Błąd pobierania produktów:', error.message)
-    return res
-      .status(500)
-      .json({ error: 'Wystąpił błąd podczas pobierania produktów.' })
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania produktów.' })
   }
 }
 
 export const getProductsDetails = async (
-  req: Request<{}, {}, {}, FullQuery>,
+  req: Request<{}, {}, {}, { ids: string }>,
   res: Response,
 ) => {
   console.log('📍 Endpoint: /products/details (product patterns)')
-  const requiredParams = {
+  const requiredParams: ParamRules = {
     ids: 'integers',
   }
 
-  const permittedParams = {
+  const permittedParams: ParamRules = {
     ...requiredParams,
   }
 
@@ -151,9 +131,7 @@ export const getProductsDetails = async (
     })
   } catch (error: any) {
     console.error('❌ Błąd pobierania szczegółów produktów:', error.message)
-    return res
-      .status(500)
-      .json({ error: 'Wystąpił błąd podczas pobierania szczegółów produktów.' })
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania szczegółów produktów.' })
   }
 }
 
@@ -163,8 +141,8 @@ export const getProductPattern = async (
 ) => {
   console.log('📍 Endpoint: /products/:id')
 
-  const requiredParams = { id: 'numbers' }
-  const permittedParams = { ...requiredParams }
+  const requiredParams: ParamRules = { id: 'integers' }
+  const permittedParams: ParamRules = { ...requiredParams }
 
   const { result, details } = validateParams(
     req.params as unknown as Record<string, unknown>,
@@ -189,9 +167,7 @@ export const getProductPattern = async (
     })
   } catch (error) {
     console.error('❌ Błąd pobierania modelu produktu:', error)
-    return res
-      .status(500)
-      .json({ error: 'Wystąpił błąd podczas pobierania modelu produktu.' })
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania modelu produktu.' })
   }
 }
 
@@ -201,8 +177,8 @@ export const getProductOptions = async (
 ) => {
   console.log('📍 Endpoint: /productOptions', req.query)
 
-  const requiredParams = { category_id: 'numbers' }
-  const permittedParams = { ...requiredParams }
+  const requiredParams: ParamRules = { category_id: 'integers' }
+  const permittedParams: ParamRules = { ...requiredParams }
 
   const { result, details } = validateParams(
     req.query as unknown as Record<string, unknown>,
@@ -217,9 +193,7 @@ export const getProductOptions = async (
   try {
     const options = await ProductOptions.findOneForCategoryId(req.query)
     if (!options)
-      return res
-        .status(404)
-        .json({ error: 'Nie znaleziono opcji dla tej kategorii.' })
+      return res.status(404).json({ error: 'Nie znaleziono opcji dla tej kategorii.' })
 
     const filtersIdsString: string = options.availableFilters as string
     const filtersIds: number[] = JSON.parse(filtersIdsString)
@@ -234,9 +208,7 @@ export const getProductOptions = async (
     return res.status(200).json({ data: responseData })
   } catch (error: any) {
     console.error('❌ Błąd pobierania opcji produktów:', error.message)
-    return res
-      .status(500)
-      .json({ error: 'Wystąpił błąd podczas pobierania opcji produktów.' })
+    return res.status(500).json({ error: 'Wystąpił błąd podczas pobierania opcji produktów.' })
   }
 }
 
@@ -246,10 +218,10 @@ export const getProductStock = async (
 ) => {
   console.log('📍 Endpoint: /productStock', req.query)
 
-  const requiredParams = {
-    product_pattern_id: 'numbers',
+  const requiredParams: ParamRules = {
+    product_pattern_id: 'integers',
   }
-  const permittedParams = {
+  const permittedParams: ParamRules = {
     ...requiredParams,
     size: availableSizes,
     color: availableColors,
