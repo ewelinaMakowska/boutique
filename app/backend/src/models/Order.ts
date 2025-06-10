@@ -167,8 +167,7 @@ export class Order extends BaseModel {
   static sendableAttributes = []
 
   static async verifyProductsValidity (orderProducts: Array<orderProductCore>): Promise<QuantityAndPriceVerificationResult> {
-    const ids = orderProducts.map(p => p.product_id)
-    const patternIds = orderProducts.map(p => p.model_id)
+    const patternIds = [...new Set(orderProducts.map(p => p.model_id))]
     let dbProducts
 
     console.log('patternIds', patternIds)

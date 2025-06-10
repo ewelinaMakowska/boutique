@@ -2,6 +2,7 @@ import { Op, DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
+import { removeDuplicatesFromObjectsArrayByAttribute } from '../helpers/misc'
 import {
   getSortOrder,
   getMultipleFilterCondition,
@@ -160,12 +161,14 @@ export class ProductPattern extends BaseModel {
   }
 
   static transformPatternsArrayToProductsArray(patternsArray: Array<any>) {
-    const products = Array.from(new Set(patternsArray.flatMap(pp => pp.products)))
-    products.forEach(p => {
+    const products = [...new Set(patternsArray.flatMap(pp => pp.products))]
+    const p: Array<any> = products.map(p => {
       p.productPattern = patternsArray.find(pp => pp.id === p.productPatternId)
+      return p
     })
-    console.log('final products', products)
-    return products
+    const ret = removeDuplicatesFromObjectsArrayByAttribute(p)
+    console.log('final products', ret)
+    return ret
   } 
 
   static transformPatternObjToSendable(obj) {

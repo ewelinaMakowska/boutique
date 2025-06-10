@@ -97,3 +97,16 @@ export const parseJson = (input: string): unknown => {
   }
   return input
 }
+
+export const removeDuplicatesFromObjectsArrayByAttribute = (objArray: Array<any>, idAttr: string = 'id'): Array<any> => {
+  const newArray = [...objArray]
+  for (let i = 0; i < objArray.length; i++) {
+    const first = newArray[i] 
+    const second = newArray[i+1]
+    if (first?.[idAttr] === second?.[idAttr]) {
+      const indexOfSecond = newArray.indexOf(second)
+      newArray.splice(indexOfSecond, indexOfSecond+1)
+    }
+  }
+  return newArray
+}
