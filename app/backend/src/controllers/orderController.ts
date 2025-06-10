@@ -52,23 +52,16 @@ export const createNewOrder = async (
     permittedParams,
   )
 
-  console.log('products', req.body.products)
-
-  const verificationResult = await Order.verifyProductsValidity(req.body.products)
-
-  if (!verificationResult.result) return {
-
-  }
-
-  //najpierw trzeba sprawdzić czy ceny i ilości produktów w bazie się zgadzają
-  //jeżeli tak to
-  //utworzyć nowe zamówienie ze statusem new
-  //rozpocząć nową sesję płatności
-  //wysłać odpowiedź 200
-
-  //jeżeli nie to wysłać odpowiedź 409
-
   if (!result) {
     return res.status(400).json({ error: 'Validation failed', details })
   }
+
+  console.log('products', req.body.products)
+
+  const verificationResult = await Order.verifyProductsValidity(req.body.products)
+  if (!verificationResult.result) return res.status(409).json({ error: 'Data inconsistency', details: verificationResult })
+
+  //utworzyć nowe zamówienie ze statusem new
+  //rozpocząć nową sesję płatności
+  //wysłać odpowiedź 200
 }

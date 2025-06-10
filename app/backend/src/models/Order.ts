@@ -177,7 +177,8 @@ export class Order extends BaseModel {
 
         if (!dbProduct) return {
           result: false,
-          issue: 'product_unavailable'
+          issue: 'product_unavailable',
+          problematic_product_id: op.product_id
         }
 
         const validPrice = Number(op.price) === Number(dbProduct.price)
@@ -185,13 +186,19 @@ export class Order extends BaseModel {
 
         if (!validPrice) return {
           result: false,
-          issue: 'inconsistent_price'
+          issue: 'inconsistent_price',
+          problematic_product_id: op.product_id,
+          expected_price: Number(op.price),
+          real_price: Number(dbProduct.price)
+
         }
 
         if (!validQuantity) return {
           result: false,
           issue: 'quantity_unavailable',
-          quantity_available: Number(dbProduct.quantity)
+          problematic_product_id: op.product_id,
+          available_quantity: Number(dbProduct.quantity),
+          expected_quantity: Number(op.quantity)
         }
       }
 
