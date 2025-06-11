@@ -40,11 +40,9 @@ export default class OrderWrapper {
          price_data: {
           currency: this.currency,
           product_data: {
-            name: p.name,
-            id: p.product_id,
-            modelId: p.model_id
+            name: p.name
           },
-          unit_amount: p.price
+          unit_amount: Math.round(p.price*100)
         },
         quantity: p.quantity
       }

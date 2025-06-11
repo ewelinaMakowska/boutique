@@ -7,8 +7,6 @@ export interface CheckoutItem {
     currency: string
     product_data: {
       name: string,
-      id: string,
-      modelId: string
     }
     unit_amount: number //in cents
   }
@@ -21,8 +19,8 @@ export const createNewSession = async (paymentMethod: PaymentOption, items: Arra
         payment_method_types: [paymentMethod],
         line_items: [...items],
         mode: 'payment', // payment / subscription / setup
-        success_url: 'https://belle_and_co.pl/checkout?payment_success=true&session_id={CHECKOUT_SESSION_ID}',
-        cancel_url: 'https://belle_and_co.pl/checkout?payment_annulled',
+        success_url: `${process.env.FRONTEND_URL}/checkout?payment_success=true&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${process.env.FRONTEND_URL}/checkout?payment_annulled`,
       })
       return session //contains url to redirect user to 
     } catch (error) {

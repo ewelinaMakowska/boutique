@@ -72,6 +72,8 @@ export const createNewOrder = async (
     return res.status(500).json({ error: 'Failed to create payment session' })
   }
 
+  console.log('response', responseData)
+
   // zmniejszyć quantity produktów
 
 /*   try {
