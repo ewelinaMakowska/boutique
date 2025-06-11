@@ -58,9 +58,13 @@ export const createNewOrder = async (
 
   const newOrder = new OrderWrapper(req.body)
 
-  console.log('newOrder', newOrder)
+/*   try {
+    await Order.addOrderWithTranscation(newOrder)
+  } catch(error) {
+    console.log(error)
+    return res.status(500).json({ error: 'Failed to create order' })
+  } */
   
-  //utworzyć nowe zamówienie ze statusem awaiting_payment
   //rozpocząć nową sesję płatności
   //wysłać odpowiedź 200
 }

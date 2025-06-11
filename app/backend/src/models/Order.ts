@@ -9,6 +9,7 @@ import {
 import { Product } from '../models/Product'
 import { ProductPattern } from './ProductPattern'
 import { orderProductCore, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
+import OrderWrapper from './OrderWrapper'
 
 const statuses = [
   'awaiting_payment',
@@ -221,6 +222,28 @@ export class Order extends BaseModel {
         result: false,
         issue: 'internal_error'
       }
+    }
+  }
+
+  static async addOrderWithTranscation (orderData: OrderWrapper) {
+    const transaction = await Order.sequelize.transaction()
+
+    const dataObj = {}
+    Object.keys(orderAttributes).forEach(key => {
+      console.log('key', key)
+      console.log(orderData[key])
+      console.log(' ')
+      dataObj[key] = orderData[key]
+    })
+
+    console.log('dataObj', dataObj)
+
+    try {
+      const newOrder = await Order.create(dataObj, { transaction })
+      await transaction.commit()
+    } catch (error) {
+      console.log(error)
+      await transaction.rollback()
     }
   }
 }

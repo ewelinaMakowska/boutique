@@ -19,6 +19,8 @@ export default class OrderWrapper {
   clientPhoneNumber: string = ''
   clientEmail: string = ''
   clientComments: string | null = null
+  id: string | null = null
+  currency: string = ''
 
   constructor(orderFromReq: NewOrderReqBodyInterface) {
     this.clientId = null
@@ -27,5 +29,6 @@ export default class OrderWrapper {
       const camelCaseKey = camelCase(key)
       this[camelCaseKey] = orderFromReq[key]
     })
+    if (this.currency === '') this.currency = 'pln'
   }
 }
