@@ -57,6 +57,8 @@ export const createNewOrder = async (
   if (!verificationResult.result) return res.status(409).json({ error: 'Data inconsistency', details: verificationResult })
 
   const newOrder = new OrderWrapper(req.body)
+
+  console.log('newOrder', newOrder)
   
   //utworzyć nowe zamówienie ze statusem awaiting_payment
   //rozpocząć nową sesję płatności

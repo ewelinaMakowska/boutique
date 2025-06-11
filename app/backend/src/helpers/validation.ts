@@ -1,9 +1,9 @@
 export type ParamType = 'integers' | 'booleans' | 'objects' | 'strings'
 export type ParamRule =
   | ParamType
-  | any[]
+  | any[] | readonly any[]
   | {
-      type: ParamType | any[]
+      type: ParamType | any[] | readonly any[]
       allowNull?: boolean
     }
 
