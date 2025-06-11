@@ -12,6 +12,7 @@ import { ProductOptions } from '../models/ProductOptions'
 
 import { validateParams, type ParamType } from '../helpers/validation'
 import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
+import { createNewSession } from '../services/stripe'
 
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
@@ -58,13 +59,29 @@ export const createNewOrder = async (
 
   const newOrder = new OrderWrapper(req.body)
 
+  console.log('newOrder', newOrder)
+  console.log('prods', newOrder.products)
+
+  const responseData: Record<string, any> = {}
+
+  try {
+    const session = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
+    responseData.url = session.url
+  } catch (error) {
+    console.log(error)
+    return res.status(500).json({ error: 'Failed to create payment session' })
+  }
+
+  // zmniejszyć quantity produktów
+
 /*   try {
     await Order.addOrderWithTranscation(newOrder)
   } catch(error) {
     console.log(error)
     return res.status(500).json({ error: 'Failed to create order' })
   } */
-  
-  //rozpocząć nową sesję płatności
+
+
+ 
   //wysłać odpowiedź 200
 }

@@ -1,5 +1,6 @@
 import { type ShippingOption, type PaymentOption, type status, NewOrderReqBodyInterface } from "../types/OrderTypes"
 import { camelCase } from "lodash"
+import { CheckoutItem } from "../services/stripe"
 
 const keysOfOrderFromReq = ['payment_method', 'shipping_method', 'parcel_locker', 'client_full_name', 'client_street_and_number', 'client_postal_code', 'client_city', 'client_country_code', 'client_phone_prefix', 'client_phone_number', 'client_email', 'client_comments']
 
@@ -30,5 +31,23 @@ export default class OrderWrapper {
       this[camelCaseKey] = orderFromReq[key]
     })
     if (this.currency === '') this.currency = 'pln'
+    this.products = [...orderFromReq.products]
+  }
+
+  get productsForStripeSession (): Array<CheckoutItem> {
+    return this.products.map(p => {
+      return {
+         price_data: {
+          currency: this.currency,
+          product_data: {
+            name: p.name,
+            id: p.product_id,
+            modelId: p.model_id
+          },
+          unit_amount: p.price
+        },
+        quantity: p.quantity
+      }
+    })
   }
 }
