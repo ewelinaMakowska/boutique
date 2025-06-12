@@ -1,9 +1,11 @@
-import { Op, DataTypes, UUIDV4, type ModelAttributes } from 'sequelize'
+import { Op, DataTypes, UUIDV4, type ModelAttributes, Transaction } from 'sequelize'
 import { updateEmptyStocks } from '../triggers'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { parseJson } from '../helpers/misc'
 import { ProductPattern } from './ProductPattern'
 import { OrderProduct } from '../types/OrderTypes'
+import OrderWrapper from './OrderWrapper'
+import sequelize from '../config/database'
 
 export const productAttributes: ModelAttributes = {
   id: {
@@ -162,22 +164,25 @@ export class Product extends BaseModel {
     }
   }
 
-  static async verifyAndReserve(ids: Array<string>, withPattern?: boolean, transaction?, orderProducts?: Array<OrderProduct>) {
-    const dbQueryObj: any = {
+  static async verifyAndReserve(orderProducts: Array<OrderProduct>) {
+    let transaction
+    try {
+      transaction = await sequelize.transaction()
+    } catch (error) {
+        throw error
+    }
+
+    const ids = OrderWrapper.orderProductsIds(orderProducts)
+
+    const dbQueryObj = {
       where: {
         id: {
           [Op.in]: ids
         } 
-      }
-    }
-
-    if (withPattern) {
-      dbQueryObj.include = [ProductPattern]
-    }
-
-    if (transaction) {
-      dbQueryObj.transaction = transaction
-      dbQueryObj.lock = transaction.LOCK.UPDATE
+      },
+      include: [ProductPattern],
+      transaction,
+      lock: transaction.LOCK.UPDATE
     }
 
     try {
@@ -187,47 +192,45 @@ export class Product extends BaseModel {
         products: data
       }
 
-      if (orderProducts) {
-        for (const op of orderProducts) {
-          const dbProduct: any = data.find(p => p.id === op.product_id)
-          if (!dbProduct) {
-            response.verificationResult = {
-              result: false,
-              issue: 'product_unavailable',
-              problematicProductId: op.product_id,
-            }
-            return response
+      for (const op of orderProducts) {
+        const dbProduct: any = data.find(p => p.id === op.product_id)
+        if (!dbProduct) {
+          response.verificationResult = {
+            result: false,
+            issue: 'product_unavailable',
+            problematicProductId: op.product_id,
           }
-
-          const expectedPrice = Number(dbProduct.price || dbProduct.ProductPattern?.price)
-          if (op.price !== expectedPrice) {
-            response.verificationResult = {
-              result: false,
-              issue: 'inconsistent_price',
-              problematicProductId: op.product_id,
-              dbPrice: expectedPrice,
-              orderPrice: op.price
-            }
-            return response
-          }
-
-          if (op.quantity > dbProduct.quantity) {
-            response.verificationResult = {
-                result: false,
-                issue: 'insufficient_quantity',
-                problematicProductId: op.product_id,
-                orderQuantity: op.quantity,
-                dbQuantity: dbProduct.quantity
-              }
-            return response
-          }
-
-          //dbProduct.quantity -= op.quantity
-          await dbProduct.save({ transaction })
+          return response
         }
+
+        const expectedPrice = Number(dbProduct.price || dbProduct.ProductPattern?.price)
+        if (op.price !== expectedPrice) {
+          response.verificationResult = {
+            result: false,
+            issue: 'inconsistent_price',
+            problematicProductId: op.product_id,
+            dbPrice: expectedPrice,
+            orderPrice: op.price
+          }
+          return response
+        }
+
+        if (op.quantity > dbProduct.quantity) {
+          response.verificationResult = {
+              result: false,
+              issue: 'insufficient_quantity',
+              problematicProductId: op.product_id,
+              orderQuantity: op.quantity,
+              dbQuantity: dbProduct.quantity
+            }
+          return response
+        }
+
+        //dbProduct.quantity -= op.quantity
+        await dbProduct.save({ transaction })
       }
 
-      if (transaction) await transaction.commit()
+      transaction.commit()
   
       response.verificationResult = {
         result: true,

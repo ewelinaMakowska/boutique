@@ -52,6 +52,10 @@ export default class OrderWrapper {
   get productsIds (): Array<string> {
     return this.products.map(p => p.product_id)
   }
+
+  static orderProductsIds (orderProducts: Array<OrderProduct>): Array<string> {
+    return orderProducts.map(p => p.product_id)
+  }
 }
 
 

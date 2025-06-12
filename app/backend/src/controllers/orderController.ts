@@ -56,18 +56,18 @@ export const createNewOrder = async (
 
   const newOrder = new OrderWrapper(req.body)
 
-  let t
   try {
-    t = await sequelize.transaction()
+    const resp = await Product.verifyAndReserve(newOrder.products)
+    if (!resp.verificationResult.result) return res.status(409).json({ error: 'Data inconsistency', details: resp.verificationResult })
   } catch (error) {
-    return res.status(500).json({ error: 'Internal error' })
+    return res.status(500).json({ error: 'Failed to verify order', details: error })
   }
 
   try {
-    const resp = await Product.verifyAndReserve(newOrder.productsIds, true, newOrder.products)
-    if (!resp.verificationResult) return res.status(409).json({ error: 'Data inconsistency', details: resp.verificationResult })
-  } catch (error) {
-    return res.status(500).json({ error: 'Failed to verify order' })
+    await Order.addOrderWithTranscation(newOrder)
+  } catch(error) {
+    console.log(error)
+    return res.status(500).json({ error: 'Failed to create order', details: error })
   }
 
   return res.status(200).json({ message: 'Utworzono zamówienie'})

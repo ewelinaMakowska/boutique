@@ -248,6 +248,7 @@ export class Order extends BaseModel {
     } catch (error) {
       console.log(error)
       await transaction.rollback()
+      throw error
     }
   }
 }
