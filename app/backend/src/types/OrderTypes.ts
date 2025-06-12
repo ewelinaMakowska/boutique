@@ -34,6 +34,7 @@ export interface QuantityAndPriceVerificationResult {
   expected_quantity?: number
   expected_price? : number,
   real_price?: number
+  db_products?: Array<any>
 }
 
 export const availablePaymentMethods = ['blik', 'card', 'p24'] as const

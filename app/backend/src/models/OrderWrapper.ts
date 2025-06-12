@@ -40,7 +40,7 @@ export default class OrderWrapper {
          price_data: {
           currency: this.currency,
           product_data: {
-            name: p.name
+            name: p.model_name
           },
           unit_amount: Math.round(p.price*100)
         },
@@ -48,4 +48,10 @@ export default class OrderWrapper {
       }
     })
   }
+
+  get productsIds (): Array<string> {
+    return this.products.map(p => p.id)
+  }
 }
+
+

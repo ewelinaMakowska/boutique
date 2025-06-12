@@ -184,9 +184,9 @@ export class Order extends BaseModel {
         if (!dbProduct) return {
           result: false,
           issue: 'product_unavailable',
-          problematic_product_id: op.product_id
+          problematic_product_id: op.product_id,
+          db_products: dbProducts
         }
-
 
         const exprectedPrice = Number(dbProduct.price) || Number(dbProduct.productPattern.price)
         const validPrice = Number(op.price) === exprectedPrice
@@ -200,7 +200,8 @@ export class Order extends BaseModel {
           issue: 'inconsistent_price',
           problematic_product_id: op.product_id,
           expected_price: exprectedPrice,
-          real_price: Number(dbProduct.price)
+          real_price: Number(dbProduct.price),
+          db_products: dbProducts
         }
 
         if (!validQuantity) return {
@@ -208,20 +209,19 @@ export class Order extends BaseModel {
           issue: 'quantity_unavailable',
           problematic_product_id: op.product_id,
           available_quantity: Number(dbProduct.quantity),
-          expected_quantity: Number(op.quantity)
+          expected_quantity: Number(op.quantity),
+          db_products: dbProducts
         }
       }
-
+      //todo: if products are available lock each one of them
       return {
         result: true,
-        issue: null
+        issue: null,
+        db_products: dbProducts
       }
     } catch (error) {
       console.log(error)
-      return {
-        result: false,
-        issue: 'internal_error'
-      }
+      throw error
     }
   }
 

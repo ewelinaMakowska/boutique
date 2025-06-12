@@ -9,6 +9,7 @@ import OrderWrapper from '../models/OrderWrapper'
 
 import { ProductPattern } from '../models/ProductPattern'
 import { ProductOptions } from '../models/ProductOptions'
+import { Product } from '../models/Product'
 
 import { validateParams, type ParamType } from '../helpers/validation'
 import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
@@ -53,14 +54,19 @@ export const createNewOrder = async (
   }
 
   console.log('products', req.body.products)
+  let verificationResult
+  try {
+    verificationResult = await Order.verifyProductsValidity(req.body.products)
+  } catch (error) {
+    return res.status(500).json({ error: 'Failed to verify order' })
+  }
 
-  const verificationResult = await Order.verifyProductsValidity(req.body.products)
   if (!verificationResult.result) return res.status(409).json({ error: 'Data inconsistency', details: verificationResult })
 
   const newOrder = new OrderWrapper(req.body)
 
   console.log('newOrder', newOrder)
-  console.log('prods', newOrder.products)
+  console.log('prods', JSON.stringify(newOrder.productsForStripeSession))
 
   const responseData: Record<string, any> = {}
 
@@ -73,6 +79,10 @@ export const createNewOrder = async (
   }
 
   console.log('response', responseData)
+
+  console.log('type', typeof verificationResult.db_products[0])
+
+
 
   // zmniejszyć quantity produktów
 
