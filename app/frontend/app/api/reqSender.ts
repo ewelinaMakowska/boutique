@@ -41,7 +41,7 @@ export default class ReqSender {
 
   static async sendPostClient(
     endpoint: string,
-    bodyData: Record<string, any> = {},
+    bodyData: string,
     headers: HeadersInit = {}
   ) {
     const url = `${baseUrlClient}/${endpoint}`

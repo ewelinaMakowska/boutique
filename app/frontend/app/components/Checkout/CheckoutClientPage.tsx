@@ -140,16 +140,19 @@ const CheckoutClientPage = () => {
     }))
   }
 
-  const [orderBtnDisabled, setOrderBtnDisabled] = useState(!isOrderReady(order))
-
+  const [sendingOrder, setSendingOrder] = useState(false)
+  const [orderBtnDisabled, setOrderBtnDisabled] = useState(sendingOrder || !isOrderReady(order))
   const sendOrder = async () => {
+    setSendingOrder(true)
     console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder)
     try {
       const res = await ReqSender.sendPostClient('orders/new', data)
+      setSendingOrder(false)
       return res
     } catch (error) {
       console.error('Błąd składania zamówienia:', error, error.details)
+      setSendingOrder(false)
       return null
     }
   }
@@ -262,7 +265,7 @@ const CheckoutClientPage = () => {
                 disableElevation
                 size="large"
               >
-                Złóż zamówienie
+                {sendingOrder ? 'Przetwarzanie zamówienia...' : 'Złóż zamówienie'}
               </Button>
             </div>
           </Grid>

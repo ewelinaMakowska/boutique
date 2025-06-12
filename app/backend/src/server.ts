@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import './models/modelsRegistration'
 import { convertQueryToSnakeCase } from './middleware/convertQueryToSnakeCase'
+import { initAssociations } from './models/index'
 
 const app = express()
 app.use(cors())
@@ -17,5 +18,7 @@ app.use('/api/products', productRoutes)
 app.use('/api/filters', filterRoutes)
 app.use('/api/lang', langRoutes)
 app.use('/api/orders', orderRoutes)
+
+initAssociations()
 
 app.listen(5000, () => console.log('Backend działa na http://localhost:5000'))

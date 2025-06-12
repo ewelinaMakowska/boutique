@@ -165,6 +165,8 @@ export class Product extends BaseModel {
   }
 
   static async verifyAndReserve(orderProducts: Array<OrderProduct>) {
+    console.log('Product.associations:', Object.keys(Product.associations))
+
     let transaction
     try {
       transaction = await sequelize.transaction()
@@ -204,7 +206,7 @@ export class Product extends BaseModel {
         }
 
         const expectedPrice = Number(dbProduct.price || dbProduct.pattern?.price)
-        if (op.price !== expectedPrice) {
+        if (Number(op.price) !== Number(expectedPrice)) {
           response.verificationResult = {
             result: false,
             issue: 'inconsistent_price',
@@ -215,22 +217,22 @@ export class Product extends BaseModel {
           return response
         }
 
-        if (op.quantity > dbProduct.quantity) {
+        if (op.quantity > dbProduct.stock) {
           response.verificationResult = {
               result: false,
               issue: 'insufficient_quantity',
               problematicProductId: op.product_id,
               orderQuantity: op.quantity,
-              dbQuantity: dbProduct.quantity
+              dbQuantity: dbProduct.stock
             }
           return response
         }
 
-        //dbProduct.quantity -= op.quantity
+        //dbProduct.stock -= op.quantity
         await dbProduct.save({ transaction })
       }
 
-      transaction.commit()
+      await transaction.commit()
   
       response.verificationResult = {
         result: true,
