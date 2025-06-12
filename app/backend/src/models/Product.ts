@@ -180,7 +180,7 @@ export class Product extends BaseModel {
           [Op.in]: ids
         } 
       },
-      include: [ProductPattern],
+      include: [{ model: ProductPattern, as: 'pattern' }],
       transaction,
       lock: transaction.LOCK.UPDATE
     }
@@ -203,7 +203,7 @@ export class Product extends BaseModel {
           return response
         }
 
-        const expectedPrice = Number(dbProduct.price || dbProduct.ProductPattern?.price)
+        const expectedPrice = Number(dbProduct.price || dbProduct.pattern?.price)
         if (op.price !== expectedPrice) {
           response.verificationResult = {
             result: false,
