@@ -64,6 +64,18 @@ export const createNewOrder = async (
     return res.status(500).json({ error: 'Failed to verify order', details: error })
   }
 
+  const responseData: any = {}
+
+  console.log('newOrder.productsForStripeSession', newOrder.productsForStripeSession)
+
+  try {
+    const session = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
+    responseData.url = session.url
+  } catch (error) {
+    console.log(error)
+    return res.status(500).json({ error: 'Failed to create payment session' })
+  }
+
   try {
     await Order.addOrderWithTranscation(newOrder)
   } catch(error) {

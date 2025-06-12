@@ -4,13 +4,19 @@ import { CheckoutItem } from "../services/stripe"
 
 const keysOfOrderFromReq = ['payment_method', 'shipping_method', 'parcel_locker', 'client_full_name', 'client_street_and_number', 'client_postal_code', 'client_city', 'client_country_code', 'client_phone_prefix', 'client_phone_number', 'client_email', 'client_comments']
 
+export const shippingOptionsPrice = {
+  inPostDelivery: 19.99,
+  inPostParcelLocker: 12.99,
+  personalCollection: 0,
+} //todo: database table and validation
+
 export default class OrderWrapper {
   products: Array<OrderProduct> = []
-  status: status = 'awaiting_payment'
+  status: status | null = null
   paymentMethod: PaymentOption | null = null
+  paymentStatus: string | null = null
   shippingMethod: ShippingOption | null = null
   parcelLocker: string | null = null
-  totalPriceAtOrder: string | null = null
   clientId: string | null
   clientFullName: string = ''
   clientStreetAndNumber: string | null = null
@@ -33,11 +39,16 @@ export default class OrderWrapper {
     })
     if (this.currency === '') this.currency = 'pln'
     this.products = [...orderFromReq.products]
-    this.totalPriceAtOrder = orderFromReq.totalCost
+    this.status = 'awaiting_payment'
+    this.paymentStatus = 'awaiting_payment'
+  }
+
+  get shippingCostCents () {
+    return shippingOptionsPrice[this.shippingMethod!]*100
   }
 
   get productsForStripeSession (): Array<CheckoutItem> {
-    return this.products.map(p => {
+    const products = this.products.map(p => {
       return {
          price_data: {
           currency: this.currency,
@@ -49,10 +60,32 @@ export default class OrderWrapper {
         quantity: p.quantity
       }
     })
+
+    const shipping = {
+      price_data: {
+        currency: this.currency,
+          product_data: {
+            name: 'Dostawa'
+          },
+          unit_amount: Math.round(this.shippingCostCents)
+        },
+        quantity: 1
+      }
+
+    return [...products, shipping]
   }
 
   get productsIds (): Array<string> {
     return this.products.map(p => p.product_id)
+  }
+
+  get productsCostCents (): number {
+    const totalPrices = this.products.map(p => Math.round(p.price*100*p.quantity))
+    return Math.round(totalPrices.reduce((sum, agr) => { return sum + agr }, 0))
+  }
+
+  get totalPriceAtOrder (): number {
+    return Math.round((this.productsCostCents + this.shippingCostCents)/100)
   }
 
   static orderProductsIds (orderProducts: Array<OrderProduct>): Array<string> {
