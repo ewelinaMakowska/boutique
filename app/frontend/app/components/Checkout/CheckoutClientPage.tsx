@@ -145,7 +145,7 @@ const CheckoutClientPage = () => {
   const sendOrder = async () => {
     setSendingOrder(true)
     console.log('send order', rawOrder)
-    const data = Order.sendable(rawOrder)
+    const data = Order.sendable(rawOrder, order.totalCost)
     try {
       const res = await ReqSender.sendPostClient('orders/new', data)
       setSendingOrder(false)

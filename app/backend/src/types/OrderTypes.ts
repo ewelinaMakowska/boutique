@@ -21,6 +21,7 @@ export interface OrderProduct {
 export interface NewOrderReqBodyInterface {
   products: Array<OrderProduct>,
   paymentMethod: string,
+  totalCost: string,
   shippingMethod: string,
   parcelLocker: string | null,
   clientFullName: string,

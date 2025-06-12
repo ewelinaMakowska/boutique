@@ -213,9 +213,10 @@ export default class Order {
     })
   }
 
-  static sendable(data: RawOrder) {
-    const sendableObj = {}
+  static sendable(data: RawOrder, totalCost: number) {
+    const sendableObj: any = {}
     sendableAttributes.forEach((el) => sendableObj[el] = data[el])
+    sendableObj.totalCost = totalCost.toString()
     return JSON.stringify(convertObjToSnakeCaseRecursively(sendableObj))
   }
 }

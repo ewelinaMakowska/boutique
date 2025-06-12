@@ -10,6 +10,7 @@ export default class OrderWrapper {
   paymentMethod: PaymentOption | null = null
   shippingMethod: ShippingOption | null = null
   parcelLocker: string | null = null
+  totalPriceAtOrder: string | null = null
   clientId: string | null
   clientFullName: string = ''
   clientStreetAndNumber: string | null = null
@@ -32,6 +33,7 @@ export default class OrderWrapper {
     })
     if (this.currency === '') this.currency = 'pln'
     this.products = [...orderFromReq.products]
+    this.totalPriceAtOrder = orderFromReq.totalCost
   }
 
   get productsForStripeSession (): Array<CheckoutItem> {

@@ -67,6 +67,7 @@ export const orderAttributes: ModelAttributes = {
     defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
     allowNull: false,
+    autoIncrement: true 
   },
   userId: {
     type: DataTypes.UUID,
@@ -168,67 +169,6 @@ export const orderOptions: BaseModelOptions = {
 export class Order extends BaseModel {
   static sendableAttributes = []
 
-  static async verifyProductsValidity (orderProducts: Array<OrderProductCore>): Promise<QuantityAndPriceVerificationResult> {
-    const patternIds = [...new Set(orderProducts.map(p => p.model_id))]
-    let dbProducts
-    const t = await sequelize.transaction()
-
-    console.log('patternIds', patternIds)
-    try {
-      const dbPatterns = await ProductPattern.multipleByIdsArray(patternIds)
-      dbProducts = ProductPattern.transformPatternsArrayToProductsArray(dbPatterns)
-        
-      console.log('dbProducts', dbProducts)
-
-      for (const op of orderProducts) {
-        const dbProduct = dbProducts.find(dbP => dbP.id === op.product_id)
-
-        if (!dbProduct) return {
-          result: false,
-          issue: 'product_unavailable',
-          problematic_product_id: op.product_id,
-          db_products: dbProducts
-        }
-
-        const exprectedPrice = Number(dbProduct.price) || Number(dbProduct.productPattern.price)
-        const validPrice = Number(op.price) === exprectedPrice
-
-        console.log('prices', op.price, exprectedPrice)
-
-        const validQuantity = op.quantity <= dbProduct.stock
-
-        if (!validPrice) return {
-          result: false,
-          issue: 'inconsistent_price',
-          problematic_product_id: op.product_id,
-          expected_price: exprectedPrice,
-          real_price: Number(dbProduct.price),
-          db_products: dbProducts
-        }
-
-        if (!validQuantity) return {
-          result: false,
-          issue: 'quantity_unavailable',
-          problematic_product_id: op.product_id,
-          available_quantity: Number(dbProduct.quantity),
-          expected_quantity: Number(op.quantity),
-          db_products: dbProducts
-        }
-      }
-      //todo: if products are available 
-        //decrease quantity
-        //lock each one of them
-      return {
-        result: true,
-        issue: null,
-        db_products: dbProducts
-      }
-    } catch (error) {
-      console.log(error)
-      throw error
-    }
-  }
-
   static async addOrderWithTranscation (orderData: OrderWrapper) {
     const transaction = await Order.sequelize.transaction()
 
@@ -237,7 +177,11 @@ export class Order extends BaseModel {
       console.log('key', key)
       console.log(orderData[key])
       console.log(' ')
-      dataObj[key] = orderData[key]
+      if (orderData[key] !== undefined) {
+        dataObj[key] = orderData[key]
+      } else {
+        dataObj[key] = null
+      }
     })
 
     console.log('dataObj', dataObj)

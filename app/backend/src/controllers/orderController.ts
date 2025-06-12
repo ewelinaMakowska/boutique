@@ -28,6 +28,7 @@ export const createNewOrder = async (
     products: { type: 'objects' as ParamType, allowNull: false },
     payment_method: availablePaymentMethods,
     shipping_method: availableShippingMethods,
+    total_cost: { type: 'strings' as ParamType, allowNull: false },
     parcel_locker: { type: 'strings' as ParamType, allowNull: true },
     client_full_name: { type: 'strings' as ParamType, allowNull: false },
     client_street_and_number: { type: 'strings' as ParamType, allowNull: true },
