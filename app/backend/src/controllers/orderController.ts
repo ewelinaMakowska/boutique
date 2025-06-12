@@ -3,7 +3,7 @@ import {
   countryCodesArray,
   countryPhonePrefixesArray,
 } from '../helpers/countries'
-import { orderProductCore, NewOrderReqBodyInterface, NewOrderReqInterface, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
+import { OrderProductCore, NewOrderReqBodyInterface, NewOrderReqInterface, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
 import { Order } from '../models/Order'
 import OrderWrapper from '../models/OrderWrapper'
 
@@ -14,6 +14,7 @@ import { Product } from '../models/Product'
 import { validateParams, type ParamType } from '../helpers/validation'
 import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
 import { createNewSession } from '../services/stripe'
+import sequelize from '../config/database'
 
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
@@ -53,7 +54,28 @@ export const createNewOrder = async (
     return res.status(400).json({ error: 'Validation failed', details })
   }
 
-  console.log('products', req.body.products)
+  const newOrder = new OrderWrapper(req.body)
+
+  let t
+  try {
+    t = await sequelize.transaction()
+  } catch (error) {
+    return res.status(500).json({ error: 'Internal error' })
+  }
+
+  try {
+    const resp = await Product.verifyAndReserve(newOrder.productsIds, true, newOrder.products)
+    if (!resp.verificationResult) return res.status(409).json({ error: 'Data inconsistency', details: resp.verificationResult })
+  } catch (error) {
+    return res.status(500).json({ error: 'Failed to verify order' })
+  }
+
+  return res.status(200).json({ message: 'Utworzono zamówienie'})
+
+  //utwórz zamówienie
+  //utwórz sesję stripe
+
+ /*  console.log('products', req.body.products)
   let verificationResult
   try {
     verificationResult = await Order.verifyProductsValidity(req.body.products)
@@ -68,8 +90,8 @@ export const createNewOrder = async (
   console.log('newOrder', newOrder)
   console.log('prods', JSON.stringify(newOrder.productsForStripeSession))
 
-  const responseData: Record<string, any> = {}
-
+  const responseData: Record<string, any> = {} */
+/* 
   try {
     const session = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
     responseData.url = session.url
@@ -80,9 +102,11 @@ export const createNewOrder = async (
 
   console.log('response', responseData)
 
-  console.log('type', typeof verificationResult.db_products[0])
+  console.log('type', typeof verificationResult.db_products[0], verificationResult.db_products[0] instanceof Product)
 
+  const db_products = verificationResult.db_products
 
+ */
 
   // zmniejszyć quantity produktów
 

@@ -3,6 +3,7 @@ import { updateEmptyStocks } from '../triggers'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { parseJson } from '../helpers/misc'
 import { ProductPattern } from './ProductPattern'
+import { OrderProduct } from '../types/OrderTypes'
 
 export const productAttributes: ModelAttributes = {
   id: {
@@ -157,6 +158,87 @@ export class Product extends BaseModel {
       return data ? parseJson(data as unknown as string) : null
     } catch (error) {
       console.error('❌ Błąd przy pobieraniu produktu z bazy:', error)
+      throw error
+    }
+  }
+
+  static async verifyAndReserve(ids: Array<string>, withPattern?: boolean, transaction?, orderProducts?: Array<OrderProduct>) {
+    const dbQueryObj: any = {
+      where: {
+        id: {
+          [Op.in]: ids
+        } 
+      }
+    }
+
+    if (withPattern) {
+      dbQueryObj.include = [ProductPattern]
+    }
+
+    if (transaction) {
+      dbQueryObj.transaction = transaction
+      dbQueryObj.lock = transaction.LOCK.UPDATE
+    }
+
+    try {
+      const data: Array<any> = await Product.findAll(dbQueryObj)
+
+      const response: any = {
+        products: data
+      }
+
+      if (orderProducts) {
+        for (const op of orderProducts) {
+          const dbProduct: any = data.find(p => p.id === op.product_id)
+          if (!dbProduct) {
+            response.verificationResult = {
+              result: false,
+              issue: 'product_unavailable',
+              problematicProductId: op.product_id,
+            }
+            return response
+          }
+
+          const expectedPrice = Number(dbProduct.price || dbProduct.ProductPattern?.price)
+          if (op.price !== expectedPrice) {
+            response.verificationResult = {
+              result: false,
+              issue: 'inconsistent_price',
+              problematicProductId: op.product_id,
+              dbPrice: expectedPrice,
+              orderPrice: op.price
+            }
+            return response
+          }
+
+          if (op.quantity > dbProduct.quantity) {
+            response.verificationResult = {
+                result: false,
+                issue: 'insufficient_quantity',
+                problematicProductId: op.product_id,
+                orderQuantity: op.quantity,
+                dbQuantity: dbProduct.quantity
+              }
+            return response
+          }
+
+          //dbProduct.quantity -= op.quantity
+          await dbProduct.save({ transaction })
+        }
+      }
+
+      if (transaction) await transaction.commit()
+  
+      response.verificationResult = {
+        result: true,
+      }
+      return response
+    } catch (error) {
+      if (transaction) await transaction.rollback()
+      console.error(
+        '❌ Błąd przy pobieraniu produktów po id z bazy:',
+        error,
+      )
       throw error
     }
   }

@@ -8,8 +8,9 @@ import {
 } from '../helpers/misc'
 import { Product } from '../models/Product'
 import { ProductPattern } from './ProductPattern'
-import { orderProductCore, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
+import { OrderProductCore, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
 import OrderWrapper from './OrderWrapper'
+import sequelize from '../config/database'
 
 const statuses = [
   'awaiting_payment',
@@ -167,9 +168,10 @@ export const orderOptions: BaseModelOptions = {
 export class Order extends BaseModel {
   static sendableAttributes = []
 
-  static async verifyProductsValidity (orderProducts: Array<orderProductCore>): Promise<QuantityAndPriceVerificationResult> {
+  static async verifyProductsValidity (orderProducts: Array<OrderProductCore>): Promise<QuantityAndPriceVerificationResult> {
     const patternIds = [...new Set(orderProducts.map(p => p.model_id))]
     let dbProducts
+    const t = await sequelize.transaction()
 
     console.log('patternIds', patternIds)
     try {
@@ -213,7 +215,9 @@ export class Order extends BaseModel {
           db_products: dbProducts
         }
       }
-      //todo: if products are available lock each one of them
+      //todo: if products are available 
+        //decrease quantity
+        //lock each one of them
       return {
         result: true,
         issue: null,

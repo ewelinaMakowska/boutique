@@ -1,4 +1,4 @@
-export interface orderProductCore {
+export interface OrderProductCore {
   product_id: string,
   model_id: string,
   price: string | number,
@@ -6,8 +6,20 @@ export interface orderProductCore {
   quantity: string | number,
 }
 
+export interface OrderProduct {
+  product_id: string
+  model_id: string
+  model_name: string
+  price: number
+  total_price: number
+  quantity: number
+  size: string
+  color: string
+  image_url: string
+}
+
 export interface NewOrderReqBodyInterface {
-  products: Array<orderProductCore>,
+  products: Array<OrderProduct>,
   paymentMethod: string,
   shippingMethod: string,
   parcelLocker: string | null,
