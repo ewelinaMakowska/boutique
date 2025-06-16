@@ -1,21 +1,16 @@
-import { Request, Response } from 'express'
+import { Response } from 'express'
+import { Order, sendableAttributes } from '../models/Order'
+import OrderWrapper from '../models/OrderWrapper'
+import { Product } from '../models/Product'
+import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
+import { NewOrderReqInterface } from '../types/OrderTypes'
+import { createNewSession } from '../services/stripe'
+import { extractSendableAttributesFromObject } from '../helpers/misc'
+import { validateParams, type ParamType } from '../helpers/validation'
 import {
   countryCodesArray,
   countryPhonePrefixesArray,
 } from '../helpers/countries'
-import { OrderProductCore, NewOrderReqBodyInterface, NewOrderReqInterface, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
-import { Order, sendableAttributes } from '../models/Order'
-import OrderWrapper from '../models/OrderWrapper'
-
-import { ProductPattern } from '../models/ProductPattern'
-import { ProductOptions } from '../models/ProductOptions'
-import { Product } from '../models/Product'
-
-import { validateParams, type ParamType } from '../helpers/validation'
-import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
-import { createNewSession } from '../services/stripe'
-import sequelize from '../config/database'
-import { extractSendableAttributesFromObject } from '../helpers/misc'
 
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)

@@ -1,16 +1,6 @@
-import { Op, DataTypes, type ModelAttributes } from 'sequelize'
+import { DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
-import {
-  getSortOrder,
-  makeRowsSendableWithSelectedAttributes,
-  extractSendableAttributesFromObject,
-  parseJson,
-} from '../helpers/misc'
-import { Product } from '../models/Product'
-import { ProductPattern } from './ProductPattern'
-import { OrderProductCore, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
 import OrderWrapper from './OrderWrapper'
-import sequelize from '../config/database'
 
 const statuses = [
   'awaiting_payment',
