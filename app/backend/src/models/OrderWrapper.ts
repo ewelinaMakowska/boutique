@@ -16,11 +16,12 @@ export default class OrderWrapper {
   status: status | null = null
   paymentMethod: PaymentOption | null = null
   paymentStatus: string | null = null
+  paymentIntentId: string | null = null
   shippingMethod: ShippingOption | null = null
   parcelLocker: string | null = null
   clientId: string | null
   clientFullName: string = ''
-  clientStreetAndNumber: string | null = null
+  clientStreet: string | null = null
   clientPostalCode: string | null = null
   clientCity: string | null = null
   clientCountryCode: string = ''

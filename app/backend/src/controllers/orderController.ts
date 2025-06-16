@@ -52,6 +52,7 @@ export const createNewOrder = async (
   }
 
   const newOrder = new OrderWrapper(req.body)
+  newOrder.clientStreet = req.body.clientStreetAndNumber
 
   try {
     const resp = await Product.verifyAndReserve(newOrder.products)
@@ -65,8 +66,10 @@ export const createNewOrder = async (
   console.log('newOrder.productsForStripeSession', newOrder.productsForStripeSession)
 
   try {
-    const session = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
-    responseData.paymentUrl = session.url
+    const stripeSession = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
+    console.log('session', stripeSession)
+    responseData.paymentUrl = stripeSession.url
+    newOrder.paymentIntentId = stripeSession.id
   } catch (error) {
     console.log(error)
     return res.status(500).json({ error: 'Failed to create payment session' })
