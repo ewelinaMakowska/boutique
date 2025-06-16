@@ -50,6 +50,29 @@ export interface QuantityAndPriceVerificationResult {
   db_products?: Array<any>
 }
 
+export interface NewOrderEndpointResponse {
+  message: string | null
+  details: {
+    paymentUrl: string | null
+    order: {
+      id: string 
+      status: status 
+      paymentMethod: PaymentOption 
+      shippingMethod: ShippingOption
+      products: Array<any>
+      totalPriceAtOrder: number
+      currency: string,
+      parcelLockerId: string | null
+      clientFullName: string | null
+      clientStreet: string | null
+      clientPostalCode: string | null
+      clientCity: string | null
+      clientCountryCode: string | null
+      clientComments: string | null
+    } | null
+  }
+}
+
 export const availablePaymentMethods = ['blik', 'card', 'p24'] as const
 export const availableShippingMethods = [
   'inPostDelivery',

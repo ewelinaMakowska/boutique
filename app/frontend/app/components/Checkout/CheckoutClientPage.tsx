@@ -39,8 +39,6 @@ const CheckoutClientPage = () => {
     return null
   }, [rawOrder, cartState.itemsDetails])
 
-  const displayPage = order?.hasProducts ?? false
-
   const schema = yup.object({
     clientFullName: yup
       .string()
@@ -147,6 +145,8 @@ const CheckoutClientPage = () => {
 
   let createOrderResp = null
   const [sendingOrder, setSendingOrder] = useState(false)
+  const displayPage = !sendingOrder && (order?.hasProducts)
+
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(sendingOrder || !isOrderReady(order))
   const sendOrder = async () => {
     setSendingOrder(true)
@@ -155,7 +155,7 @@ const CheckoutClientPage = () => {
     try {
       createOrderResp = await ReqSender.sendPostClient('orders/new', data)
       setSendingOrder(false)
-      window.location.href = createOrderResp.details.paymentUrl
+      window.location.href = createOrderResp?.details?.paymentUrl
       return createOrderResp
     } catch (error) {
       console.error('Błąd składania zamówienia:', error, error.details)
@@ -219,21 +219,20 @@ const CheckoutClientPage = () => {
       {paymentSuccessView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr {createOrderResp?.details?.order?.id} zostało złożone i opłacone!</p>
+            <p>Twoje zamówienie nr {createOrderResp?.details?.order?.id.toString()} zostało złożone i opłacone!</p>
           </div>
         </Grid>
       )}
 
-      {(!paymentSuccessView && !displayPage && sendingOrder) && (
+      {(!paymentSuccessView && sendingOrder) && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <CircularLoader />
-            <p>Przetwarzanie zamówienia...</p>
+            <CircularLoader message="Przetwarzanie zamówienia..."/>
           </div>
         </Grid>
       )}
 
-      {(!displayPage && !paymentSuccessView) && (
+      {(!displayPage && !paymentSuccessView && !sendingOrder) && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
             <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
@@ -289,7 +288,7 @@ const CheckoutClientPage = () => {
                 disableElevation
                 size="large"
               >
-                {sendingOrder ? 'Przetwarzanie zamówienia...' : 'Złóż zamówienie'}
+                Złóż zamówienie
               </Button>
             </div>
           </Grid>

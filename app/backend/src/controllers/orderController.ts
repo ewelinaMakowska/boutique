@@ -2,7 +2,7 @@ import { Response } from 'express'
 import { Order, sendableAttributes } from '../models/Order'
 import OrderWrapper from '../models/OrderWrapper'
 import { Product } from '../models/Product'
-import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
+import { availableShippingMethods, availablePaymentMethods, NewOrderEndpointResponse } from '../types/OrderTypes'
 import { NewOrderReqInterface } from '../types/OrderTypes'
 import { createNewSession } from '../services/stripe'
 import { extractSendableAttributesFromObject } from '../helpers/misc'
@@ -61,14 +61,20 @@ export const createNewOrder = async (
     return res.status(500).json({ error: 'Failed to verify order', details: error })
   }
 
-  const responseData: any = {}
+  const response: NewOrderEndpointResponse = {
+    message: null,
+    details: {
+      paymentUrl: null,
+      order: null
+    }
+  }
 
   console.log('newOrder.productsForStripeSession', newOrder.productsForStripeSession)
 
   try {
     const stripeSession = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
     console.log('session', stripeSession)
-    responseData.paymentUrl = stripeSession.url
+    response.details.paymentUrl = stripeSession.url
     newOrder.paymentIntentId = stripeSession.id
   } catch (error) {
     console.log(error)
@@ -77,11 +83,11 @@ export const createNewOrder = async (
 
   try {
     const createdOrder = await Order.addOrderWithTranscation(newOrder)
-    responseData.order = extractSendableAttributesFromObject(createdOrder, sendableAttributes)
+    response.details.order = extractSendableAttributesFromObject(createdOrder, sendableAttributes) as any
   } catch(error) {
     console.log(error)
     return res.status(500).json({ error: 'Failed to create order', details: error })
   }
 
-  return res.status(200).json({ message: 'Utworzono zamówienie', details: responseData })
+  return res.status(200).json(response)
 }
