@@ -1,6 +1,7 @@
 import { type ShippingOption, type PaymentOption, type status, NewOrderReqBodyInterface, OrderProduct } from "../types/OrderTypes"
 import { camelCase } from "lodash"
 import { CheckoutItem } from "../services/stripe"
+import Money from "./Money"
 
 const keysOfOrderFromReq = ['payment_method', 'shipping_method', 'parcel_locker', 'client_full_name', 'client_street_and_number', 'client_postal_code', 'client_city', 'client_country_code', 'client_phone_prefix', 'client_phone_number', 'client_email', 'client_comments']
 
@@ -80,12 +81,16 @@ export default class OrderWrapper {
   }
 
   get productsCostCents (): number {
-    const totalPrices = this.products.map(p => Math.round(p.price*100*p.quantity))
+    const totalPrices = this.products.map(p => {
+      const priceInCents: number = new Money(p.price).toCents()
+      return priceInCents * p.quantity
+    })
     return Math.round(totalPrices.reduce((sum, agr) => { return sum + agr }, 0))
   }
 
   get totalPriceAtOrder (): number {
-    return Math.round((this.productsCostCents + this.shippingCostCents)/100)
+    const price = Math.round(this.productsCostCents + this.shippingCostCents)
+    return new Money(price).toFloat()
   }
 
   static orderProductsIds (orderProducts: Array<OrderProduct>): Array<string> {
