@@ -22,6 +22,7 @@ import { prefixes } from '../../utils/phonePrefixes'
 import styles from './Checkout.module.scss'
 import { loadStripe } from '@stripe/stripe-js'
 import ReqSender from '../../api/reqSender'
+import CircularLoader from '../CircularLoader'
 
 const CheckoutClientPage = () => {
   const searchParams = useSearchParams()
@@ -144,6 +145,7 @@ const CheckoutClientPage = () => {
     }))
   }
 
+  const createOrderResp = null
   const [sendingOrder, setSendingOrder] = useState(false)
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(sendingOrder || !isOrderReady(order))
   const sendOrder = async () => {
@@ -151,9 +153,9 @@ const CheckoutClientPage = () => {
     console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder, order.totalCost)
     try {
-      const res = await ReqSender.sendPostClient('orders/new', data)
+      const createOrderResp = await ReqSender.sendPostClient('orders/new', data)
       setSendingOrder(false)
-      return res
+      return createOrderResp
     } catch (error) {
       console.error('Błąd składania zamówienia:', error, error.details)
       setSendingOrder(false)
@@ -216,7 +218,16 @@ const CheckoutClientPage = () => {
       {paymentSuccessView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr ___ zostało złożone i opłacone!</p>
+            <p>Twoje zamówienie nr {createOrderResp?.details?.id} zostało złożone i opłacone!</p>
+          </div>
+        </Grid>
+      )}
+
+      {(!paymentSuccessView && !displayPage && sendingOrder) && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <CircularLoader />
+            <p>Przetwarzanie zamówienia...</p>
           </div>
         </Grid>
       )}
