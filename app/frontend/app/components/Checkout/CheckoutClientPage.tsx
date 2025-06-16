@@ -145,7 +145,7 @@ const CheckoutClientPage = () => {
     }))
   }
 
-  const createOrderResp = null
+  let createOrderResp = null
   const [sendingOrder, setSendingOrder] = useState(false)
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(sendingOrder || !isOrderReady(order))
   const sendOrder = async () => {
@@ -153,8 +153,9 @@ const CheckoutClientPage = () => {
     console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder, order.totalCost)
     try {
-      const createOrderResp = await ReqSender.sendPostClient('orders/new', data)
+      createOrderResp = await ReqSender.sendPostClient('orders/new', data)
       setSendingOrder(false)
+      window.location.href = createOrderResp.details.paymentUrl
       return createOrderResp
     } catch (error) {
       console.error('Błąd składania zamówienia:', error, error.details)
@@ -218,7 +219,7 @@ const CheckoutClientPage = () => {
       {paymentSuccessView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr {createOrderResp?.details?.id} zostało złożone i opłacone!</p>
+            <p>Twoje zamówienie nr {createOrderResp?.details?.order?.id} zostało złożone i opłacone!</p>
           </div>
         </Grid>
       )}
