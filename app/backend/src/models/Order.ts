@@ -166,6 +166,8 @@ export const orderOptions: BaseModelOptions = {
   hooks: {},
 }
 
+export const sendableAttributes = [ 'id', 'status', 'paymentMethod', 'shippingMethod', 'products', 'totalPriceAtOrder', 'currency', 'parcelLockerId',  'clientFullName', 'clientStreet', 'clientPostalCode', 'clientCity', 'clientCountryCode', 'clientComments']
+
 export class Order extends BaseModel {
   static sendableAttributes = []
 

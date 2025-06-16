@@ -4,7 +4,7 @@ import {
   countryPhonePrefixesArray,
 } from '../helpers/countries'
 import { OrderProductCore, NewOrderReqBodyInterface, NewOrderReqInterface, QuantityAndPriceVerificationResult } from '../types/OrderTypes'
-import { Order } from '../models/Order'
+import { Order, sendableAttributes } from '../models/Order'
 import OrderWrapper from '../models/OrderWrapper'
 
 import { ProductPattern } from '../models/ProductPattern'
@@ -15,6 +15,7 @@ import { validateParams, type ParamType } from '../helpers/validation'
 import { availableShippingMethods, availablePaymentMethods } from '../types/OrderTypes'
 import { createNewSession } from '../services/stripe'
 import sequelize from '../config/database'
+import { extractSendableAttributesFromObject } from '../helpers/misc'
 
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
@@ -78,7 +79,7 @@ export const createNewOrder = async (
 
   try {
     const createdOrder = await Order.addOrderWithTranscation(newOrder)
-    responseData.order = createdOrder
+    responseData.order = extractSendableAttributesFromObject(createdOrder, sendableAttributes)
   } catch(error) {
     console.log(error)
     return res.status(500).json({ error: 'Failed to create order', details: error })
