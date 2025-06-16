@@ -174,9 +174,6 @@ export class Order extends BaseModel {
 
     const dataObj = {}
     Object.keys(orderAttributes).forEach(key => {
-      console.log('key', key)
-      console.log(orderData[key])
-      console.log(' ')
       if (orderData[key] !== undefined) {
         dataObj[key] = orderData[key]
       } else {
@@ -184,11 +181,10 @@ export class Order extends BaseModel {
       }
     })
 
-    console.log('dataObj', dataObj)
-
     try {
       const newOrder = await Order.create(dataObj, { transaction })
       await transaction.commit()
+      return newOrder
     } catch (error) {
       console.log(error)
       await transaction.rollback()

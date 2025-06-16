@@ -70,67 +70,19 @@ export const createNewOrder = async (
 
   try {
     const session = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
-    responseData.url = session.url
+    responseData.paymentUrl = session.url
   } catch (error) {
     console.log(error)
     return res.status(500).json({ error: 'Failed to create payment session' })
   }
 
   try {
-    await Order.addOrderWithTranscation(newOrder)
+    const createdOrder = await Order.addOrderWithTranscation(newOrder)
+    responseData.order = createdOrder
   } catch(error) {
     console.log(error)
     return res.status(500).json({ error: 'Failed to create order', details: error })
   }
 
-  return res.status(200).json({ message: 'Utworzono zamówienie'})
-
-  //utwórz zamówienie
-  //utwórz sesję stripe
-
- /*  console.log('products', req.body.products)
-  let verificationResult
-  try {
-    verificationResult = await Order.verifyProductsValidity(req.body.products)
-  } catch (error) {
-    return res.status(500).json({ error: 'Failed to verify order' })
-  }
-
-  if (!verificationResult.result) return res.status(409).json({ error: 'Data inconsistency', details: verificationResult })
-
-  const newOrder = new OrderWrapper(req.body)
-
-  console.log('newOrder', newOrder)
-  console.log('prods', JSON.stringify(newOrder.productsForStripeSession))
-
-  const responseData: Record<string, any> = {} */
-/* 
-  try {
-    const session = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
-    responseData.url = session.url
-  } catch (error) {
-    console.log(error)
-    return res.status(500).json({ error: 'Failed to create payment session' })
-  }
-
-  console.log('response', responseData)
-
-  console.log('type', typeof verificationResult.db_products[0], verificationResult.db_products[0] instanceof Product)
-
-  const db_products = verificationResult.db_products
-
- */
-
-  // zmniejszyć quantity produktów
-
-/*   try {
-    await Order.addOrderWithTranscation(newOrder)
-  } catch(error) {
-    console.log(error)
-    return res.status(500).json({ error: 'Failed to create order' })
-  } */
-
-
- 
-  //wysłać odpowiedź 200
+  return res.status(200).json({ message: 'Utworzono zamówienie', details: responseData })
 }
