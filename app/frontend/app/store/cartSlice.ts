@@ -13,6 +13,28 @@ const initialState: CartState = {
   showCartPopover: false,
 }
 
+export const fetchProductsDetails = createAsyncThunk<
+  RawProductDetails[], //type of return value
+  void, //type of arguments
+  { state: RootState }
+>('cart/fetchProductsDetails', async (_, { getState, rejectWithValue }) => {
+  console.log('fetchProductsDetails')
+  try {
+    const state = getState()
+    const cartItems = state.cart.items
+    const patternIds = Array.from(new Set(cartItems.map((item) => item.productPatternId)))
+    const query = { ids: patternIds }
+    const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
+    const res = await ReqSender.sendGetClient('products/details', queryString)
+    if (res && res.data) {
+      return extractProductsDetailsFromServer(res.data, cartItems)
+    }
+    return []
+  } catch (error: any) {
+    return rejectWithValue(error)
+  }
+})
+
 const cartSlice = createSlice({
   name: 'cart',
   initialState,
@@ -115,28 +137,6 @@ const cartSlice = createSlice({
         state.itemsDetailsLoadingError = true
       })
   },
-})
-
-export const fetchProductsDetails = createAsyncThunk<
-  RawProductDetails[], //type of return value
-  void, //type of arguments
-  { state: RootState }
->('cart/fetchProductsDetails', async (_, { getState, rejectWithValue }) => {
-  console.log('fetchProductsDetails')
-  try {
-    const state = getState()
-    const cartItems = state.cart.items
-    const patternIds = Array.from(new Set(cartItems.map((item) => item.productPatternId)))
-    const query = { ids: patternIds }
-    const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
-    const res = await ReqSender.sendGetClient('products/details', queryString)
-    if (res && res.data) {
-      return extractProductsDetailsFromServer(res.data, cartItems)
-    }
-    return []
-  } catch (error: any) {
-    return rejectWithValue(error)
-  }
 })
 
 export const {

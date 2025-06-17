@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { useSelector } from 'react-redux'
-import type { RootState } from '../../store/store'
+import { useSelector, useDispatch } from 'react-redux'
+import type { RootState, AppDispatch } from '../../store/store'
+import { fetchProductsDetails } from '../../store/cartSlice'
 import { CartState } from '../../types/CartTypes'
 import Order from '../../models/Order'
 import { useForm, useWatch } from 'react-hook-form'
@@ -26,12 +27,18 @@ const CheckoutClientContainer = () => {
 
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const [rawOrder, setRawOrder] = useState<RawOrder | null>(null)
-
   const order = useMemo(() => {
     if (rawOrder) return new Order(cartState.itemsDetails, rawOrder)
     if (cartState.itemsDetails.length > 0) return new Order(cartState.itemsDetails)
     return null
   }, [rawOrder, cartState.itemsDetails])
+  const dispatch = useDispatch<AppDispatch>()
+  const updateCartDetails = () => {
+    dispatch(fetchProductsDetails())
+      .catch((err) => {
+        console.error('Błąd pobierania produktów:', err)
+      })
+  } 
 
   const schema = yup.object({
     clientFullName: yup
@@ -81,7 +88,6 @@ const CheckoutClientContainer = () => {
       .matches(/^[\p{L}\s]+$/u, 'Nieprawidłowa wartość'),
     clientComments: yup.string().notRequired().max(500, 'Za długa wartość'),
   })
-
   const {
     register,
     formState: { errors },
@@ -94,7 +100,6 @@ const CheckoutClientContainer = () => {
       clientCountryCode: 'PL',
     },
   })
-
   const formClientData = useWatch({ control })
   const isFormOk = Object.keys(errors).length === 0
 
