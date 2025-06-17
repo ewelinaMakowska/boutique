@@ -26,7 +26,8 @@ import CircularLoader from '../CircularLoader'
 
 const CheckoutClientPage = () => {
   const searchParams = useSearchParams()
-  const paymentSuccessView = searchParams.get('payment_success')
+  const paymentSuccessParam = searchParams.get('payment_success')
+  const paymentAnnulledParam = searchParams.get('payment_annulled')
 
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const [rawOrder, setRawOrder] = useState<RawOrder | null>(null)
@@ -208,14 +209,14 @@ const CheckoutClientPage = () => {
     setOrderBtnDisabled(!isOrderReady(order))
   }, [rawOrder, cartState.itemsDetails, isFormOk])
 
-  const [lastPaidOrderId, setLastPaidOrderId] = useState(null)
+  const [lastOrderId, setlastOrderId] = useState(null)
   useEffect(() => {
-    if (paymentSuccessView) {
+    if (paymentSuccessParam) {
       const orderId = localStorage.getItem('lastOrderId')
-      setLastPaidOrderId(orderId)
+      setlastOrderId(orderId)
       localStorage.removeItem('lastOrderId')
     }
-  }, [paymentSuccessView])
+  }, [paymentSuccessParam])
 
   return (
     <Grid container spacing={2} className="page-container">
@@ -223,15 +224,15 @@ const CheckoutClientPage = () => {
         <h1>Finalizacja zamówienia</h1>
       </Grid>
 
-      {paymentSuccessView && (
+      {paymentSuccessParam && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr <span style={{ fontWeight: '500' }}>{lastPaidOrderId}</span> zostało złożone i opłacone!</p>
+            <p>Twoje zamówienie nr <span style={{ fontWeight: '500' }}>{lastOrderId}</span> zostało złożone i opłacone!</p>
           </div>
         </Grid>
       )}
 
-      {(!paymentSuccessView && sendingOrder) && (
+      {(!paymentSuccessParam && sendingOrder) && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
             <CircularLoader message="Przetwarzanie zamówienia..."/>
@@ -239,7 +240,7 @@ const CheckoutClientPage = () => {
         </Grid>
       )}
 
-      {(!displayPage && !paymentSuccessView && !sendingOrder) && (
+      {(!displayPage && !paymentSuccessParam && !sendingOrder) && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
             <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
@@ -250,7 +251,7 @@ const CheckoutClientPage = () => {
         </Grid>
       )}
 
-      {(displayPage && !paymentSuccessView) && (
+      {(displayPage && !paymentSuccessParam) && (
         <Grid container spacing={10} size={12}>
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
