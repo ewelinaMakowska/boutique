@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, useRouter } from 'next/navigation'
 import { useSelector } from 'react-redux'
 import type { RootState } from '../../store/store'
 import { CartState } from '../../types/CartTypes'
@@ -14,7 +14,7 @@ import OrderSummary from './OrderSummary'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { ClientDataFormValues, RawOrder } from '../../types/OrderTypes'
+import { ClientDataFormValues, RawOrder, NewOrderEndpointResponse } from '../../types/OrderTypes'
 import Grid from '@mui/material/Grid2'
 import { Button } from '@mui/material'
 import Link from 'next/link'
@@ -25,9 +25,12 @@ import ReqSender from '../../api/reqSender'
 import CircularLoader from '../CircularLoader'
 
 const CheckoutClientPage = () => {
+  const router = useRouter()
   const searchParams = useSearchParams()
   const paymentSuccessParam = searchParams.get('payment_success')
   const paymentAnnulledParam = searchParams.get('payment_annulled')
+  const orderDataInconsistencyParam = searchParams.get('order_data_inconsistency')
+  const orderFailParam = searchParams.get('order_fail')
 
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const [rawOrder, setRawOrder] = useState<RawOrder | null>(null)
@@ -148,15 +151,14 @@ const CheckoutClientPage = () => {
   const displayPage = !sendingOrder && (order?.hasProducts)
 
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(sendingOrder || !isOrderReady(order))
-  const sendOrder = async () => {
+  const sendOrder = async () : Promise<NewOrderEndpointResponse | null>  => {
     setSendingOrder(true)
     console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder, order.totalCost)
     try {
       const resp = await ReqSender.sendPostClient('orders/new', data)
       setSendingOrder(false)
-      localStorage.setItem('lastOrderId', resp?.details?.order?.id)
-      window.location.href = resp?.details?.paymentUrl
+      return resp
     } catch (error) {
       console.error('Błąd składania zamówienia:', error, error.details)
       setSendingOrder(false)
@@ -218,11 +220,50 @@ const CheckoutClientPage = () => {
     }
   }, [paymentSuccessParam, paymentAnnulledParam])
 
+  const handleSendOrderBtnCLick = async () => {
+    const createOrderResp: NewOrderEndpointResponse | null  = await sendOrder()
+    const fail = (createOrderResp === null) || [500, 400, 409].includes(createOrderResp?.code)
+    const dataInconsistency = createOrderResp?.code === 409
+
+    if (fail) {
+      console.log('fail')
+      const params = new URLSearchParams('')
+      params.set('order_fail', 'true')
+      router.push(`?${params.toString()}`, { scroll: false })
+    } else if (dataInconsistency) {
+      console.log('data inconsistency')
+      //todo: fetch cart details
+      const params = new URLSearchParams('')
+      params.set('order_data_inconsistency', 'true')
+      router.push(`?${params.toString()}`, { scroll: false })
+    } else {
+      localStorage.setItem('lastOrderId', createOrderResp?.details?.order?.id)
+      window.location.href = createOrderResp?.details?.paymentUrl
+      //todo: clean cart
+    }
+  }
+
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>
         <h1>Finalizacja zamówienia</h1>
       </Grid>
+
+      {orderFailParam && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Nie udało się złożyć zamówienia</p>
+          </div>
+        </Grid>
+      )}
+
+      {orderDataInconsistencyParam && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Nie udało się złożyć zamówienia - coś nie zgadza się w danych. Prawdopodobnie w trakcie składania Twojego zamówienia zmieniły się ceny produktów lub któryś z produktów się wyprzedał. Pobraliśmy już ponownie dane produktów z naszej bazy danych - możesz ponownie przejść do koszyka i spróbować złożyć zamówienie. </p>
+          </div>
+        </Grid>
+      )}
 
       {paymentAnnulledParam && (
         <Grid size={{ xs: 12 }}>
@@ -298,7 +339,7 @@ const CheckoutClientPage = () => {
 
               <Button
                 variant="contained"
-                onClick={sendOrder}
+                onClick={handleSendOrderBtnCLick}
                 disabled={orderBtnDisabled}
                 className={styles['order-btn']}
                 disableElevation

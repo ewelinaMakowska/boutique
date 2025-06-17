@@ -52,6 +52,8 @@ export interface QuantityAndPriceVerificationResult {
 
 export interface NewOrderEndpointResponse {
   message: string | null
+  error: Record<string, unknown> | string | null,
+  code: number | null,
   details: {
     paymentUrl: string | null
     order: {
@@ -70,6 +72,7 @@ export interface NewOrderEndpointResponse {
       clientCountryCode: string | null
       clientComments: string | null
     } | null
+    error: any
   }
 }
 

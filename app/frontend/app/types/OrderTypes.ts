@@ -87,3 +87,29 @@ export interface RawOrder {
   clientEmail: string
   clientComments: string | null
 }
+
+export interface NewOrderEndpointResponse {
+  message: string | null
+  error: Record<string, unknown> | string | null,
+  code: number | null,
+  details: {
+    paymentUrl: string | null
+    order: {
+      id: string 
+      status: status 
+      paymentMethod: PaymentOption 
+      shippingMethod: ShippingOption
+      products: Array<any>
+      totalPriceAtOrder: number
+      currency: string,
+      parcelLockerId: string | null
+      clientFullName: string | null
+      clientStreet: string | null
+      clientPostalCode: string | null
+      clientCity: string | null
+      clientCountryCode: string | null
+      clientComments: string | null
+    } | null
+    error: any
+  }
+}

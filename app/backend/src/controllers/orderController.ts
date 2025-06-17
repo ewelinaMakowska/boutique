@@ -47,8 +47,22 @@ export const createNewOrder = async (
     permittedParams,
   )
 
+  const response: NewOrderEndpointResponse = {
+    message: null,
+    error: null,
+    code: null,
+    details: {
+      paymentUrl: null,
+      order: null,
+      error: null
+    }
+  }
+
   if (!result) {
-    return res.status(400).json({ error: 'Validation failed', details })
+    response.error = 'Validation failed'
+    response.code = 400
+    response.details.error = details
+    return res.status(400).json(response)
   }
 
   const newOrder = new OrderWrapper(req.body)
@@ -56,17 +70,17 @@ export const createNewOrder = async (
 
   try {
     const resp = await Product.verifyAndReserve(newOrder.products)
-    if (!resp.verificationResult.result) return res.status(409).json({ error: 'Data inconsistency', details: resp.verificationResult })
-  } catch (error) {
-    return res.status(500).json({ error: 'Failed to verify order', details: error })
-  }
-
-  const response: NewOrderEndpointResponse = {
-    message: null,
-    details: {
-      paymentUrl: null,
-      order: null
+    if (!resp.verificationResult.result) {
+      response.error = 'Data inconsistency'
+      response.code = 409
+      response.details.error = resp.verificationResult
+      return res.status(409).json(response)
     }
+  } catch (error) {
+    response.error = 'Internal error'
+    response.code = 500
+    response.details.error = error
+    return res.status(500).json(response)
   }
 
   console.log('newOrder.productsForStripeSession', newOrder.productsForStripeSession)
@@ -78,7 +92,10 @@ export const createNewOrder = async (
     newOrder.paymentIntentId = stripeSession.id
   } catch (error) {
     console.log(error)
-    return res.status(500).json({ error: 'Failed to create payment session' })
+    response.error = 'Failed to create payment session'
+    response.code = 500
+    response.details.error = error
+    return res.status(500).json(response)
   }
 
   try {
@@ -86,7 +103,10 @@ export const createNewOrder = async (
     response.details.order = extractSendableAttributesFromObject(createdOrder, sendableAttributes) as any
   } catch(error) {
     console.log(error)
-    return res.status(500).json({ error: 'Failed to create order', details: error })
+    response.error = 'Failed to create order in db'
+    response.code = 500
+    response.details.error = error
+    return res.status(500).json(response)
   }
 
   return res.status(200).json(response)
