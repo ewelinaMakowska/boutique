@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
-import { fetchProductsDetails } from '../../store/cartSlice'
+import { fetchProductsDetails, setCartItems, setItemsDetails } from '../../store/cartSlice'
 import { CartState } from '../../types/CartTypes'
 import Order from '../../models/Order'
 import { useForm, useWatch } from 'react-hook-form'
@@ -186,8 +186,9 @@ const CheckoutClientContainer = () => {
 
     } else {
       localStorage.setItem('lastOrderId', response?.details?.order?.id)
+      dispatch(setCartItems([]))
+      dispatch(setItemsDetails([]))
       window.location.href = response?.details?.paymentUrl
-      //todo: clean cart
     }
   }
 
