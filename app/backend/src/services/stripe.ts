@@ -26,7 +26,7 @@ export const createNewSession = async (
       line_items: [...items],
       mode: 'payment', // payment / subscription / setup
       success_url: `${process.env.FRONTEND_URL}/checkout?payment_success=true&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.FRONTEND_URL}/checkout?payment_annulled`,
+      cancel_url: `${process.env.FRONTEND_URL}/checkout?payment_annulled=true`,
       metadata: {
         order_id: orderId
       }

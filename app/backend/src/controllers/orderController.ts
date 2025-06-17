@@ -125,5 +125,18 @@ export const createNewOrder = async (
     return res.status(500).json(response)
   }
 
+  createdOrder.paymentIntentId =  newOrder.paymentIntentId
+
+  try {
+    await createdOrder.save()
+  } catch (error) {
+    Order.destroyCreatedOrder(createdOrder)
+    const response: NewOrderEndpointResponse = createEmptyResponse()
+    response.error = 'Failed to save payment session intent id'
+    response.code = 500
+    response.details.error = error
+    return res.status(500).json(response)
+  }
+
   return res.status(200).json(response)
 }

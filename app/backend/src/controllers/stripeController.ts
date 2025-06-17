@@ -13,7 +13,10 @@ import { stripe } from '../services/stripe'
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET
  
 export const handleStripeWebhook = async (req, res) => {
-  if (!endpointSecret) return
+  if (!endpointSecret) {
+    console.error('❌ Internal error')
+    return res.status(500).send(`Internal error`)
+  }
 
   const sig = req.headers['stripe-signature']
   
