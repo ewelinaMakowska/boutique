@@ -211,12 +211,12 @@ const CheckoutClientPage = () => {
 
   const [lastOrderId, setlastOrderId] = useState(null)
   useEffect(() => {
-    if (paymentSuccessParam) {
+    if (paymentSuccessParam || paymentAnnulledParam) {
       const orderId = localStorage.getItem('lastOrderId')
       setlastOrderId(orderId)
       localStorage.removeItem('lastOrderId')
     }
-  }, [paymentSuccessParam])
+  }, [paymentSuccessParam, paymentAnnulledParam])
 
   return (
     <Grid container spacing={2} className="page-container">
@@ -224,10 +224,18 @@ const CheckoutClientPage = () => {
         <h1>Finalizacja zamówienia</h1>
       </Grid>
 
+      {paymentAnnulledParam && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{lastOrderId}</span> zostało złożone, ale nie udało się go opłacić.</p>
+          </div>
+        </Grid>
+      )}
+
       {paymentSuccessParam && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr <span style={{ fontWeight: '500' }}>{lastOrderId}</span> zostało złożone i opłacone!</p>
+            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{lastOrderId}</span> zostało złożone i opłacone!</p>
           </div>
         </Grid>
       )}
