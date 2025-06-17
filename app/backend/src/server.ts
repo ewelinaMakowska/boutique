@@ -6,6 +6,10 @@ import { initAssociations } from './models/index'
 
 const app = express()
 app.use(cors())
+
+const stripeRoutes = require('./routes/stripeRoutes')
+app.use('/api/stripe', stripeRoutes)
+
 app.use(express.json())
 app.use(convertQueryToSnakeCase)
 
