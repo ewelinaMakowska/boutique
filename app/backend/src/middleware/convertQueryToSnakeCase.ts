@@ -7,6 +7,7 @@ export const convertQueryToSnakeCase = (
   res: Response,
   next: NextFunction,
 ) => {
+  if (req.originalUrl === '/api/stripe/webhook') return next()
   req.query = deepSnakeCase(req.query) as ParsedQs
   next()
 }
