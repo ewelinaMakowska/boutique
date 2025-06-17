@@ -242,7 +242,14 @@ const CheckoutClientContainer = () => {
   const paymentSuccessView = paymentSuccessParam
   const processingOrderView = sendingOrder
   const noProductsView = !displayPage && !sendingOrder
-  const creatingOrderView = displayPage && !orderFailView && !orderDataInconsistencyView && !paymentAnnulledView && !paymentSuccessView && !processingOrderView && !noProductsView
+  const creatingOrderView =
+    displayPage &&
+    !orderFailView &&
+    !orderDataInconsistencyView &&
+    !paymentAnnulledView &&
+    !paymentSuccessView &&
+    !processingOrderView &&
+    !noProductsView
 
   return (
     <CheckoutClientView
