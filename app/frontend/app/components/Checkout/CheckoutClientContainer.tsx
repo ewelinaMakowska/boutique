@@ -236,23 +236,23 @@ const CheckoutClientContainer = () => {
     }
   }
 
+  const orderFailView = orderFailParam
+  const orderDataInconsistencyView = orderDataInconsistencyParam
+  const paymentAnnulledView = paymentAnnulledParam
+  const paymentSuccessView = paymentSuccessParam
+  const processingOrderView = sendingOrder
+  const noProductsView = !displayPage && !sendingOrder
+  const creatingOrderView = displayPage && !orderFailView && !orderDataInconsistencyView && !paymentAnnulledView && !paymentSuccessView && !processingOrderView && !noProductsView
+
   return (
     <CheckoutClientView
-      orderFailView={orderFailParam}
-      orderDataInconsistencyView={orderDataInconsistencyParam}
-      paymentAnnulledView={paymentAnnulledParam}
-      paymentSuccessView={paymentSuccessParam}
-      processingOrderView={sendingOrder}
-      noProductsView={!displayPage && !sendingOrder}
-      creatingOrderView={
-        displayPage &&
-        !paymentSuccessParam &&
-        !sendingOrder &&
-        !orderFailParam &&
-        !orderDataInconsistencyParam &&
-        !paymentAnnulledParam &&
-        !paymentSuccessParam
-      }
+      orderFailView={orderFailView}
+      orderDataInconsistencyView={orderDataInconsistencyView}
+      paymentAnnulledView={paymentAnnulledView}
+      paymentSuccessView={paymentSuccessView}
+      processingOrderView={processingOrderView}
+      noProductsView={noProductsView}
+      creatingOrderView={creatingOrderView}
       order={order}
       formControl={control}
       formRegister={register}

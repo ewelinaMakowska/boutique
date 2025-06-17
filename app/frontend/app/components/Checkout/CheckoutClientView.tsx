@@ -85,7 +85,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
 
       {props.processingOrderView && (
         <Grid size={{ xs: 12 }}>
-          <div className="centered-things-wrapper">
+          <div className="centered-things-wrapper" style={{ marginBottom: '40px' }}>
             <CircularLoader message="Przetwarzanie zamówienia..." />
           </div>
         </Grid>
