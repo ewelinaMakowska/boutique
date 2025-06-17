@@ -1,12 +1,12 @@
 'use server'
 
 import ClientProviders from '../components/ClientProviders'
-import CheckoutClientPage from '../components/Checkout/CheckoutClientPage'
+import CheckoutClientContainer from '../components/Checkout/CheckoutClientContainer'
 
 const CheckoutPage = () => {
   return (
     <ClientProviders>
-      <CheckoutClientPage />
+      <CheckoutClientContainer />
     </ClientProviders>
   )
 }

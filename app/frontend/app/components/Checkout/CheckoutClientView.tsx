@@ -1,0 +1,164 @@
+'use client'
+
+import { useState, useEffect, useMemo } from 'react'
+import { useSearchParams, useRouter } from 'next/navigation'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
+import { CartState } from '../../types/CartTypes'
+import Order from '../../models/Order'
+import CheckoutProductsList from './CheckoutProductsList'
+import ClientDataForm from './ClientDataForm'
+import ShippingMethodForm from './ShippingMethodForm'
+import PaymentMethodSelector from './PaymentMethodSelector'
+import OrderSummary from './OrderSummary'
+import { useForm, useWatch } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
+import * as yup from 'yup'
+import { ClientDataFormValues, RawOrder, NewOrderEndpointResponse } from '../../types/OrderTypes'
+import Grid from '@mui/material/Grid2'
+import { Button } from '@mui/material'
+import Link from 'next/link'
+import { prefixes } from '../../utils/phonePrefixes'
+import styles from './Checkout.module.scss'
+import { loadStripe } from '@stripe/stripe-js'
+import ReqSender from '../../api/reqSender'
+import CircularLoader from '../CircularLoader'
+
+interface CheckoutClientViewProps {
+  orderFailView: boolean
+  orderDataInconsistencyView: boolean
+  paymentAnnulledView: boolean
+  paymentSuccessView: boolean
+  processingOrderView: boolean
+  noProductsView: boolean
+  creatingOrderView: boolean
+  order: Order
+  formControl: any,
+  formRegister: any,
+  formErrors: any,
+  showParcelLockerSelector: boolean
+  handleShippingMethodChange: any,
+  handleParcelLockerSelect: any,
+  handlePaymentMethodChange: any
+  handleSendOrderBtnClick: any,
+  orderBtnDisabled: boolean
+  lastOrderId: string
+}
+
+const CheckoutClientView = (props: CheckoutClientViewProps) => {
+  return (
+    <Grid container spacing={2} className="page-container">
+      <Grid size={12}>
+        <h1>Finalizacja zamówienia</h1>
+      </Grid>
+
+      {props.orderFailView && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Nie udało się złożyć zamówienia</p>
+          </div>
+        </Grid>
+      )}
+
+      {props.orderDataInconsistencyView && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Nie udało się złożyć zamówienia - coś nie zgadza się w danych. Prawdopodobnie w trakcie składania Twojego zamówienia zmieniły się ceny produktów lub któryś z produktów się wyprzedał. Pobraliśmy już ponownie dane produktów z naszej bazy danych - możesz ponownie przejść do koszyka i spróbować złożyć zamówienie. </p>
+          </div>
+        </Grid>
+      )}
+
+      {props.paymentAnnulledView && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{props.lastOrderId}</span> zostało złożone, ale nie udało się go opłacić.</p>
+          </div>
+        </Grid>
+      )}
+
+      {props.paymentSuccessView && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{props.lastOrderId}</span> zostało złożone i opłacone!</p>
+          </div>
+        </Grid>
+      )}
+
+      {props.processingOrderView && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <CircularLoader message="Przetwarzanie zamówienia..."/>
+          </div>
+        </Grid>
+      )}
+
+      {props.noProductsView && (
+        <Grid size={{ xs: 12 }}>
+          <div className="centered-things-wrapper">
+            <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
+            <Link href="/product/all" className="btn">
+              Nasza oferta
+            </Link>
+          </div>
+        </Grid>
+      )}
+
+      {props.creatingOrderView && (
+        <Grid container spacing={10} size={12}>
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <div className="col-inner-wrapper">
+              <div className="client-data-form">
+                <h2 style={{ marginBottom: 50 }}>Dane do wysyłki</h2>
+                <ClientDataForm 
+                  control={props.formControl} 
+                  register={props.formRegister} 
+                  errors={props.formErrors} />
+              </div>
+
+              <div className="client-data">
+                <h2 style={{ marginBottom: 50 }}>Sposób dostawy</h2>
+                <ShippingMethodForm
+                  handleChange={props.handleShippingMethodChange}
+                  handleParcelLockerSelect={props.handleParcelLockerSelect}
+                  showParcelLockerSelector={props.showParcelLockerSelector}
+                />
+              </div>
+
+              <div className="client-data">
+                <h2 style={{ marginBottom: 50 }}>Forma płatności</h2>
+                <PaymentMethodSelector handleChange={props.handlePaymentMethodChange} />
+              </div>
+            </div>
+          </Grid>
+
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <div className="col-inner-wrapper">
+              <h2 style={{ marginBottom: 50 }}>Podsumowanie zamówienia</h2>
+              <div>
+                <h3>W Twoim koszyku:</h3>
+                <CheckoutProductsList products={props.order?.products ?? []} />
+              </div>
+              <div>
+                <h3>Podsumowanie:</h3>
+                <OrderSummary order={props.order} />
+              </div>
+
+              <Button
+                variant="contained"
+                onClick={props.handleSendOrderBtnClick}
+                disabled={props.orderBtnDisabled}
+                className={styles['order-btn']}
+                disableElevation
+                size="large"
+              >
+                Złóż zamówienie
+              </Button>
+            </div>
+          </Grid>
+        </Grid>
+      )}
+    </Grid>
+  )
+}
+
+export default CheckoutClientView

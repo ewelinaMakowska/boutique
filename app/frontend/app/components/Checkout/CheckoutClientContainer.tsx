@@ -23,14 +23,16 @@ import styles from './Checkout.module.scss'
 import { loadStripe } from '@stripe/stripe-js'
 import ReqSender from '../../api/reqSender'
 import CircularLoader from '../CircularLoader'
+import CheckoutClientView from './CheckoutClientView'
+import { parseBoolean } from '../../utils/common'
 
-const CheckoutClientPage = () => {
+const CheckoutClientContainer = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const paymentSuccessParam = searchParams.get('payment_success')
-  const paymentAnnulledParam = searchParams.get('payment_annulled')
-  const orderDataInconsistencyParam = searchParams.get('order_data_inconsistency')
-  const orderFailParam = searchParams.get('order_fail')
+  const paymentSuccessParam = parseBoolean(searchParams.get('payment_success'))
+  const paymentAnnulledParam = parseBoolean(searchParams.get('payment_annulled'))
+  const orderDataInconsistencyParam = parseBoolean(searchParams.get('order_data_inconsistency'))
+  const orderFailParam = parseBoolean(searchParams.get('order_fail'))
 
   const cartState: CartState = useSelector((state: RootState) => state.cart)
   const [rawOrder, setRawOrder] = useState<RawOrder | null>(null)
@@ -220,7 +222,7 @@ const CheckoutClientPage = () => {
     }
   }, [paymentSuccessParam, paymentAnnulledParam])
 
-  const handleSendOrderBtnCLick = async () => {
+  const handleSendOrderBtnClick = async () => {
     const createOrderResp: NewOrderEndpointResponse | null  = await sendOrder()
     const fail = (createOrderResp === null) || [500, 400, 409].includes(createOrderResp?.code)
     const dataInconsistency = createOrderResp?.code === 409
@@ -244,115 +246,27 @@ const CheckoutClientPage = () => {
   }
 
   return (
-    <Grid container spacing={2} className="page-container">
-      <Grid size={12}>
-        <h1>Finalizacja zamówienia</h1>
-      </Grid>
-
-      {orderFailParam && (
-        <Grid size={{ xs: 12 }}>
-          <div className="centered-things-wrapper">
-            <p>Nie udało się złożyć zamówienia</p>
-          </div>
-        </Grid>
-      )}
-
-      {orderDataInconsistencyParam && (
-        <Grid size={{ xs: 12 }}>
-          <div className="centered-things-wrapper">
-            <p>Nie udało się złożyć zamówienia - coś nie zgadza się w danych. Prawdopodobnie w trakcie składania Twojego zamówienia zmieniły się ceny produktów lub któryś z produktów się wyprzedał. Pobraliśmy już ponownie dane produktów z naszej bazy danych - możesz ponownie przejść do koszyka i spróbować złożyć zamówienie. </p>
-          </div>
-        </Grid>
-      )}
-
-      {paymentAnnulledParam && (
-        <Grid size={{ xs: 12 }}>
-          <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{lastOrderId}</span> zostało złożone, ale nie udało się go opłacić.</p>
-          </div>
-        </Grid>
-      )}
-
-      {paymentSuccessParam && (
-        <Grid size={{ xs: 12 }}>
-          <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{lastOrderId}</span> zostało złożone i opłacone!</p>
-          </div>
-        </Grid>
-      )}
-
-      {(!paymentSuccessParam && sendingOrder) && (
-        <Grid size={{ xs: 12 }}>
-          <div className="centered-things-wrapper">
-            <CircularLoader message="Przetwarzanie zamówienia..."/>
-          </div>
-        </Grid>
-      )}
-
-      {(!displayPage && !paymentSuccessParam && !sendingOrder) && (
-        <Grid size={{ xs: 12 }}>
-          <div className="centered-things-wrapper">
-            <p>Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
-            <Link href="/product/all" className="btn">
-              Nasza oferta
-            </Link>
-          </div>
-        </Grid>
-      )}
-
-      {(displayPage && !paymentSuccessParam) && (
-        <Grid container spacing={10} size={12}>
-          <Grid size={{ xs: 12, lg: 6 }}>
-            <div className="col-inner-wrapper">
-              <div className="client-data-form">
-                <h2 style={{ marginBottom: 50 }}>Dane do wysyłki</h2>
-                <ClientDataForm control={control} register={register} errors={errors} />
-              </div>
-
-              <div className="client-data">
-                <h2 style={{ marginBottom: 50 }}>Sposób dostawy</h2>
-                <ShippingMethodForm
-                  handleChange={handleShippingMethodChange}
-                  handleParcelLockerSelect={handleParcelLockerSelect}
-                  showParcelLockerSelector={showParcelLockerSelector}
-                />
-              </div>
-
-              <div className="client-data">
-                <h2 style={{ marginBottom: 50 }}>Forma płatności</h2>
-                <PaymentMethodSelector handleChange={handlePaymentMethodChange} />
-              </div>
-            </div>
-          </Grid>
-
-          <Grid size={{ xs: 12, lg: 6 }}>
-            <div className="col-inner-wrapper">
-              <h2 style={{ marginBottom: 50 }}>Podsumowanie zamówienia</h2>
-              <div>
-                <h3>W Twoim koszyku:</h3>
-                <CheckoutProductsList products={order?.products ?? []} />
-              </div>
-              <div>
-                <h3>Podsumowanie:</h3>
-                <OrderSummary order={order} />
-              </div>
-
-              <Button
-                variant="contained"
-                onClick={handleSendOrderBtnCLick}
-                disabled={orderBtnDisabled}
-                className={styles['order-btn']}
-                disableElevation
-                size="large"
-              >
-                Złóż zamówienie
-              </Button>
-            </div>
-          </Grid>
-        </Grid>
-      )}
-    </Grid>
+   <CheckoutClientView 
+      orderFailView={orderFailParam}
+      orderDataInconsistencyView={orderDataInconsistencyParam}
+      paymentAnnulledView={paymentAnnulledParam}
+      paymentSuccessView={paymentSuccessParam}
+      processingOrderView={sendingOrder}
+      noProductsView={!displayPage && !sendingOrder}
+      creatingOrderView={(displayPage && !paymentSuccessParam && !sendingOrder && !orderFailParam && !orderDataInconsistencyParam && !paymentAnnulledParam && !paymentSuccessParam)}
+      order={order}
+      formControl={control}
+      formRegister={register}
+      formErrors={errors}
+      showParcelLockerSelector={showParcelLockerSelector}
+      handleShippingMethodChange={handleShippingMethodChange}
+      handleParcelLockerSelect={handleParcelLockerSelect}
+      handlePaymentMethodChange={handlePaymentMethodChange}
+      handleSendOrderBtnClick={handleSendOrderBtnClick}
+      orderBtnDisabled={orderBtnDisabled}
+      lastOrderId={lastOrderId}
+   />
   )
 }
 
-export default CheckoutClientPage
+export default CheckoutClientContainer

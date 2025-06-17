@@ -82,3 +82,7 @@ export function convertObjToSnakeCaseRecursively(camelCaseObj: Record<string, un
   return convertedObj
 
 }
+
+export function parseBoolean (value: string): boolean {
+  return value === 'true'
+}
