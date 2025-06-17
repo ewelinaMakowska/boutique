@@ -31,8 +31,11 @@ export const handleStripeWebhook = async (req, res) => {
   const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId)
 
   if (event.type === 'checkout.session.completed' && paymentIntent.status === 'succeeded') {
-    //update order
-    const orderId = session.metadata.orderId
+    const orderId = session.metadata.order_id
+    await Order.update(
+      { status: 'paid' },
+      { where: { id: orderId } }
+    )
   } else {
     console.log(`📦 Niezarejestrowany typ eventu: ${event.type}`)
   }
