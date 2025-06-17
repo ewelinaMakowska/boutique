@@ -143,7 +143,6 @@ const CheckoutClientPage = () => {
     }))
   }
 
-  let createOrderResp = null
   const [sendingOrder, setSendingOrder] = useState(false)
   const displayPage = !sendingOrder && (order?.hasProducts)
 
@@ -153,10 +152,10 @@ const CheckoutClientPage = () => {
     console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder, order.totalCost)
     try {
-      createOrderResp = await ReqSender.sendPostClient('orders/new', data)
+      const resp = await ReqSender.sendPostClient('orders/new', data)
       setSendingOrder(false)
-      window.location.href = createOrderResp?.details?.paymentUrl
-      return createOrderResp
+      localStorage.setItem('lastOrderId', resp?.details?.order?.id)
+      window.location.href = resp?.details?.paymentUrl
     } catch (error) {
       console.error('Błąd składania zamówienia:', error, error.details)
       setSendingOrder(false)
@@ -177,7 +176,6 @@ const CheckoutClientPage = () => {
   }
 
   useEffect(() => {
-    console.log('lastUseEffect')
     if (!rawOrder && cartState.itemsDetails.length > 0) {
       const initialRawOrder: RawOrder = {
         status: 'new',
@@ -210,6 +208,15 @@ const CheckoutClientPage = () => {
     setOrderBtnDisabled(!isOrderReady(order))
   }, [rawOrder, cartState.itemsDetails, isFormOk])
 
+  const [lastPaidOrderId, setLastPaidOrderId] = useState(null)
+  useEffect(() => {
+    if (paymentSuccessView) {
+      const orderId = localStorage.getItem('lastOrderId')
+      setLastPaidOrderId(orderId)
+      localStorage.removeItem('lastOrderId')
+    }
+  }, [paymentSuccessView])
+
   return (
     <Grid container spacing={2} className="page-container">
       <Grid size={12}>
@@ -219,7 +226,7 @@ const CheckoutClientPage = () => {
       {paymentSuccessView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr {createOrderResp?.details?.order?.id.toString()} zostało złożone i opłacone!</p>
+            <p>Twoje zamówienie nr <span style={{ fontWeight: '500' }}>{lastPaidOrderId}</span> zostało złożone i opłacone!</p>
           </div>
         </Grid>
       )}
