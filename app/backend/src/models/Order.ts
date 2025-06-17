@@ -198,4 +198,13 @@ export class Order extends BaseModel {
       throw error
     }
   }
+
+  static async destroyCreatedOrder (createdOrder: Order) {
+    try {
+      await createdOrder.destroy()
+      console.log('🗑️ Zamówienie usunięte po błędzie')
+    } catch (destroyError) {
+      console.error('⚠️ Błąd podczas usuwania zamówienia:', destroyError)
+    }
+  }
 }

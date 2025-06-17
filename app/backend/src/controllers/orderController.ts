@@ -19,6 +19,19 @@ import {
 const availableCountryCodes = countryCodesArray
 const availablePhonePrefixes = countryPhonePrefixesArray.map((el) => '+' + el)
 
+const createEmptyResponse = (): NewOrderEndpointResponse => {
+  return {
+    message: null,
+    error: null,
+    code: null,
+    details: {
+      paymentUrl: null,
+      order: null,
+      error: null,
+    },
+  }
+}
+
 export const createNewOrder = async (
   req: NewOrderReqInterface,
   res: Response,
@@ -51,18 +64,8 @@ export const createNewOrder = async (
     permittedParams,
   )
 
-  const response: NewOrderEndpointResponse = {
-    message: null,
-    error: null,
-    code: null,
-    details: {
-      paymentUrl: null,
-      order: null,
-      error: null,
-    },
-  }
-
   if (!result) {
+    const response: NewOrderEndpointResponse = createEmptyResponse()
     response.error = 'Validation failed'
     response.code = 400
     response.details.error = details
@@ -75,52 +78,54 @@ export const createNewOrder = async (
   try {
     const resp = await Product.verifyAndReserve(newOrder.products)
     if (!resp.verificationResult.result) {
+      const response: NewOrderEndpointResponse = createEmptyResponse()
       response.error = 'Data inconsistency'
       response.code = 409
       response.details.error = resp.verificationResult
       return res.status(409).json(response)
     }
   } catch (error) {
+    const response: NewOrderEndpointResponse = createEmptyResponse()
     response.error = 'Internal error'
     response.code = 500
     response.details.error = error
     return res.status(500).json(response)
   }
 
-  console.log(
-    'newOrder.productsForStripeSession',
-    newOrder.productsForStripeSession,
-  )
+  let createdOrder
+  const response: NewOrderEndpointResponse = createEmptyResponse()
+  try {
+    createdOrder = await Order.addOrderWithTranscation(newOrder)
+    response.details.order = extractSendableAttributesFromObject(
+      createdOrder,
+      sendableAttributes,
+    ) as any
+  } catch (error) {
+    const response: NewOrderEndpointResponse = createEmptyResponse()
+    response.error = 'Failed to create order in db'
+    response.code = 500
+    response.details.error = error
+    return res.status(500).json(response)
+  }
 
   try {
     const stripeSession = await createNewSession(
       newOrder.paymentMethod!,
       newOrder.productsForStripeSession,
+      createdOrder.id
     )
-    console.log('session', stripeSession)
     response.details.paymentUrl = stripeSession.url
     newOrder.paymentIntentId = stripeSession.id
   } catch (error) {
-    console.log(error)
+    Order.destroyCreatedOrder(createdOrder)
+    const response: NewOrderEndpointResponse = createEmptyResponse()
     response.error = 'Failed to create payment session'
     response.code = 500
     response.details.error = error
     return res.status(500).json(response)
   }
 
-  try {
-    const createdOrder = await Order.addOrderWithTranscation(newOrder)
-    response.details.order = extractSendableAttributesFromObject(
-      createdOrder,
-      sendableAttributes,
-    ) as any
-  } catch (error) {
-    console.log(error)
-    response.error = 'Failed to create order in db'
-    response.code = 500
-    response.details.error = error
-    return res.status(500).json(response)
-  }
+  
 
   return res.status(200).json(response)
 }

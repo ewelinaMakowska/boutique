@@ -11,9 +11,12 @@ import { validateParams, type ParamType } from '../helpers/validation'
 import { stripe } from '../services/stripe'
 
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET
+ 
+export const handleStripeWebhook = async (req, res) => {
+  if (!endpointSecret) return
 
-export const handleStripeWebhook = (req, res) => {
   const sig = req.headers['stripe-signature']
+  
   let event
 
   try {
@@ -23,10 +26,13 @@ export const handleStripeWebhook = (req, res) => {
     return res.status(400).send(`Webhook Error: ${err.message}`)
   }
 
-  if (event.type === 'checkout.session.completed') {
-    const session = event.data.object
-    console.log('✅ Płatność zakończona:', session.id)
+  const session = event.data.object
+  const paymentIntentId = session.payment_intent
+  const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId)
+
+  if (event.type === 'checkout.session.completed' && paymentIntent.status === 'succeeded') {
     //update order
+    const orderId = session.metadata.orderId
   } else {
     console.log(`📦 Niezarejestrowany typ eventu: ${event.type}`)
   }
