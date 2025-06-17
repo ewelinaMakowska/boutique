@@ -1,4 +1,10 @@
-import { Op, DataTypes, UUIDV4, type ModelAttributes, Transaction } from 'sequelize'
+import {
+  Op,
+  DataTypes,
+  UUIDV4,
+  type ModelAttributes,
+  Transaction,
+} from 'sequelize'
 import { updateEmptyStocks } from '../triggers'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { parseJson } from '../helpers/misc'
@@ -98,27 +104,26 @@ export class Product extends BaseModel {
     }
   }
 
-   static async multipleByIdsArray(ids: Array<string>) {
+  static async multipleByIdsArray(ids: Array<string>) {
     try {
       const data = await Product.findAll({
         where: {
           id: {
-            [Op.in]: ids
-          }
-        }
+            [Op.in]: ids,
+          },
+        },
       })
 
       return data
     } catch (error) {
-      console.error(
-        '❌ Błąd przy pobieraniu produktów po id z bazy:',
-        error,
-      )
+      console.error('❌ Błąd przy pobieraniu produktów po id z bazy:', error)
       throw error
     }
   }
 
-  static async multipleByProductPatternsIdArray(query: Record<string, any>): Promise<Array<Product>> {
+  static async multipleByProductPatternsIdArray(
+    query: Record<string, any>,
+  ): Promise<Array<Product>> {
     const { ids } = query
 
     console.log('ids', ids)
@@ -171,7 +176,7 @@ export class Product extends BaseModel {
     try {
       transaction = await sequelize.transaction()
     } catch (error) {
-        throw error
+      throw error
     }
 
     const ids = OrderWrapper.orderProductsIds(orderProducts)
@@ -179,23 +184,23 @@ export class Product extends BaseModel {
     const dbQueryObj = {
       where: {
         id: {
-          [Op.in]: ids
-        } 
+          [Op.in]: ids,
+        },
       },
       include: [{ model: ProductPattern, as: 'pattern' }],
       transaction,
-      lock: transaction.LOCK.UPDATE
+      lock: transaction.LOCK.UPDATE,
     }
 
     try {
       const data: Array<any> = await Product.findAll(dbQueryObj)
 
       const response: any = {
-        products: data
+        products: data,
       }
 
       for (const op of orderProducts) {
-        const dbProduct: any = data.find(p => p.id === op.product_id)
+        const dbProduct: any = data.find((p) => p.id === op.product_id)
         if (!dbProduct) {
           response.verificationResult = {
             result: false,
@@ -205,26 +210,28 @@ export class Product extends BaseModel {
           return response
         }
 
-        const expectedPrice = Number(dbProduct.price || dbProduct.pattern?.price)
+        const expectedPrice = Number(
+          dbProduct.price || dbProduct.pattern?.price,
+        )
         if (Number(op.price) !== Number(expectedPrice)) {
           response.verificationResult = {
             result: false,
             issue: 'inconsistent_price',
             problematicProductId: op.product_id,
             dbPrice: expectedPrice,
-            orderPrice: op.price
+            orderPrice: op.price,
           }
           return response
         }
 
         if (op.quantity > dbProduct.stock) {
           response.verificationResult = {
-              result: false,
-              issue: 'insufficient_quantity',
-              problematicProductId: op.product_id,
-              orderQuantity: op.quantity,
-              dbQuantity: dbProduct.stock
-            }
+            result: false,
+            issue: 'insufficient_quantity',
+            problematicProductId: op.product_id,
+            orderQuantity: op.quantity,
+            dbQuantity: dbProduct.stock,
+          }
           return response
         }
 
@@ -233,17 +240,14 @@ export class Product extends BaseModel {
       }
 
       await transaction.commit()
-  
+
       response.verificationResult = {
         result: true,
       }
       return response
     } catch (error) {
       if (transaction) await transaction.rollback()
-      console.error(
-        '❌ Błąd przy pobieraniu produktów po id z bazy:',
-        error,
-      )
+      console.error('❌ Błąd przy pobieraniu produktów po id z bazy:', error)
       throw error
     }
   }

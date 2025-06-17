@@ -2,7 +2,8 @@ export default class Money {
   private amountInCents: number
 
   constructor(amountInPln: number | string) {
-    const num = typeof amountInPln === 'string' ? parseFloat(amountInPln) : amountInPln
+    const num =
+      typeof amountInPln === 'string' ? parseFloat(amountInPln) : amountInPln
     this.amountInCents = Math.round(num * 100)
   }
 

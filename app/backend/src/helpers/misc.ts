@@ -99,16 +99,16 @@ export const parseJson = (input: string): unknown => {
 }
 
 export const removeDuplicatesFromObjectsArrayByAttribute = (
-  objArray: Array<any>, 
-  idAttr: string = 'id'
+  objArray: Array<any>,
+  idAttr: string = 'id',
 ): Array<any> => {
-  const seen = new Set();
-  return objArray.filter(obj => {
-    const val = obj?.[idAttr];
+  const seen = new Set()
+  return objArray.filter((obj) => {
+    const val = obj?.[idAttr]
     if (seen.has(val)) {
       return false
     }
     seen.add(val)
     return true
   })
-};
+}

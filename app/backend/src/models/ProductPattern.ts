@@ -126,25 +126,34 @@ export class ProductPattern extends BaseModel {
     'novelty',
   ]
 
-  static async multipleByIdsArray(ids: Array<string>, withProducts: boolean = true) {
+  static async multipleByIdsArray(
+    ids: Array<string>,
+    withProducts: boolean = true,
+  ) {
     try {
       const data = await ProductPattern.findAll({
         where: {
           id: {
-            [Op.in]: ids
-          }
-        }
+            [Op.in]: ids,
+          },
+        },
       })
 
       console.log('patterns', data)
       if (withProducts) {
         try {
-          const products: Array<Product> = await Product.multipleByProductPatternsIdArray({ids})
-          const productPatternsWithProducts = data.map(pp => {
-            pp['products'] = products.filter(p => (p as any).productPatternId === (pp as any).id)
+          const products: Array<Product> =
+            await Product.multipleByProductPatternsIdArray({ ids })
+          const productPatternsWithProducts = data.map((pp) => {
+            pp['products'] = products.filter(
+              (p) => (p as any).productPatternId === (pp as any).id,
+            )
             return pp
           })
-          console.log('productPatternsWithProducts', productPatternsWithProducts)
+          console.log(
+            'productPatternsWithProducts',
+            productPatternsWithProducts,
+          )
           return productPatternsWithProducts
         } catch (err) {
           console.log(err)
@@ -161,15 +170,17 @@ export class ProductPattern extends BaseModel {
   }
 
   static transformPatternsArrayToProductsArray(patternsArray: Array<any>) {
-    const products = [...new Set(patternsArray.flatMap(pp => pp.products))]
-    const p: Array<any> = products.map(p => {
-      p.productPattern = patternsArray.find(pp => pp.id === p.productPatternId)
+    const products = [...new Set(patternsArray.flatMap((pp) => pp.products))]
+    const p: Array<any> = products.map((p) => {
+      p.productPattern = patternsArray.find(
+        (pp) => pp.id === p.productPatternId,
+      )
       return p
     })
     const ret = removeDuplicatesFromObjectsArrayByAttribute(p)
     console.log('final products', ret)
     return ret
-  } 
+  }
 
   static transformPatternObjToSendable(obj) {
     const sendableObj: Record<string, any> =

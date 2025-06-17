@@ -140,10 +140,10 @@ const CheckoutClientContainer = () => {
   }
 
   const [sendingOrder, setSendingOrder] = useState(false)
-  const displayPage = !sendingOrder && (order?.hasProducts)
+  const displayPage = !sendingOrder && order?.hasProducts
 
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(sendingOrder || !isOrderReady(order))
-  const sendOrder = async () : Promise<NewOrderEndpointResponse | null>  => {
+  const sendOrder = async (): Promise<NewOrderEndpointResponse | null> => {
     setSendingOrder(true)
     console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder, order.totalCost)
@@ -186,17 +186,18 @@ const CheckoutClientContainer = () => {
         clientPhoneNumber: '',
         clientEmail: '',
         clientComments: '',
-        products: order?.products.map((p) => ({
-          productId: p.productId,
-          modelId: p.modelId,
-          modelName: p.modelName,
-          price: p.price,
-          totalPrice: p.totalPrice,
-          quantity: p.quantity,
-          size: p.size,
-          color: p.color,
-          imageUrl: p.imageUrl,
-        })) ?? [],
+        products:
+          order?.products.map((p) => ({
+            productId: p.productId,
+            modelId: p.modelId,
+            modelName: p.modelName,
+            price: p.price,
+            totalPrice: p.totalPrice,
+            quantity: p.quantity,
+            size: p.size,
+            color: p.color,
+            imageUrl: p.imageUrl,
+          })) ?? [],
       }
       setRawOrder(initialRawOrder)
     }
@@ -213,8 +214,8 @@ const CheckoutClientContainer = () => {
   }, [paymentSuccessParam, paymentAnnulledParam])
 
   const handleSendOrderBtnClick = async () => {
-    const createOrderResp: NewOrderEndpointResponse | null  = await sendOrder()
-    const fail = (createOrderResp === null) || [500, 400, 409].includes(createOrderResp?.code)
+    const createOrderResp: NewOrderEndpointResponse | null = await sendOrder()
+    const fail = createOrderResp === null || [500, 400, 409].includes(createOrderResp?.code)
     const dataInconsistency = createOrderResp?.code === 409
 
     if (fail) {
@@ -236,14 +237,22 @@ const CheckoutClientContainer = () => {
   }
 
   return (
-   <CheckoutClientView 
+    <CheckoutClientView
       orderFailView={orderFailParam}
       orderDataInconsistencyView={orderDataInconsistencyParam}
       paymentAnnulledView={paymentAnnulledParam}
       paymentSuccessView={paymentSuccessParam}
       processingOrderView={sendingOrder}
       noProductsView={!displayPage && !sendingOrder}
-      creatingOrderView={(displayPage && !paymentSuccessParam && !sendingOrder && !orderFailParam && !orderDataInconsistencyParam && !paymentAnnulledParam && !paymentSuccessParam)}
+      creatingOrderView={
+        displayPage &&
+        !paymentSuccessParam &&
+        !sendingOrder &&
+        !orderFailParam &&
+        !orderDataInconsistencyParam &&
+        !paymentAnnulledParam &&
+        !paymentSuccessParam
+      }
       order={order}
       formControl={control}
       formRegister={register}
@@ -255,7 +264,7 @@ const CheckoutClientContainer = () => {
       handleSendOrderBtnClick={handleSendOrderBtnClick}
       orderBtnDisabled={orderBtnDisabled}
       lastOrderId={lastOrderId}
-   />
+    />
   )
 }
 

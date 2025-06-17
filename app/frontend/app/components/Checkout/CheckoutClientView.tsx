@@ -21,14 +21,14 @@ interface CheckoutClientViewProps {
   noProductsView: boolean
   creatingOrderView: boolean
   order: Order
-  formControl: any,
-  formRegister: any,
-  formErrors: any,
+  formControl: any
+  formRegister: any
+  formErrors: any
   showParcelLockerSelector: boolean
-  handleShippingMethodChange: any,
-  handleParcelLockerSelect: any,
+  handleShippingMethodChange: any
+  handleParcelLockerSelect: any
   handlePaymentMethodChange: any
-  handleSendOrderBtnClick: any,
+  handleSendOrderBtnClick: any
   orderBtnDisabled: boolean
   lastOrderId: string
 }
@@ -51,7 +51,12 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
       {props.orderDataInconsistencyView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Nie udało się złożyć zamówienia - coś nie zgadza się w danych. Prawdopodobnie w trakcie składania Twojego zamówienia zmieniły się ceny produktów lub któryś z produktów się wyprzedał. Pobraliśmy już ponownie dane produktów z naszej bazy danych - możesz ponownie przejść do koszyka i spróbować złożyć zamówienie. </p>
+            <p>
+              Nie udało się złożyć zamówienia - coś nie zgadza się w danych. Prawdopodobnie w
+              trakcie składania Twojego zamówienia zmieniły się ceny produktów lub któryś z
+              produktów się wyprzedał. Pobraliśmy już ponownie dane produktów z naszej bazy danych -
+              możesz ponownie przejść do koszyka i spróbować złożyć zamówienie.{' '}
+            </p>
           </div>
         </Grid>
       )}
@@ -59,7 +64,10 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
       {props.paymentAnnulledView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{props.lastOrderId}</span> zostało złożone, ale nie udało się go opłacić.</p>
+            <p>
+              Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{props.lastOrderId}</span>{' '}
+              zostało złożone, ale nie udało się go opłacić.
+            </p>
           </div>
         </Grid>
       )}
@@ -67,7 +75,10 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
       {props.paymentSuccessView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{props.lastOrderId}</span> zostało złożone i opłacone!</p>
+            <p>
+              Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{props.lastOrderId}</span>{' '}
+              zostało złożone i opłacone!
+            </p>
           </div>
         </Grid>
       )}
@@ -75,7 +86,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
       {props.processingOrderView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <CircularLoader message="Przetwarzanie zamówienia..."/>
+            <CircularLoader message="Przetwarzanie zamówienia..." />
           </div>
         </Grid>
       )}
@@ -97,10 +108,11 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
             <div className="col-inner-wrapper">
               <div className="client-data-form">
                 <h2 style={{ marginBottom: 50 }}>Dane do wysyłki</h2>
-                <ClientDataForm 
-                  control={props.formControl} 
-                  register={props.formRegister} 
-                  errors={props.formErrors} />
+                <ClientDataForm
+                  control={props.formControl}
+                  register={props.formRegister}
+                  errors={props.formErrors}
+                />
               </div>
 
               <div className="client-data">

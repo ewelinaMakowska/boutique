@@ -50,24 +50,28 @@ export function withCapitalLetter(value: string): string {
   return `${value[0].toUpperCase()}${value.slice(1)}`
 }
 
-export function convertObjToSnakeCase(camelCaseObj: Record<string, unknown>): Record<string, unknown> {
+export function convertObjToSnakeCase(
+  camelCaseObj: Record<string, unknown>
+): Record<string, unknown> {
   const convertedObj = {}
   const attrs = Object.keys(camelCaseObj)
-  attrs.forEach(attr => {
+  attrs.forEach((attr) => {
     const key = snakeCase(attr)
     convertedObj[key] = camelCaseObj[attr]
   })
   return convertedObj
 }
 
-export function convertObjToSnakeCaseRecursively(camelCaseObj: Record<string, unknown>): Record<string, unknown> {
+export function convertObjToSnakeCaseRecursively(
+  camelCaseObj: Record<string, unknown>
+): Record<string, unknown> {
   const convertedObj: Record<string, unknown> = {}
 
   for (const [key, value] of Object.entries(camelCaseObj)) {
     const newKey = snakeCase(key)
 
     if (Array.isArray(value)) {
-      convertedObj[newKey] = value.map(item =>
+      convertedObj[newKey] = value.map((item) =>
         typeof item === 'object' && item !== null
           ? convertObjToSnakeCaseRecursively(item as Record<string, unknown>)
           : item
@@ -80,9 +84,8 @@ export function convertObjToSnakeCaseRecursively(camelCaseObj: Record<string, un
   }
 
   return convertedObj
-
 }
 
-export function parseBoolean (value: string): boolean {
+export function parseBoolean(value: string): boolean {
   return value === 'true'
 }

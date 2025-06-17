@@ -90,18 +90,18 @@ export interface RawOrder {
 
 export interface NewOrderEndpointResponse {
   message: string | null
-  error: Record<string, unknown> | string | null,
-  code: number | null,
+  error: Record<string, unknown> | string | null
+  code: number | null
   details: {
     paymentUrl: string | null
     order: {
-      id: string 
-      status: status 
-      paymentMethod: PaymentOption 
+      id: string
+      status: status
+      paymentMethod: PaymentOption
       shippingMethod: ShippingOption
       products: Array<any>
       totalPriceAtOrder: number
-      currency: string,
+      currency: string
       parcelLockerId: string | null
       clientFullName: string | null
       clientStreet: string | null

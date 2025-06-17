@@ -57,7 +57,7 @@ export const orderAttributes: ModelAttributes = {
     defaultValue: DataTypes.UUIDV4,
     primaryKey: true,
     allowNull: false,
-    autoIncrement: true 
+    autoIncrement: true,
   },
   userId: {
     type: DataTypes.UUID,
@@ -156,16 +156,31 @@ export const orderOptions: BaseModelOptions = {
   hooks: {},
 }
 
-export const sendableAttributes = [ 'id', 'status', 'paymentMethod', 'shippingMethod', 'products', 'totalPriceAtOrder', 'currency', 'parcelLockerId',  'clientFullName', 'clientStreet', 'clientPostalCode', 'clientCity', 'clientCountryCode', 'clientComments']
+export const sendableAttributes = [
+  'id',
+  'status',
+  'paymentMethod',
+  'shippingMethod',
+  'products',
+  'totalPriceAtOrder',
+  'currency',
+  'parcelLockerId',
+  'clientFullName',
+  'clientStreet',
+  'clientPostalCode',
+  'clientCity',
+  'clientCountryCode',
+  'clientComments',
+]
 
 export class Order extends BaseModel {
   static sendableAttributes = []
 
-  static async addOrderWithTranscation (orderData: OrderWrapper) {
+  static async addOrderWithTranscation(orderData: OrderWrapper) {
     const transaction = await Order.sequelize.transaction()
 
     const dataObj = {}
-    Object.keys(orderAttributes).forEach(key => {
+    Object.keys(orderAttributes).forEach((key) => {
       if (orderData[key] !== undefined) {
         dataObj[key] = orderData[key]
       } else {

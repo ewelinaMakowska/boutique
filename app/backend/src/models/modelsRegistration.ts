@@ -16,11 +16,7 @@ import {
   langMappingAttributes,
   langMappingOptions,
 } from './LangMapping'
-import {
-  Order,
-  orderAttributes,
-  orderOptions
-} from './Order'
+import { Order, orderAttributes, orderOptions } from './Order'
 
 Product.initModel(productAttributes, productOptions)
 ProductPattern.initModel(productPatternAttributes, productPatternOptions)

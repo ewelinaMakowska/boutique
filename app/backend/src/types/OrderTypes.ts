@@ -1,9 +1,9 @@
 export interface OrderProductCore {
-  product_id: string,
-  model_id: string,
-  price: string | number,
-  total_price: string | number,
-  quantity: string | number,
+  product_id: string
+  model_id: string
+  price: string | number
+  total_price: string | number
+  quantity: string | number
 }
 
 export interface OrderProduct {
@@ -19,20 +19,20 @@ export interface OrderProduct {
 }
 
 export interface NewOrderReqBodyInterface {
-  products: Array<OrderProduct>,
-  paymentMethod: string,
-  totalCost: string,
-  shippingMethod: string,
-  parcelLocker: string | null,
-  clientFullName: string,
-  clientStreetAndNumber: string | null,
-  clientPostalCode: string | null,
-  clientCity: string | null,
-  clientCountryCode: string,
-  clientPhonePrefix: string,
-  clientPhoneNumber: string,
-  clientEmail: string,
-  clientComments: string | null,
+  products: Array<OrderProduct>
+  paymentMethod: string
+  totalCost: string
+  shippingMethod: string
+  parcelLocker: string | null
+  clientFullName: string
+  clientStreetAndNumber: string | null
+  clientPostalCode: string | null
+  clientCity: string | null
+  clientCountryCode: string
+  clientPhonePrefix: string
+  clientPhoneNumber: string
+  clientEmail: string
+  clientComments: string | null
 }
 
 export interface NewOrderReqInterface {
@@ -40,30 +40,35 @@ export interface NewOrderReqInterface {
 }
 
 export interface QuantityAndPriceVerificationResult {
-  result: boolean,
-  issue?: null | 'internal_error' | 'quantity_unavailable' | 'inconsistent_price' | 'product_unavailable',
-  available_quantity?: number,
-  problematic_product_id?: string,
+  result: boolean
+  issue?:
+    | null
+    | 'internal_error'
+    | 'quantity_unavailable'
+    | 'inconsistent_price'
+    | 'product_unavailable'
+  available_quantity?: number
+  problematic_product_id?: string
   expected_quantity?: number
-  expected_price? : number,
+  expected_price?: number
   real_price?: number
   db_products?: Array<any>
 }
 
 export interface NewOrderEndpointResponse {
   message: string | null
-  error: Record<string, unknown> | string | null,
-  code: number | null,
+  error: Record<string, unknown> | string | null
+  code: number | null
   details: {
     paymentUrl: string | null
     order: {
-      id: string 
-      status: status 
-      paymentMethod: PaymentOption 
+      id: string
+      status: status
+      paymentMethod: PaymentOption
       shippingMethod: ShippingOption
       products: Array<any>
       totalPriceAtOrder: number
-      currency: string,
+      currency: string
       parcelLockerId: string | null
       clientFullName: string | null
       clientStreet: string | null

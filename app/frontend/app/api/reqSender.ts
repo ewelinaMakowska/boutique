@@ -39,11 +39,7 @@ export default class ReqSender {
     }
   }
 
-  static async sendPostClient(
-    endpoint: string,
-    bodyData: string,
-    headers: HeadersInit = {}
-  ) {
+  static async sendPostClient(endpoint: string, bodyData: string, headers: HeadersInit = {}) {
     const url = `${baseUrlClient}/${endpoint}`
     console.log('wysyłam post req na url:', url)
 

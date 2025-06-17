@@ -2,7 +2,11 @@ import { Response } from 'express'
 import { Order, sendableAttributes } from '../models/Order'
 import OrderWrapper from '../models/OrderWrapper'
 import { Product } from '../models/Product'
-import { availableShippingMethods, availablePaymentMethods, NewOrderEndpointResponse } from '../types/OrderTypes'
+import {
+  availableShippingMethods,
+  availablePaymentMethods,
+  NewOrderEndpointResponse,
+} from '../types/OrderTypes'
 import { NewOrderReqInterface } from '../types/OrderTypes'
 import { createNewSession } from '../services/stripe'
 import { extractSendableAttributesFromObject } from '../helpers/misc'
@@ -54,8 +58,8 @@ export const createNewOrder = async (
     details: {
       paymentUrl: null,
       order: null,
-      error: null
-    }
+      error: null,
+    },
   }
 
   if (!result) {
@@ -83,10 +87,16 @@ export const createNewOrder = async (
     return res.status(500).json(response)
   }
 
-  console.log('newOrder.productsForStripeSession', newOrder.productsForStripeSession)
+  console.log(
+    'newOrder.productsForStripeSession',
+    newOrder.productsForStripeSession,
+  )
 
   try {
-    const stripeSession = await createNewSession(newOrder.paymentMethod!, newOrder.productsForStripeSession)
+    const stripeSession = await createNewSession(
+      newOrder.paymentMethod!,
+      newOrder.productsForStripeSession,
+    )
     console.log('session', stripeSession)
     response.details.paymentUrl = stripeSession.url
     newOrder.paymentIntentId = stripeSession.id
@@ -100,8 +110,11 @@ export const createNewOrder = async (
 
   try {
     const createdOrder = await Order.addOrderWithTranscation(newOrder)
-    response.details.order = extractSendableAttributesFromObject(createdOrder, sendableAttributes) as any
-  } catch(error) {
+    response.details.order = extractSendableAttributesFromObject(
+      createdOrder,
+      sendableAttributes,
+    ) as any
+  } catch (error) {
     console.log(error)
     response.error = 'Failed to create order in db'
     response.code = 500
