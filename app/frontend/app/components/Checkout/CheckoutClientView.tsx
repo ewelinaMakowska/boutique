@@ -96,7 +96,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
       {props.noProductsView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Obecnie w Twoim koszyku nie ma produktów. Aby utworzyć nowe zamówienie dodaj produkty do koszyka.</p>
+            <p>Obecnie w Twoim koszyku nie ma produktów. Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
             <Link href="/product/all" className="btn">
               Nasza oferta
             </Link>

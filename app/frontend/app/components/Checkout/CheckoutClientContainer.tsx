@@ -237,8 +237,10 @@ const CheckoutClientContainer = () => {
   useEffect(() => {
     if (paymentSuccessParam || paymentAnnulledParam) {
       const orderId = localStorage.getItem('lastOrderId')
-      setlastOrderId(orderId)
-      localStorage.removeItem('lastOrderId')
+      if (orderId) {
+        setlastOrderId(orderId)
+        localStorage.removeItem('lastOrderId')
+      }
     }
   }, [paymentSuccessParam, paymentAnnulledParam])
 
@@ -252,7 +254,7 @@ const CheckoutClientContainer = () => {
   const paymentAnnulledView = paymentAnnulledParam
   const paymentSuccessView = paymentSuccessParam
   const processingOrderView = sendingOrder
-  const noProductsView = !displayPage && !sendingOrder
+  const noProductsView = !displayPage && !sendingOrder && !paymentSuccessView
   const creatingOrderView =
     displayPage &&
     !orderFailView &&
