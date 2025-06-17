@@ -29,9 +29,7 @@ const CheckoutClientContainer = () => {
 
   const order = useMemo(() => {
     if (rawOrder) return new Order(cartState.itemsDetails, rawOrder)
-    console.log('cartState.itemsDetails', cartState.itemsDetails)
     if (cartState.itemsDetails.length > 0) return new Order(cartState.itemsDetails)
-    console.log('new order', new Order(cartState.itemsDetails))
     return null
   }, [rawOrder, cartState.itemsDetails])
 
@@ -98,8 +96,6 @@ const CheckoutClientContainer = () => {
   })
 
   const formClientData = useWatch({ control })
-
-  console.log('errors', errors)
   const isFormOk = Object.keys(errors).length === 0
 
   useEffect(() => {
@@ -122,10 +118,7 @@ const CheckoutClientContainer = () => {
 
   const [showParcelLockerSelector, setShowParcelLockerSelector] = useState(false)
 
-  const isOrderReady = (order: Order): boolean => {
-    console.log('isOrderReady', isFormOk, order?.hasBasicData, order?.isDeliveryDataOk)
-    return isFormOk && order?.hasBasicData && order?.isDeliveryDataOk
-  }
+  const isOrderReady = (order: Order): boolean => isFormOk && order?.hasBasicData && order?.isDeliveryDataOk
 
   useEffect(() => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')
@@ -139,13 +132,14 @@ const CheckoutClientContainer = () => {
     }))
   }
 
+  loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY)
+
   const [sendingOrder, setSendingOrder] = useState(false)
   const displayPage = !sendingOrder && order?.hasProducts
 
   const [orderBtnDisabled, setOrderBtnDisabled] = useState(sendingOrder || !isOrderReady(order))
   const sendOrder = async (): Promise<NewOrderEndpointResponse | null> => {
     setSendingOrder(true)
-    console.log('send order', rawOrder)
     const data = Order.sendable(rawOrder, order.totalCost)
     try {
       const resp = await ReqSender.sendPostClient('orders/new', data)
@@ -158,12 +152,29 @@ const CheckoutClientContainer = () => {
     }
   }
 
-  console.log('Order', order)
+  const handleOrderResponse = (response: NewOrderEndpointResponse) => {
+    const fail = response === null || [500, 400, 409].includes(response?.code)
+    const dataInconsistency = response?.code === 409
 
-  loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY)
+    if (fail) {
+      console.log('fail')
+      const params = new URLSearchParams('')
+      params.set('order_fail', 'true')
+      router.push(`?${params.toString()}`, { scroll: false })
+    } else if (dataInconsistency) {
+      console.log('data inconsistency')
+      //todo: fetch cart details
+      const params = new URLSearchParams('')
+      params.set('order_data_inconsistency', 'true')
+      router.push(`?${params.toString()}`, { scroll: false })
+    } else {
+      localStorage.setItem('lastOrderId', response?.details?.order?.id)
+      window.location.href = response?.details?.paymentUrl
+      //todo: clean cart
+    }
+  }
 
   const handlePaymentMethodChange = (event) => {
-    console.log('handlePaymentMethodChange', event.target.value)
     setRawOrder((prev) => ({
       ...prev!,
       paymentMethod: event.target.value,
@@ -214,26 +225,8 @@ const CheckoutClientContainer = () => {
   }, [paymentSuccessParam, paymentAnnulledParam])
 
   const handleSendOrderBtnClick = async () => {
-    const createOrderResp: NewOrderEndpointResponse | null = await sendOrder()
-    const fail = createOrderResp === null || [500, 400, 409].includes(createOrderResp?.code)
-    const dataInconsistency = createOrderResp?.code === 409
-
-    if (fail) {
-      console.log('fail')
-      const params = new URLSearchParams('')
-      params.set('order_fail', 'true')
-      router.push(`?${params.toString()}`, { scroll: false })
-    } else if (dataInconsistency) {
-      console.log('data inconsistency')
-      //todo: fetch cart details
-      const params = new URLSearchParams('')
-      params.set('order_data_inconsistency', 'true')
-      router.push(`?${params.toString()}`, { scroll: false })
-    } else {
-      localStorage.setItem('lastOrderId', createOrderResp?.details?.order?.id)
-      window.location.href = createOrderResp?.details?.paymentUrl
-      //todo: clean cart
-    }
+    const createOrderResp: NewOrderEndpointResponse = await sendOrder()
+    handleOrderResponse(createOrderResp)
   }
 
   const orderFailView = orderFailParam

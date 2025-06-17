@@ -11,6 +11,8 @@ import { Button } from '@mui/material'
 import Link from 'next/link'
 import styles from './Checkout.module.scss'
 import CircularLoader from '../CircularLoader'
+import { Control, UseFormRegister, FieldErrors } from 'react-hook-form'
+import { ClientDataFormValues } from '../../types/OrderTypes'
 
 interface CheckoutClientViewProps {
   orderFailView: boolean
@@ -21,14 +23,14 @@ interface CheckoutClientViewProps {
   noProductsView: boolean
   creatingOrderView: boolean
   order: Order
-  formControl: any
-  formRegister: any
-  formErrors: any
+  formControl: Control<ClientDataFormValues>
+  formRegister: UseFormRegister<ClientDataFormValues>
+  formErrors: FieldErrors<ClientDataFormValues>
   showParcelLockerSelector: boolean
-  handleShippingMethodChange: any
-  handleParcelLockerSelect: any
-  handlePaymentMethodChange: any
-  handleSendOrderBtnClick: any
+  handleShippingMethodChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+  handleParcelLockerSelect: (parcelLockerCode: string) => void
+  handlePaymentMethodChange: (event: any) => void
+  handleSendOrderBtnClick: () => Promise<void>
   orderBtnDisabled: boolean
   lastOrderId: string
 }
