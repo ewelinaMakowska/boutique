@@ -6,23 +6,13 @@ import { useSelector } from 'react-redux'
 import type { RootState } from '../../store/store'
 import { CartState } from '../../types/CartTypes'
 import Order from '../../models/Order'
-import CheckoutProductsList from './CheckoutProductsList'
-import ClientDataForm from './ClientDataForm'
-import ShippingMethodForm from './ShippingMethodForm'
-import PaymentMethodSelector from './PaymentMethodSelector'
-import OrderSummary from './OrderSummary'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { ClientDataFormValues, RawOrder, NewOrderEndpointResponse } from '../../types/OrderTypes'
-import Grid from '@mui/material/Grid2'
-import { Button } from '@mui/material'
-import Link from 'next/link'
 import { prefixes } from '../../utils/phonePrefixes'
-import styles from './Checkout.module.scss'
 import { loadStripe } from '@stripe/stripe-js'
 import ReqSender from '../../api/reqSender'
-import CircularLoader from '../CircularLoader'
 import CheckoutClientView from './CheckoutClientView'
 import { parseBoolean } from '../../utils/common'
 
@@ -170,7 +160,7 @@ const CheckoutClientContainer = () => {
 
   console.log('Order', order)
 
-  const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY)
+  loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY)
 
   const handlePaymentMethodChange = (event) => {
     console.log('handlePaymentMethodChange', event.target.value)
