@@ -1,11 +1,13 @@
-import { useSelector } from 'react-redux'
-import type { RootState } from '../../store/store'
+import { useSelector, useDispatch } from 'react-redux'
+import { fetchProductsDetails, setCartItems, setItemsDetails, setItemsDetailsLoadingError } from '../../store/cartSlice'
+import type { RootState, AppDispatch } from '../../store/store'
 import { useSyncCartProductDetails } from '../../hooks/useSyncCartProductDetails'
 import Link from 'next/link'
 import ProductDetailsList from './ProductDetailsList'
 import styles from './Cart.module.scss'
 import Popover from '@mui/material/Popover'
 import { CartState } from '../../types/CartTypes'
+import { useEffect } from 'react'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -14,6 +16,7 @@ interface CartPopoverProps {
 
 const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart: CartState = useSelector((state: RootState) => state.cart)
+  const dispatch = useDispatch<AppDispatch>()
 
   const dataInconsistency = (cart.items?.length ?? 0) !== (cart.itemsDetails?.length ?? 0)
   const showErrorInfo =
@@ -24,6 +27,28 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
     !showErrorInfo && !cart.itemsDetailsLoading && (cart.itemsDetails?.length ?? 0) > 0
 
   useSyncCartProductDetails(cart)
+
+  const updateCartDetails = () => {
+    dispatch(fetchProductsDetails())
+      .unwrap()
+      .then()
+      .catch((err) => {
+        console.error('Błąd pobierania produktów:', err)
+      })
+  } 
+
+  useEffect(() => {
+    if (cart.showCartPopover && showErrorInfo) {
+      dispatch(fetchProductsDetails())
+      .unwrap()
+      .then(data => {
+        dispatch(setItemsDetailsLoadingError(false))
+      })
+      .catch((err) => {
+        console.error('Błąd pobierania produktów:', err)
+      })
+    }
+  }, [showErrorInfo, cart.showCartPopover])
 
   return (
     <Popover
