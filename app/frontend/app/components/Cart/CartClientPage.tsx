@@ -20,7 +20,7 @@ const CartClientPage = () => {
   const cartLoading = cartState.itemsDetailsLoading
   const displayError =
     !cartLoading && (cartState.itemsDetailsLoadingError || cart.dataInconsistency)
-  const displayPage = !cartLoading && cart.productsRaw.length > 0
+  const displayPage = !displayError && !cartLoading && cart.productsRaw.length > 0
   const displayNoProducts = !displayError && !cartLoading && cart.productsRaw.length === 0
 
   useSyncCartProductDetails(cartState)
