@@ -1,6 +1,5 @@
 import { Op, DataTypes, type ModelAttributes } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
-import { updateEmptyStocks } from '../triggers'
 import { getPaginationBasis } from '../helpers/pagination'
 import { removeDuplicatesFromObjectsArrayByAttribute } from '../helpers/misc'
 import {
@@ -97,10 +96,7 @@ export const productPatternOptions: BaseModelOptions = {
   modelName: 'ProductPattern',
   tableName: 'product_patterns',
   timestamps: true,
-  underscored: true,
-  hooks: {
-    afterUpdate: updateEmptyStocks,
-  },
+  underscored: true
 }
 
 interface Result {
@@ -125,6 +121,8 @@ export class ProductPattern extends BaseModel {
     'emptyStocks',
     'novelty',
   ]
+
+  products?: Array<Product>
 
   static async multipleByIdsArray(
     ids: Array<string>,

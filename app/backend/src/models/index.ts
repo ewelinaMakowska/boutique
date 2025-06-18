@@ -5,7 +5,7 @@ import { Category } from './Category'
 export function initAssociations() {
   ProductPattern.hasMany(Product, {
     foreignKey: 'product_pattern_id',
-    as: 'copies',
+    as: 'products',
   })
 
   Product.belongsTo(ProductPattern, {
