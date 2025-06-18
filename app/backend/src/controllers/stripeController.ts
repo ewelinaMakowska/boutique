@@ -45,7 +45,10 @@ export const handleStripeWebhook = async (req: Request, res: Response) => {
         }
 
         await Order.update(
-          { status: 'paid' },
+          { 
+            status: 'processing',
+            paymentStatus: 'paid'
+          },
           { where: { id: orderId } }
         )
 
