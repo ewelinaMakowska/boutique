@@ -108,7 +108,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
         <Grid container spacing={10} size={12}>
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
-              <div className="client-data-form">
+              <div className="client-data-form" style={{ marginBottom: 75 }}>
                 <h2 style={{ marginBottom: 50 }}>Dane do wysyłki</h2>
                 <ClientDataForm
                   control={props.formControl}
@@ -117,7 +117,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
                 />
               </div>
 
-              <div className="client-data">
+              <div className="client-data" style={{ marginBottom: 75 }}>
                 <h2 style={{ marginBottom: 50 }}>Sposób dostawy</h2>
                 <ShippingMethodForm
                   handleChange={props.handleShippingMethodChange}
@@ -126,7 +126,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
                 />
               </div>
 
-              <div className="client-data">
+              <div className="client-data" style={{ marginBottom: 75 }}>
                 <h2 style={{ marginBottom: 50 }}>Forma płatności</h2>
                 <PaymentMethodSelector handleChange={props.handlePaymentMethodChange} />
               </div>
