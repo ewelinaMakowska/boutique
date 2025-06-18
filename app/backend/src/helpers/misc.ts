@@ -4,6 +4,9 @@ import { mapValues, mapKeys, snakeCase, isPlainObject } from 'lodash'
 export const getSortOrder = (sort: string | undefined): Order => {
   const orderMappings: Record<string, Order> = {
     default: [
+      ['novelty', 'DESC'],
+      ['emptyStocks', 'ASC'],
+
       ['createdAt', 'DESC'],
       ['id', 'ASC'],
     ],

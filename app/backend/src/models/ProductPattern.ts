@@ -80,10 +80,9 @@ export const productPatternAttributes: ModelAttributes = {
     defaultValue: BaseModel.sequelize.literal('CURRENT_TIMESTAMP'),
   },
   emptyStocks: {
-    type: DataTypes.STRING,
-    allowNull: true,
-    defaultValue: '[]',
-    field: 'empty_stocks',
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false,
   },
   novelty: {
     type: DataTypes.BOOLEAN,
