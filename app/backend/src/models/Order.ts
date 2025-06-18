@@ -39,6 +39,7 @@ const statusGroups = {
 
 const paymentStatuses = [
   'unpaid',
+  'paid',
   'pending',
   'authorized',
   'captured',
