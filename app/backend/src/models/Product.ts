@@ -15,10 +15,11 @@ import sequelize from '../config/database'
 
 export const productAttributes: ModelAttributes = {
   id: {
-    type: DataTypes.UUID,
+    type: DataTypes.INTEGER,
     defaultValue: UUIDV4,
     primaryKey: true,
     allowNull: false,
+    autoIncrement: true,
   },
   productPatternId: {
     type: DataTypes.UUID,

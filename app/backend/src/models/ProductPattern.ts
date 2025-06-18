@@ -1,4 +1,4 @@
-import { Op, DataTypes, type ModelAttributes } from 'sequelize'
+import { Op, DataTypes, type ModelAttributes, INTEGER } from 'sequelize'
 import { BaseModel, type BaseModelOptions } from './BaseModel'
 import { getPaginationBasis } from '../helpers/pagination'
 import { removeDuplicatesFromObjectsArrayByAttribute } from '../helpers/misc'
@@ -13,10 +13,10 @@ import { Product } from '../models/Product'
 
 export const productPatternAttributes: ModelAttributes = {
   id: {
-    type: DataTypes.UUID,
-    defaultValue: DataTypes.UUIDV4,
+    type: DataTypes.INTEGER,
     primaryKey: true,
     allowNull: false,
+    autoIncrement: true,
   },
   name: {
     type: DataTypes.STRING,
