@@ -43,6 +43,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
       .unwrap()
       .then(data => {
         dispatch(setItemsDetailsLoadingError(false))
+        //process response
       })
       .catch((err) => {
         console.error('Błąd pobierania produktów:', err)
@@ -83,7 +84,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
         )}
 
         {cart.itemsDetailsLoading && (
-          <div className={styles['info-div']}>
+          <div className={styles['info-div']} style={{ marginBottom: 40 }}>
             <p>Ładowanie koszyka...</p>
           </div>
         )}
