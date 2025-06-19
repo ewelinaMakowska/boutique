@@ -5,6 +5,7 @@ import ProductDetails from '../../models/ProductDetails'
 import { useDispatch, useSelector } from 'react-redux'
 import { addToCart, removeFromCart } from '../../store/cartSlice'
 import { type RootState } from '../../store/store'
+import { type CartState } from '../../types/CartTypes'
 
 interface QuantityDisplayAdderRemoverProps {
   product: ProductDetails
@@ -12,7 +13,7 @@ interface QuantityDisplayAdderRemoverProps {
 
 const QuantityDisplayAdderRemover = ({ product }: QuantityDisplayAdderRemoverProps) => {
   const dispatch = useDispatch()
-  const cart = useSelector((state: RootState) => state.cart)
+  const cart: CartState = useSelector((state: RootState) => state.cart)
   const cartLoading = cart.itemsDetailsLoading
 
   const isQuantityOk = (quantity: number): boolean => {

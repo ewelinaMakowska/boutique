@@ -6,6 +6,9 @@ import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
 import QuantityDisplayAdderRemover from '../QuantityDisplayAdderRemover/QuantityDisplayAdderRemover'
 import Link from 'next/link'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
+import { CartState } from '../../types/CartTypes'
 
 interface FullProductDetailsListInterface {
   products: Array<ProductDetails>
@@ -13,13 +16,15 @@ interface FullProductDetailsListInterface {
 
 const FullProductDetailsList = ({ products }: FullProductDetailsListInterface) => {
   const lang = useLang()
-  if (!products || !products.length) return null
+  const cart: CartState = useSelector((state: RootState) => state.cart)
+  const loading = cart.itemsDetailsLoading
+  
+  if (loading || !products || !products.length) return null
   return (
     <div className={styles['details__wrapper']}>
       {products
-        .filter((p) => p.product && p.product.id)
-        .map((p) => (
-          <div key={p.product.id} className={styles['details__item-wrapper']}>
+        .map((p, i) => (
+          <div key={i} className={styles['details__item-wrapper']}>
             <div className={[styles['details'], styles['details--large']].join(' ')}>
               <div className={styles['illustration']}>
                 <ProductIllustration
