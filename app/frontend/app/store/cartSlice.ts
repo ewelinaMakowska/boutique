@@ -26,12 +26,7 @@ export const fetchProductsDetails = createAsyncThunk<
     const query = { ids: patternIds }
     const queryString = qs.stringify(query, { arrayFormat: 'repeat' })
     const res = await ReqSender.sendGetClient('products/details', queryString)
-    if (res && res.data) {
-      console.log('iif', res)
-      const ret = extractProductsDetailsFromServer(res.data, cartItems)
-      console.log('ret', ret)
-      return ret
-    }
+    if (res && res.data) return extractProductsDetailsFromServer(res.data, cartItems)
     return []
   } catch (error: any) {
     return rejectWithValue(error)

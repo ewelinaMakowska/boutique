@@ -136,7 +136,6 @@ export class ProductPattern extends BaseModel {
         },
       })
 
-      console.log('patterns', data)
       if (withProducts) {
         try {
           const products: Array<Product> =
@@ -147,10 +146,6 @@ export class ProductPattern extends BaseModel {
             )
             return pp
           })
-          console.log(
-            'productPatternsWithProducts',
-            productPatternsWithProducts,
-          )
           return productPatternsWithProducts
         } catch (err) {
           console.log(err)
@@ -174,9 +169,7 @@ export class ProductPattern extends BaseModel {
       )
       return p
     })
-    const ret = removeDuplicatesFromObjectsArrayByAttribute(p)
-    console.log('final products', ret)
-    return ret
+    return removeDuplicatesFromObjectsArrayByAttribute(p)
   }
 
   static transformPatternObjToSendable(obj) {

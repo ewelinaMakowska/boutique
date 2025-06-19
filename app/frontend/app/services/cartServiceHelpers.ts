@@ -9,7 +9,6 @@ export const extractProductsDetailsFromServer = (
     return el
   })
   const productsIds: Array<string> = cartItems.map((item) => item.productId.toString())
-
   return allProducts
     .filter((p) => productsIds.includes(p.id.toString()))
     .map((product) => {
