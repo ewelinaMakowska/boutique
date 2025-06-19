@@ -244,6 +244,6 @@ export default class ProductPattern implements ProductPatternInterface {
 
   static mapLetterSize(letterSize: string | number): string {
     if (this.letterSizes.includes(letterSize as string)) return (letterSize as string).toUpperCase()
-    return letterSize.toString()
+    return letterSize?.toString()
   }
 }

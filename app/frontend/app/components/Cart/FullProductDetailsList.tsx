@@ -30,7 +30,7 @@ const FullProductDetailsList = ({ products }: FullProductDetailsListInterface) =
 
             <div className={styles['details__data']}>
               <div className={styles['data-info-wrapper']}>
-                <Link href={`product/${p.product.productPatternId}`} className={styles['name']}>
+                <Link href={`product/${p.product?.productPatternId}`} className={styles['name']}>
                   {p.productPattern.name}
                 </Link>
 

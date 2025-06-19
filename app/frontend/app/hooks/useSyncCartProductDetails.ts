@@ -10,6 +10,8 @@ export function useSyncCartProductDetails(cartState: CartState) {
   const prevPatternsIdsRef = useRef<string[]>([])
   const [dataInconsistency, setDataInconsistency] = useState(cartState.itemsDetails.length !== cartState.items.length)
 
+  console.log('CART', cartState)
+
   useEffect(() => {
     if (cartState.items.length === 0) dispatch(setItemsDetails([]))
 
@@ -39,9 +41,11 @@ export function useSyncCartProductDetails(cartState: CartState) {
       dispatch(fetchProductsDetails())
         .unwrap()
         .then(data => {
+          console.log('data', data)
           dispatch(setItemsDetails(data))
-          setDataInconsistency(cartState.itemsDetails.length !== cartState.items.length)
+          setDataInconsistency(data.length !== cartState.items.length)
           dispatch(setItemsDetailsLoadingError(false))
+          console.log('end', cartState)
         })
         .catch(error => {
           dispatch(setItemsDetailsLoadingError(true))

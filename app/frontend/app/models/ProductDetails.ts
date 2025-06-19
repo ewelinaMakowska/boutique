@@ -17,11 +17,11 @@ export default class ProductDetails {
     this.product = product
     this.productPattern = new ProductPattern({ productPattern, products })
     this.quantity = quantity || 1
-    this.price = this.productPattern.variantPrice(this.product.id)
+    this.price = this.productPattern.variantPrice(this.product?.id)
   }
 
   get displaySize() {
-    return ProductPattern.mapLetterSize(this.product.size)
+    return ProductPattern.mapLetterSize(this.product?.size)
   }
 
   get totalPrice(): number {

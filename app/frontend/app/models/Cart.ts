@@ -10,7 +10,7 @@ export default class Cart {
   constructor(cart: CartState) {
     this.productsRaw = [...cart.items]
     this.productsDetails = cart.itemsDetails.map((id) => {
-      const quantity = cart.items.find((item) => item.productId === id.product.id)?.quantity
+      const quantity = cart.items.find((item) => Number(item.productId) === Number(id.product?.id))?.quantity
       return new ProductDetails(id.product, id.products, id.pattern, quantity)
     })
   }

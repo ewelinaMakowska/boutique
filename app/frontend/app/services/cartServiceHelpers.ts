@@ -4,19 +4,23 @@ export const extractProductsDetailsFromServer = (
   productPatterns: Array<DetailsObjFromDb>,
   cartItems: Array<CartItem>
 ): Array<RawProductDetails> => {
-  const allProducts = productPatterns.flatMap((obj) => obj.products)
-  const productsIds = cartItems.map((item) => item.productId)
+  const allProducts = productPatterns.flatMap((obj) => obj.products).map(el => {
+    el.id = el.id.toString()
+    return el
+  })
+  const productsIds: Array<string> = cartItems.map((item) => item.productId.toString())
+
   return allProducts
-    .filter((p) => productsIds.includes(p.id))
+    .filter((p) => productsIds.includes(p.id.toString()))
     .map((product) => {
       const pattern = productPatterns.find(
-        (pp) => pp.productPattern.id === product.productPatternId
+        (pp) => pp.productPattern.id.toString() === product.productPatternId.toString()
       )
       return {
         product,
         products: allProducts,
         pattern: pattern?.productPattern,
-        quantity: cartItems.find((item) => item.productId === product.id)?.quantity ?? 1,
+        quantity: cartItems.find((item) => item.productId.toString() === product.id.toString())?.quantity ?? 1,
       }
     })
 }
@@ -26,8 +30,8 @@ export const transformItemsDetailsToMatchItems = (
   cartItemsDetails: Array<RawProductDetails>
 ): Array<RawProductDetails> => {
   const result = cartItems.map((ct) => {
-    const detailsObj = cartItemsDetails.find((cid) => cid.pattern.id === ct.productPatternId)
-    const product = detailsObj.products.find((p) => p.id === ct.productId)
+    const detailsObj = cartItemsDetails.find((cid) => Number(cid.pattern.id) === Number(ct.productPatternId))
+    const product = detailsObj?.products.find((p) => p.id === ct.productId)
     return {
       product,
       products: detailsObj.products,
