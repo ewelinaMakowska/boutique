@@ -10,8 +10,6 @@ export function useSyncCartProductDetails(cartState: CartState) {
   const prevPatternsIdsRef = useRef<string[]>([])
   const [dataInconsistency, setDataInconsistency] = useState(cartState.itemsDetails.length !== cartState.items.length)
 
-  console.log('CART', cartState)
-
   useEffect(() => {
     if (cartState.items.length === 0) dispatch(setItemsDetails([]))
 
@@ -35,17 +33,13 @@ export function useSyncCartProductDetails(cartState: CartState) {
   }, [cartState.items])
 
   useEffect(() => {
-    console.log('hook use effect', cartState)
     if ((cartState.items.length > 0 && cartState.itemsDetailsLoadingError) || dataInconsistency) {
-      console.log('if, fetching...', cartState)
       dispatch(fetchProductsDetails())
         .unwrap()
         .then(data => {
-          console.log('data', data)
           dispatch(setItemsDetails(data))
           setDataInconsistency(data.length !== cartState.items.length)
           dispatch(setItemsDetailsLoadingError(false))
-          console.log('end', cartState)
         })
         .catch(error => {
           dispatch(setItemsDetailsLoadingError(true))
