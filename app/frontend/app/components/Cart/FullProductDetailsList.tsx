@@ -23,8 +23,8 @@ const FullProductDetailsList = ({ products }: FullProductDetailsListInterface) =
   return (
     <div className={styles['details__wrapper']}>
       {products
-        .map((p, i) => (
-          <div key={i} className={styles['details__item-wrapper']}>
+        .map((p) => (
+          <div key={p.product.id} className={styles['details__item-wrapper']}>
             <div className={[styles['details'], styles['details--large']].join(' ')}>
               <div className={styles['illustration']}>
                 <ProductIllustration

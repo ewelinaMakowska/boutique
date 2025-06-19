@@ -45,13 +45,13 @@ const cartSlice = createSlice({
     },
     addToCart(state, action: PayloadAction<CartItem>) {
       const item = action.payload
-      const existing = state.items.find((i) => i.productId === item.productId)
+      const existing = state.items.find((i) => i.productId.toString() === item.productId.toString())
 
       if (existing) {
         return {
           ...state,
           items: state.items.map((i) =>
-            i.productId === item.productId ? { ...i, quantity: i.quantity + item.quantity } : i
+            i.productId.toString() === item.productId.toString() ? { ...i, quantity: i.quantity + item.quantity } : i
           ),
         }
       } else {
@@ -63,7 +63,7 @@ const cartSlice = createSlice({
     },
     removeFromCart(state, action: PayloadAction<CartItem>) {
       const item = action.payload
-      const existing = state.items.find((i) => i.productId === item.productId)
+      const existing = state.items.find((i) => i.productId.toString() === item.productId.toString())
       if (!existing) return state
 
       const newQuantity = existing.quantity - 1
@@ -72,19 +72,19 @@ const cartSlice = createSlice({
       if (newQuantity === 0) {
         return {
           ...state,
-          items: state.items.filter((el) => el.productId !== item.productId),
+          items: state.items.filter((el) => el.productId.toString() !== item.productId.toString()),
         }
       } else {
         return {
           ...state,
           items: state.items.map((el) =>
-            el.productId === item.productId ? { ...el, quantity: newQuantity } : el
+            el.productId.toString() === item.productId.toString() ? { ...el, quantity: newQuantity } : el
           ),
         }
       }
     },
     changeQuantity(state, action: PayloadAction<{ productId: string; quantity: number }>) {
-      const item = state.items.find((i) => i.productId === action.payload.productId)
+      const item = state.items.find((i) => i.productId.toString() === action.payload.productId.toString())
       if (item) {
         item.quantity = action.payload.quantity
       }
