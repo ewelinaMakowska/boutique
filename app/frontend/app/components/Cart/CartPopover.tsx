@@ -6,6 +6,7 @@ import ProductDetailsList from './ProductDetailsList'
 import styles from './Cart.module.scss'
 import Popover from '@mui/material/Popover'
 import { CartState } from '../../types/CartTypes'
+import CircularLoader from '../CircularLoader'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -59,7 +60,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
 
         {cart.itemsDetailsLoading && (
           <div className={styles['info-div']} style={{ marginBottom: 40 }}>
-            <p>Ładowanie koszyka...</p>
+            <CircularLoader message="Ładowanie koszyka..." />
           </div>
         )}
 
