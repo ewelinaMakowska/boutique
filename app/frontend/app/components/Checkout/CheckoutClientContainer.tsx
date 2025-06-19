@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
-import { fetchProductsDetails, setCartItems, setItemsDetails } from '../../store/cartSlice'
+import { fetchProductsDetails, setCartItems, setItemsDetails, setItemsDetailsLoadingError } from '../../store/cartSlice'
 import { CartState } from '../../types/CartTypes'
 import Order from '../../models/Order'
 import { useForm, useWatch } from 'react-hook-form'
@@ -33,15 +33,7 @@ const CheckoutClientContainer = () => {
     return null
   }, [rawOrder, cartState.itemsDetails])
   const dispatch = useDispatch<AppDispatch>()
-  const updateCartDetails = () => {
-    dispatch(fetchProductsDetails())
-      .unwrap()
-      .then()
-      .catch((err) => {
-        console.error('Błąd pobierania produktów:', err)
-      })
-  } 
-
+ 
   const schema = yup.object({
     clientFullName: yup
       .string()
@@ -164,21 +156,20 @@ const CheckoutClientContainer = () => {
     const dataInconsistency = response?.code === 409
 
     if (fail) {
-      console.log('fail')
       const params = new URLSearchParams('')
       params.set('order_fail', 'true')
       router.push(`?${params.toString()}`, { scroll: false })
     } else if (dataInconsistency) {
-      console.log('data inconsistency')
       dispatch(fetchProductsDetails())
         .unwrap()
         .then(data => {
           const params = new URLSearchParams('')
+          dispatch(setItemsDetails(data))
+          dispatch(setItemsDetailsLoadingError(false))
           params.set('order_data_inconsistency', 'true')
           router.push(`?${params.toString()}`, { scroll: false })
         })
         .catch((err) => {
-          console.error('Błąd pobierania produktów:', err)
           const params = new URLSearchParams('')
           params.set('order_fail', 'true')
           router.push(`?${params.toString()}`, { scroll: false })

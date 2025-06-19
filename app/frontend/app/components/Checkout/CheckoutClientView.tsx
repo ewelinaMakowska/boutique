@@ -45,7 +45,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
       {props.orderFailView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Nie udało się złożyć zamówienia</p>
+            <p>Nie udało się złożyć zamówienia. Spróbuj ponownie później.</p>
           </div>
         </Grid>
       )}
@@ -55,9 +55,8 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
           <div className="centered-things-wrapper">
             <p>
               Nie udało się złożyć zamówienia - coś nie zgadza się w danych. Prawdopodobnie w
-              trakcie składania Twojego zamówienia zmieniły się ceny produktów lub któryś z
-              produktów się wyprzedał. Pobraliśmy już ponownie dane produktów z naszej bazy danych -
-              możesz ponownie przejść do koszyka i spróbować złożyć zamówienie.{' '}
+              trakcie składania Twojego zamówienia zmieniły się cena lub dostępność któregoś z produktów.
+              Pobraliśmy już ponownie dane o produktach z naszej bazy danych, więc Twój koszyk został już zaktualizowany. Możesz do niego przejść i złożyć zamówienie. {' '}
             </p>
           </div>
         </Grid>
@@ -68,7 +67,7 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
           <div className="centered-things-wrapper">
             <p>
               Twoje zamówienie nr <span style={{ fontWeight: '700' }}>{props.lastOrderId}</span>{' '}
-              zostało złożone, ale nie udało się go opłacić.
+              zostało złożone, ale nie jest opłacone.
             </p>
           </div>
         </Grid>
