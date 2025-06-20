@@ -3,6 +3,7 @@ import cors from 'cors'
 import './models/modelsRegistration'
 import { convertQueryToSnakeCase } from './middleware/convertQueryToSnakeCase'
 import { initAssociations } from './models/index'
+import helmet from 'helmet'
 
 const app = express()
 app.use(
@@ -12,6 +13,8 @@ app.use(
     allowedHeaders: ['Content-Type', 'Accept'],
   })
 )
+app.use(helmet())
+
 const stripeRoutes = require('./routes/stripeRoutes')
 app.use('/api/stripe', stripeRoutes)
 
