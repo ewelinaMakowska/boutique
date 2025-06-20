@@ -5,8 +5,13 @@ import { convertQueryToSnakeCase } from './middleware/convertQueryToSnakeCase'
 import { initAssociations } from './models/index'
 
 const app = express()
-app.use(cors())
-
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Accept'],
+  })
+)
 const stripeRoutes = require('./routes/stripeRoutes')
 app.use('/api/stripe', stripeRoutes)
 
