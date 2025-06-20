@@ -25,7 +25,7 @@ const CheckoutProductsList = ({ products }: CheckoutProductsListPropsInterface) 
             />
           </div>
 
-          <div className={styles['details__data']}>
+          <div className={[styles['details__data'], styles['checkout-details__data']].join(' ')}>
             <p className={styles['name']}>{p.modelName}</p>
             {p.size && <p>Rozmiar:&nbsp;{ProductPattern.mapLetterSize(p.size)}</p>}
             {p.color && <p>Kolor:&nbsp;{lang.t(p.color)}</p>}
