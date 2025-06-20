@@ -22,9 +22,9 @@ const FullProductDetailsList = ({ products }: FullProductDetailsListInterface) =
   const theme = useTheme()
   const isSmallScreen = useMediaQuery(theme.breakpoints.only('xs'))
 
-  const detailsDivClasses = isSmallScreen 
-    ? [styles['details'], styles['details--large'], styles['details-xs']] .join(' ')
-    : [styles['details'], styles['details--large']] .join(' ')
+  const detailsDivClasses = isSmallScreen
+    ? [styles['details'], styles['details--large'], styles['details-xs']].join(' ')
+    : [styles['details'], styles['details--large']].join(' ')
 
   if (loading || !products || !products.length) return null
   return (

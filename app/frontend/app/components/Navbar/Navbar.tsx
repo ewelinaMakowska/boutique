@@ -100,30 +100,33 @@ export default function Navbar() {
               {/* <Link href="/profile" className="nav-link" color="inherit">
                 <AccountCircle className="nav-link__icon" />
               </Link> */}
- 
-              {isExtraSmallScreen && <Link href="/cart" className={styles['nav-link']} color="inherit">
+
+              {isExtraSmallScreen && (
+                <Link href="/cart" className={styles['nav-link']} color="inherit">
                   <CartBadge
                     InsideIconComponent={ShoppingCart}
                     insideIconComponentClass={styles['nav-link__icon']}
                   />
                 </Link>
-                } 
+              )}
 
-              {!isExtraSmallScreen && <div
-                onMouseEnter={handlePopoverOpen}
-                onMouseLeave={handlePopoverClose}
-                aria-owns={open ? 'cart-popover' : undefined}
-                aria-haspopup="true"
-                ref={cartPopoverAnchorRef}
-              >
-                <div className={styles['nav-link']} color="inherit">
-                  <CartBadge
-                    InsideIconComponent={ShoppingCart}
-                    insideIconComponentClass={styles['nav-link__icon']}
-                  />
+              {!isExtraSmallScreen && (
+                <div
+                  onMouseEnter={handlePopoverOpen}
+                  onMouseLeave={handlePopoverClose}
+                  aria-owns={open ? 'cart-popover' : undefined}
+                  aria-haspopup="true"
+                  ref={cartPopoverAnchorRef}
+                >
+                  <div className={styles['nav-link']} color="inherit">
+                    <CartBadge
+                      InsideIconComponent={ShoppingCart}
+                      insideIconComponentClass={styles['nav-link__icon']}
+                    />
+                  </div>
+                  <CartPopover onClose={handlePopoverClose} anchorEl={anchorEl} />
                 </div>
-                <CartPopover onClose={handlePopoverClose} anchorEl={anchorEl} />
-              </div>}
+              )}
             </Box>
           </Box>
         </Box>
