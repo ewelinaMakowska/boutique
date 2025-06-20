@@ -54,14 +54,14 @@ const CartClientPage = () => {
         <Grid container spacing={2} size={12}>
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
-              <h2 style={{ marginBottom: '50px' }}>Produkty</h2>
+              <h2 className="mb-50-xs-10">Produkty</h2>
               <FullProductDetailsList products={cart.productsDetails} />
             </div>
           </Grid>
 
           <Grid size={{ xs: 12, lg: 6 }}>
             <div className="col-inner-wrapper">
-              <h2 style={{ marginBottom: '50px' }}>Podsumowanie</h2>
+              <h2 className="mb-50-xs-10">Podsumowanie</h2>
               <CartSummaryTable
                 estimatedCostOfDelivery={cart.estimatedCostOfDelivery}
                 partialSum={cart.partialSum}
