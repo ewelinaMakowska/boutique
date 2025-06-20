@@ -4,7 +4,12 @@ import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
-import { fetchProductsDetails, setCartItems, setItemsDetails, setItemsDetailsLoadingError } from '../../store/cartSlice'
+import {
+  fetchProductsDetails,
+  setCartItems,
+  setItemsDetails,
+  setItemsDetailsLoadingError,
+} from '../../store/cartSlice'
 import { CartState } from '../../types/CartTypes'
 import Order from '../../models/Order'
 import { useForm, useWatch } from 'react-hook-form'
@@ -33,7 +38,7 @@ const CheckoutClientContainer = () => {
     return null
   }, [rawOrder, cartState.itemsDetails])
   const dispatch = useDispatch<AppDispatch>()
- 
+
   const schema = yup.object({
     clientFullName: yup
       .string()
@@ -117,7 +122,8 @@ const CheckoutClientContainer = () => {
 
   const [showParcelLockerSelector, setShowParcelLockerSelector] = useState(false)
 
-  const isOrderReady = (order: Order): boolean => isFormOk && order?.hasBasicData && order?.isDeliveryDataOk
+  const isOrderReady = (order: Order): boolean =>
+    isFormOk && order?.hasBasicData && order?.isDeliveryDataOk
 
   useEffect(() => {
     setShowParcelLockerSelector(order?.shippingMethod === 'inPostParcelLocker')
@@ -162,7 +168,7 @@ const CheckoutClientContainer = () => {
     } else if (dataInconsistency) {
       dispatch(fetchProductsDetails())
         .unwrap()
-        .then(data => {
+        .then((data) => {
           const params = new URLSearchParams('')
           dispatch(setItemsDetails(data))
           dispatch(setItemsDetailsLoadingError(false))
@@ -174,7 +180,6 @@ const CheckoutClientContainer = () => {
           params.set('order_fail', 'true')
           router.push(`?${params.toString()}`, { scroll: false })
         })
-
     } else {
       localStorage.setItem('lastOrderId', response?.details?.order?.id)
       dispatch(setCartItems([]))
@@ -245,7 +250,8 @@ const CheckoutClientContainer = () => {
   const paymentAnnulledView = paymentAnnulledParam
   const paymentSuccessView = paymentSuccessParam
   const processingOrderView = sendingOrder
-  const noProductsView = !displayPage && !sendingOrder && !paymentSuccessView && !paymentAnnulledView
+  const noProductsView =
+    !displayPage && !sendingOrder && !paymentSuccessView && !paymentAnnulledView
   const creatingOrderView =
     displayPage &&
     !orderFailView &&

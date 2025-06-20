@@ -1,14 +1,20 @@
 import { useEffect, useState, useRef } from 'react'
 import { useDispatch } from 'react-redux'
 import type { AppDispatch } from '../store/store'
-import { fetchProductsDetails, setItemsDetails, setItemsDetailsLoadingError } from '../store/cartSlice'
+import {
+  fetchProductsDetails,
+  setItemsDetails,
+  setItemsDetailsLoadingError,
+} from '../store/cartSlice'
 import { transformItemsDetailsToMatchItems } from '../services/cartServiceHelpers'
 import { CartState } from '../types/CartTypes'
 
 export function useSyncCartProductDetails(cartState: CartState) {
   const dispatch = useDispatch<AppDispatch>()
   const prevPatternsIdsRef = useRef<string[]>([])
-  const [dataInconsistency, setDataInconsistency] = useState(cartState.itemsDetails.length !== cartState.items.length)
+  const [dataInconsistency, setDataInconsistency] = useState(
+    cartState.itemsDetails.length !== cartState.items.length
+  )
 
   useEffect(() => {
     if (cartState.items.length === 0) dispatch(setItemsDetails([]))
@@ -36,15 +42,14 @@ export function useSyncCartProductDetails(cartState: CartState) {
     if ((cartState.items.length > 0 && cartState.itemsDetailsLoadingError) || dataInconsistency) {
       dispatch(fetchProductsDetails())
         .unwrap()
-        .then(data => {
+        .then((data) => {
           dispatch(setItemsDetails(data))
           setDataInconsistency(data.length !== cartState.items.length)
           dispatch(setItemsDetailsLoadingError(false))
         })
-        .catch(error => {
+        .catch((error) => {
           dispatch(setItemsDetailsLoadingError(true))
         })
     }
   }, [cartState.items, cartState.itemsDetailsLoadingError, dataInconsistency])
 }
-

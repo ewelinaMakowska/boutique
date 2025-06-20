@@ -34,7 +34,8 @@ export const handleStripeWebhook = async (req: Request, res: Response) => {
     }
 
     try {
-      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId)
+      const paymentIntent =
+        await stripe.paymentIntents.retrieve(paymentIntentId)
       console.log('Payment intent status:', paymentIntent.status)
 
       if (paymentIntent.status === 'succeeded') {
@@ -45,11 +46,11 @@ export const handleStripeWebhook = async (req: Request, res: Response) => {
         }
 
         await Order.update(
-          { 
+          {
             status: 'processing',
-            paymentStatus: 'paid'
+            paymentStatus: 'paid',
           },
-          { where: { id: orderId } }
+          { where: { id: orderId } },
         )
 
         console.log(`Order ${orderId} marked as paid.`)

@@ -51,7 +51,9 @@ const cartSlice = createSlice({
         return {
           ...state,
           items: state.items.map((i) =>
-            i.productId.toString() === item.productId.toString() ? { ...i, quantity: i.quantity + item.quantity } : i
+            i.productId.toString() === item.productId.toString()
+              ? { ...i, quantity: i.quantity + item.quantity }
+              : i
           ),
         }
       } else {
@@ -78,13 +80,17 @@ const cartSlice = createSlice({
         return {
           ...state,
           items: state.items.map((el) =>
-            el.productId.toString() === item.productId.toString() ? { ...el, quantity: newQuantity } : el
+            el.productId.toString() === item.productId.toString()
+              ? { ...el, quantity: newQuantity }
+              : el
           ),
         }
       }
     },
     changeQuantity(state, action: PayloadAction<{ productId: string; quantity: number }>) {
-      const item = state.items.find((i) => i.productId.toString() === action.payload.productId.toString())
+      const item = state.items.find(
+        (i) => i.productId.toString() === action.payload.productId.toString()
+      )
       if (item) {
         item.quantity = action.payload.quantity
       }

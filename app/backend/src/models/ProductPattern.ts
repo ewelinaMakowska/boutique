@@ -95,7 +95,7 @@ export const productPatternOptions: BaseModelOptions = {
   modelName: 'ProductPattern',
   tableName: 'product_patterns',
   timestamps: true,
-  underscored: true
+  underscored: true,
 }
 
 interface Result {

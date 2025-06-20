@@ -18,7 +18,7 @@ export interface CheckoutItem {
 export const createNewSession = async (
   paymentMethod: PaymentOption,
   items: Array<CheckoutItem>,
-  orderId: string
+  orderId: string,
 ) => {
   try {
     const session = await stripe.checkout.sessions.create({
@@ -28,8 +28,8 @@ export const createNewSession = async (
       success_url: `${process.env.FRONTEND_URL}/checkout?payment_success=true&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.FRONTEND_URL}/checkout?payment_annulled=true`,
       metadata: {
-        order_id: orderId
-      }
+        order_id: orderId,
+      },
     })
     return session //contains url to redirect user to
   } catch (error) {

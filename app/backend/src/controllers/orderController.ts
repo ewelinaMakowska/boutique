@@ -112,7 +112,7 @@ export const createNewOrder = async (
     const stripeSession = await createNewSession(
       newOrder.paymentMethod!,
       newOrder.productsForStripeSession,
-      createdOrder.id
+      createdOrder.id,
     )
     response.details.paymentUrl = stripeSession.url
     newOrder.paymentIntentId = stripeSession.id
@@ -125,7 +125,7 @@ export const createNewOrder = async (
     return res.status(500).json(response)
   }
 
-  createdOrder.paymentIntentId =  newOrder.paymentIntentId
+  createdOrder.paymentIntentId = newOrder.paymentIntentId
 
   try {
     await createdOrder.save()

@@ -55,8 +55,9 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
           <div className="centered-things-wrapper">
             <p>
               Nie udało się złożyć zamówienia - coś nie zgadza się w danych. Prawdopodobnie w
-              trakcie składania Twojego zamówienia zmieniły się cena lub dostępność któregoś z produktów.
-              Pobraliśmy już ponownie dane o produktach z naszej bazy danych, więc Twój koszyk został już zaktualizowany. Możesz do niego przejść i złożyć zamówienie. {' '}
+              trakcie składania Twojego zamówienia zmieniły się cena lub dostępność któregoś z
+              produktów. Pobraliśmy już ponownie dane o produktach z naszej bazy danych, więc Twój
+              koszyk został już zaktualizowany. Możesz do niego przejść i złożyć zamówienie.{' '}
             </p>
           </div>
         </Grid>
@@ -95,7 +96,10 @@ const CheckoutClientView = (props: CheckoutClientViewProps) => {
       {props.noProductsView && (
         <Grid size={{ xs: 12 }}>
           <div className="centered-things-wrapper">
-            <p>Obecnie w Twoim koszyku nie ma produktów. Aby utworzyć zamówienie dodaj produkty do koszyka.</p>
+            <p>
+              Obecnie w Twoim koszyku nie ma produktów. Aby utworzyć zamówienie dodaj produkty do
+              koszyka.
+            </p>
             <Link href="/product/all" className="btn">
               Nasza oferta
             </Link>
