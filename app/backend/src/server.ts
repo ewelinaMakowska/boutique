@@ -4,6 +4,7 @@ import './models/modelsRegistration'
 import { convertQueryToSnakeCase } from './middleware/convertQueryToSnakeCase'
 import { initAssociations } from './models/index'
 import helmet from 'helmet'
+import rateLimit from './rateLimit'
 
 const app = express()
 app.use(
@@ -14,6 +15,7 @@ app.use(
   })
 )
 app.use(helmet())
+app.use(rateLimit)
 
 const stripeRoutes = require('./routes/stripeRoutes')
 app.use('/api/stripe', stripeRoutes)
