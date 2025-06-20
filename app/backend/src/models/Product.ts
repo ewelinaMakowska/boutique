@@ -201,7 +201,7 @@ export class Product extends BaseModel {
       }
 
       for (const op of orderProducts) {
-        const dbProduct: any = data.find((p) => p.id === op.product_id)
+        const dbProduct: any = data.find((p) => Number(p.id) === Number(op.product_id))
         if (!dbProduct) {
           response.verificationResult = {
             result: false,
