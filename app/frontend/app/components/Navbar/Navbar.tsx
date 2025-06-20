@@ -18,6 +18,8 @@ export default function Navbar() {
   const pathname = usePathname()
   const theme = useTheme()
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
+  const isExtraSmallScreen = useMediaQuery(theme.breakpoints.only('xs'))
+
   const [scrolled, setScrolled] = useState(false)
   const handleScroll = (): void => setScrolled(window.scrollY > 50)
 
@@ -98,22 +100,30 @@ export default function Navbar() {
               {/* <Link href="/profile" className="nav-link" color="inherit">
                 <AccountCircle className="nav-link__icon" />
               </Link> */}
+ 
+              {isExtraSmallScreen && <Link href="/cart" className={styles['nav-link']} color="inherit">
+                  <CartBadge
+                    InsideIconComponent={ShoppingCart}
+                    insideIconComponentClass={styles['nav-link__icon']}
+                  />
+                </Link>
+                } 
 
-              <div
+              {!isExtraSmallScreen && <div
                 onMouseEnter={handlePopoverOpen}
                 onMouseLeave={handlePopoverClose}
                 aria-owns={open ? 'cart-popover' : undefined}
                 aria-haspopup="true"
                 ref={cartPopoverAnchorRef}
               >
-                <Link href="/cart" className={styles['nav-link']} color="inherit">
+                <div className={styles['nav-link']} color="inherit">
                   <CartBadge
                     InsideIconComponent={ShoppingCart}
                     insideIconComponentClass={styles['nav-link__icon']}
                   />
-                </Link>
+                </div>
                 <CartPopover onClose={handlePopoverClose} anchorEl={anchorEl} />
-              </div>
+              </div>}
             </Box>
           </Box>
         </Box>
