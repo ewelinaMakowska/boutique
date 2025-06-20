@@ -28,13 +28,16 @@ const CustomPagination = ({ currentPage, totalPages }: CustomPaginationProps) =>
   }
 
   return (
-    <Pagination
-      count={Number(totalPages)}
-      page={intPage}
-      shape="rounded"
-      onChange={changePage}
-      className={styles['pagination']}
-    />
+    <div className={styles['pagination-wrapper']}>
+      <Pagination
+        count={Number(totalPages)}
+        page={intPage}
+        shape="rounded"
+        onChange={changePage}
+        className={styles['pagination']}
+        size="small"
+      />
+    </div>
   )
 }
 
