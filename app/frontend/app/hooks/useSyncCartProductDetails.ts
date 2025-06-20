@@ -17,10 +17,13 @@ export function useSyncCartProductDetails(cartState: CartState) {
   )
 
   useEffect(() => {
-    if (cartState.items.length === 0) dispatch(setItemsDetails([]))
+    if (cartState.items.length === 0) {
+      dispatch(setItemsDetails([]))
+      return
+    }
 
     const currentPatternsIds = Array.from(
-      new Set(cartState.items.map((item) => item.productPatternId))
+      new Set(cartState.items.map((item) => item.productPatternId.toString()))
     ).sort()
     const prevPatternsIds = prevPatternsIdsRef.current
 
@@ -28,12 +31,26 @@ export function useSyncCartProductDetails(cartState: CartState) {
       currentPatternsIds.length !== prevPatternsIds.length ||
       currentPatternsIds.some((id, idx) => id !== prevPatternsIds[idx])
 
-    if (patternsIdsChanged && currentPatternsIds.length > 0) dispatch(fetchProductsDetails())
-
     prevPatternsIdsRef.current = [...currentPatternsIds]
 
-    if (!patternsIdsChanged && cartState.items.length > 0 && cartState.itemsDetails.length > 0) {
-      const newDetails = transformItemsDetailsToMatchItems(cartState.items, cartState.itemsDetails)
+    if (patternsIdsChanged) {
+      dispatch(fetchProductsDetails())
+      return
+    }
+
+    const allProductsCovered = cartState.items.every((item) =>
+      cartState.itemsDetails.some(
+        (detail) =>
+          detail.pattern.id.toString() === item.productPatternId.toString() &&
+          detail.products.some((p) => p.id.toString() === item.productId.toString())
+      )
+    )
+
+    if (allProductsCovered && cartState.itemsDetails.length > 0) {
+      const newDetails = transformItemsDetailsToMatchItems(
+        cartState.items,
+        cartState.itemsDetails
+      )
       dispatch(setItemsDetails(newDetails))
     }
   }, [cartState.items])
@@ -47,7 +64,7 @@ export function useSyncCartProductDetails(cartState: CartState) {
           setDataInconsistency(data.length !== cartState.items.length)
           dispatch(setItemsDetailsLoadingError(false))
         })
-        .catch((error) => {
+        .catch(() => {
           dispatch(setItemsDetailsLoadingError(true))
         })
     }
