@@ -19,7 +19,7 @@ const CartSummaryTable = ({
 }: CartSummaryTableInterface) => {
   const rows = [
     { name: 'Suma częściowa', amount: partialSum },
-    { name: 'Szacowany koszt wysyłki', amount: estimatedCostOfDelivery },
+    //{ name: 'Szacowany koszt wysyłki', amount: estimatedCostOfDelivery },
   ]
   return (
     <div className={styles['summary-wrapper']}>
