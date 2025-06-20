@@ -7,6 +7,7 @@ import styles from './Cart.module.scss'
 import Popover from '@mui/material/Popover'
 import { CartState } from '../../types/CartTypes'
 import CircularLoader from '../CircularLoader'
+import { useTheme, useMediaQuery } from '@mui/material'
 
 interface CartPopoverProps {
   onClose: (event: React.MouseEvent<HTMLElement>) => void
@@ -15,6 +16,9 @@ interface CartPopoverProps {
 
 const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart: CartState = useSelector((state: RootState) => state.cart)
+  
+  const theme = useTheme()
+  const isExtraSmallScreen = useMediaQuery(theme.breakpoints.only('xs'))
 
   const dataInconsistency = (cart.items?.length ?? 0) !== (cart.itemsDetails?.length ?? 0)
   const showErrorInfo =
@@ -29,7 +33,7 @@ const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   return (
     <Popover
       id="cart-popover"
-      open={cart.showCartPopover}
+      open={cart.showCartPopover && !isExtraSmallScreen}
       anchorEl={anchorEl}
       onClose={onClose}
       className={styles['wrapper']}
