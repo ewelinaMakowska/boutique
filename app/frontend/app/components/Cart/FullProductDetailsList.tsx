@@ -1,7 +1,7 @@
 import ProductDetails from '../../models/ProductDetails'
 import { useLang } from '../../contexts/LangContext'
 import styles from './Cart.module.scss'
-import { Divider } from '@mui/material'
+import { Divider, useTheme, useMediaQuery } from '@mui/material'
 import ProductIllustration from '../Product/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
 import QuantityDisplayAdderRemover from '../QuantityDisplayAdderRemover/QuantityDisplayAdderRemover'
@@ -19,12 +19,19 @@ const FullProductDetailsList = ({ products }: FullProductDetailsListInterface) =
   const cart: CartState = useSelector((state: RootState) => state.cart)
   const loading = cart.itemsDetailsLoading
 
+  const theme = useTheme()
+  const isSmallScreen = useMediaQuery(theme.breakpoints.only('xs'))
+
+  const detailsDivClasses = isSmallScreen 
+    ? [styles['details'], styles['details--large'], styles['details-xs']] .join(' ')
+    : [styles['details'], styles['details--large']] .join(' ')
+
   if (loading || !products || !products.length) return null
   return (
     <div className={styles['details__wrapper']}>
       {products.map((p) => (
         <div key={p.product.id} className={styles['details__item-wrapper']}>
-          <div className={[styles['details'], styles['details--large']].join(' ')}>
+          <div className={detailsDivClasses}>
             <div className={styles['illustration']}>
               <ProductIllustration
                 imageUrl={p.productPattern.image}

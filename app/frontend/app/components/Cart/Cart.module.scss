@@ -92,6 +92,35 @@
   }
 }
 
+.details-xs {
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 10px;
+  padding-bottom: 6px;
+
+  .illustration {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .details__data {
+    gap: 1rem;
+
+    .data-info-wrapper {
+      .name {
+        display: block;
+        margin-bottom: 10px;
+      }
+    }
+
+    .price {
+      span {
+        font-size: 17px !important;
+      }
+    }
+  }
+}
+
 .cart-btns-wrapper {
   display: flex;
   flex-direction: column;
