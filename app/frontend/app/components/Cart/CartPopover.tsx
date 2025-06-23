@@ -16,7 +16,7 @@ interface CartPopoverProps {
 
 const CartPopover = ({ onClose, anchorEl }: CartPopoverProps) => {
   const cart: CartState = useSelector((state: RootState) => state.cart)
-  
+
   const theme = useTheme()
   const isExtraSmallScreen = useMediaQuery(theme.breakpoints.only('xs'))
 

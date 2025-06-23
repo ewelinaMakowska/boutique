@@ -47,10 +47,7 @@ export function useSyncCartProductDetails(cartState: CartState) {
     )
 
     if (allProductsCovered && cartState.itemsDetails.length > 0) {
-      const newDetails = transformItemsDetailsToMatchItems(
-        cartState.items,
-        cartState.itemsDetails
-      )
+      const newDetails = transformItemsDetailsToMatchItems(cartState.items, cartState.itemsDetails)
       dispatch(setItemsDetails(newDetails))
     }
   }, [cartState.items])

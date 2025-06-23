@@ -31,10 +31,11 @@ const ProductIndexTemplate = ({
   sortOptions,
   filtersData,
 }: ProductIndexTemplateProps) => {
-
   return (
     <Grid container spacing={2} className="page-container">
-      <Grid size={12}><h1>{title}</h1></Grid>
+      <Grid size={12}>
+        <h1>{title}</h1>
+      </Grid>
       <Grid size={12}>
         <div className={styles['filters-and-sort-wrapper']}>
           <FiltersContainer filtersData={filtersData} loadingError={!filtersData} />
@@ -49,7 +50,10 @@ const ProductIndexTemplate = ({
         <>
           <ProductList products={products} />
           <Grid size={12}>
-            <CustomPagination currentPage={Number(currentPage) || 1} totalPages={Number(totalPages)} />
+            <CustomPagination
+              currentPage={Number(currentPage) || 1}
+              totalPages={Number(totalPages)}
+            />
           </Grid>
         </>
       )}

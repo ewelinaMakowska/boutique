@@ -39,7 +39,7 @@ export const transformItemsDetailsToMatchItems = (
       (cid) => cid.pattern.id.toString() === ct.productPatternId.toString()
     )
     const product = detailsObj?.products.find((p) => p.id.toString() === ct.productId.toString())
- 
+
     const finalProduct = {
       ...product,
       id: product.id.toString(),

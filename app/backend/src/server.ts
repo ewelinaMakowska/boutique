@@ -12,7 +12,7 @@ app.use(
     origin: process.env.FRONTEND_URL,
     methods: ['GET', 'POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Accept'],
-  })
+  }),
 )
 app.use(helmet())
 app.use(rateLimit)
