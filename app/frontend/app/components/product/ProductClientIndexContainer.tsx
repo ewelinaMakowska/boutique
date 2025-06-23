@@ -18,7 +18,7 @@ const ProductClientIndexContainer = ({
   pageTitle,
   sortOptions,
 }: ProductClientIndexProps) => {
-  const [intProducts, setintProducts] = useState(initialResponse?.data)
+  const [intProducts, setIntProducts] = useState(initialResponse?.data)
   const [intTotalPages, setIntTotalPages] = useState(initialResponse?.pagination?.totalPages)
 
   const loaded = Array.isArray(initialResponse?.data)
@@ -31,7 +31,7 @@ const ProductClientIndexContainer = ({
   const filters: Filters | null = initialFiltersData ? new Filters(initialFiltersData.data) : null
 
   useEffect(() => {
-    setintProducts(initialResponse?.data)
+    setIntProducts(initialResponse?.data)
     setIntTotalPages(initialResponse?.pagination?.totalPages)
   }, [initialResponse])
 
