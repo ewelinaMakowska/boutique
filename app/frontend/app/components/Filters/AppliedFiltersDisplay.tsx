@@ -7,14 +7,16 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import styles from './Filters.module.scss'
 import { withCapitalLetter } from '../../utils/common'
 import Filters from '../../models/Filters'
+import { initialFiltersData } from '../../types/FiltersTypes'
 
 interface AppliedFiltersDisplayProps {
-  filters: Filters
+  filtersData: initialFiltersData
 }
 
 type FilterEntry = [string, string]
 
-const AppliedFiltersDisplay = ({ filters }: AppliedFiltersDisplayProps) => {
+const AppliedFiltersDisplay = ({ filtersData }: AppliedFiltersDisplayProps) => {
+  const filters = new Filters(filtersData)
   const searchParams = useSearchParams()
   const router = useRouter()
   const lang = useLang()

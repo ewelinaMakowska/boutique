@@ -4,18 +4,21 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { areObjectsDifferent } from '../../utils/common'
 import FiltersView from './FiltersView'
-import { CurrentFilters, IFiltersClass, Filter } from '../../types/FiltersTypes'
+import { CurrentFilters, IFiltersClass, Filter, initialFiltersData } from '../../types/FiltersTypes'
+import Filters from '../../models/Filters'
 
 interface FiltersProps {
-  filters: IFiltersClass
+  filtersData: initialFiltersData
   loadingError: boolean
 }
 
-const FiltersContainer = ({ filters, loadingError }: FiltersProps) => {
+const FiltersContainer = ({ filtersData, loadingError }: FiltersProps) => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
   const [open, setOpen] = useState(false)
+
+  const filters: IFiltersClass = new Filters(filtersData)
 
   const availableFilters: Array<string> = filters ? filters.allFiltersNames : []
   const filtersConfig: Filter = filters ? filters.filtersUiBase : {}

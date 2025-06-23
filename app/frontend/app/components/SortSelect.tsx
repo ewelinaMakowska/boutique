@@ -1,4 +1,4 @@
-'use-client'
+'use client'
 
 import { FormControl, Select, MenuItem, useMediaQuery, useTheme } from '@mui/material'
 import { useRouter, useSearchParams } from 'next/navigation'
