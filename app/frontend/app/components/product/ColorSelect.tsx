@@ -13,7 +13,15 @@ interface ColorSelectProps {
 
 const ColorSelect = ({ colorOpts, selectedColorFromURL }: ColorSelectProps) => {
   const lang = useLang()
-  const handleColorChoice = () => {}
+
+  const handleColorChoice = (event: SelectChangeEvent<unknown>) => {
+    const selectedColor = event.target.value as string
+
+    const params = new URLSearchParams(window.location.search)
+    params.set('color', selectedColor)
+    params.delete('size')
+    window.location.search = params.toString()
+  }
 
   return (
     <div style={{ marginTop: '30px' }}>
@@ -26,20 +34,18 @@ const ColorSelect = ({ colorOpts, selectedColorFromURL }: ColorSelectProps) => {
           label="Wybierz kolor"
           onChange={handleColorChoice}
         >
-          {colorOpts.map((opt, i) => {
-            return (
-              <MenuItem value={opt.value} key={i} disabled={!opt.available}>
-                <div className={styles['option']}>
-                  <p className={styles['option__text']}>{lang.t(opt.value)}</p>
-                  <div className={styles['option__description-wrapper']}>
-                    <p className={styles['option__description']}>
-                      {opt.available ? 'dostępny' : 'niedostępny'}
-                    </p>
-                  </div>
+          {colorOpts.map((opt, i) => (
+            <MenuItem value={opt.value} key={i} disabled={!opt.available}>
+              <div className={styles['option']}>
+                <p className={styles['option__text']}>{lang.t(opt.value)}</p>
+                <div className={styles['option__description-wrapper']}>
+                  <p className={styles['option__description']}>
+                    {opt.available ? 'dostępny' : 'niedostępny'}
+                  </p>
                 </div>
-              </MenuItem>
-            )
-          })}
+              </div>
+            </MenuItem>
+          ))}
         </Select>
       </FormControl>
     </div>

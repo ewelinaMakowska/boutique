@@ -14,6 +14,16 @@ interface SizeSelectProps {
 
 const SizeSelect = ({ sizeOpts, selectedSizeFromURL, color }: SizeSelectProps) => {
   const lang = useLang()
+
+  const handleSizeChoice = (event: SelectChangeEvent<unknown>) => {
+    const selectedSize = event.target.value as string
+
+    const params = new URLSearchParams(window.location.search)
+    params.set('size', selectedSize)
+    if (color) params.set('color', color)
+    window.location.search = params.toString()
+  }
+
   const getAvailabilityMessage = (
     availabilityOfOption: boolean,
     additionalCriterion: string | null
@@ -27,8 +37,6 @@ const SizeSelect = ({ sizeOpts, selectedSizeFromURL, color }: SizeSelectProps) =
     }
   }
 
-  const handleSizeChoice = () => {}
-
   return (
     <div style={{ marginTop: '30px' }}>
       <FormControl fullWidth>
@@ -40,20 +48,18 @@ const SizeSelect = ({ sizeOpts, selectedSizeFromURL, color }: SizeSelectProps) =
           label="Wybierz rozmiar"
           onChange={handleSizeChoice}
         >
-          {sizeOpts.map((opt, i) => {
-            return (
-              <MenuItem value={opt.value.toLowerCase()} key={i} disabled={!opt.available}>
-                <div className={styles['option']}>
-                  <p className={styles['option__text']}>{opt.value}</p>
-                  <div className={styles['option__description-wrapper']}>
-                    <p className={styles['option__description']}>
-                      {getAvailabilityMessage(opt.available, color)}
-                    </p>
-                  </div>
+          {sizeOpts.map((opt, i) => (
+            <MenuItem value={opt.value.toLowerCase()} key={i} disabled={!opt.available}>
+              <div className={styles['option']}>
+                <p className={styles['option__text']}>{opt.value}</p>
+                <div className={styles['option__description-wrapper']}>
+                  <p className={styles['option__description']}>
+                    {getAvailabilityMessage(opt.available, color)}
+                  </p>
                 </div>
-              </MenuItem>
-            )
-          })}
+              </div>
+            </MenuItem>
+          ))}
         </Select>
       </FormControl>
     </div>
