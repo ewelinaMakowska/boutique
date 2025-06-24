@@ -2,7 +2,6 @@ import Grid from '@mui/material/Grid2'
 import FetchFailedErrorInfo from './FetchFailedErrorInfo'
 import NoProducts from './NoProducts'
 import ProductList from './ProductList'
-import styles from './ProductIndex.module.scss'
 import SortSelect from '../SortSelect'
 import FiltersContainer from '../Filters/FiltersContainer'
 import AppliedFiltersDisplay from '../Filters/AppliedFiltersDisplay'
@@ -37,10 +36,10 @@ const ProductIndexTemplate = ({
         <h1>{title}</h1>
       </Grid>
       <Grid size={12}>
-        <div className={styles['filters-and-sort-wrapper']}>
+        <div className='filters-and-sort-wrapper'>
           <FiltersContainer filtersData={filtersData} loadingError={!filtersData} />
           <AppliedFiltersDisplay filtersData={filtersData} />
-          <div className={styles['w-100']}>
+          <div className='sort-select-wrapper'>
             <SortSelect defaultValue={' '} currentSort={currentSort} sortOptions={sortOptions} />
           </div>
         </div>
