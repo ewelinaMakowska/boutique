@@ -1,3 +1,5 @@
+'use client'
+
 import { FormControl, InputLabel, Select, MenuItem } from '@mui/material'
 import { SelectChangeEvent } from '@mui/material'
 import { useLang } from '../../contexts/LangContext'

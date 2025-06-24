@@ -1,5 +1,3 @@
-'use client'
-
 interface ProductStockProps {
   stock: number
 }
