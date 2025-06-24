@@ -7,7 +7,7 @@ import ProductAdder from './ProductAdder/ProductAdder'
 import { Divider } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
-import ClientProviders from '../ClientProviders'
+import ClientProviders from '../../contexts/ClientProviders'
 
 interface ProductViewProps {
   productPattern: any

@@ -1,6 +1,6 @@
 'use client'
 
-import ClientProviders from '../components/ClientProviders'
+import ClientProviders from '../contexts/ClientProviders'
 import dynamic from 'next/dynamic'
 
 const CartClientPage = dynamic(() => import('../components/Cart/CartClientPage'), {

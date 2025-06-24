@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Navbar from './components/Navbar/Navbar'
-import ClientProviders from './components/ClientProviders'
+import ClientProviders from './contexts/ClientProviders'
 import CustomBreadcrumbs from './components/CustomBreadcrumbs/CustomBreadcrumbs'
 import Footer from './components/Footer/Footer'
 import '../styles/globals.scss'

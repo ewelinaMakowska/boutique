@@ -1,6 +1,6 @@
 'use server'
 
-import ClientProviders from '../components/ClientProviders'
+import ClientProviders from '../contexts/ClientProviders'
 import CheckoutClientContainer from '../components/Checkout/CheckoutClientContainer'
 
 const CheckoutPage = () => {
