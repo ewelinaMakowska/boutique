@@ -7,15 +7,11 @@ import CssBaseline from '@mui/material/CssBaseline'
 import { Provider } from 'react-redux'
 import store from '../store/store'
 import InnerClientLayout from '../InnerClientLayout'
-
-const theme = createTheme({
-  palette: {
-    primary: { main: '#8200ff' },
-    secondary: { main: '#dc004e' },
-  },
-})
+import themeData from './themeData'
 
 export default function ClientProviders({ children }: { children: React.ReactNode }) {
+  const theme = createTheme(themeData)
+
   return (
     <Provider store={store}>
       <CacheProvider value={clientSideEmotionCache}>
