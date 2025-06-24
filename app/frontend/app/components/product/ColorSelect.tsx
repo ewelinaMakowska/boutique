@@ -8,12 +8,12 @@ import styles from './OptionSelect.module.scss'
 
 interface ColorSelectProps {
   colorOpts: Array<OptionInterface>
-  handleColorChoice: (event: SelectChangeEvent<unknown>) => void
   selectedColorFromURL: string
 }
 
-const ColorSelect = ({ colorOpts, handleColorChoice, selectedColorFromURL }: ColorSelectProps) => {
+const ColorSelect = ({ colorOpts, selectedColorFromURL }: ColorSelectProps) => {
   const lang = useLang()
+  const handleColorChoice = () => {}
 
   return (
     <div style={{ marginTop: '30px' }}>

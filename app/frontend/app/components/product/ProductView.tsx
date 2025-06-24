@@ -7,107 +7,88 @@ import ProductAdder from './ProductAdder/ProductAdder'
 import { Divider } from '@mui/material'
 import Grid from '@mui/material/Grid2'
 import styles from './ProductView.module.scss'
-import { SelectChangeEvent } from '@mui/material'
-import { ProductInterface } from '../../models/Product'
-import ProductPattern from '../../models/ProductPattern'
+import ClientProviders from '../ClientProviders'
 
 interface ProductViewProps {
-  productPattern: ProductPattern
-  product: ProductInterface
-  handleSizeChoice: (event: SelectChangeEvent<unknown>) => void
-  selectedSizeFromURL: string
-  handleColorChoice: (event: SelectChangeEvent<unknown>) => void
-  selectedColorFromURL: string
+  productPattern: any
+  product: any
+  selectedColorFromURL: string | null
+  selectedSizeFromURL: string | null
 }
 
 const ProductView = ({
   productPattern,
   product,
-  handleSizeChoice,
-  selectedSizeFromURL,
-  handleColorChoice,
   selectedColorFromURL,
+  selectedSizeFromURL,
 }: ProductViewProps) => {
-  const neededAndKnownVariant: boolean =
-    productPattern.priceDependentOnVariant() && product !== null && !!product.id
-  const showPrice: boolean = !productPattern.priceDependentOnVariant() || neededAndKnownVariant
+  const neededAndKnownVariant =
+    productPattern.priceDependentOnVariant && product !== null && !!product.id
+  const showPrice = !productPattern.priceDependentOnVariant || neededAndKnownVariant
 
   return (
     <div>
-      {productPattern ? (
-        <Grid container spacing={2} className={styles['page-container']}>
-          <Grid size={12}>
-            <h1>{productPattern.name}</h1>
+      <Grid container spacing={2} className={styles['page-container']}>
+        <Grid size={12}>
+          <h1>{productPattern.name}</h1>
+        </Grid>
+
+        <Grid container spacing={2} size={12}>
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <ProductIllustration
+              imageUrl={productPattern.image}
+              available={productPattern.isAvailable}
+              novelty={productPattern.isNovelty}
+            />
           </Grid>
 
-          <Grid container spacing={2} size={12}>
-            <Grid size={{ xs: 12, lg: 6 }}>
-              <ProductIllustration
-                imageUrl={productPattern.image}
-                available={productPattern.isAvailable}
-                novelty={productPattern.isNovelty}
-              />
-            </Grid>
-
-            <Grid size={{ xs: 12, lg: 6 }}>
-              <div className={styles['right-col-wrapper']}>
-                <div className={styles['price-wrapper']}>
-                  {showPrice ? (
-                    <MoneyDisplay amount={productPattern.variantPrice(product?.id)} />
-                  ) : (
-                    <p>
-                      Cena tego produktu może różnić się w zależności od konkretnego wariantu.
-                      Wybierz wariant produktu, aby zobaczyć cenę.
-                    </p>
-                  )}
-                </div>
-
-                {productPattern.isAvailable && !productPattern.isMonoSizedAndMonoColor && (
-                  <Divider />
-                )}
-
-                {productPattern.hasMultipleColorOpts && (
-                  <ColorSelect
-                    colorOpts={productPattern.colorOpts}
-                    handleColorChoice={handleColorChoice}
-                    selectedColorFromURL={selectedColorFromURL}
-                  />
-                )}
-
-                {productPattern.hasMultipleSizeOpts && (
-                  <SizeSelect
-                    sizeOpts={productPattern.sizeOpts}
-                    handleSizeChoice={handleSizeChoice}
-                    selectedSizeFromURL={selectedSizeFromURL}
-                    color={selectedColorFromURL}
-                  />
-                )}
-
-                {product !== null && <ProductStock stock={product.stock || 0} />}
-
-                <Divider className={styles['margin-top']} />
-
-                <ProductAdder product={product} />
-
-                <Divider />
-
-                {productPattern.description && (
-                  <div
-                    dangerouslySetInnerHTML={{ __html: productPattern.description }}
-                    style={{ marginTop: '30px' }}
-                  ></div>
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <div className={styles['right-col-wrapper']}>
+              <div className={styles['price-wrapper']}>
+                {showPrice ? (
+                  <MoneyDisplay amount={productPattern.variantPrice(product?.id)} />
+                ) : (
+                  <p>
+                    Cena tego produktu może różnić się w zależności od wariantu. Wybierz wariant, aby zobaczyć cenę.
+                  </p>
                 )}
               </div>
-            </Grid>
+
+              {productPattern.isAvailable && !productPattern.isMonoSizedAndMonoColor && <Divider />}
+
+              {productPattern.hasMultipleColorOpts && (
+                <ColorSelect
+                  colorOpts={productPattern.colorOpts}
+                  selectedColorFromURL={selectedColorFromURL}
+                />
+              )}
+
+              {productPattern.hasMultipleSizeOpts && (
+                <SizeSelect
+                  sizeOpts={productPattern.sizeOpts}
+                  selectedSizeFromURL={selectedSizeFromURL}
+                  color={selectedColorFromURL}
+                />
+              )}
+
+              {product !== null && <ProductStock stock={product.stock || 0} />}
+              <Divider className={styles['margin-top']} />
+
+              <ClientProviders>
+                <ProductAdder product={product} />
+              </ClientProviders>
+              <Divider />
+
+              {productPattern.description && (
+                <div
+                  dangerouslySetInnerHTML={{ __html: productPattern.description }}
+                  style={{ marginTop: '30px' }}
+                />
+              )}
+            </div>
           </Grid>
         </Grid>
-      ) : (
-        <Grid container spacing={2}>
-          <Grid size={12} sx={{ textAlign: 'center' }}>
-            <p>Nie znaleziono produktu o podanym numerze ID.</p>
-          </Grid>
-        </Grid>
-      )}
+      </Grid>
     </div>
   )
 }

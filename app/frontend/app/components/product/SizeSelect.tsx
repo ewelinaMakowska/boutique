@@ -8,14 +8,12 @@ import styles from './OptionSelect.module.scss'
 
 interface SizeSelectProps {
   sizeOpts: Array<OptionInterface>
-  handleSizeChoice: (event: SelectChangeEvent<unknown>) => void
   selectedSizeFromURL: string
   color?: string | null
 }
 
 const SizeSelect = ({
   sizeOpts,
-  handleSizeChoice,
   selectedSizeFromURL,
   color,
 }: SizeSelectProps) => {
@@ -32,6 +30,8 @@ const SizeSelect = ({
         : `niedostępny dla koloru ${lang.t(color)}`
     }
   }
+
+  const handleSizeChoice = () => {}
 
   return (
     <div style={{ marginTop: '30px' }}>
