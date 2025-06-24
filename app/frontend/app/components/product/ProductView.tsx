@@ -49,7 +49,8 @@ const ProductView = ({
                   <MoneyDisplay amount={productPattern.variantPrice(product?.id)} />
                 ) : (
                   <p>
-                    Cena tego produktu może różnić się w zależności od wariantu. Wybierz wariant, aby zobaczyć cenę.
+                    Cena tego produktu może różnić się w zależności od wariantu. Wybierz wariant,
+                    aby zobaczyć cenę.
                   </p>
                 )}
               </div>

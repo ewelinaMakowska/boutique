@@ -12,11 +12,7 @@ interface SizeSelectProps {
   color?: string | null
 }
 
-const SizeSelect = ({
-  sizeOpts,
-  selectedSizeFromURL,
-  color,
-}: SizeSelectProps) => {
+const SizeSelect = ({ sizeOpts, selectedSizeFromURL, color }: SizeSelectProps) => {
   const lang = useLang()
   const getAvailabilityMessage = (
     availabilityOfOption: boolean,

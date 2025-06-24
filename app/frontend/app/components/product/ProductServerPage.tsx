@@ -56,13 +56,13 @@ export default async function ProductServerPage({
   const selectedColor = initialQueryParams.color || null
   const selectedSize = initialQueryParams.size || null
 
-
-  const currentProduct = productPattern.products.find((p) => {
-    return (
-      (!productPattern.definingAttrs.includes('color') || p.color === selectedColor) &&
-      (!productPattern.definingAttrs.includes('size') || p.size === selectedSize)
-    )
-  }) || null
+  const currentProduct =
+    productPattern.products.find((p) => {
+      return (
+        (!productPattern.definingAttrs.includes('color') || p.color === selectedColor) &&
+        (!productPattern.definingAttrs.includes('size') || p.size === selectedSize)
+      )
+    }) || null
 
   return (
     <ProductView
