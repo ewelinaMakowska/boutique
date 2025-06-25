@@ -3,8 +3,8 @@ import FetchFailedErrorInfo from './FetchFailedErrorInfo'
 import NoProducts from './NoProducts'
 import ProductList from './ProductList'
 import SortSelect from '../SortSelect'
-import FiltersContainer from '../Filters/FiltersContainer'
-import AppliedFiltersDisplay from '../Filters/AppliedFiltersDisplay'
+import FiltersContainer from '../FiltersC/FiltersContainer'
+import AppliedFiltersDisplay from '../FiltersC/AppliedFiltersDisplay'
 import CustomPagination from '../CustomPagination/CustomPagination'
 
 interface ProductIndexTemplateProps {
