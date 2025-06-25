@@ -11,6 +11,10 @@
       secondary: { main: '#dc004e' },
     }
  }
+
+ export const additionalData = {
+  primaryHover: 'rgb(91, 0, 178)'
+ }
  
  export default themeData
 

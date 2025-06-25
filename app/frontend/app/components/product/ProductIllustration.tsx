@@ -23,8 +23,8 @@ const ProductIllustration = ({
 
   return (
     <div className={styles['illst-wrapper']}>
-      {!hideBadges && !available && <CustomChip text="Produkt wyprzedany" color="default" />}
-      {!hideBadges && available && novelty && <CustomChip text="Nowość" />}
+      {!hideBadges && !available && <CustomChip text="Produkt wyprzedany" color="default" sxBgColor='primary' />}
+      {!hideBadges && available && novelty && <CustomChip text="Nowość" sxBgColor='primary' />}
 
       <div className={styles['illst-inner-wrapper']} style={innerWrapperStyles}>
         {imageUrl ? (
