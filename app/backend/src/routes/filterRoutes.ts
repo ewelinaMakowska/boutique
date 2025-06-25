@@ -1,8 +1,8 @@
-const express = require('express')
-const { getAllFilters } = require('../controllers/filterController')
+import express from 'express'
+import { getAllFilters } from '../controllers/filterController'
 
 const router = express.Router()
 
 router.get('/', getAllFilters)
 
-module.exports = router
+export default router
