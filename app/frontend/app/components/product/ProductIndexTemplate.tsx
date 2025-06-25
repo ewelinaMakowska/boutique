@@ -36,10 +36,10 @@ const ProductIndexTemplate = ({
         <h1>{title}</h1>
       </Grid>
       <Grid size={12}>
-        <div className='filters-and-sort-wrapper'>
+        <div className="filters-and-sort-wrapper">
           <FiltersContainer filtersData={filtersData} loadingError={!filtersData} />
           <AppliedFiltersDisplay filtersData={filtersData} />
-          <div className='sort-select-wrapper'>
+          <div className="sort-select-wrapper">
             <SortSelect defaultValue={' '} currentSort={currentSort} sortOptions={sortOptions} />
           </div>
         </div>

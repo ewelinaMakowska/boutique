@@ -40,8 +40,10 @@ const ProductThumb = ({
     <Link href={`${categoryUrlSegment(categoryId)}/${id}`} className={styles['thumb']}>
       <div>
         <div className={styles['image-wrapper']}>
-          {novelty && !isOutOfStock && <CustomChip text="Nowość" sxBgColor='primary' />}
-          {isOutOfStock && <CustomChip text="Produkt wyprzedany" color="default" sxBgColor='primary' />}
+          {novelty && !isOutOfStock && <CustomChip text="Nowość" sxBgColor="primary" />}
+          {isOutOfStock && (
+            <CustomChip text="Produkt wyprzedany" color="default" sxBgColor="primary" />
+          )}
 
           {image ? (
             <div className={styles['image-wrapper']}>

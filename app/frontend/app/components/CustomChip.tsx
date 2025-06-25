@@ -9,7 +9,13 @@ interface CustomChipProps {
   sxColor?: string
 }
 
-const CustomChip = ({ text, color = 'primary', sxBgColor, sxColor, sxHoverColor }: CustomChipProps) => {
+const CustomChip = ({
+  text,
+  color = 'primary',
+  sxBgColor,
+  sxColor,
+  sxHoverColor,
+}: CustomChipProps) => {
   const sxBase = {
     zIndex: 2,
     position: 'absolute',
@@ -22,21 +28,21 @@ const CustomChip = ({ text, color = 'primary', sxBgColor, sxColor, sxHoverColor 
   const determineSx = () => {
     if (!sxBgColor) return sxBase
     if (sxBgColor === 'primary') {
-       return {
+      return {
         ...sxBase,
         backgroundColor: themeData.palette.primary.main,
-        color: '#ffffff',        
+        color: '#ffffff',
         '&:hover': {
-          backgroundColor: additionalData.primaryHover
+          backgroundColor: additionalData.primaryHover,
         },
       }
     } else if (sxBgColor) {
       return {
         ...sxBase,
         backgroundColor: sxBgColor,
-        color: sxColor || '#fff',        
+        color: sxColor || '#fff',
         '&:hover': {
-          backgroundColor: sxHoverColor
+          backgroundColor: sxHoverColor,
         },
       }
     }
@@ -44,12 +50,6 @@ const CustomChip = ({ text, color = 'primary', sxBgColor, sxColor, sxHoverColor 
 
   const sx = determineSx()
 
-  return (
-    <Chip
-      label={text}
-      color={color}
-      sx={sx}
-    />
-  )
+  return <Chip label={text} color={color} sx={sx} />
 }
 export default CustomChip
