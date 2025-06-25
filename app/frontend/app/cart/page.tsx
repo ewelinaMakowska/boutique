@@ -7,7 +7,7 @@ const CartClientPage = dynamic(() => import('../components/Cart/CartClientPage')
   ssr: false,
 })
 
-const CartServerPage = () => {
+const CartPage = () => {
   return (
     <ClientProviders>
       <CartClientPage />
@@ -15,4 +15,4 @@ const CartServerPage = () => {
   )
 }
 
-export default CartServerPage
+export default CartPage
