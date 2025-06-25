@@ -35,24 +35,23 @@
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.57.0",
     "react-redux": "^9.2.0",
-    "yup": "^1.6.1"
-  },
-  "devDependencies": {
+    "sass": "^1.85.0",
+    "typescript": "^5.0.0",
     "@types/node": "^20.19.1",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
-    "@typescript-eslint/eslint-plugin": "6.19.1",
-    "@typescript-eslint/parser": "6.19.1",
+    "node-sass": "^9.0.0",
+    "globals": "^15.15.0"
+  },
+  "devDependencies": {
     "eslint": "8.56.0",
     "eslint-config-next": "13.2.1",
     "eslint-config-prettier": "^10.1.2",
     "eslint-plugin-prettier": "^5.2.6",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
-    "globals": "^15.15.0",
-    "node-sass": "^9.0.0",
     "prettier": "^3.5.3",
-    "sass": "^1.85.0",
-    "typescript": "^5.0.0"
+    "@typescript-eslint/eslint-plugin": "6.19.1",
+    "@typescript-eslint/parser": "6.19.1"
   }
 }
