@@ -55,7 +55,6 @@ const ProductAdder = ({ product }: ProductAdderProps) => {
   }
 
   const handleAddToCart = (event) => {
-    console.log('add to cart', event, typeof event)
     dispatch(
       addToCart({
         productId: product.id,

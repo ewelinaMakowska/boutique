@@ -196,7 +196,6 @@ export default class Order {
   }
 
   deserializeRawProducts(rawProducts: Array<RawProductDetails>) {
-    console.log('rawProds', rawProducts)
     this.products = rawProducts.map((p) => {
       const details = new ProductDetails(p.product, p.products, p.pattern, p.quantity)
       return {

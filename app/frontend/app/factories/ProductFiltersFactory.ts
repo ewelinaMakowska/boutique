@@ -10,7 +10,6 @@ export const getFiltersData = async (categoryId: string) => {
     const res = await ReqSender.sendGet('products/options', params)
     return res
   } catch (error) {
-    console.log(error)
   }
 }
 
@@ -25,7 +24,6 @@ export const createFilters = async (categoryId: string) => {
       filtersLoadingError: false,
     }
   } catch (error) {
-    console.log('Nie udało się stworzyć filtrów', error)
     return {
       initialFiltersData: null,
       filters: null,

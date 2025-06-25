@@ -96,7 +96,6 @@ export const parseJson = (input: string): unknown => {
   try {
     return JSON.parse(input)
   } catch (error) {
-    console.log(error)
   }
   return input
 }

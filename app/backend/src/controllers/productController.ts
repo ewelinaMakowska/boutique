@@ -86,7 +86,6 @@ export const getProductPatterns = async (
   req: Request<{}, {}, {}, FullQuery>,
   res: Response,
 ) => {
-  console.log('📍 Endpoint: /products (product patterns)')
   const requiredParams: ParamRules = {
     sort: availableSortOpts,
     page: availablePages,
@@ -136,7 +135,6 @@ export const getProductsDetails = async (
   req: Request<{}, {}, {}, { ids: string }>,
   res: Response,
 ) => {
-  console.log('📍 Endpoint: /products/details (product patterns)')
   const requiredParams: ParamRules = {
     ids: 'integers',
   }
@@ -173,8 +171,6 @@ export const getProductPattern = async (
   req: Request<{ id: string }>,
   res: Response,
 ) => {
-  console.log('📍 Endpoint: /products/:id')
-
   const requiredParams: ParamRules = { id: 'integers' }
   const permittedParams: ParamRules = { ...requiredParams }
 
@@ -211,8 +207,6 @@ export const getProductOptions = async (
   req: Request<{}, {}, {}, { category_id?: string }>,
   res: Response,
 ) => {
-  console.log('📍 Endpoint: /productOptions', req.query)
-
   const requiredParams: ParamRules = { category_id: 'integers' }
   const permittedParams: ParamRules = { ...requiredParams }
 
@@ -256,8 +250,6 @@ export const getProductStock = async (
   req: Request<{ productPatternId: string; size: string }>,
   res: Response,
 ) => {
-  console.log('📍 Endpoint: /productStock', req.query)
-
   const requiredParams: ParamRules = {
     product_pattern_id: 'integers',
   }

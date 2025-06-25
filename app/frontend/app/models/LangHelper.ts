@@ -32,9 +32,7 @@ export default class LangHelper {
           textPl: el.textPl,
         }
       }
-    } catch (error) {
-      console.log(error)
-    }
+    } catch (error) {}
   }
 
   t(key: string, capitalize = false): string {

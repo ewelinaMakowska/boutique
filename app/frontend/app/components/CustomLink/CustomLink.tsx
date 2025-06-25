@@ -24,7 +24,6 @@ const CustomLink = ({ text, url, disabled, styles, className }: LinkProps) => {
   const handleClick = (event) => {
     if (intDisabled) {
       event.preventDefault()
-      console.log('disabled link clicked')
     }
   }
 

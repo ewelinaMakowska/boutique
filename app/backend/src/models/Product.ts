@@ -126,8 +126,6 @@ export class Product extends BaseModel {
     query: Record<string, any>,
   ): Promise<Array<Product>> {
     const { ids } = query
-
-    console.log('ids', ids)
     const idsArray = Array.isArray(ids) ? ids : [ids]
 
     try {
@@ -171,8 +169,6 @@ export class Product extends BaseModel {
   }
 
   static async verifyAndReserve(orderProducts: Array<OrderProduct>) {
-    console.log('Product.associations:', Object.keys(Product.associations))
-
     let transaction
     try {
       transaction = await sequelize.transaction()

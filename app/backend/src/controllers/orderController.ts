@@ -36,7 +36,6 @@ export const createNewOrder = async (
   req: NewOrderReqInterface,
   res: Response,
 ) => {
-  console.log('📍 Endpoint: /orders/new')
   const requiredParams = {
     products: { type: 'objects' as ParamType, allowNull: false },
     payment_method: availablePaymentMethods,

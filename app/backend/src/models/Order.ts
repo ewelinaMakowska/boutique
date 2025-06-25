@@ -193,7 +193,6 @@ export class Order extends BaseModel {
       await transaction.commit()
       return newOrder
     } catch (error) {
-      console.log(error)
       await transaction.rollback()
       throw error
     }
@@ -202,9 +201,7 @@ export class Order extends BaseModel {
   static async destroyCreatedOrder(createdOrder: Order) {
     try {
       await createdOrder.destroy()
-      console.log('🗑️ Zamówienie usunięte po błędzie')
     } catch (destroyError) {
-      console.error('⚠️ Błąd podczas usuwania zamówienia:', destroyError)
     }
   }
 }

@@ -13,13 +13,10 @@ export default class ReqSender {
     const query = new URLSearchParams(params).toString()
     const url = `${baseUrl}/${endpoint}${query ? `?${query}` : ''}`
 
-    console.log('wysyłam req na url:', url)
-
     try {
       const res = await fetch(url, nextOpts)
       return await res.json()
     } catch (error) {
-      console.error('sendGet error:', error)
       return null
     }
   }
@@ -27,8 +24,6 @@ export default class ReqSender {
   static async sendGetClient(endpoint: string, params: Record<string, any> = {}) {
     const query = new URLSearchParams(params).toString()
     const url = `${baseUrlClient}/${endpoint}${query ? `?${query}` : ''}`
-
-    console.log('wysyłam req na url:', url)
 
     try {
       const res = await fetch(url)
@@ -41,7 +36,6 @@ export default class ReqSender {
 
   static async sendPostClient(endpoint: string, bodyData: string, headers: HeadersInit = {}) {
     const url = `${baseUrlClient}/${endpoint}`
-    console.log('wysyłam post req na url:', url)
 
     try {
       const res = await fetch(url, {
@@ -54,7 +48,6 @@ export default class ReqSender {
       })
       return await res.json()
     } catch (error) {
-      console.error('sendPost error:', error)
       return null
     }
   }

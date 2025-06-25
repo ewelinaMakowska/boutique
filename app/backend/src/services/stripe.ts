@@ -33,7 +33,6 @@ export const createNewSession = async (
     })
     return session //contains url to redirect user to
   } catch (error) {
-    console.log(error)
     throw error
   }
 }

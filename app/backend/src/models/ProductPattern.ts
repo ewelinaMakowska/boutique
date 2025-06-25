@@ -148,7 +148,6 @@ export class ProductPattern extends BaseModel {
           })
           return productPatternsWithProducts
         } catch (err) {
-          console.log(err)
         }
       }
       return data

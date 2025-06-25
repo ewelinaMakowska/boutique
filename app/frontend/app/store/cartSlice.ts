@@ -18,7 +18,6 @@ export const fetchProductsDetails = createAsyncThunk<
   void, //type of arguments
   { state: RootState }
 >('cart/fetchProductsDetails', async (_, { getState, rejectWithValue }) => {
-  console.log('fetchProductsDetails')
   try {
     const state = getState()
     const cartItems = state.cart.items

@@ -2,8 +2,6 @@ import { ProductPattern } from './models/ProductPattern'
 import { Product } from './models/Product'
 
 export async function updateEmptyStocks(product, options) {
-  console.log('update empty stocks fn 🚀')
-
   const productPattern = await ProductPattern.findByPk(
     product.productPatternId,
     {
