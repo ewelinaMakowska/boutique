@@ -1,5 +1,5 @@
 import ProductIndexServerPage from '../../components/Product/ProductIndexServerPage'
-import sortOptions from '../../config/sortOptions'
+import sortOptions from '../../data/sortOptions'
 
 export default async function ShoesPage(props) {
   return (

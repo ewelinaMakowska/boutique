@@ -7,7 +7,7 @@ import CssBaseline from '@mui/material/CssBaseline'
 import { Provider } from 'react-redux'
 import store from '../store/store'
 import InnerClientLayout from '../InnerClientLayout'
-import themeData from './themeData'
+import themeData from '../data/themeData'
 
 export default function ClientProviders({ children }: { children: React.ReactNode }) {
   const theme = createTheme(themeData)
