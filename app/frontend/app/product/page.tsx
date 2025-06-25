@@ -1,4 +1,4 @@
-import ProductNotFoundView from '../components/Product/ProductNotFound'
+import ProductNotFoundView from '../components/ProductC/ProductNotFound'
 
 const ProductNotFound = () => {
   return <ProductNotFoundView />

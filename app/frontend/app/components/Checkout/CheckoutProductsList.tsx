@@ -1,6 +1,6 @@
 import { useLang } from '../../contexts/LangContext'
 import styles from '../Cart/Cart.module.scss'
-import ProductIllustration from '../Product/ProductIllustration'
+import ProductIllustration from '../ProductC/ProductIllustration'
 import MoneyDisplay from '../MoneyDisplay'
 import { OrderProduct } from '../../types/OrderTypes'
 import ProductPattern from '../../models/ProductPattern'
