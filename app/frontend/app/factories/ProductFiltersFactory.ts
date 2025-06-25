@@ -9,8 +9,7 @@ export const getFiltersData = async (categoryId: string) => {
   try {
     const res = await ReqSender.sendGet('products/options', params)
     return res
-  } catch (error) {
-  }
+  } catch (error) {}
 }
 
 export const createFilters = async (categoryId: string) => {

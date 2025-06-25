@@ -95,8 +95,7 @@ export const parseArray = (
 export const parseJson = (input: string): unknown => {
   try {
     return JSON.parse(input)
-  } catch (error) {
-  }
+  } catch (error) {}
   return input
 }
 

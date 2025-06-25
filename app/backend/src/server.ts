@@ -35,4 +35,6 @@ app.use('/api/orders', orderRoutes)
 
 initAssociations()
 
-app.listen(5000, () => console.log(`Backend działa na ${process.env.BACKEND_URL}`))
+app.listen(5000, () =>
+  console.log(`Backend działa na ${process.env.BACKEND_URL}`),
+)

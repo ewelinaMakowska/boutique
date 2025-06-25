@@ -147,8 +147,7 @@ export class ProductPattern extends BaseModel {
             return pp
           })
           return productPatternsWithProducts
-        } catch (err) {
-        }
+        } catch (err) {}
       }
       return data
     } catch (error) {

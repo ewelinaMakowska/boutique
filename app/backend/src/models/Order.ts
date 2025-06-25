@@ -201,7 +201,6 @@ export class Order extends BaseModel {
   static async destroyCreatedOrder(createdOrder: Order) {
     try {
       await createdOrder.destroy()
-    } catch (destroyError) {
-    }
+    } catch (destroyError) {}
   }
 }
