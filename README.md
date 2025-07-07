@@ -37,8 +37,8 @@ To run the project using Docker:
 bash
 Kopiuj
 Edytuj
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone [https://github.com/ewelinaMakowska/boutique.git]
+cd boutique/app
 2. Create .env files in backend and frontend directories
 Create a .env file based on .env.example with your environment variables:
 
