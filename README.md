@@ -41,7 +41,9 @@ To run the project using Docker:
 git clone [https://github.com/ewelinaMakowska/boutique.git]
 cd boutique/app
 2. Create .env files in backend and frontend directories
+   
 env frontend
+
 NEXT_PUBLIC_API_URL=
  
 NEXT_PUBLIC_STRIPE_PUBLIC_KEY=
@@ -52,6 +54,7 @@ SERVER_API_URL=
 
 
 env backend
+
 BACKEND_URL=
 
 DB_DIALECT=
