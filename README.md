@@ -5,6 +5,7 @@ It allows users to browse products, place orders, and pay securely via Stripe.
 ⚠️ This project focuses solely on the customer-facing experience — it does not include store management tools or admin features like order processing or inventory control.
 
 ✨ Features
+
 ✅ Product listing and detail views
 
 🛍️ Cart functionality and order summary
