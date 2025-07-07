@@ -36,8 +36,6 @@ To run the project using Docker:
 
 1. Clone the repository
 bash
-Kopiuj
-Edytuj
 git clone [https://github.com/ewelinaMakowska/boutique.git]
 cd boutique/app
 2. Create .env files in backend and frontend directories
@@ -67,9 +65,6 @@ STRIPE_WEBHOOK_SECRET=
 
 3. Run the containers
 Go to root/app directory and
-bash
-Kopiuj
-Edytuj
 docker-compose up --build
 This will build and run your Next.js frontend, backend, and connect to the database.
 
