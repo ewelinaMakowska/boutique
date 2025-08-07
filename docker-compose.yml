@@ -9,6 +9,7 @@ services:
       - ./app/frontend/.env.development
     volumes:
       - ./app/frontend:/app/frontend
+      - /app/frontend/node_modules
     depends_on:
       - backend
     command: npm run dev
