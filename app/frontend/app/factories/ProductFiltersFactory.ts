@@ -3,7 +3,7 @@ import ReqSender from '../api/reqSender'
 
 export const getFiltersData = async (categoryId: string) => {
   const params = {
-    categoryId,
+    categoryId
   }
 
   try {
@@ -13,9 +13,13 @@ export const getFiltersData = async (categoryId: string) => {
 }
 
 export const createFilters = async (categoryId: string) => {
-  console.log('create filters')
   try {
     const data = await getFiltersData(categoryId)
+    if (!data) return {
+      initialFiltersData: null,
+      filters: null,
+      filtersLoadingError: true,
+    }
     const filters = new Filters(data.data)
 
     return {

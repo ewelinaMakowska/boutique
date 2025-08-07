@@ -8,7 +8,7 @@ import { CurrentFilters, IFiltersClass, Filter, initialFiltersData } from '../..
 import Filters from '../../models/Filters'
 
 interface FiltersProps {
-  filtersData: initialFiltersData
+  filtersData: initialFiltersData | null
   loadingError: boolean
 }
 
@@ -18,7 +18,8 @@ const FiltersContainer = ({ filtersData, loadingError }: FiltersProps) => {
 
   const [open, setOpen] = useState(false)
 
-  const filters: IFiltersClass = new Filters(filtersData)
+  let filters: IFiltersClass | null = null
+  if (filtersData) { filters = new Filters(filtersData) }
 
   const availableFilters: Array<string> = filters ? filters.allFiltersNames : []
   const filtersConfig: Filter = filters ? filters.filtersUiBase : {}

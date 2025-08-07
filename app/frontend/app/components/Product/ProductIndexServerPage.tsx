@@ -79,7 +79,7 @@ export default async function ProductIndexServerPage({
       currentPage={initialQueryParams.page || '1'}
       currentSort={initialQueryParams.sort || ''}
       sortOptions={sortOptions}
-      filtersData={initialFiltersData.data}
+      filtersData={initialFiltersData?.data}
     />
   )
 }
