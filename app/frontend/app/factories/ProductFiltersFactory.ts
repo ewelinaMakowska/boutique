@@ -13,6 +13,7 @@ export const getFiltersData = async (categoryId: string) => {
 }
 
 export const createFilters = async (categoryId: string) => {
+  console.log('create filters')
   try {
     const data = await getFiltersData(categoryId)
     const filters = new Filters(data.data)
