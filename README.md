@@ -43,51 +43,29 @@ cd boutique/app
 2. Create .env files in backend and frontend directories
    
 env frontend
-
 NEXT_PUBLIC_API_URL=
- 
 NEXT_PUBLIC_STRIPE_PUBLIC_KEY=
-
 NODE_ENV=
-
 SERVER_API_URL=
 
-
-
 env backend
-
 BACKEND_URL=
-
 DB_DIALECT=
-
 DB_HOST=
-
 DB_PORT=
-
-FRONTEND_URL=
-
-MYSQL_DATABASE=
-
-MYSQL_PASSWORD=
-
-MYSQL_ROOT_PASSWORD=
-
 MYSQL_USER=
-
+MYSQL_DATABASE=
+MYSQL_PASSWORD=
+FRONTEND_URL=
+MYSQL_DATABASE=
+MYSQL_ROOT_PASSWORD=
 NODE_ENV=
-
 STRIPE_SECRET_KEY=
 
-STRIPE_WEBHOOK_SECRET=
-
-
-
 3. Run the containers
-   
 Go to root/app directory and
 docker-compose up --build
 This will build and run your Next.js frontend, backend, and connect to the database.
-
 
 📄 License
 
