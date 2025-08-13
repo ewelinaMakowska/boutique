@@ -17,7 +17,6 @@ const FiltersContainer = ({ filtersData, loadingError }: FiltersProps) => {
   const searchParams = useSearchParams()
 
   const [open, setOpen] = useState(false)
-
   let filters: IFiltersClass | null = null
   if (filtersData) { filters = new Filters(filtersData) }
 

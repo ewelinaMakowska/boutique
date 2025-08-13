@@ -10,13 +10,16 @@ import Filters from '../../models/Filters'
 import { initialFiltersData } from '../../types/FiltersTypes'
 
 interface AppliedFiltersDisplayProps {
-  filtersData: initialFiltersData
+  filtersData: initialFiltersData | null
 }
 
 type FilterEntry = [string, string]
 
 const AppliedFiltersDisplay = ({ filtersData }: AppliedFiltersDisplayProps) => {
+  if (!filtersData) return null
+
   const filters = new Filters(filtersData)
+
   const searchParams = useSearchParams()
   const router = useRouter()
   const lang = useLang()
