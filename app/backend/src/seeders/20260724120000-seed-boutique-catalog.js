@@ -18,10 +18,10 @@ const MATERIAL_VALUES = ['cotton', 'linen', 'silk', 'satin', 'chiffon', 'velvet'
 const SOLD_OUT_PATTERN_NAME = 'Marilyn'
 
 const dressPatterns = [
-  { name: 'Audrey', length: 'mini', material: 'satin', colors: ['black', 'red'], sizes: ['xs', 's', 'm', 'l'], price: 219.99, novelty: false, description: 'Klasyczna czarna mini z satyny, wcięta w talii - ponadczasowy krój rodem z lat 60.' },
-  { name: 'Filomena', length: 'midi', material: 'silk', colors: ['cream', 'gold'], sizes: ['s', 'm', 'l', 'xl'], price: 349.0, novelty: false, description: 'Jedwabna sukienka midi o miękkim splocie, idealna na wieczorne wyjście.' },
-  { name: 'Marilyn', length: 'mini', material: 'satin', colors: ['red', 'white'], sizes: ['xs', 's', 'm'], price: 259.5, novelty: false, description: 'Zmysłowa satynowa mini w stylu retro Hollywood.' },
-  { name: 'Beatrice', length: 'maxi', material: 'chiffon', colors: ['green', 'blue'], sizes: ['s', 'm', 'l', 'xl'], price: 279.99, novelty: false, description: 'Zwiewna szyfonowa maxi, lekka jak piórko na letnie wieczory.' },
+  { name: 'Audrey', length: 'mini', material: 'satin', colors: ['black', 'red'], sizes: ['xs', 's', 'm', 'l'], price: 219.99, novelty: false, description: 'Klasyczna czarna mini z satyny, wcięta w talii - ponadczasowy krój rodem z lat 60.', image: 'https://i.imgur.com/zVvMA15.jpeg' },
+  { name: 'Filomena', length: 'midi', material: 'silk', colors: ['cream', 'gold'], sizes: ['s', 'm', 'l', 'xl'], price: 349.0, novelty: false, description: 'Jedwabna sukienka midi o miękkim splocie, idealna na wieczorne wyjście.', image: 'https://i.imgur.com/Yi44ZSl.jpeg' },
+  { name: 'Marilyn', length: 'mini', material: 'satin', colors: ['red', 'white'], sizes: ['xs', 's', 'm'], price: 259.5, novelty: false, description: 'Zmysłowa satynowa mini w stylu retro Hollywood.', image: 'https://i.imgur.com/y8by2QD.jpeg' },
+  { name: 'Beatrice', length: 'maxi', material: 'chiffon', colors: ['green', 'blue'], sizes: ['s', 'm', 'l', 'xl'], price: 279.99, novelty: false, description: 'Zwiewna szyfonowa maxi, lekka jak piórko na letnie wieczory.', image: 'https://i.imgur.com/kPaClaT.jpeg' },
   { name: 'Camille', length: 'midi', material: 'linen', colors: ['beige', 'white'], sizes: ['xs', 's', 'm', 'l'], price: 189.0, novelty: false, description: 'Lniana sukienka midi w naturalnych barwach, oddychająca i wygodna.' },
   { name: 'Odette', length: 'maxi', material: 'silk', colors: ['black', 'violet'], sizes: ['s', 'm', 'l'], price: 329.0, novelty: true, description: 'Elegancka jedwabna maxi z głębokim dekoltem na plecach.' },
   { name: 'Ingrid', length: 'mini', material: 'cotton', colors: ['white', 'pink'], sizes: ['xs', 's', 'm', 'l', 'xl'], price: 149.99, novelty: false, description: 'Bawełniana sukienka mini na co dzień, w kwiecistym duchu skandynawskiego lata.' },
@@ -86,7 +86,7 @@ function buildPatternsAndProducts(patterns, categoryId, startPatternId, startPro
       id: currentPatternId,
       name: pattern.name,
       price: pattern.price,
-      image: null,
+      image: pattern.image || null,
       description: pattern.description,
       category_id: categoryId,
       length: pattern.length || null,
