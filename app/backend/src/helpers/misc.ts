@@ -44,6 +44,18 @@ export const getMultipleFilterCondition = (
   }
 }
 
+export const getScalarFilterCondition = (
+  filterName: string,
+  options: string[] | string | undefined,
+): WhereOptions | null => {
+  const values = Array.isArray(options) ? options : (options ?? '').split(',')
+
+  const nonEmptyValues = values.filter(Boolean)
+  if (nonEmptyValues.length === 0) return null
+
+  return { [filterName]: { [Op.in]: nonEmptyValues } }
+}
+
 export const deepSnakeCase = (input: unknown): unknown => {
   if (Array.isArray(input)) {
     return input.map(deepSnakeCase)

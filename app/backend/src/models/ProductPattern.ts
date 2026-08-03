@@ -5,6 +5,7 @@ import { removeDuplicatesFromObjectsArrayByAttribute } from '../helpers/misc'
 import {
   getSortOrder,
   getMultipleFilterCondition,
+  getScalarFilterCondition,
   makeRowsSendableWithSelectedAttributes,
   extractSendableAttributesFromObject,
   parseJson,
@@ -194,7 +195,8 @@ export class ProductPattern extends BaseModel {
   }
 
   static async indexWithFiltersAndPagination(query: Record<string, any>) {
-    const { category_id, sort, page, limit, color, length, novelty } = query
+    const { category_id, sort, page, limit, color, length, novelty, size } =
+      query
 
     const filters: any = []
 
@@ -203,8 +205,11 @@ export class ProductPattern extends BaseModel {
     const colorCondition = getMultipleFilterCondition('colors', color)
     if (colorCondition) filters.push(colorCondition)
 
-    const lengthCondition = getMultipleFilterCondition('length', length)
+    const lengthCondition = getScalarFilterCondition('length', length)
     if (lengthCondition) filters.push(lengthCondition)
+
+    const sizeCondition = getMultipleFilterCondition('sizes', size)
+    if (sizeCondition) filters.push(sizeCondition)
 
     if (novelty === 'true') {
       filters.push({ novelty: true })

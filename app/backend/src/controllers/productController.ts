@@ -80,6 +80,15 @@ const availableSizes = [
   'sm',
   'lg',
   'md',
+  '35',
+  '36',
+  '37',
+  '38',
+  '39',
+  '40',
+  '41',
+  '42',
+  'uniwersalny',
 ]
 
 export const getProductPatterns = async (
@@ -98,6 +107,7 @@ export const getProductPatterns = async (
     color: availableColors,
     length: availableLengths,
     novelty: availableNovelties,
+    size: availableSizes,
   }
 
   const { result, details } = validateParams(
