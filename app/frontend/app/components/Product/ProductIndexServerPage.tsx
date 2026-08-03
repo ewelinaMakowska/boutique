@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { validateAllParams, makeParamsUsableInUrl } from '../../utils/validations'
 import { createFilters } from '../../factories/ProductFiltersFactory'
+import { ALL_CATEGORY_ID } from '../../data/categories'
 import ReqSender from '../../api/reqSender'
 import ProductIndexTemplate from './ProductIndexTemplate'
 
@@ -65,7 +66,8 @@ export default async function ProductIndexServerPage({
     limit: '12',
     ...filterParams,
   }
-  if (categoryId && categoryId !== '999') queryParams.categoryId = parseInt(categoryId)
+  if (categoryId && categoryId !== ALL_CATEGORY_ID)
+    queryParams.categoryId = parseInt(categoryId)
 
   const initialResponse = await getProducts(queryParams)
 
