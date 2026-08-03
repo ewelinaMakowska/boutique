@@ -276,7 +276,9 @@ export class ProductPattern extends BaseModel {
         return {
           productPattern: productPattern,
           products: sendableDetails.filter(
-            (product) => product.productPatternId === productPattern.id,
+            (product) =>
+              product.productPatternId?.toString() ===
+              productPattern.id?.toString(),
           ),
         }
       })
