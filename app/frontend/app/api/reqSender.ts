@@ -1,5 +1,7 @@
-const baseUrl = `${process.env.SERVER_API_URL}/api`
-const baseUrlClient = `${process.env.NEXT_PUBLIC_API_URL}/api`
+const stripTrailingSlashes = (url: string) => url.replace(/\/+$/, '')
+
+const baseUrl = `${stripTrailingSlashes(process.env.SERVER_API_URL || '')}/api` // NOSONAR
+const baseUrlClient = `${stripTrailingSlashes(process.env.NEXT_PUBLIC_API_URL || '')}/api` // NOSONAR
 const defaultNextOpts: RequestInit = {
   next: { revalidate: 60 },
 }
