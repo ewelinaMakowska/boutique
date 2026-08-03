@@ -1,7 +1,10 @@
+'use client'
+
 import Link from 'next/link'
 import MoneyDisplay from '../MoneyDisplay'
 import CustomChip from '../CustomChip'
 import ImagePlaceholder from '../ImagePlaceholder'
+import { useImageFallback } from '../../hooks/useImageFallback'
 import styles from './ProductThumb.module.scss'
 
 interface ProductThumbProps {
@@ -35,6 +38,7 @@ const ProductThumb = ({
   emptyStocks,
 }: ProductThumbProps) => {
   const isOutOfStock = parseInt(emptyStocks) === 1
+  const { showImage, imgProps } = useImageFallback(image)
 
   return (
     <Link href={`${categoryUrlSegment(categoryId)}/${id}`} className={styles['thumb']}>
@@ -45,9 +49,9 @@ const ProductThumb = ({
             <CustomChip text="Produkt wyprzedany" color="default" sxBgColor="primary" />
           )}
 
-          {image ? (
+          {showImage ? (
             <div className={styles['image-wrapper']}>
-              <img className={styles['image']} src={image} />
+              <img className={styles['image']} src={image} alt={name} {...imgProps} />
             </div>
           ) : (
             <ImagePlaceholder width={'350px'} height={'450px'} />

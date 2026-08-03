@@ -1,5 +1,8 @@
+'use client'
+
 import ImagePlaceholder from '../ImagePlaceholder'
 import CustomChip from '../CustomChip'
+import { useImageFallback } from '../../hooks/useImageFallback'
 import styles from './ProductIllustration.module.scss'
 
 interface ProductIllustrationProps {
@@ -20,6 +23,7 @@ const ProductIllustration = ({
   placeholderFontSize,
 }: ProductIllustrationProps) => {
   const innerWrapperStyles = width ? { width } : {}
+  const { showImage, imgProps } = useImageFallback(imageUrl)
 
   return (
     <div className={styles['illst-wrapper']}>
@@ -29,8 +33,8 @@ const ProductIllustration = ({
       {!hideBadges && available && novelty && <CustomChip text="Nowość" sxBgColor="primary" />}
 
       <div className={styles['illst-inner-wrapper']} style={innerWrapperStyles}>
-        {imageUrl ? (
-          <img src={imageUrl} alt="Product Photo" width={width || '500'} />
+        {showImage ? (
+          <img src={imageUrl} alt="Product Photo" width={width || '500'} {...imgProps} />
         ) : (
           <ImagePlaceholder fontSize={placeholderFontSize} />
         )}
